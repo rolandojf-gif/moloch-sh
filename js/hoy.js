@@ -3,7 +3,7 @@ import { t, tn, tr, L } from './i18n.js';
 import { esc, fact, src, usd, pricePair, num, fmtDate, rssUrl, ord, weightsWord, blended, ii, capFact, eci, aaConfig, aaConfigShort, aaIndexName, priceBasis, nd, AA_LINK, quote, sinApiTag } from './fmt.js';
 import { logo, logoFor } from './logos.js';
 import { scatter, daily, tip } from './charts.js';
-import { renderHero, pickHero, eventModel, modelLogo } from './hoy-hero.js';
+import { renderHero, pickHero, selectCarryover, eventModel, modelLogo } from './hoy-hero.js';
 
 const $ = s => document.querySelector(s);
 const kind = k => ({ nuevo: t('Nuevo modelo'), pesos: t('Pesos abiertos'), precio: t('Precio del laboratorio'), evaluacion: t('Evaluación independiente'), retirada: t('Retirada'),
@@ -49,26 +49,26 @@ function lastVisit(fecha) {
 function renderVisit(d, items, p) {
   const el = $('#hoy-visit');
   const ref = p ? lastVisit(p.fecha) : null;
-  el.hidden = !ref;
-  if (!ref) return;
+  if (!ref) { el.hidden = true; el.innerHTML = ''; return; }
   const nuevos = items.filter(it => (it.detected || it.date) > ref);
+  if (!nuevos.length) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
   const sig = nuevos.filter(it => it.importancia && !p.noticias.includes(it.key));
   const since = d.changes.since;
-  if (!nuevos.length) { el.innerHTML = `<b>${t('Desde tu última visita')}</b> ${t('(parte del {fmtDate}): nada nuevo.', { fmtDate: esc(fmtDate(ref)) })}`; return; }
   const n = nuevos.filter(it => it.importancia).length;
   const head = tn(nuevos.length, ['(parte del {fecha}): {n} cambio detectado, {noticias}.', '(parte del {fecha}): {n} cambios detectados, {noticias}.'], { fecha: esc(fmtDate(ref)), noticias: n ? t('{n} de ellos noticia', { n }) : t('ninguno noticia') });
   el.innerHTML = `<b>${t('Desde tu última visita')}</b> ${head}${since && ref < since ? ` ${t('Sólo cuentan los de los últimos {p1} días, desde el {fmtDate}.', { p1: d.changes.window || 7, fmtDate: esc(fmtDate(since)) })}` : ''}${sig.length ? ` ${p.noticias.length ? t('Además de las de arriba') : t('Las noticias')}:<ul>${sig.slice(0, 5).map(it => `<li><span>${esc(fmtDate(it.detected))}</span> ${modelLogo(eventModel(d, it, fichaModel))}${toFicha(it.ficha, L(it, 'titular') || L(it, 'what'))}</li>`).join('')}</ul>${sig.length > 5 ? t('Y {p1} más en la lista de abajo.', { p1: sig.length - 5 }) : ''}` : ''}`;
 }
 
-function renderWeek(d, items, top, days) {
+function renderWeek(d, items, shown, days) {
   const el = $('#hoy-week');
   if (!el) return;
-  const topKeys = new Set(top.map(it => it.key));
-  const seen = new Set(top.map(it => it.data?.ind || it.ficha || L(it, 'titular')));
+  const shownKeys = new Set(shown.map(it => it.key));
+  const seen = new Set(shown.map(it => it.data?.ind || it.ficha || it.titular || it.what || it.key));
   const recent = [];
   for (const it of items) {
-    if (!it.importancia || topKeys.has(it.key)) continue;
-    const dedup = it.data?.ind || it.ficha || L(it, 'titular');
+    if (!it.importancia || shownKeys.has(it.key)) continue;
+    const dedup = it.data?.ind || it.ficha || it.titular || it.what || it.key;
     if (seen.has(dedup)) continue;
     seen.add(dedup);
     recent.push(it);
@@ -100,10 +100,13 @@ function renderNews(d) {
     : t('Últimos {days} días, desde el {fmtDate}. El parte diario empieza con la próxima recogida.', { days, fmtDate: esc(fmtDate(d.changes.since)) });
   renderVisit(d, items, p);
   const top = p ? p.noticias.map(k => byKey.get(k)).filter(Boolean) : [];
+  const carryover = !top.length && p ? selectCarryover(items, 3) : [];
+  const shown = top.length ? top : carryover;
+  const isVigente = !top.length && carryover.length > 0;
   const today = p ? items.filter(it => it.detected === p.fecha).length : 0;
-  const { lead, rest } = pickHero(d, top, fichaModel);
+  const { lead, rest } = pickHero(d, shown, fichaModel);
   const card = it => `
-    <article class="news-card k-${esc(it.kind)}">
+    <article class="news-card k-${esc(it.kind)}${isVigente ? ' is-vigente' : ''}">
       <div class="news-top"><span class="tag k-${esc(it.kind)}">${esc(kind(it.kind))}</span><span class="news-date">${esc(fmtDate(it.detected || it.date))}</span></div>
       <div class="news-h">${modelLogo(eventModel(d, it, fichaModel), true)}<h3>${toFicha(it.ficha, L(it, 'titular') || L(it, 'what'))}</h3></div>
       <div class="news-body">
@@ -114,12 +117,15 @@ function renderNews(d) {
       ${it.ficha ? `<a class="news-cta" href="${esc(it.ficha)}">${/^#modelos/.test(it.ficha) ? t('Abrir ficha →') : t('Ver detalle →')}</a>` : ''}
       ${foot(it, [L(it, 'titular'), L(it, 'what'), L(it, 'consecuencia'), L(it, 'porque', it.importancia?.porque)])}
     </article>`;
+  const statusBanner = isVigente
+    ? `<div class="parte-status" role="status"><div class="parte-status-main"><span class="parte-status-tag">${t('Sin novedades hoy')}</span><span class="parte-status-msg"><b>${t('Sin cambios significativos en la recogida del {fmtDate}.', { fmtDate: esc(fmtDate(p.fecha)) })}</b> ${today ? tn(today, ['{n} cambio menor, en la lista de abajo.', '{n} cambios menores, en la lista de abajo.']) : t('Ningún cambio detectado.')} ${t('Se muestra la última portada vigente.')}</span></div>${today ? `<button type="button" class="status-jump" data-open-all>${t('Ver registro ↓')}</button>` : ''}</div>`
+    : '';
   const box = $('#hoy-news');
-  box.className = `news n-${top.length}`;
-  box.innerHTML = (lead ? renderHero(d, lead, { kind, toFicha, foot, cap, fichaModel }) + rest.map(card).join('')
+  box.className = `news n-${shown.length}${isVigente ? ' is-vigente' : ''}`;
+  box.innerHTML = (lead ? statusBanner + renderHero(d, lead, { kind, toFicha, foot, cap, fichaModel, vigente: isVigente }) + rest.map(card).join('')
     : p ? `<div class="empty"><b>${t('Sin cambios significativos en la recogida del {fmtDate}.', { fmtDate: esc(fmtDate(p.fecha)) })}</b> ${today ? tn(today, ['{n} cambio menor, en la lista de abajo.', '{n} cambios menores, en la lista de abajo.']) : t('Ningún cambio detectado.')}${p.ultima ? ` ${t('La última noticia fue del {fmtDate}: {toFicha}.', { fmtDate: esc(fmtDate(p.ultima.fecha)), toFicha: toFicha(p.ultima.ficha, L(p.ultima, 'titular')) })}` : ''}</div>`
     : '');
-  renderWeek(d, items, top, days);
+  renderWeek(d, items, shown, days);
   const rules = $('#hoy-reglas');
   rules.hidden = !p;
   if (p) $('#hoy-reglas-body').innerHTML = `<ol class="reglas">${L(p, 'reglas').map(r => `<li>${esc(r)}</li>`).join('')}</ol>
@@ -348,6 +354,13 @@ export function renderHoy(d) {
       SCATTER_FILTER = b.dataset.sf;
       for (const x of ctl.querySelectorAll('[data-sf]')) x.setAttribute('aria-pressed', String(x === b));
       if (lastHoyData) renderScatter(lastHoyData, GAP_PTS);
+    });
+    $('#hoy-news')?.addEventListener('click', e => {
+      if (!e.target.closest('[data-open-all]')) return;
+      const more = $('#hoy-all');
+      if (!more || more.hidden) return;
+      more.open = true;
+      more.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
   const ctl = $('#hoy-scatter-ctl');

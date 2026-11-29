@@ -157,19 +157,37 @@ export function pickHero(d, top, fichaModel) {
   return { lead: top[bestIdx], rest: top.filter((_, i) => i !== bestIdx) };
 }
 
+/* Si el parte de hoy no tiene noticias, selecciona hasta 3 noticias recientes vigentes de la ventana sin repetir modelo ni indicador. */
+export function selectCarryover(items, limit = 3) {
+  const seen = new Set();
+  const out = [];
+  for (const it of items || []) {
+    if (!it.importancia) continue;
+    const dedup = it.data?.ind || it.ficha || it.titular || it.what || it.key;
+    if (seen.has(dedup)) continue;
+    seen.add(dedup);
+    out.push(it);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
 const lvlWhy = (h, it) => h.eci
   ? t('Cambia el mejor modelo del mundo en el ECI de Epoch AI.')
   : h.rank ? t('Puesto {r} de {n}{gap}.', { r: h.rank, n: h.of, gap: h.ref?.kind === 'detras' ? t(', a {g} pts del líder de su bloque', { g: num(h.ref.gap) }) : h.ref ? t(', líder de su bloque') : '' })
   : capStr(L(it, 'porque', it.importancia?.porque));
 const capStr = s => s ? s[0].toUpperCase() + s.slice(1) : '';
 
-export function renderHero(d, it, { kind, toFicha, foot, cap, fichaModel }) {
+export function renderHero(d, it, { kind, toFicha, foot, cap, fichaModel, vigente = false }) {
   const h = heroData(d, it, fichaModel);
   const tit = L(it, 'titular') || L(it, 'what');
   const texts = [L(it, 'titular'), L(it, 'what'), L(it, 'consecuencia'), L(it, 'porque', it.importancia?.porque)];
   const labPill = h.model?.lab?.name ? `<span class="hero-meta-pill">${esc(h.model.lab.name)}</span>` : h.m?.lab?.name ? `<span class="hero-meta-pill">${esc(h.m.lab.name)}</span>` : '';
   const wPill = h.model?.weights?.v ? `<span class="w ${esc(h.model.weights.v)}">${esc(weightsWord(h.model.weights.v))}</span>` : '';
-  const top = `<div class="hero-top"><span class="tag k-${esc(it.kind)}">${esc(kind(it.kind))}</span><span class="hero-lvl lvl-${h.level}" title="${esc(lvlWhy(h, it))}">${levelWord(h.level)}</span>${labPill}${wPill}<span class="hero-date">${esc(fmtDate(it.detected || it.date))}</span></div>`;
+  const datePart = vigente
+    ? `<span class="hero-date-wrap"><span class="vigente-pill" title="${esc(t('Última portada vigente: hoy no hubo cambios significativos.'))}">${t('Vigente')}</span><span class="hero-date">${esc(fmtDate(it.detected || it.date))}</span></span>`
+    : `<span class="hero-date">${esc(fmtDate(it.detected || it.date))}</span>`;
+  const top = `<div class="hero-top"><span class="tag k-${esc(it.kind)}">${esc(kind(it.kind))}</span><span class="hero-lvl lvl-${h.level}" title="${esc(lvlWhy(h, it))}">${levelWord(h.level)}</span>${labPill}${wPill}${datePart}</div>`;
   const logoHtml = modelLogo(h.m, true);
   const primaryHref = h.model && it.ficha === '#carrera' ? `#modelos/${h.model.id}` : it.ficha;
   const head = `<div class="hero-main">${logoHtml ? `<span class="hero-logo">${logoHtml}</span>` : ''}<h2>${toFicha(primaryHref, tit)}</h2></div>`;
@@ -185,5 +203,5 @@ export function renderHero(d, it, { kind, toFicha, foot, cap, fichaModel }) {
   const credit = h.eci
     ? `<p class="hero-cred">${t('ECI: Epoch AI (CC BY 4.0).')}${h.rank ? ` ${t('Puesto, índice y distancia: {AA_LINK}, publicado con su permiso. Precio: OpenRouter.', { AA_LINK })}` : ''}</p>`
     : h.rank ? `<p class="hero-cred">${t('Puesto, índice y distancia: {AA_LINK}, publicado con su permiso. Precio: OpenRouter.', { AA_LINK })}</p>` : '';
-  return `<article class="hero lvl-${h.level}">${top}${head}${figs(h, it)}<div class="hero-txt">${ocurrio}${cambia}${porque}</div>${actsHtml}${credit}${foot(it, texts)}</article>`;
+  return `<article class="hero lvl-${h.level}${vigente ? ' is-vigente' : ''}">${top}${head}${figs(h, it)}<div class="hero-txt">${ocurrio}${cambia}${porque}</div>${actsHtml}${credit}${foot(it, texts)}</article>`;
 }

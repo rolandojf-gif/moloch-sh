@@ -231,6 +231,15 @@ ol.reglas { margin: 10px 0 8px; padding-left: 22px; font-size: 14.5px; max-width
 ol.reglas li { margin-bottom: 4px; }
 .empty { background: var(--card); border: 2px dashed var(--ink); padding: 18px; font-size: 15px; }
 .news > .empty { grid-column: 1 / -1; }
+.parte-status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 14px; background: var(--card-2); border: 2px solid var(--ink); border-left: 6px solid var(--ink); font-size: 13.5px; line-height: 1.45; }
+.parte-status-main { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; flex: 1; }
+.parte-status-tag { font: 700 10.5px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .05em; padding: 4px 7px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--text); white-space: nowrap; }
+.parte-status-msg { color: var(--text); }
+.status-jump { font: 700 11px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .04em; padding: 6px 10px; border: 1.5px solid var(--ink); background: var(--card); color: var(--text); cursor: pointer; white-space: nowrap; box-shadow: var(--shadow-sm); }
+.status-jump:hover, .status-jump:focus-visible { background: var(--lime); color: #121211; }
+.vigente-pill { font: 700 10px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .05em; padding: 3px 6px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--muted); white-space: nowrap; cursor: help; }
+.hero-date-wrap { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.hero-date-wrap .hero-date { margin-left: 0; }
 .view-error { border-color: var(--bad); margin: 18px 0; }
 .more { margin-top: 14px; }
 .more summary { cursor: pointer; font: 700 12px var(--f-mono); text-transform: uppercase; }
@@ -1294,5 +1303,6 @@ h3.race-sub { margin-top: 34px; }
   .hero-figs > div:nth-child(3) { border-left: 0; } .hero-figs > div:nth-child(n+3) { border-top: 2px solid var(--ink); }
   .hero-figs dd b { font-size: 30px; }
   .hero-txt { grid-template-columns: 1fr; gap: 10px; }
-  .hero-date { margin-left: 0; }
+  .parte-status { flex-direction: column; align-items: flex-start; }
+  .hero-date, .hero-date-wrap { margin-left: 0; }
 }

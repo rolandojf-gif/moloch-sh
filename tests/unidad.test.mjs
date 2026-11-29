@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fmtDate, fmtDateTime, num, usd, aaRace, aaCoverage } from '../js/fmt.js';
+import { selectCarryover } from '../js/hoy-hero.js';
 import { resolve } from '../js/valoracion.js';
 import { importancia, enrich, parte, rss, causa } from '../scripts/parte.mjs';
 import { unzip, raceOf, ediBlock, collectIndicators, chipsBlock, companiesBlock, checks } from '../scripts/indicadores.mjs';
@@ -446,6 +447,20 @@ test('usoVaiven y distancias AA en el parte: filtro de vaivén y deduplicación 
   assert.equal(causa(items[1]), 'indicador|aa');
   const p = parte(items, D, items);
   assert.deepEqual(p.noticias, [`indicador|aaUsCn|${D}`], 'agrupa las distancias AA del mismo día en una sola noticia');
+});
+
+test('selectCarryover: elige hasta tres noticias vigentes distintas ignorando cambios menores', () => {
+  const items = [
+    { key: 'm1', detected: '2026-11-29', importancia: null, ficha: '#modelos/a/1', what: 'Cambio menor' },
+    { key: 'n1', detected: '2026-11-28', importancia: { tier: 5 }, ficha: '#modelos/a/1', titular: 'Noticia A' },
+    { key: 'n1b', detected: '2026-11-27', importancia: { tier: 5 }, ficha: '#modelos/a/1', titular: 'Noticia A anterior' },
+    { key: 'n2', detected: '2026-11-28', importancia: { tier: 6 }, data: { ind: 'eci' }, titular: 'Récord ECI' },
+    { key: 'n2b', detected: '2026-11-26', importancia: { tier: 6 }, data: { ind: 'eci' }, titular: 'Récord ECI previo' },
+    { key: 'n3', detected: '2026-11-27', importancia: { tier: 7 }, ficha: '#modelos/b/2', titular: 'Más usado' },
+    { key: 'n4', detected: '2026-11-25', importancia: { tier: 4 }, ficha: '#modelos/c/3', titular: 'Cuarta noticia' }
+  ];
+  assert.deepEqual(selectCarryover(items, 3).map(it => it.key), ['n1', 'n2', 'n3']);
+  assert.deepEqual(selectCarryover([{ key: 'm1', importancia: null }], 3), []);
 });
 
 
