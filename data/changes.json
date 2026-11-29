@@ -1,16 +1,23 @@
 {
  "schema": 2,
- "generated": "2026-11-28T03:54:07Z",
+ "generated": "2026-11-29T03:54:08Z",
  "window": 7,
- "since": "2026-11-22",
- "base": "2026-11-27",
+ "since": "2026-11-23",
+ "base": "2026-11-28",
  "parte": {
-  "fecha": "2026-11-28",
-  "noticias": [
-   "precio|inclusionai/ling-3.2-flash|2026-11-28",
-   "indicador|eci|2026-11-28"
-  ],
-  "ultima": null,
+  "fecha": "2026-11-29",
+  "noticias": [],
+  "ultima": {
+   "key": "precio|inclusionai/ling-3.2-flash|2026-11-28",
+   "fecha": "2026-11-28",
+   "titular": "Ant Digital empieza a cobrar Ling 3.2 Flash en OpenRouter",
+   "ficha": "#modelos/inclusionai/ling-3.2-flash",
+   "i18n": {
+    "en": {
+     "titular": "Ant Digital starts charging for Ling 3.2 Flash on OpenRouter"
+    }
+   }
+  },
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -48,7 +55,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl",
-    "got": "2026-11-28T03:54:07Z"
+    "got": "2026-11-29T03:54:08Z"
    },
    "what": "LingSante 3.1 Air VL (Ant Group (inclusionAI)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -82,7 +89,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd",
-    "got": "2026-11-28T03:54:07Z"
+    "got": "2026-11-29T03:54:08Z"
    },
    "what": "MiMo-V2.6-Flash-MOPD (Xiaomi) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -116,7 +123,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/ling-3-2-air",
-    "got": "2026-11-28T03:54:07Z"
+    "got": "2026-11-29T03:54:08Z"
    },
    "what": "Ling-3.2-air (Ant Group (inclusionAI)) aparece puntuado en Artificial Analysis con 23,4 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
@@ -141,6 +148,35 @@
    "importancia": null,
    "ficha": "#modelos/inclusionai/ling-3.2-air",
    "consecuencia": "Índice de AA 23,4: a 23,2 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 40 de 54. Aún no está en OpenRouter: sin API pública ni precio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|moonshotai/kimi-k2|2026-11-29",
+   "published": null,
+   "detected": "2026-11-29",
+   "date": "2026-11-29",
+   "mag": null,
+   "model": "moonshotai/kimi-k2",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-11-29T03:54:08Z"
+   },
+   "what": "Kimi K2 0711 deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Kimi K2 0711"
+   },
+   "i18n": {
+    "en": {
+     "what": "Kimi K2 0711 is no longer listed in the OpenRouter catalogue.",
+     "titular": "Kimi K2 0711 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Kimi K2 0711 deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
    "kind": "evaluacion",
@@ -1086,43 +1122,6 @@
    "importancia": null,
    "ficha": "#modelos/nvidia/nemotron-3-ultra-550b-a55b",
    "consecuencia": "1,2 % de los tokens de OpenRouter del 2026-11-16 al 2026-11-22. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
-   "kind": "uso",
-   "key": "uso|entra|moonshotai/kimi-k3.1-pro-20261023|2026-11-22",
-   "published": "2026-11-21",
-   "detected": "2026-11-22",
-   "date": "2026-11-21",
-   "mag": {
-    "v": 9,
-    "unit": "puesto"
-   },
-   "model": "moonshotai/kimi-k3.1-pro",
-   "src": {
-    "name": "OpenRouter · uso",
-    "url": "https://openrouter.ai/rankings",
-    "got": "2026-11-22T03:54:16Z"
-   },
-   "what": "Kimi K3.1 Pro entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 9, 1,3 % de los tokens.",
-   "data": {
-    "sub": "entra",
-    "slug": "moonshotai/kimi-k3.1-pro-20261023",
-    "rank": 9,
-    "share": 1.3,
-    "tokens": 3881902926301,
-    "window": 7
-   },
-   "i18n": {
-    "en": {
-     "what": "Kimi K3.1 Pro enters the ten most used models on OpenRouter over the last 7 days: rank 9, 1.3% of tokens.",
-     "titular": "Kimi K3.1 Pro enters OpenRouter’s top 10 by usage",
-     "consecuencia": "1.3% of OpenRouter’s tokens from 2026-11-15 to 2026-11-21. This is usage on OpenRouter, not across the whole market."
-    }
-   },
-   "titular": "Kimi K3.1 Pro entra en el top 10 de uso de OpenRouter",
-   "importancia": null,
-   "ficha": "#modelos/moonshotai/kimi-k3.1-pro",
-   "consecuencia": "1,3 % de los tokens de OpenRouter del 2026-11-15 al 2026-11-21. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
    "kind": "indicador",

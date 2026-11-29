@@ -218,6 +218,35 @@
  ],
  "events": [
   {
+   "kind": "retirada",
+   "key": "retirada|moonshotai/kimi-k2|2026-11-29",
+   "published": null,
+   "detected": "2026-11-29",
+   "date": "2026-11-29",
+   "mag": null,
+   "model": "moonshotai/kimi-k2",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-11-29T03:54:08Z"
+   },
+   "what": "Kimi K2 0711 deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Kimi K2 0711"
+   },
+   "i18n": {
+    "en": {
+     "what": "Kimi K2 0711 is no longer listed in the OpenRouter catalogue.",
+     "titular": "Kimi K2 0711 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Kimi K2 0711 deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
    "kind": "evaluacion",
    "key": "evaluacion|google/gemini-4-neon|eci",
    "published": null,

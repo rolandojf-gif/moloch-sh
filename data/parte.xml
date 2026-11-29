@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Sat, 28 Nov 2026 03:54:07 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 03:54:08 GMT</lastBuildDate>
   <item>
     <title>Ant Digital empieza a cobrar Ling 3.2 Flash en OpenRouter</title>
     <link>https://moloch-sh.netlify.app/#modelos/inclusionai/ling-3.2-flash</link>
@@ -195,13 +195,6 @@
     <guid isPermaLink="false">indicador|mirror|2026-10-30</guid>
     <pubDate>Fri, 30 Oct 2026 20:14:30 GMT</pubDate>
     <description>Mejor resultado en MirrorCode (ejecuciones de Epoch): de 77,4 a 97,8 % (Claude Sonnet 5.5 (max)). Antes, 77,4 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano». Está en el parte porque nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR. Publicado el 2026-09-28; detectado el 2026-10-30. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
-  </item>
-  <item>
-    <title>Gemini 4 Carbon pasa a ser el mejor modelo cerrado del índice de AA</title>
-    <link>https://moloch-sh.netlify.app/#modelos/google/gemini-4-carbon</link>
-    <guid isPermaLink="false">lider|closed|google/gemini-4-carbon|2026-10-29</guid>
-    <pubDate>Thu, 29 Oct 2026 15:05:11 GMT</pubDate>
-    <description>Gemini 4 Carbon pasa a ser el mejor modelo cerrado del catálogo en el índice de inteligencia de Artificial Analysis v5: 59,4 puntos, 1 más que Claude Opus 5.5 (58,4). Aún no tiene API pública: no está en OpenRouter. La distancia entre el mejor cerrado y el mejor abierto en el índice de AA queda en 13,4 puntos (12,4 el día anterior). No equivale a meses de retraso. Está en el parte porque cambia el mejor modelo cerrado con la misma versión del índice de AA y 1 puntos de margen (mínimo 1). Detectado el 2026-10-29. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/gemini-4-carbon). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
 </channel>
 </rss>
