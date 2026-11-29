@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-11-29T03:54:08Z",
+ "generated": "2026-11-29T14:06:27Z",
  "window": 7,
  "since": "2026-11-23",
  "base": "2026-11-28",
@@ -55,7 +55,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl",
-    "got": "2026-11-29T03:54:08Z"
+    "got": "2026-11-29T14:06:27Z"
    },
    "what": "LingSante 3.1 Air VL (Ant Group (inclusionAI)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -89,7 +89,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd",
-    "got": "2026-11-29T03:54:08Z"
+    "got": "2026-11-29T14:06:27Z"
    },
    "what": "MiMo-V2.6-Flash-MOPD (Xiaomi) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -123,7 +123,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/ling-3-2-air",
-    "got": "2026-11-29T03:54:08Z"
+    "got": "2026-11-29T14:06:27Z"
    },
    "what": "Ling-3.2-air (Ant Group (inclusionAI)) aparece puntuado en Artificial Analysis con 23,4 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
@@ -160,7 +160,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/models",
-    "got": "2026-11-29T03:54:08Z"
+    "got": "2026-11-29T14:06:27Z"
    },
    "what": "Kimi K2 0711 deja de figurar en el catálogo de OpenRouter.",
    "data": {
