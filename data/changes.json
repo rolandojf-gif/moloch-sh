@@ -1,23 +1,16 @@
 {
  "schema": 2,
- "generated": "2026-11-30T03:54:03Z",
+ "generated": "2026-12-01T03:53:49Z",
  "window": 7,
- "since": "2026-11-24",
- "base": "2026-11-29",
+ "since": "2026-11-25",
+ "base": "2026-11-30",
  "parte": {
-  "fecha": "2026-11-30",
-  "noticias": [],
-  "ultima": {
-   "key": "precio|inclusionai/ling-3.2-flash|2026-11-28",
-   "fecha": "2026-11-28",
-   "titular": "Ant Digital empieza a cobrar Ling 3.2 Flash en OpenRouter",
-   "ficha": "#modelos/inclusionai/ling-3.2-flash",
-   "i18n": {
-    "en": {
-     "titular": "Ant Digital starts charging for Ling 3.2 Flash on OpenRouter"
-    }
-   }
-  },
+  "fecha": "2026-12-01",
+  "noticias": [
+   "nuevo|stepfun/step-5",
+   "precio|tencent/hy4-flash|2026-12-01"
+  ],
+  "ultima": null,
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -46,6 +39,47 @@
  "items": [
   {
    "kind": "nuevo",
+   "key": "nuevo|stepfun/step-5",
+   "model": "stepfun/step-5",
+   "published": "2026-11-30",
+   "detected": "2026-12-01",
+   "date": "2026-11-30",
+   "mag": null,
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/stepfun/step-5",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Step 5 (StepFun) aparece en el catálogo de OpenRouter.",
+   "data": {
+    "weights": "cerrados",
+    "in": 1,
+    "out": 2.7,
+    "ii": 40.4,
+    "eci": null,
+    "identity": "confirmada",
+    "rankAA": 19,
+    "of": 55
+   },
+   "i18n": {
+    "en": {
+     "what": "Step 5 (StepFun) appears in the OpenRouter catalogue.",
+     "titular": "Step 5 (StepFun) arrives on OpenRouter: rank 19 on the AA index",
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 19 of 55)",
+     "consecuencia": "AA index 40.4: 24.4 points behind the best closed model (Claude Fable 5.2). Rank 19 of 55. Blended price $1.43 per million tokens."
+    }
+   },
+   "titular": "Step 5 (StepFun) llega a OpenRouter: puesto 19 del índice de AA",
+   "importancia": {
+    "tier": 3,
+    "w": 2,
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 55)"
+   },
+   "ficha": "#modelos/stepfun/step-5",
+   "consecuencia": "Índice de AA 40,4: a 24,4 puntos del mejor cerrado (Claude Fable 5.2). Puesto 19 de 55. Precio combinado 1,43 $ por millón de tokens."
+  },
+  {
+   "kind": "nuevo",
    "key": "nuevo|inclusionai/lingsante-3.1-air-vl",
    "model": "inclusionai/lingsante-3.1-air-vl",
    "published": "2026-11-26",
@@ -55,7 +89,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl",
-    "got": "2026-11-30T03:54:03Z"
+    "got": "2026-12-01T03:53:49Z"
    },
    "what": "LingSante 3.1 Air VL (Ant Group (inclusionAI)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -77,6 +111,203 @@
    "importancia": null,
    "ficha": "#modelos/inclusionai/lingsante-3.1-air-vl",
    "consecuencia": "Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI. Precio combinado 0,09 $ por millón de tokens."
+  },
+  {
+   "kind": "nuevo",
+   "key": "nuevo|inclusionai/ling-3.2-air",
+   "model": "inclusionai/ling-3.2-air",
+   "published": "2026-11-25",
+   "detected": "2026-11-24",
+   "date": "2026-11-25",
+   "mag": null,
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/inclusionai/ling-3.2-air",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Ling 3.2 Air (Ant Group (inclusionAI)) llega a OpenRouter: ya tiene API pública. Hasta ahora sólo constaba su puntuación en Artificial Analysis.",
+   "data": {
+    "sub": "llega-api",
+    "sinApiDesde": "2026-11-24",
+    "weights": "abiertos",
+    "in": 0.5,
+    "out": 1,
+    "ii": 23.4,
+    "eci": null,
+    "identity": "confirmada",
+    "rankAA": 41,
+    "of": 55
+   },
+   "i18n": {
+    "en": {
+     "what": "Ling 3.2 Air (Ant Group (inclusionAI)) arrives on OpenRouter: it now has a public API. Until now only its Artificial Analysis score was known.",
+     "titular": "Ling 3.2 Air (Ant Group (inclusionAI)) arrives on OpenRouter and now has a public API: rank 41 on the AA index",
+     "consecuencia": "AA index 23.4: 23.2 points behind the best open-weight model (Kimi K3.1 Pro). Rank 41 of 55. Blended price $0.625 per million tokens. Of the 3 models with a similar AA index (±2 points of its 23.4), 1 costs less; the cheapest is GPT-5.6 Luna, at $0.45."
+    }
+   },
+   "titular": "Ling 3.2 Air (Ant Group (inclusionAI)) llega a OpenRouter y ya tiene API pública: puesto 41 del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/inclusionai/ling-3.2-air",
+   "consecuencia": "Índice de AA 23,4: a 23,2 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 41 de 55. Precio combinado 0,625 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 23,4), 1 cuesta menos; el más barato es GPT-5.6 Luna, a 0,45 $."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|tencent/hy4-flash|2026-12-01",
+   "published": null,
+   "detected": "2026-12-01",
+   "date": "2026-12-01",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "tencent/hy4-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/tencent/hy4-flash/providers",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Tencent sube el precio de Hy4 flash en OpenRouter: entrada de 0,035 $ a 0,07 $ y salida de 0,1405 $ a 0,281 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Tencent",
+    "from": {
+     "in": 0.035,
+     "out": 0.1405
+    },
+    "to": {
+     "in": 0.07,
+     "out": 0.281
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      0.035,
+      0.1405
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.07,
+      0.281
+     ]
+    ],
+    "since": "2026-11-30"
+   },
+   "i18n": {
+    "en": {
+     "what": "Tencent raises the price of Hy4 flash on OpenRouter: input from $0.035 to $0.07 and output from $0.1405 to $0.281 per million tokens.",
+     "titular": "Tencent doubles the price of Hy4 flash",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.061 to $0.123 per million tokens."
+    }
+   },
+   "titular": "Tencent duplica el precio de Hy4 flash",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/tencent/hy4-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,061 $ a 0,123 $ por millón de tokens."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|inclusionai/ling-3.0-tiny|2026-12-01",
+   "published": null,
+   "detected": "2026-12-01",
+   "date": "2026-12-01",
+   "mag": null,
+   "model": "inclusionai/ling-3.0-tiny",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Ling 3.0 Tiny deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Ling 3.0 Tiny"
+   },
+   "i18n": {
+    "en": {
+     "what": "Ling 3.0 Tiny is no longer listed in the OpenRouter catalogue.",
+     "titular": "Ling 3.0 Tiny is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Ling 3.0 Tiny deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2026-12-01",
+   "published": null,
+   "detected": "2026-12-01",
+   "date": "2026-12-01",
+   "mag": {
+    "v": 205,
+    "pct": 1.3,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 15.453 a 15.658 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 15453,
+    "to": 15658
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 15,453 to 15,658 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 15,658 MW",
+     "consecuencia": "99 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 15.658 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "99 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2026-12-01",
+   "published": null,
+   "detected": "2026-12-01",
+   "date": "2026-12-01",
+   "mag": {
+    "v": 7.8,
+    "pct": 1.3,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 585 a 593 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 585.4,
+    "to": 593.2
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 585 to 593 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 585 to 593 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 585 a 593 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
   },
   {
    "kind": "retirada",
@@ -926,94 +1157,6 @@
    "importancia": null,
    "ficha": "#carrera/coordinacion",
    "consecuencia": "Claude Fable 5.2 (Anthropic, 64,8) frente a GPT-6.2 Astra (OpenAI, 62,2). Unos puntos del índice de AA no equivalen a meses de retraso."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|xiaomi/mimo-v2.5-pro|2026-11-24",
-   "published": null,
-   "detected": "2026-11-24",
-   "date": "2026-11-24",
-   "mag": null,
-   "model": "xiaomi/mimo-v2.5-pro",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-11-24T03:54:16Z"
-   },
-   "what": "MiMo-V2.5-Pro deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "MiMo-V2.5-Pro"
-   },
-   "i18n": {
-    "en": {
-     "what": "MiMo-V2.5-Pro is no longer listed in the OpenRouter catalogue.",
-     "titular": "MiMo-V2.5-Pro is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "MiMo-V2.5-Pro deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|moonshotai/kimi-k2-thinking|2026-11-24",
-   "published": null,
-   "detected": "2026-11-24",
-   "date": "2026-11-24",
-   "mag": null,
-   "model": "moonshotai/kimi-k2-thinking",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-11-24T03:54:16Z"
-   },
-   "what": "Kimi K2 Thinking deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Kimi K2 Thinking"
-   },
-   "i18n": {
-    "en": {
-     "what": "Kimi K2 Thinking is no longer listed in the OpenRouter catalogue.",
-     "titular": "Kimi K2 Thinking is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Kimi K2 Thinking deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "pesos",
-   "key": "pesos|baidu/ernie-5.5-flash-preview",
-   "published": "2026-11-23",
-   "detected": "2026-11-24",
-   "date": "2026-11-23",
-   "mag": null,
-   "model": "baidu/ernie-5.5-flash-preview",
-   "src": {
-    "name": "Hugging Face",
-    "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
-    "got": "2026-11-24T03:54:16Z"
-   },
-   "what": "ERNIE-5.5-Flash-Preview: pesos descargables en Hugging Face (licencia apache-2.0).",
-   "data": {
-    "license": "apache-2.0",
-    "weightsSrc": "hf"
-   },
-   "i18n": {
-    "en": {
-     "what": "ERNIE-5.5-Flash-Preview: downloadable weights on Hugging Face (licence apache-2.0).",
-     "titular": "Open weights for ERNIE-5.5-Flash-Preview",
-     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: apache-2.0. No independent score yet on Artificial Analysis or Epoch AI."
-    }
-   },
-   "titular": "Pesos abiertos de ERNIE-5.5-Flash-Preview",
-   "importancia": null,
-   "ficha": "#modelos/baidu/ernie-5.5-flash-preview",
-   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: apache-2.0. Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI."
   },
   {
    "kind": "indicador",

@@ -218,6 +218,165 @@
  ],
  "events": [
   {
+   "kind": "precio",
+   "key": "precio|tencent/hy4-flash|2026-12-01",
+   "published": null,
+   "detected": "2026-12-01",
+   "date": "2026-12-01",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "tencent/hy4-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/tencent/hy4-flash/providers",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Tencent sube el precio de Hy4 flash en OpenRouter: entrada de 0,035 $ a 0,07 $ y salida de 0,1405 $ a 0,281 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Tencent",
+    "from": {
+     "in": 0.035,
+     "out": 0.1405
+    },
+    "to": {
+     "in": 0.07,
+     "out": 0.281
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      0.035,
+      0.1405
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.07,
+      0.281
+     ]
+    ],
+    "since": "2026-11-30"
+   },
+   "i18n": {
+    "en": {
+     "what": "Tencent raises the price of Hy4 flash on OpenRouter: input from $0.035 to $0.07 and output from $0.1405 to $0.281 per million tokens.",
+     "titular": "Tencent doubles the price of Hy4 flash",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.061 to $0.123 per million tokens."
+    }
+   },
+   "titular": "Tencent duplica el precio de Hy4 flash",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/tencent/hy4-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,061 $ a 0,123 $ por millón de tokens."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|inclusionai/ling-3.0-tiny|2026-12-01",
+   "published": null,
+   "detected": "2026-12-01",
+   "date": "2026-12-01",
+   "mag": null,
+   "model": "inclusionai/ling-3.0-tiny",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Ling 3.0 Tiny deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Ling 3.0 Tiny"
+   },
+   "i18n": {
+    "en": {
+     "what": "Ling 3.0 Tiny is no longer listed in the OpenRouter catalogue.",
+     "titular": "Ling 3.0 Tiny is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Ling 3.0 Tiny deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2026-12-01",
+   "published": null,
+   "detected": "2026-12-01",
+   "date": "2026-12-01",
+   "mag": {
+    "v": 205,
+    "pct": 1.3,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 15.453 a 15.658 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 15453,
+    "to": 15658
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 15,453 to 15,658 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 15,658 MW",
+     "consecuencia": "99 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 15.658 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "99 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2026-12-01",
+   "published": null,
+   "detected": "2026-12-01",
+   "date": "2026-12-01",
+   "mag": {
+    "v": 7.8,
+    "pct": 1.3,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-01T03:53:49Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 585 a 593 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 585.4,
+    "to": 593.2
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 585 to 593 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 585 to 593 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 585 a 593 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
+  },
+  {
    "kind": "retirada",
    "key": "retirada|moonshotai/kimi-k2|2026-11-29",
    "published": null,
