@@ -6,13 +6,34 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 01 Dec 2026 03:53:49 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 00:24:50 GMT</lastBuildDate>
+  <item>
+    <title>Amazon Ergo (Amazon) arrives on OpenRouter: rank 20 on the AA index</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/amazon/ergo-1.0</link>
+    <guid isPermaLink="false">nuevo|amazon/ergo-1.0</guid>
+    <pubDate>Wed, 02 Dec 2026 00:24:50 GMT</pubDate>
+    <description>Amazon Ergo (Amazon) appears in the OpenRouter catalogue. AA index 37.9: 8.7 points behind the best open-weight model (Kimi K3.1 Pro). Rank 20 of 56. Blended price $1.5 per million tokens. Of the 3 models with a similar AA index (±2 points of its 37.9), 2 cost less; the cheapest is Muse Ember, at $0.2. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 20 of 56). Published on 2026-12-01; detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/amazon/ergo-1.0). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>Google doubles the price of Gemini 4 Carbon</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/google/gemini-4-carbon</link>
+    <guid isPermaLink="false">precio|google/gemini-4-carbon|2026-12-02</guid>
+    <pubDate>Wed, 02 Dec 2026 00:24:50 GMT</pubDate>
+    <description>Google raises the price of Gemini 4 Carbon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens. Its blended price on OpenRouter goes from $4 to $8 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/google/gemini-4-carbon/providers).</description>
+  </item>
+  <item>
+    <title>Google doubles the price of Gemini 4 Argon</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/google/gemini-4-argon</link>
+    <guid isPermaLink="false">precio|google/gemini-4-argon|2026-12-02</guid>
+    <pubDate>Wed, 02 Dec 2026 00:24:50 GMT</pubDate>
+    <description>Google raises the price of Gemini 4 Argon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens. Its blended price on OpenRouter goes from $4 to $8 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/google/gemini-4-argon/providers).</description>
+  </item>
   <item>
     <title>Step 5 (StepFun) arrives on OpenRouter: rank 19 on the AA index</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/stepfun/step-5</link>
     <guid isPermaLink="false">nuevo|stepfun/step-5</guid>
-    <pubDate>Tue, 01 Dec 2026 03:53:49 GMT</pubDate>
-    <description>Step 5 (StepFun) appears in the OpenRouter catalogue. AA index 40.4: 24.4 points behind the best closed model (Claude Fable 5.2). Rank 19 of 55. Blended price $1.43 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 19 of 55). Published on 2026-11-30; detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/stepfun/step-5). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <pubDate>Tue, 01 Dec 2026 05:00:00 GMT</pubDate>
+    <description>Step 5 (StepFun) appears in the OpenRouter catalogue. AA index 40.4: 24.4 points behind the best closed model (Claude Fable 5.2). Rank 19 of 56. Blended price $1.43 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 19 of 56). Published on 2026-11-30; detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/stepfun/step-5). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Tencent doubles the price of Hy4 flash</title>

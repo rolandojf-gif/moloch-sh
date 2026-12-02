@@ -219,6 +219,406 @@
  "events": [
   {
    "kind": "precio",
+   "key": "precio|google/gemini-4-carbon|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "google/gemini-4-carbon",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/google/gemini-4-carbon/providers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Google sube el precio de Gemini 4 Carbon en OpenRouter: entrada de 2 $ a 4 $ y salida de 10 $ a 20 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Google",
+    "from": {
+     "in": 2,
+     "out": 10
+    },
+    "to": {
+     "in": 4,
+     "out": 20
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      2,
+      10
+     ]
+    ],
+    "tiersTo": [
+     [
+      4,
+      20
+     ]
+    ],
+    "since": "2026-12-01",
+    "rankAA": 4,
+    "of": 56
+   },
+   "i18n": {
+    "en": {
+     "what": "Google raises the price of Gemini 4 Carbon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens.",
+     "titular": "Google doubles the price of Gemini 4 Carbon",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $4 to $8 per million tokens."
+    }
+   },
+   "titular": "Google duplica el precio de Gemini 4 Carbon",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/google/gemini-4-carbon",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 4 $ a 8 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|google/gemini-4-argon|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "google/gemini-4-argon",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/google/gemini-4-argon/providers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Google sube el precio de Gemini 4 Argon en OpenRouter: entrada de 2 $ a 4 $ y salida de 10 $ a 20 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Google",
+    "from": {
+     "in": 2,
+     "out": 10
+    },
+    "to": {
+     "in": 4,
+     "out": 20
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      2,
+      10
+     ]
+    ],
+    "tiersTo": [
+     [
+      4,
+      20
+     ]
+    ],
+    "since": "2026-12-01",
+    "rankAA": 12,
+    "of": 56
+   },
+   "i18n": {
+    "en": {
+     "what": "Google raises the price of Gemini 4 Argon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens.",
+     "titular": "Google doubles the price of Gemini 4 Argon",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $4 to $8 per million tokens."
+    }
+   },
+   "titular": "Google duplica el precio de Gemini 4 Argon",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/google/gemini-4-argon",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 4 $ a 8 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|openai/gpt-5.6-sol-pro|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 40.6,
+    "unit": "%"
+   },
+   "model": "openai/gpt-5.6-sol-pro",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/openai/gpt-5.6-sol-pro/providers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "OpenAI sube el precio de GPT-5.6 Sol Pro en OpenRouter: entrada de 4 $ a 5 $ y salida de 20 $ a 30 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "OpenAI",
+    "from": {
+     "in": 4,
+     "out": 20
+    },
+    "to": {
+     "in": 5,
+     "out": 30
+    },
+    "pct": 40.6,
+    "tiersFrom": [
+     [
+      4,
+      20
+     ]
+    ],
+    "tiersTo": [
+     [
+      5,
+      30
+     ]
+    ],
+    "since": "2026-12-01"
+   },
+   "i18n": {
+    "en": {
+     "what": "OpenAI raises the price of GPT-5.6 Sol Pro on OpenRouter: input from $4 to $5 and output from $20 to $30 per million tokens.",
+     "titular": "OpenAI raises the price of GPT-5.6 Sol Pro by 41%",
+     "consecuencia": "Its blended price on OpenRouter goes from $8 to $11.25 per million tokens."
+    }
+   },
+   "titular": "OpenAI sube un 41 % el precio de GPT-5.6 Sol Pro",
+   "importancia": null,
+   "ficha": "#modelos/openai/gpt-5.6-sol-pro",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 8 $ a 11,25 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|openai/gpt-5.6-sol|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 40.6,
+    "unit": "%"
+   },
+   "model": "openai/gpt-5.6-sol",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/openai/gpt-5.6-sol/providers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "OpenAI sube el precio de GPT-5.6 Sol en OpenRouter: entrada de 4 $ a 5 $ y salida de 20 $ a 30 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "OpenAI",
+    "from": {
+     "in": 4,
+     "out": 20
+    },
+    "to": {
+     "in": 5,
+     "out": 30
+    },
+    "pct": 40.6,
+    "tiersFrom": [
+     [
+      4,
+      20
+     ]
+    ],
+    "tiersTo": [
+     [
+      5,
+      30
+     ]
+    ],
+    "since": "2026-12-01"
+   },
+   "i18n": {
+    "en": {
+     "what": "OpenAI raises the price of GPT-5.6 Sol on OpenRouter: input from $4 to $5 and output from $20 to $30 per million tokens.",
+     "titular": "OpenAI raises the price of GPT-5.6 Sol by 41%",
+     "consecuencia": "Its blended price on OpenRouter goes from $8 to $11.25 per million tokens."
+    }
+   },
+   "titular": "OpenAI sube un 41 % el precio de GPT-5.6 Sol",
+   "importancia": null,
+   "ficha": "#modelos/openai/gpt-5.6-sol",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 8 $ a 11,25 $ por millón de tokens."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|google/gemini-2.5-flash|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": null,
+   "model": "google/gemini-2.5-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Gemini 2.5 Flash deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Gemini 2.5 Flash"
+   },
+   "i18n": {
+    "en": {
+     "what": "Gemini 2.5 Flash is no longer listed in the OpenRouter catalogue.",
+     "titular": "Gemini 2.5 Flash is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Gemini 2.5 Flash deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|google/gemini-2.5-pro|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": null,
+   "model": "google/gemini-2.5-pro",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Gemini 2.5 Pro deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Gemini 2.5 Pro"
+   },
+   "i18n": {
+    "en": {
+     "what": "Gemini 2.5 Pro is no longer listed in the OpenRouter catalogue.",
+     "titular": "Gemini 2.5 Pro is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Gemini 2.5 Pro deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 522,
+    "pct": 3.3,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 15.658 a 16.180 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 15658,
+    "to": 16180
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 15,658 to 16,180 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 16,180 MW",
+     "consecuencia": "100 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 16.180 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "100 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcPlan26|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 94,
+    "pct": 0.4,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 22.775 a 22.869 MW.",
+   "data": {
+    "ind": "dcPlan26",
+    "path": "dc.plan",
+    "from": 22775,
+    "to": 22869
+   },
+   "i18n": {
+    "en": {
+     "what": "Power planned for the end of 2026 in Epoch’s schedule: from 22,775 to 22,869 MW.",
+     "titular": "Power planned for the end of 2026 in Epoch’s schedule: from 22,775 to 22,869 MW.",
+     "consecuencia": "In AI 2027 it is evidence for “AI power in 2026”."
+    }
+   },
+   "titular": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 22.775 a 22.869 MW.",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "En AI 2027 es evidencia de «Potencia de la IA en 2026»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 19.7,
+    "pct": 3.3,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 593 a 613 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 593.2,
+    "to": 612.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 593 to 613 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 593 to 613 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 593 a 613 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
+  },
+  {
+   "kind": "precio",
    "key": "precio|tencent/hy4-flash|2026-12-01",
    "published": null,
    "detected": "2026-12-01",

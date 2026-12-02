@@ -1,14 +1,15 @@
 {
  "schema": 2,
- "generated": "2026-12-01T03:53:49Z",
+ "generated": "2026-12-02T00:24:50Z",
  "window": 7,
- "since": "2026-11-25",
- "base": "2026-11-30",
+ "since": "2026-11-26",
+ "base": "2026-12-01",
  "parte": {
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-02",
   "noticias": [
-   "nuevo|stepfun/step-5",
-   "precio|tencent/hy4-flash|2026-12-01"
+   "nuevo|amazon/ergo-1.0",
+   "precio|google/gemini-4-carbon|2026-12-02",
+   "precio|google/gemini-4-argon|2026-12-02"
   ],
   "ultima": null,
   "reglas": [
@@ -39,6 +40,47 @@
  "items": [
   {
    "kind": "nuevo",
+   "key": "nuevo|amazon/ergo-1.0",
+   "model": "amazon/ergo-1.0",
+   "published": "2026-12-01",
+   "detected": "2026-12-02",
+   "date": "2026-12-01",
+   "mag": null,
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/amazon/ergo-1.0",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Amazon Ergo (Amazon) aparece en el catálogo de OpenRouter.",
+   "data": {
+    "weights": "abiertos",
+    "in": 1,
+    "out": 3,
+    "ii": 37.9,
+    "eci": null,
+    "identity": "confirmada",
+    "rankAA": 20,
+    "of": 56
+   },
+   "i18n": {
+    "en": {
+     "what": "Amazon Ergo (Amazon) appears in the OpenRouter catalogue.",
+     "titular": "Amazon Ergo (Amazon) arrives on OpenRouter: rank 20 on the AA index",
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 20 of 56)",
+     "consecuencia": "AA index 37.9: 8.7 points behind the best open-weight model (Kimi K3.1 Pro). Rank 20 of 56. Blended price $1.5 per million tokens. Of the 3 models with a similar AA index (±2 points of its 37.9), 2 cost less; the cheapest is Muse Ember, at $0.2."
+    }
+   },
+   "titular": "Amazon Ergo (Amazon) llega a OpenRouter: puesto 20 del índice de AA",
+   "importancia": {
+    "tier": 3,
+    "w": 1,
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 56)"
+   },
+   "ficha": "#modelos/amazon/ergo-1.0",
+   "consecuencia": "Índice de AA 37,9: a 8,7 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 20 de 56. Precio combinado 1,5 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 37,9), 2 cuestan menos; el más barato es Muse Ember, a 0,2 $."
+  },
+  {
+   "kind": "nuevo",
    "key": "nuevo|stepfun/step-5",
    "model": "stepfun/step-5",
    "published": "2026-11-30",
@@ -48,7 +90,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/stepfun/step-5",
-    "got": "2026-12-01T03:53:49Z"
+    "got": "2026-12-02T00:24:50Z"
    },
    "what": "Step 5 (StepFun) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -59,24 +101,24 @@
     "eci": null,
     "identity": "confirmada",
     "rankAA": 19,
-    "of": 55
+    "of": 56
    },
    "i18n": {
     "en": {
      "what": "Step 5 (StepFun) appears in the OpenRouter catalogue.",
      "titular": "Step 5 (StepFun) arrives on OpenRouter: rank 19 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 19 of 55)",
-     "consecuencia": "AA index 40.4: 24.4 points behind the best closed model (Claude Fable 5.2). Rank 19 of 55. Blended price $1.43 per million tokens."
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 19 of 56)",
+     "consecuencia": "AA index 40.4: 24.4 points behind the best closed model (Claude Fable 5.2). Rank 19 of 56. Blended price $1.43 per million tokens."
     }
    },
    "titular": "Step 5 (StepFun) llega a OpenRouter: puesto 19 del índice de AA",
    "importancia": {
     "tier": 3,
     "w": 2,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 55)"
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 56)"
    },
    "ficha": "#modelos/stepfun/step-5",
-   "consecuencia": "Índice de AA 40,4: a 24,4 puntos del mejor cerrado (Claude Fable 5.2). Puesto 19 de 55. Precio combinado 1,43 $ por millón de tokens."
+   "consecuencia": "Índice de AA 40,4: a 24,4 puntos del mejor cerrado (Claude Fable 5.2). Puesto 19 de 56. Precio combinado 1,43 $ por millón de tokens."
   },
   {
    "kind": "nuevo",
@@ -89,7 +131,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl",
-    "got": "2026-12-01T03:53:49Z"
+    "got": "2026-12-02T00:24:50Z"
    },
    "what": "LingSante 3.1 Air VL (Ant Group (inclusionAI)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -113,42 +155,404 @@
    "consecuencia": "Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI. Precio combinado 0,09 $ por millón de tokens."
   },
   {
-   "kind": "nuevo",
-   "key": "nuevo|inclusionai/ling-3.2-air",
-   "model": "inclusionai/ling-3.2-air",
-   "published": "2026-11-25",
-   "detected": "2026-11-24",
-   "date": "2026-11-25",
-   "mag": null,
+   "kind": "precio",
+   "key": "precio|google/gemini-4-carbon|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "google/gemini-4-carbon",
    "src": {
     "name": "OpenRouter",
-    "url": "https://openrouter.ai/inclusionai/ling-3.2-air",
-    "got": "2026-12-01T03:53:49Z"
+    "url": "https://openrouter.ai/google/gemini-4-carbon/providers",
+    "got": "2026-12-02T00:24:50Z"
    },
-   "what": "Ling 3.2 Air (Ant Group (inclusionAI)) llega a OpenRouter: ya tiene API pública. Hasta ahora sólo constaba su puntuación en Artificial Analysis.",
+   "what": "Google sube el precio de Gemini 4 Carbon en OpenRouter: entrada de 2 $ a 4 $ y salida de 10 $ a 20 $ por millón de tokens.",
    "data": {
-    "sub": "llega-api",
-    "sinApiDesde": "2026-11-24",
-    "weights": "abiertos",
-    "in": 0.5,
-    "out": 1,
-    "ii": 23.4,
-    "eci": null,
-    "identity": "confirmada",
-    "rankAA": 41,
-    "of": 55
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Google",
+    "from": {
+     "in": 2,
+     "out": 10
+    },
+    "to": {
+     "in": 4,
+     "out": 20
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      2,
+      10
+     ]
+    ],
+    "tiersTo": [
+     [
+      4,
+      20
+     ]
+    ],
+    "since": "2026-12-01",
+    "rankAA": 4,
+    "of": 56
    },
    "i18n": {
     "en": {
-     "what": "Ling 3.2 Air (Ant Group (inclusionAI)) arrives on OpenRouter: it now has a public API. Until now only its Artificial Analysis score was known.",
-     "titular": "Ling 3.2 Air (Ant Group (inclusionAI)) arrives on OpenRouter and now has a public API: rank 41 on the AA index",
-     "consecuencia": "AA index 23.4: 23.2 points behind the best open-weight model (Kimi K3.1 Pro). Rank 41 of 55. Blended price $0.625 per million tokens. Of the 3 models with a similar AA index (±2 points of its 23.4), 1 costs less; the cheapest is GPT-5.6 Luna, at $0.45."
+     "what": "Google raises the price of Gemini 4 Carbon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens.",
+     "titular": "Google doubles the price of Gemini 4 Carbon",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $4 to $8 per million tokens."
     }
    },
-   "titular": "Ling 3.2 Air (Ant Group (inclusionAI)) llega a OpenRouter y ya tiene API pública: puesto 41 del índice de AA",
+   "titular": "Google duplica el precio de Gemini 4 Carbon",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/google/gemini-4-carbon",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 4 $ a 8 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|google/gemini-4-argon|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "google/gemini-4-argon",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/google/gemini-4-argon/providers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Google sube el precio de Gemini 4 Argon en OpenRouter: entrada de 2 $ a 4 $ y salida de 10 $ a 20 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Google",
+    "from": {
+     "in": 2,
+     "out": 10
+    },
+    "to": {
+     "in": 4,
+     "out": 20
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      2,
+      10
+     ]
+    ],
+    "tiersTo": [
+     [
+      4,
+      20
+     ]
+    ],
+    "since": "2026-12-01",
+    "rankAA": 12,
+    "of": 56
+   },
+   "i18n": {
+    "en": {
+     "what": "Google raises the price of Gemini 4 Argon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens.",
+     "titular": "Google doubles the price of Gemini 4 Argon",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $4 to $8 per million tokens."
+    }
+   },
+   "titular": "Google duplica el precio de Gemini 4 Argon",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/google/gemini-4-argon",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 4 $ a 8 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|openai/gpt-5.6-sol-pro|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 40.6,
+    "unit": "%"
+   },
+   "model": "openai/gpt-5.6-sol-pro",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/openai/gpt-5.6-sol-pro/providers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "OpenAI sube el precio de GPT-5.6 Sol Pro en OpenRouter: entrada de 4 $ a 5 $ y salida de 20 $ a 30 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "OpenAI",
+    "from": {
+     "in": 4,
+     "out": 20
+    },
+    "to": {
+     "in": 5,
+     "out": 30
+    },
+    "pct": 40.6,
+    "tiersFrom": [
+     [
+      4,
+      20
+     ]
+    ],
+    "tiersTo": [
+     [
+      5,
+      30
+     ]
+    ],
+    "since": "2026-12-01"
+   },
+   "i18n": {
+    "en": {
+     "what": "OpenAI raises the price of GPT-5.6 Sol Pro on OpenRouter: input from $4 to $5 and output from $20 to $30 per million tokens.",
+     "titular": "OpenAI raises the price of GPT-5.6 Sol Pro by 41%",
+     "consecuencia": "Its blended price on OpenRouter goes from $8 to $11.25 per million tokens."
+    }
+   },
+   "titular": "OpenAI sube un 41 % el precio de GPT-5.6 Sol Pro",
    "importancia": null,
-   "ficha": "#modelos/inclusionai/ling-3.2-air",
-   "consecuencia": "Índice de AA 23,4: a 23,2 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 41 de 55. Precio combinado 0,625 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 23,4), 1 cuesta menos; el más barato es GPT-5.6 Luna, a 0,45 $."
+   "ficha": "#modelos/openai/gpt-5.6-sol-pro",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 8 $ a 11,25 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|openai/gpt-5.6-sol|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 40.6,
+    "unit": "%"
+   },
+   "model": "openai/gpt-5.6-sol",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/openai/gpt-5.6-sol/providers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "OpenAI sube el precio de GPT-5.6 Sol en OpenRouter: entrada de 4 $ a 5 $ y salida de 20 $ a 30 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "OpenAI",
+    "from": {
+     "in": 4,
+     "out": 20
+    },
+    "to": {
+     "in": 5,
+     "out": 30
+    },
+    "pct": 40.6,
+    "tiersFrom": [
+     [
+      4,
+      20
+     ]
+    ],
+    "tiersTo": [
+     [
+      5,
+      30
+     ]
+    ],
+    "since": "2026-12-01"
+   },
+   "i18n": {
+    "en": {
+     "what": "OpenAI raises the price of GPT-5.6 Sol on OpenRouter: input from $4 to $5 and output from $20 to $30 per million tokens.",
+     "titular": "OpenAI raises the price of GPT-5.6 Sol by 41%",
+     "consecuencia": "Its blended price on OpenRouter goes from $8 to $11.25 per million tokens."
+    }
+   },
+   "titular": "OpenAI sube un 41 % el precio de GPT-5.6 Sol",
+   "importancia": null,
+   "ficha": "#modelos/openai/gpt-5.6-sol",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 8 $ a 11,25 $ por millón de tokens."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|google/gemini-2.5-flash|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": null,
+   "model": "google/gemini-2.5-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Gemini 2.5 Flash deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Gemini 2.5 Flash"
+   },
+   "i18n": {
+    "en": {
+     "what": "Gemini 2.5 Flash is no longer listed in the OpenRouter catalogue.",
+     "titular": "Gemini 2.5 Flash is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Gemini 2.5 Flash deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|google/gemini-2.5-pro|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": null,
+   "model": "google/gemini-2.5-pro",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Gemini 2.5 Pro deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Gemini 2.5 Pro"
+   },
+   "i18n": {
+    "en": {
+     "what": "Gemini 2.5 Pro is no longer listed in the OpenRouter catalogue.",
+     "titular": "Gemini 2.5 Pro is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Gemini 2.5 Pro deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 522,
+    "pct": 3.3,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 15.658 a 16.180 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 15658,
+    "to": 16180
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 15,658 to 16,180 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 16,180 MW",
+     "consecuencia": "100 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 16.180 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "100 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcPlan26|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 94,
+    "pct": 0.4,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 22.775 a 22.869 MW.",
+   "data": {
+    "ind": "dcPlan26",
+    "path": "dc.plan",
+    "from": 22775,
+    "to": 22869
+   },
+   "i18n": {
+    "en": {
+     "what": "Power planned for the end of 2026 in Epoch’s schedule: from 22,775 to 22,869 MW.",
+     "titular": "Power planned for the end of 2026 in Epoch’s schedule: from 22,775 to 22,869 MW.",
+     "consecuencia": "In AI 2027 it is evidence for “AI power in 2026”."
+    }
+   },
+   "titular": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 22.775 a 22.869 MW.",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "En AI 2027 es evidencia de «Potencia de la IA en 2026»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2026-12-02",
+   "published": null,
+   "detected": "2026-12-02",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 19.7,
+    "pct": 3.3,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-02T00:24:50Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 593 a 613 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 593.2,
+    "to": 612.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 593 to 613 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 593 to 613 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 593 a 613 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
   },
   {
    "kind": "precio",
@@ -959,204 +1363,6 @@
    "importancia": null,
    "ficha": "#modelos/z-ai/glm-5.3",
    "consecuencia": "1,3 % de los tokens de OpenRouter del 2026-11-19 al 2026-11-25. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|xiaomi/mimo-v2.5|2026-11-25",
-   "published": null,
-   "detected": "2026-11-25",
-   "date": "2026-11-25",
-   "mag": null,
-   "model": "xiaomi/mimo-v2.5",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-11-25T03:54:11Z"
-   },
-   "what": "MiMo-V2.5 deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "MiMo-V2.5"
-   },
-   "i18n": {
-    "en": {
-     "what": "MiMo-V2.5 is no longer listed in the OpenRouter catalogue.",
-     "titular": "MiMo-V2.5 is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "MiMo-V2.5 deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|mistralai/mistral-medium-3.1|2026-11-25",
-   "published": null,
-   "detected": "2026-11-25",
-   "date": "2026-11-25",
-   "mag": null,
-   "model": "mistralai/mistral-medium-3.1",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-11-25T03:54:11Z"
-   },
-   "what": "Mistral Medium 3.1 deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Mistral Medium 3.1"
-   },
-   "i18n": {
-    "en": {
-     "what": "Mistral Medium 3.1 is no longer listed in the OpenRouter catalogue.",
-     "titular": "Mistral Medium 3.1 is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Mistral Medium 3.1 deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|chipsH100e|2026-11-25",
-   "published": null,
-   "detected": "2026-11-25",
-   "date": "2026-11-25",
-   "mag": {
-    "v": -9174,
-    "pct": 0,
-    "unit": "H100e"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2026-11-25T03:54:11Z"
-   },
-   "what": "Chips de IA entregados, acumulado: de 39,2 a 39,2 millones de H100e.",
-   "data": {
-    "ind": "chipsH100e",
-    "path": "chips.cum",
-    "from": 39208587,
-    "to": 39199413
-   },
-   "i18n": {
-    "en": {
-     "what": "AI chips delivered, cumulative: from 39.2 to 39.2 million H100e.",
-     "titular": "Epoch lowers AI chips delivered to 39.2 million H100e",
-     "consecuencia": "Chips delivered according to Epoch, not necessarily installed. In AI 2027 it is evidence for “40 million H100e available”."
-    }
-   },
-   "titular": "Epoch rebaja a 39,2 millones de H100e los chips de IA entregados",
-   "importancia": null,
-   "ficha": "#carrera/computo",
-   "consecuencia": "Chips entregados según Epoch, no necesariamente instalados. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|aaUsCn|2026-11-25",
-   "published": null,
-   "detected": "2026-11-25",
-   "date": "2026-11-25",
-   "mag": {
-    "v": 0.1,
-    "pct": 0.6,
-    "unit": "puntos AA"
-   },
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/leaderboards/models",
-    "got": "2026-11-25T03:54:11Z"
-   },
-   "what": "Distancia EE. UU. − China en el índice de AA: de 18,1 a 18,2 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
-   "data": {
-    "ind": "aaUsCn",
-    "path": "aa.gapUsCn",
-    "from": 18.1,
-    "to": 18.2
-   },
-   "i18n": {
-    "en": {
-     "what": "US − China gap on the AA index: from 18.1 to 18.2 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
-     "titular": "The US − China gap on the AA index rises from 18.1 to 18.2 points",
-     "consecuencia": "Claude Fable 5.2 (Anthropic, 64.8) versus Kimi K3.1 Pro (Moonshot AI, 46.6). A few AA index points do not equate to months of lag."
-    }
-   },
-   "titular": "La distancia EE. UU. − China en el índice de AA sube de 18,1 a 18,2 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "Claude Fable 5.2 (Anthropic, 64,8) frente a Kimi K3.1 Pro (Moonshot AI, 46,6). Unos puntos del índice de AA no equivalen a meses de retraso."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|aaClosedOpen|2026-11-25",
-   "published": null,
-   "detected": "2026-11-25",
-   "date": "2026-11-25",
-   "mag": {
-    "v": 0.1,
-    "pct": 0.6,
-    "unit": "puntos AA"
-   },
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/leaderboards/models",
-    "got": "2026-11-25T03:54:11Z"
-   },
-   "what": "Distancia cerrados − abiertos en el índice de AA: de 18,1 a 18,2 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
-   "data": {
-    "ind": "aaClosedOpen",
-    "path": "aa.gapClosedOpen",
-    "from": 18.1,
-    "to": 18.2
-   },
-   "i18n": {
-    "en": {
-     "what": "Closed − open gap on the AA index: from 18.1 to 18.2 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
-     "titular": "The closed − open gap on the AA index rises from 18.1 to 18.2 points",
-     "consecuencia": "Claude Fable 5.2 (Anthropic, 64.8) versus Kimi K3.1 Pro (Moonshot AI, 46.6). A few AA index points do not equate to months of lag."
-    }
-   },
-   "titular": "La distancia cerrados − abiertos en el índice de AA sube de 18,1 a 18,2 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "Claude Fable 5.2 (Anthropic, 64,8) frente a Kimi K3.1 Pro (Moonshot AI, 46,6). Unos puntos del índice de AA no equivalen a meses de retraso."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|aaLabs|2026-11-25",
-   "published": null,
-   "detected": "2026-11-25",
-   "date": "2026-11-25",
-   "mag": {
-    "v": 0.1,
-    "pct": 4,
-    "unit": "puntos AA"
-   },
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/leaderboards/models",
-    "got": "2026-11-25T03:54:11Z"
-   },
-   "what": "Distancia entre los dos primeros laboratorios en el índice de AA: de 2,5 a 2,6 puntos (Anthropic frente a OpenAI).",
-   "data": {
-    "ind": "aaLabs",
-    "path": "aa.gapLabs",
-    "from": 2.5,
-    "to": 2.6
-   },
-   "i18n": {
-    "en": {
-     "what": "Gap between the top two labs on the AA index: from 2.5 to 2.6 points (Anthropic versus OpenAI).",
-     "titular": "The gap between the top two labs on the AA index rises from 2.5 to 2.6 points",
-     "consecuencia": "Claude Fable 5.2 (Anthropic, 64.8) versus GPT-6.2 Astra (OpenAI, 62.2). A few AA index points do not equate to months of lag."
-    }
-   },
-   "titular": "La distancia entre los dos primeros laboratorios en el índice de AA sube de 2,5 a 2,6 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "Claude Fable 5.2 (Anthropic, 64,8) frente a GPT-6.2 Astra (OpenAI, 62,2). Unos puntos del índice de AA no equivalen a meses de retraso."
   },
   {
    "kind": "indicador",
