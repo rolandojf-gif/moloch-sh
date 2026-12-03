@@ -6,13 +6,20 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 02 Dec 2026 00:24:50 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 02:26:46 GMT</lastBuildDate>
+  <item>
+    <title>Claude Fable 5.2 becomes the best model on Epoch’s ECI</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
+    <guid isPermaLink="false">indicador|eci|2026-12-03</guid>
+    <pubDate>Thu, 03 Dec 2026 02:26:46 GMT</pubDate>
+    <description>Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 172.9 points. It is in the briefing because the best model on Epoch’s ECI changes. Published on 2026-11-09; detected on 2026-12-03. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+  </item>
   <item>
     <title>Amazon Ergo (Amazon) arrives on OpenRouter: rank 20 on the AA index</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/amazon/ergo-1.0</link>
     <guid isPermaLink="false">nuevo|amazon/ergo-1.0</guid>
-    <pubDate>Wed, 02 Dec 2026 00:24:50 GMT</pubDate>
-    <description>Amazon Ergo (Amazon) appears in the OpenRouter catalogue. AA index 37.9: 8.7 points behind the best open-weight model (Kimi K3.1 Pro). Rank 20 of 56. Blended price $1.5 per million tokens. Of the 3 models with a similar AA index (±2 points of its 37.9), 2 cost less; the cheapest is Muse Ember, at $0.2. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 20 of 56). Published on 2026-12-01; detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/amazon/ergo-1.0). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <pubDate>Wed, 02 Dec 2026 05:00:00 GMT</pubDate>
+    <description>Amazon Ergo (Amazon) appears in the OpenRouter catalogue. AA index 38: 9 points behind the best open-weight model (Kimi K3.1 Pro). Rank 20 of 56. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 20 of 56). Published on 2026-12-01; detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/amazon/ergo-1.0). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Google doubles the price of Gemini 4 Carbon</title>
@@ -33,7 +40,7 @@
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/stepfun/step-5</link>
     <guid isPermaLink="false">nuevo|stepfun/step-5</guid>
     <pubDate>Tue, 01 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Step 5 (StepFun) appears in the OpenRouter catalogue. AA index 40.4: 24.4 points behind the best closed model (Claude Fable 5.2). Rank 19 of 56. Blended price $1.43 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 19 of 56). Published on 2026-11-30; detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/stepfun/step-5). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <description>Step 5 (StepFun) appears in the OpenRouter catalogue. AA index 40: 25 points behind the best closed model (Claude Fable 5.2). Rank 19 of 56. Blended price $1.43 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 19 of 56). Published on 2026-11-30; detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/stepfun/step-5). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Tencent doubles the price of Hy4 flash</title>
@@ -43,8 +50,8 @@
     <description>Tencent raises the price of Hy4 flash on OpenRouter: input from $0.035 to $0.07 and output from $0.1405 to $0.281 per million tokens. Its blended price on OpenRouter goes from $0.061 to $0.123 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/tencent/hy4-flash/providers).</description>
   </item>
   <item>
-    <title>Ant Digital starts charging for Ling 3.2 Flash on OpenRouter</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.2-flash</link>
+    <title>Ant Digital starts charging for inclusionai/ling-3.2-flash on OpenRouter</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#hoy</link>
     <guid isPermaLink="false">precio|inclusionai/ling-3.2-flash|2026-11-28</guid>
     <pubDate>Sat, 28 Nov 2026 03:54:07 GMT</pubDate>
     <description>Ant Digital starts charging for Ling 3.2 Flash on OpenRouter: $0.3 input and $0.9 output per million tokens. Until now it was free. Its blended price on OpenRouter goes from free to $0.45 per million tokens. It is in the briefing because the lab itself starts charging for it on OpenRouter, where it was free. Detected on 2026-11-28. Source: OpenRouter (https://openrouter.ai/inclusionai/ling-3.2-flash/providers).</description>
@@ -188,13 +195,6 @@
     <guid isPermaLink="false">evaluacion|openai/gpt-5.6-terra|ii</guid>
     <pubDate>Wed, 04 Nov 2026 03:54:36 GMT</pubDate>
     <description>GPT-5.6 Terra: first score on the Artificial Analysis Intelligence Index (32.3, v5). AA index 32.3: 27.7 points behind the best closed model (Gemini 4 Carbon). Rank 16 of 35. Blended price $2.25 per million tokens. Of the 3 models with a similar AA index (±2 points of its 32.3), 3 cost less; the cheapest is DeepSeek V4.1 Flash 1017, at $0.525. It is in the briefing because it receives its first AA score and enters the top 20 of the AA index (rank 16 of 35). Detected on 2026-11-04. Source: Artificial Analysis (https://artificialanalysis.ai/models/gpt-5-6-terra). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
-  </item>
-  <item>
-    <title>AI 2027: “Horizon of about three weeks of work” cannot be assessed yet</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#ai2027/horizonte3s</link>
-    <guid isPermaLink="false">valoracion|horizonte3s|observatorio|2026-11-02</guid>
-    <pubDate>Mon, 02 Nov 2026 03:54:04 GMT</pubDate>
-    <description>“Horizon of about three weeks of work”: the observatory’s assessment goes from “ahead” to “not yet assessable”. The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours, and the last model it has measured was published on 7 Apr 2026. The observatory checks it against MirrorCode, from Epoch and METR: reimplementing whole programs from their behaviour, with tasks that would take an engineer weeks. Best result to date: 78.9%, from Claude Opus 5.5 (high), published on 22 Sept 2026. Rule (the observatory’s reading): “consistent” if, when the deadline expires, the best result reaches 80%. MirrorCode only covers programming and its score is not the success rate on three-week tasks. Before: “ahead”. Scenario deadline: late 2026. It is in the briefing because the observatory’s assessment of an AI 2027 milestone changes. Detected on 2026-11-02. Source: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
   </item>
 </channel>
 </rss>

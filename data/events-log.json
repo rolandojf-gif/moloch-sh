@@ -218,6 +218,449 @@
  ],
  "events": [
   {
+   "kind": "retirada",
+   "key": "retirada|inclusionai/ling-3.2-flash|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": null,
+   "model": "inclusionai/ling-3.2-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Ling 3.2 Flash deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Ling 3.2 Flash"
+   },
+   "i18n": {
+    "en": {
+     "what": "Ling 3.2 Flash is no longer listed in the OpenRouter catalogue.",
+     "titular": "Ling 3.2 Flash is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Ling 3.2 Flash deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|moonshotai/kimi-k2-0905|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": null,
+   "model": "moonshotai/kimi-k2-0905",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Kimi K2 0905 deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Kimi K2 0905"
+   },
+   "i18n": {
+    "en": {
+     "what": "Kimi K2 0905 is no longer listed in the OpenRouter catalogue.",
+     "titular": "Kimi K2 0905 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Kimi K2 0905 deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|usCn|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": -0.1,
+    "pct": -0.8,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Distancia EE. UU. − China en el ECI: de 12,05 a 11,95 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "usCn",
+    "path": "eci.gapUsCn",
+    "from": 12.05,
+    "to": 11.95
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the ECI: from 12.05 to 11.95 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
+     "titular": "The US − China gap on the ECI falls from 12.1 to 12 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 172.9) versus Kimi K3.1 Pro (Moonshot, 160.9). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “China, about six months behind with 12% of the compute”."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el ECI baja de 12,1 a 12 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 172,9) frente a Kimi K3.1 Pro (Moonshot, 160,9). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «China, unos seis meses por detrás con el 12 % del cómputo»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|closedOpen|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": -0.1,
+    "pct": -0.8,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Distancia cerrados − abiertos en el ECI: de 12,05 a 11,95 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "closedOpen",
+    "path": "eci.gapClosedOpen",
+    "from": 12.05,
+    "to": 11.95
+   },
+   "i18n": {
+    "en": {
+     "what": "Closed − open gap on the ECI: from 12.05 to 11.95 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
+     "titular": "The closed − open gap on the ECI falls from 12.1 to 12 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 172.9) versus Kimi K3.1 Pro (Moonshot, 160.9). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”."
+    }
+   },
+   "titular": "La distancia cerrados − abiertos en el ECI baja de 12,1 a 12 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 172,9) frente a Kimi K3.1 Pro (Moonshot, 160,9). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|labs|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": -0.08,
+    "pct": -5.8,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el ECI: de 1,37 a 1,29 puntos (Anthropic frente a Google DeepMind).",
+   "data": {
+    "ind": "labs",
+    "path": "eci.gapLabs",
+    "from": 1.37,
+    "to": 1.29
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the ECI: from 1.37 to 1.29 points (Anthropic versus Google DeepMind).",
+     "titular": "The gap between the top two labs on the ECI falls from 1.4 to 1.3 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 172.9) versus Gemini 4 Neon (Google DeepMind, 171.6), with overlapping confidence intervals. In AI 2027 it is evidence for “Rivals 3 to 9 months behind”."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el ECI baja de 1,4 a 1,3 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 172,9) frente a Gemini 4 Neon (Google DeepMind, 171,6), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": 105,
+    "pct": 0.6,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.180 a 16.285 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 16180,
+    "to": 16285
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 16,180 to 16,285 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 16,285 MW",
+     "consecuencia": "101 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 16.285 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "101 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|rate12m|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": -0.2,
+    "pct": -1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Avance de la frontera del ECI en 12 meses: de 20,1 a 19,9 puntos.",
+   "data": {
+    "ind": "rate12m",
+    "path": "eci.rate12m",
+    "from": 20.1,
+    "to": 19.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Frontier gain on the ECI over 12 months: from 20.1 to 19.9 points.",
+     "titular": "Frontier gain on the ECI over 12 months: from 20.1 to 19.9 points."
+    }
+   },
+   "titular": "Avance de la frontera del ECI en 12 meses: de 20,1 a 19,9 puntos.",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcPlan26|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": 254,
+    "pct": 1.1,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 22.869 a 23.123 MW.",
+   "data": {
+    "ind": "dcPlan26",
+    "path": "dc.plan",
+    "from": 22869,
+    "to": 23123
+   },
+   "i18n": {
+    "en": {
+     "what": "Power planned for the end of 2026 in Epoch’s schedule: from 22,869 to 23,123 MW.",
+     "titular": "Power planned for the end of 2026 in Epoch’s schedule: from 22,869 to 23,123 MW.",
+     "consecuencia": "In AI 2027 it is evidence for “AI power in 2026”."
+    }
+   },
+   "titular": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 22.869 a 23.123 MW.",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "En AI 2027 es evidencia de «Potencia de la IA en 2026»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": 4,
+    "pct": 0.7,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 613 a 617 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 612.9,
+    "to": 616.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 613 to 617 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 613 to 617 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 613 a 617 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|aaUsCn|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": -0.2,
+    "pct": -1.1,
+    "unit": "puntos AA"
+   },
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Distancia EE. UU. − China en el índice de AA: de 18,2 a 18 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "aaUsCn",
+    "path": "aa.gapUsCn",
+    "from": 18.2,
+    "to": 18
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the AA index: from 18.2 to 18 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
+     "titular": "The US − China gap on the AA index falls from 18.2 to 18 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 65) versus Kimi K3.1 Pro (Moonshot AI, 47). A few AA index points do not equate to months of lag."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el índice de AA baja de 18,2 a 18 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 65) frente a Kimi K3.1 Pro (Moonshot AI, 47). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|aaClosedOpen|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": -0.2,
+    "pct": -1.1,
+    "unit": "puntos AA"
+   },
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Distancia cerrados − abiertos en el índice de AA: de 18,2 a 18 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "aaClosedOpen",
+    "path": "aa.gapClosedOpen",
+    "from": 18.2,
+    "to": 18
+   },
+   "i18n": {
+    "en": {
+     "what": "Closed − open gap on the AA index: from 18.2 to 18 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
+     "titular": "The closed − open gap on the AA index falls from 18.2 to 18 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 65) versus Kimi K3.1 Pro (Moonshot AI, 47). A few AA index points do not equate to months of lag."
+    }
+   },
+   "titular": "La distancia cerrados − abiertos en el índice de AA baja de 18,2 a 18 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 65) frente a Kimi K3.1 Pro (Moonshot AI, 47). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|aaLabs|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": 0.4,
+    "pct": 15.4,
+    "unit": "puntos AA"
+   },
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el índice de AA: de 2,6 a 3 puntos (Anthropic frente a OpenAI).",
+   "data": {
+    "ind": "aaLabs",
+    "path": "aa.gapLabs",
+    "from": 2.6,
+    "to": 3
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the AA index: from 2.6 to 3 points (Anthropic versus OpenAI).",
+     "titular": "The gap between the top two labs on the AA index rises from 2.6 to 3 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 65) versus GPT-6.2 Astra (OpenAI, 62). A few AA index points do not equate to months of lag."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el índice de AA sube de 2,6 a 3 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 65) frente a GPT-6.2 Astra (OpenAI, 62). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|google/gemini-4-neon-20261118|2026-12-03",
+   "published": "2026-12-02",
+   "detected": "2026-12-03",
+   "date": "2026-12-02",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "google/gemini-4-neon",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Gemini 4 Neon entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,7 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "google/gemini-4-neon-20261118",
+    "rank": 10,
+    "share": 1.7,
+    "tokens": 4399642734281,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Gemini 4 Neon enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.7% of tokens.",
+     "titular": "Gemini 4 Neon enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.7% of OpenRouter’s tokens from 2026-11-26 to 2026-12-02. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Gemini 4 Neon entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/google/gemini-4-neon",
+   "consecuencia": "1,7 % de los tokens de OpenRouter del 2026-11-26 al 2026-12-02. Es el uso en OpenRouter, no en todo el mercado."
+  },
+  {
    "kind": "precio",
    "key": "precio|google/gemini-4-carbon|2026-12-02",
    "published": null,
@@ -954,18 +1397,18 @@
    "i18n": {
     "en": {
      "what": "Ant Digital starts charging for Ling 3.2 Flash on OpenRouter: $0.3 input and $0.9 output per million tokens. Until now it was free.",
-     "titular": "Ant Digital starts charging for Ling 3.2 Flash on OpenRouter",
+     "titular": "Ant Digital starts charging for inclusionai/ling-3.2-flash on OpenRouter",
      "porque": "the lab itself starts charging for it on OpenRouter, where it was free",
      "consecuencia": "Its blended price on OpenRouter goes from free to $0.45 per million tokens."
     }
    },
-   "titular": "Ant Digital empieza a cobrar Ling 3.2 Flash en OpenRouter",
+   "titular": "Ant Digital empieza a cobrar inclusionai/ling-3.2-flash en OpenRouter",
    "importancia": {
     "tier": 5,
     "w": 100,
     "porque": "el propio laboratorio empieza a cobrarlo en OpenRouter, donde era gratis"
    },
-   "ficha": "#modelos/inclusionai/ling-3.2-flash",
+   "ficha": null,
    "consecuencia": "Su precio combinado en OpenRouter pasa de gratis a 0,45 $ por millón de tokens."
   },
   {
@@ -3565,6 +4008,46 @@
    },
    "ficha": "#ai2027/horizonte3s",
    "consecuencia": "Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas, y el último modelo que ha medido se publicó el 7 abr 2026. El observatorio lo contrasta con MirrorCode, de Epoch y METR: reimplementar programas enteros a partir de su comportamiento, con tareas que a un ingeniero le llevarían semanas. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. Regla (lectura del observatorio): «compatible» si al vencer el plazo el mejor resultado llega al 80 %. MirrorCode sólo cubre programación y su puntuación no es el porcentaje de éxito en tareas de tres semanas. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-12-03",
+   "published": "2026-11-09",
+   "detected": "2026-12-03",
+   "date": "2026-11-09",
+   "mag": {
+    "v": -0.29,
+    "pct": -0.2,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 173,16 a 172,87 puntos (Claude Fable 5.2).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 173.16,
+    "to": 172.87
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.9 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,9 puntos."
   },
   {
    "kind": "indicador",
