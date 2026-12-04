@@ -362,3 +362,32 @@ test('transición schema 4 → 5: elige tarifa estándar sobre flex sin emitir f
 
 
 
+
+test('OpenRouter enlaza un repositorio de Hugging Face que no responde: no se arrastra la inferencia anterior como stale', { timeout: 300000 }, t => {
+  // Caso del 4 dic 2026 (stepfun/step-5): pesos «cerrados» inferidos de OpenRouter; al día siguiente OpenRouter enlaza un
+  // repositorio que Hugging Face no sirve, y la recogida copiaba la inferencia marcada stale con fuente openrouter, que validate rechaza.
+  const dir = mkdtempSync(path.join(tmpdir(), 'moloch-hf-stale-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const d of ['scripts', 'js', 'data']) cpSync(path.join(ROOT, d), path.join(dir, d), { recursive: true });
+  const fx = path.join(dir, 'fixtures');
+  cpSync(path.join(ROOT, 'tests/fixtures/recogida'), fx, { recursive: true });
+  const env = { ...process.env, FIXTURES: fx, WINDOW_DAYS: '100000', AA_API_KEY: '', OPENROUTER_API_KEY: '', GITHUB_REF: '' };
+  const run = script => spawnSync(process.execPath, [script], { cwd: dir, env, encoding: 'utf8' });
+  const read = p => JSON.parse(readFileSync(path.join(dir, p), 'utf8'));
+
+  let c = run('scripts/collect.mjs');
+  assert.equal(c.status, 0, `primera recogida\n${c.stdout}\n${c.stderr}`);
+  const antes = read('data/catalog.json').models.find(m => m.id === 'anthropic/claude-opus-5.5').weights;
+  assert.equal(antes.src, 'openrouter', 'parte de una inferencia de OpenRouter');
+
+  const orFx = path.join(fx, 'openrouter_ai_api_v1_models.json'), or = JSON.parse(readFileSync(orFx, 'utf8'));
+  or.data.find(m => m.id === 'anthropic/claude-opus-5.5').hugging_face_id = 'anthropic/Claude-Opus-5.5'; // sin respuesta grabada: falla
+  writeFileSync(orFx, JSON.stringify(or));
+  c = run('scripts/collect.mjs');
+  assert.equal(c.status, 0, `segunda recogida\n${c.stdout}\n${c.stderr}`);
+  assert.match(c.stdout + c.stderr, /Hugging Face no responde para anthropic\/claude-opus-5\.5/, 'el registro dice qué repositorio falla');
+  const v = run('scripts/validate.mjs');
+  assert.equal(v.status, 0, `validate pasa\n${v.stdout}\n${v.stderr}`);
+  const w = read('data/catalog.json').models.find(m => m.id === 'anthropic/claude-opus-5.5').weights;
+  assert.ok(!(w.stale && w.src === 'openrouter'), 'no queda una inferencia de OpenRouter marcada stale');
+});

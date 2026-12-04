@@ -482,7 +482,9 @@ function buildModel(m, lab, endpoints, hf, aaMatch, prev, ep, epochOv, pesosOv) 
     const notes = [m._hfFound ? 'encontrado en la organización del laboratorio en Hugging Face; OpenRouter no lo enlaza' : null, hf.gated ? 'descarga con solicitud de acceso' : null].filter(Boolean);
     weights = fact('abiertos', 'hf', hfUrl, hf.createdAt || TODAY, notes.length ? { note: notes.join('; ') } : {});
     license = fact(hf.license ? (hf.license === 'other' && hf.licenseName ? hf.licenseName : hf.license) : null, 'hf', hfUrl, TODAY);
-  } else if (hfId && hf && !hf.ok && !hf.notFound && prev && prev.weights) {
+  } else if (hfId && hf && !hf.ok && !hf.notFound && prev?.weights?.src === 'hf') {
+    // Sólo se conserva (stale) lo que ya venía de Hugging Face. Si lo anterior era una inferencia de OpenRouter y ahora
+    // OpenRouter enlaza un repositorio que no responde, copiarlo como stale lo atribuiría a una fuente que sí ha respondido.
     weights = { ...prev.weights, stale: true };
     license = prev.license ? { ...prev.license, stale: true } : fact(null, 'hf', null);
   } else if (!hfId || ((m._hfOverride || m._hfFound) && hf && hf.notFound)) {
@@ -979,7 +981,7 @@ async function main() {
       loadEndpoints(m.orVariant || m.id),
       (hfRepo && !lab.stealth) ? loadHF(hfRepo) : Promise.resolve(null)
     ]);
-    if (hf && !hf.ok && !hf.notFound) status.hf.failed++;
+    if (hf && !hf.ok && !hf.notFound) { status.hf.failed++; log(`Hugging Face no responde para ${m.id} → ${hfRepo}: ${hf.err}`); }
     if (hf && hf.notFound && m._hfOverride) log(`override HF sin repositorio: ${m.id} → ${m._hfOverride}`);
     let aaMatch = null;
     if (aaRows) {
