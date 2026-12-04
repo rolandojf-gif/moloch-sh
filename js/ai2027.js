@@ -1,7 +1,7 @@
 /* Vista «AI 2027»: qué predice el escenario, en qué punto está cada predicción hoy y quién lo valora.
    Cada hito conserva la predicción original; las revisiones de los autores aparecen fechadas a su lado. */
 import { t, tn, tr, L } from './i18n.js';
-import { esc, fmtDate, dateFmt, nd, quote } from './fmt.js';
+import { esc, fmtDate, dateFmt, nd, quote, num } from './fmt.js';
 import { indicatorRow, indicatorBrief } from './indicadores.js';
 import { curDate } from './carrera.js';
 import { hitoTimeline, tip } from './charts.js';
@@ -150,84 +150,138 @@ function estOf(h, checks, a7) {
   return OPEN.includes(o?.v) ? estimate(h, checks, a7) : null;
 }
 
-function renderStatusHero(all, checks, today, a7) {
-  const ritmo = a7.ritmo;
-  const due = all.filter(h => h.plazo < today), next = all.filter(h => h.plazo >= today).sort((x, y) => x.plazo.localeCompare(y.plazo));
-  const cnt = (list, k) => list.filter(h => valOf(h, 'observatorio', checks)?.v === k).length;
-  const dueParts = [
-    ['adelantado', t('por delante')],
-    ['compatible', t('en plazo')],
-    ['retrasado', t('por detrás')],
-    ['sin evidencia suficiente', t('sin datos')],
-    ['todavía no evaluable', t('sin evaluar')]
-  ].map(([k, lbl]) => [k, cnt(due, k), lbl]).filter(x => x[1]);
+/* Hero: el último veredicto y el próximo plazo, sobre una regla con todas las predicciones.
+   Un plazo puede agrupar varias predicciones: se destaca una por lado con una regla fija y el resto va en lista.
+   · Último: del plazo vencido más reciente, la primera con valoración (en el orden de la página).
+   · Próximo: del plazo pendiente más cercano, la pendiente con medida diaria más cerca de su meta; si no hay, la primera pendiente. */
+const DAY = 86400e3;
+const daysTo = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
+const dayMonth = d => dateFmt({ day: 'numeric', month: 'short' }).format(new Date(d + 'T00:00:00Z'));
+const dot = (o, est) => !OPEN.includes(o?.v) ? cls(o?.v) : o?.v === 'sin evidencia suficiente' ? 'v-sin-evidencia-suficiente' : 'v-todavia-no-evaluable';
+const STAMP = {
+  compatible: () => [t('Se cumplió'), t('como preveía el escenario')],
+  adelantado: () => [t('Iba por delante'), t('del escenario')],
+  retrasado: () => [t('Iba por detrás'), t('del escenario')],
+  'sin evidencia suficiente': () => [t('Sin comprobar'), t('no hay datos públicos')]
+};
 
-  const undecidedDue = due.filter(h => OPEN.includes(valOf(h, 'observatorio', checks)?.v));
-  const tallyEst = (list, words) => {
-    const n = k => list.filter(h => estOf(h, checks, a7)?.v === k).length;
-    const none = list.filter(h => !estOf(h, checks, a7)).length;
-    return [[n('adelantado') + n('compatible'), words[0]], [n('retrasado'), words[1]], [none, t('sin estimación')]]
-      .filter(x => x[0]).map(([k, w]) => `<b>${k}</b> ${w}`).join(', ');
-  };
+function heroRule(all, checks, today, last, next) {
+  const from = '2025-04-01', end = all.map(h => h.plazo).sort().at(-1);
+  const to = new Date(Date.UTC(+end.slice(0, 4), +end.slice(5, 7) + 1, 1)).toISOString().slice(0, 10);
+  const x = d => Math.max(0, Math.min(100, (Date.parse(d) - Date.parse(from)) / (Date.parse(to) - Date.parse(from)) * 100)).toFixed(2);
+  const by = new Map();
+  for (const h of all) by.set(h.plazo, [...(by.get(h.plazo) || []), h]);
+  const dots = [...by].flatMap(([d, hs]) => hs.map((h, i) => {
+    const cols = Math.ceil(hs.length / 3), col = Math.floor(i / 3), off = (col - (cols - 1) / 2) * 15;
+    return `<a class="hx-dot ${dot(valOf(h, 'observatorio', checks))}" href="#hito-${esc(h.id)}" data-jump style="left:calc(${x(d)}% + ${off}px);bottom:${30 + (i % 3) * 15}px" title="${esc(`${tr(h.titulo)} · ${fmtDate(h.plazo)}`)}"></a>`;
+  })).join('');
+  const near = d => Math.abs(x(d) - x(today)) < 9;   // en móvil se ocultan los años que chocarían con «hoy»
+  const yr = y => `${y}-01-01` > from && `${y}-01-01` < to ? `<span class="hx-yr${near(`${y}-01-01`) ? ' near' : ''}" style="left:${x(`${y}-01-01`)}%">${y}</span>` : '';
+  const years = [...new Set(all.map(h => +h.plazo.slice(0, 4)))].map(yr).join('');
+  return `<div class="hx-rule" role="img" aria-label="${esc(t('Calendario de las {n} predicciones, con la fecha de hoy', { n: all.length }))}">
+    <div class="hx-axis"></div><div class="hx-past" style="width:${x(today)}%"></div>${dots}
+    ${last ? `<span class="hx-ring last" style="left:${x(last)}%">${t('Último plazo · {d}', { d: esc(dayMonth(last)) })} ▾</span>` : ''}
+    ${next ? `<span class="hx-ring next" style="left:${x(next)}%">▾ ${t('Próximo · {d}', { d: esc(dayMonth(next)) })}</span>` : ''}
+    <span class="hx-today" style="left:${x(today)}%"><b>${t('HOY')}</b></span>${years}
+  </div>`;
+}
 
-  const dueBar = dueParts.map(([k, n, lbl]) => `<span class="seg-${cls(k)}" style="flex:${n}" title="${esc(`${n} ${lbl}`)}">${n}</span>`).join('');
-  const duePills = dueParts.map(([k, n, lbl]) => `<span class="a7-pill"><i class="chip ${cls(k)}"></i><b>${n}</b> ${esc(lbl)}</span>`).join('');
+function monthsGauge(c) {
+  if (c?.meses == null || !c.rango) return '';
+  const [lo, hi] = c.rango, max = Math.max(12, Math.ceil(c.meses + 2));
+  const p = v => (v / max * 100).toFixed(2);
+  const ticks = Array.from({ length: Math.floor(max / 2) + 1 }, (_, i) => i * 2).map(m => `<span class="hx-g-t" style="left:${p(m)}%">${m}</span>`).join('');
+  return `<p class="hx-k">${t('Desfase al vencer el plazo')} · <b>${t('≈ {n} meses', { n: esc(num(c.meses)) })}</b></p>
+    <div class="hx-gauge" role="img" aria-label="${esc(t('Desfase de {n} meses; se da por cumplido entre {lo} y {hi}', { n: num(c.meses), lo, hi }))}">
+      <span class="hx-g-lab" style="left:${p((lo + hi) / 2)}%">${t('se cumple entre {lo} y {hi} meses', { lo, hi })}</span>
+      <div class="hx-g-axis"></div><div class="hx-g-band" style="left:${p(lo)}%;width:${(p(hi) - p(lo)).toFixed(2)}%"></div>
+      <div class="hx-g-mark" style="left:${p(Math.min(c.meses, max))}%"></div>${ticks}
+    </div>`;
+}
 
-  // Próximas: distingue las que ya se han cumplido antes de plazo de las pendientes con estimación.
-  const nextResolved = next.filter(h => !OPEN.includes(valOf(h, 'observatorio', checks)?.v));
-  const nextOpen = next.filter(h => OPEN.includes(valOf(h, 'observatorio', checks)?.v));
-  const nextBarSegs = [
-    ['adelantado', nextResolved.filter(h => valOf(h, 'observatorio', checks)?.v === 'adelantado').length, false],
-    ['compatible', nextResolved.filter(h => valOf(h, 'observatorio', checks)?.v === 'compatible').length, false],
-    ['adelantado', nextOpen.filter(h => estOf(h, checks, a7)?.v === 'adelantado').length, true],
-    ['compatible', nextOpen.filter(h => estOf(h, checks, a7)?.v === 'compatible').length, true],
-    ['retrasado', nextOpen.filter(h => estOf(h, checks, a7)?.v === 'retrasado').length, true]
-  ].filter(x => x[1]);
-  const nextBar = nextBarSegs.map(([k, n, isEst]) => `<span class="seg-${cls(k)}${isEst ? ' is-est' : ''}" style="flex:${n}">${n}</span>`).join('');
-  const nextNotes = [];
-  if (nextResolved.length) nextNotes.push(tn(nextResolved.length, ['<b>{n}</b> ya cumplida antes de fecha.', '<b>{n}</b> ya cumplidas antes de fecha.']));
-  if (nextOpen.length) nextNotes.push(t('Estimaciones: {tallyEst}.', { tallyEst: tallyEst(nextOpen, [t('a tiempo o antes'), t('tarde')]) }));
+function progress(m) {
+  if (!m?.objetivo || m.ahora == null) return '';
+  const k = m.unidad === 'millones' ? 1e6 : 1, u = v => m.unidad === 'millones' ? t('{n} M', { n: num(v / k) }) : num(v);
+  const vals = [m.ahora, m.objetivo, m.proy].filter(v => v != null).map(v => v / k);
+  const step = 5, lo = Math.floor(Math.min(...vals) * 0.75 / step) * step, hi = Math.ceil(Math.max(...vals) * 1.05 / step) * step;
+  const p = v => ((v / k - lo) / (hi - lo) * 100).toFixed(2);
+  return `<div class="hx-prog" role="img" aria-label="${esc(t('Hoy {a}; meta {o}; proyección a la fecha del plazo {p}', { a: u(m.ahora), o: u(m.objetivo), p: m.proy != null ? u(m.proy) : '—' }))}">
+    <div class="hx-p-axis"></div><div class="hx-p-fill" style="width:${p(m.ahora)}%"></div>
+    ${m.proy != null && m.proy > m.ahora ? `<div class="hx-p-proj" style="left:${p(m.ahora)}%;width:${(p(m.proy) - p(m.ahora)).toFixed(2)}%"></div>` : ''}
+    <div class="hx-p-goal" style="left:${p(m.objetivo)}%"><b>${t('meta {x}', { x: esc(u(m.objetivo)) })}</b></div>
+    <span class="hx-p-t" style="left:0">${esc(u(lo * k))}</span><span class="hx-p-t r">${esc(u(hi * k))}</span>
+    <span class="hx-p-now" style="left:${p(m.ahora)}%">${t('hoy {x}', { x: esc(u(m.ahora)) })}</span>
+    ${m.proy != null ? `<span class="hx-p-pr" style="left:${p(m.proy)}%">${t('al plazo ≈ {x}', { x: esc(u(m.proy)) })}</span>` : ''}
+  </div>`;
+}
 
-  const pts = ritmo?.puntos || [];
-  const lastPace = pts[pts.length - 1];
-  const paceTrail = pts.length > 1 ? pts.map(p => esc(p.valor)).join(' → ') : '';
+function renderHero(all, checks, today, a7) {
+  const pageOrder = all; // a7.lineas aplanadas, en el orden de la página
+  const lastD = all.map(h => h.plazo).filter(d => d < today).sort().at(-1);
+  const nextD = all.map(h => h.plazo).filter(d => d >= today).sort()[0];
+  const G = lastD ? pageOrder.filter(h => h.plazo === lastD) : [], N = nextD ? pageOrder.filter(h => h.plazo === nextD) : [];
+  const chk = h => { const r = (h.valoraciones || []).find(v => v.quien === 'observatorio')?.regla; return r ? checks[r] : null; };
 
-  const nearest = next[0];
-  const nearMonth = nearest ? nearest.plazo.slice(0, 7) : null;
-  const atNearest = nearMonth ? next.filter(h => h.plazo.slice(0, 7) === nearMonth) : [];
-  const nearLabel = nearest ? dateFmt({ month: 'short', year: 'numeric' }).format(new Date(nearest.plazo + 'T00:00:00Z')) : '—';
+  let lastCard = '';
+  if (G.length) {
+    const f = G.find(h => !OPEN.includes(valOf(h, 'observatorio', checks)?.v)) || G[0];
+    const o = valOf(f, 'observatorio', checks), [big, small] = (STAMP[o?.v] || STAMP['sin evidencia suficiente'])();
+    const rest = G.filter(h => h !== f);
+    lastCard = `<div class="hx-card">
+      <div class="hx-head"><span class="hx-k">${t('Último veredicto')}</span><span class="hx-when">${esc(fmtDate(lastD))} · ${esc(when(f, today))}</span></div>
+      <div class="hx-stamp ${cls(o?.v)}">${esc(big)}<small>${esc(o?.sentido ? L(o, 'sentido') : small)}</small></div>
+      <h3 class="hx-title"><a href="#hito-${esc(f.id)}" data-jump>${esc(tr(f.titulo))}</a></h3>
+      <p class="hx-pred"><span class="lbl">${t('Qué predecía')}</span>${esc(tr(f.prediccion))}</p>
+      ${monthsGauge(chk(f))}
+      <p class="hx-note">${esc(o?.texto ? L(o, 'texto') : t('Sin valoración del observatorio.'))}</p>
+      ${rest.length ? `<p class="hx-also"><b>${tn(rest.length, ['Ese día vencía {n} más:', 'Ese día vencían {n} más:'])}</b> ${rest.map(h => { const v = valOf(h, 'observatorio', checks); return `<a href="#hito-${esc(h.id)}" data-jump><i class="chip ${dot(v)}"></i>${esc(tr(h.corto || h.titulo))}</a> <span>(${esc(lc(plain(v, true)))})</span>`; }).join(' · ')}</p>` : ''}
+    </div>`;
+  }
 
+  let nextCard = `<div class="hx-card next"><span class="hx-k">${t('Próximo plazo')}</span><p class="hx-note">${t('Sin plazos pendientes.')}</p></div>`;
+  if (N.length) {
+    const open = N.filter(h => OPEN.includes(valOf(h, 'observatorio', checks)?.v));
+    const meta = h => checks[h.estimacion?.regla]?.meta;
+    const close = open.filter(h => meta(h)?.objetivo && meta(h).ahora != null).sort((x, y) => Math.abs(meta(x).ahora / meta(x).objetivo - 1) - Math.abs(meta(y).ahora / meta(y).objetivo - 1));
+    const f = close[0] || open.find(h => estOf(h, checks, a7)) || open[0] || N[0];
+    const o = valOf(f, 'observatorio', checks), est = estOf(f, checks, a7), d = daysTo(today, nextD);
+    const rest = N.filter(h => h !== f);
+    const state = h => {
+      const v = valOf(h, 'observatorio', checks);
+      if (!OPEN.includes(v?.v)) return [cls(v?.v), '', h.plazo > today ? t('ya cumplida antes de fecha') : plain(v, false)];
+      const e = estOf(h, checks, a7);
+      return e ? [cls(e.v), ' est', `${t('Est.')} ${lc(estLabel(e))}`] : [dot(v), '', plain(v, false)];
+    };
+    nextCard = `<div class="hx-card next">
+      <div class="hx-head"><span class="hx-k">${t('Próximo plazo')}</span><span class="hx-when">${esc(fmtDate(nextD))} · ${tn(N.length, ['{n} predicción', '{n} predicciones'])}</span></div>
+      <div class="hx-count">${d > 0 ? `<b>${d}</b><span>${tn(d, ['día', 'días'])}</span>` : `<b class="hx-hoy">${t('Hoy')}</b>`}<small>${t('para que venza')}</small></div>
+      <h3 class="hx-title"><a href="#hito-${esc(f.id)}" data-jump>${esc(tr(f.titulo))}</a></h3>
+      <p class="hx-pred"><span class="lbl">${t('Qué predice')}</span>${esc(tr(f.prediccion))}</p>
+      ${OPEN.includes(o?.v) ? progress(meta(f)) : ''}
+      ${OPEN.includes(o?.v) && est ? `<span class="hx-est ${cls(est.v)}">${t('Estimación')} · ${esc(estLabel(est))}</span><p class="hx-note">${esc(est.ready ? est.texto : L(est, 'texto'))}</p>`
+        : `<p class="hx-note"><b>${esc(plain(o, false))}.</b> ${esc(o?.texto ? L(o, 'texto') : '')}</p>`}
+      ${rest.length ? `<div class="hx-same"><span class="hx-k">${tn(rest.length, ['Vence el mismo día · {n} más', 'Vencen el mismo día · {n} más'])}</span><ul>${rest.map(h => { const [c, e, txt] = state(h); return `<li><i class="chip ${c}${e}"></i><a href="#hito-${esc(h.id)}" data-jump>${esc(tr(h.corto || h.titulo))}</a><em>${esc(txt)}</em></li>`; }).join('')}</ul></div>` : ''}
+    </div>`;
+  }
+
+  const due = all.filter(h => h.plazo < today);
+  const cnt = k => due.filter(h => valOf(h, 'observatorio', checks)?.v === k).length;
+  const parts = [['adelantado', t('por delante')], ['compatible', t('en plazo')], ['retrasado', t('por detrás')], ['sin evidencia suficiente', t('sin datos')], ['todavía no evaluable', t('sin evaluar')]]
+    .map(([k, w]) => [k, cnt(k), w]).filter(x => x[1]);
+  const pace = a7.ritmo?.puntos?.at(-1);
   return `<div class="a7-hero-top">
       <span class="tag k-valoracion">AI 2027</span>
       <span class="hero-meta-pill">${t('{n} predicciones · {l} líneas', { n: all.length, l: a7.lineas.length })}</span>
       <span class="hero-date">${t('A {fecha}', { fecha: esc(fmtDate(today)) })}</span>
     </div>
-    <div class="a7-kpis">
-      <div class="a7-kpi">
-        <span class="k">${t('Plazo vencido')}</span>
-        <div class="a7-num"><b>${due.length}</b><small>${t('de {n}', { n: all.length })}</small></div>
-        <div class="a7-mini-bar" aria-hidden="true">${dueBar}</div>
-        <div class="a7-pills">${duePills}</div>
-        ${undecidedDue.length ? `<p class="a7-sub">${t('Sin datos públicos, según estimaciones: {tallyEst}.', { tallyEst: tallyEst(undecidedDue, [t('se cumplirían'), t('irían por detrás')]) })}</p>` : ''}
-      </div>
-      <div class="a7-kpi">
-        <span class="k">${t('Por llegar')}</span>
-        <div class="a7-num"><b>${next.length}</b><small>${t('de {n}', { n: all.length })}</small></div>
-        <div class="a7-mini-bar" aria-hidden="true">${nextBar}</div>
-        <p class="a7-sub">${nextNotes.join(' ')}</p>
-      </div>
-      ${lastPace ? `<div class="a7-kpi a7-kpi-pace">
-        <span class="k">${t('Ritmo según los autores')}</span>
-        <div class="a7-num"><b>${esc(lastPace.valor)}</b></div>
-        ${paceTrail ? `<p class="a7-trail">${paceTrail}</p>` : ''}
-        <p class="a7-sub">${t('Estimación del {curDate} ({nota}) · ', { curDate: esc(curDate(lastPace.fecha)), nota: esc(t('velocidad frente al relato, no probabilidad')) })}<a href="${esc(lastPace.url)}" target="_blank" rel="noopener">${t('Fuente')}</a></p>
-      </div>` : ''}
-      <div class="a7-kpi">
-        <span class="k">${t('Próximo corte')}</span>
-        <div class="a7-num"><b>${esc(nearLabel)}</b></div>
-        ${nearest ? `<p class="a7-sub"><b>${tn(atNearest.length, ['{n} predicción', '{n} predicciones'])}</b> · ${esc(when(nearest, today))}.</p>
-          <a class="a7-jump-cal" href="#a7-cal-h" data-jump>${t('Ver en el calendario ↓')}</a>` : `<p class="a7-sub">${t('Sin plazos pendientes.')}</p>`}
-      </div>
+    ${heroRule(all, checks, today, lastD, nextD)}
+    <div class="hx-duo${lastCard ? '' : ' solo'}">${lastCard}${nextCard}</div>
+    <div class="hx-foot">
+      <span>${t('<b>{n}</b> de {total} ya vencidas', { n: due.length, total: all.length })}</span>
+      ${parts.length ? `<span class="hx-bar" aria-hidden="true">${parts.map(([k, n]) => `<span class="seg-${cls(k)}" style="flex:${n}"></span>`).join('')}</span>
+      <span>${parts.map(([, n, w]) => `${n} ${esc(w)}`).join(' · ')}</span>` : ''}
+      ${pace ? `<span>${t('Ritmo según los autores:')} <b>${esc(pace.valor)}</b> <a href="${esc(pace.url)}" target="_blank" rel="noopener">${t('Fuente')}</a></span>` : ''}
+      <a class="hx-cal" href="#a7-cal-h" data-jump>${t('Ver en el calendario ↓')}</a>
     </div>`;
 }
 
@@ -301,7 +355,7 @@ export function renderAi2027(d) {
   const e = a.escenario;
   const all = a.lineas.flatMap(l => l.hitos.map(h => ({ ...h, lane: l.id })));
 
-  $('#a7-status').innerHTML = renderStatusHero(all, checks, today, a);
+  $('#a7-status').innerHTML = renderHero(all, checks, today, a);
 
   $('#a7-scn').innerHTML = `<div class="a7-scn-head"><span class="lbl">${t('Qué es AI 2027')}</span><span class="hero-meta-pill">${esc(fmtDate(e.publicado))}</span></div>
     <p><a href="${esc(e.url)}" target="_blank" rel="noopener"><b>${esc(tr(e.titulo))}</b></a> ${t('es un relato publicado el {fmtDate} por {autores}. Cuenta, periodo a periodo, cómo la IA podría pasar de agentes que todavía tropiezan a mediados de 2025 a un programador sobrehumano en 2027, en una carrera entre una empresa estadounidense y una china, las dos ficticias.', { fmtDate: esc(fmtDate(e.publicado)), autores: esc(tr(e.autores)) })}</p>

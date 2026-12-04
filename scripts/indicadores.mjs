@@ -593,6 +593,8 @@ function monthsRule(F, st, lo, hi, { names = {}, sentido, pide, extra = '' }) {
   const cmp = { adelantado: F.t(`menos de ${lo} meses`, `less than ${lo} months`), retrasado: F.t(`más de ${hi} meses`, `more than ${hi} months`), compatible: F.t(`entre ${lo} y ${hi} meses`, `between ${lo} and ${hi} months`) }[v];
   return {
     v, sentido: sentido[v] || null,
+    // Para el gráfico de la vista: meses de desfase al vencer el plazo y el intervalo que la regla da por cumplido.
+    meses: lag === null ? null : r1(lag / MONTH_DAYS), rango: [lo, hi],
     texto: F.t(`${L} iba primero (${st.lead.model}, ${es(st.lead.eci)} puntos ECI) y ${R} segundo (${r.model}, ${es(r.eci)}), a ${es(r.gap)} puntos${r.overlap ? ' con intervalos de confianza solapados' : ''}.${reach}${cmp ? ` Al vencer el plazo, ${R} tenía el nivel que ${L} había alcanzado ${cmp} antes; ${pide}.` : ''}${extra}`,
       `${L0} was first (${st.lead.model}, ${es(st.lead.eci)} ECI points) and ${R} second (${r.model}, ${es(r.eci)}), ${es(r.gap)} points behind${r.overlap ? ', with overlapping confidence intervals' : ''}.${reach}${cmp ? ` At the deadline, ${R} had the level that ${L} had reached ${cmp} earlier; ${pide}.` : ''}${extra}`)
   };
@@ -683,7 +685,10 @@ function checksIn(ind, TODAY, F) {
     const reach = addDays(lastEnd, (40e6 - base) / rate * QD);
     const v = byDate(reach, '2026-12-31');
     c.est_h100e40m = {
-      v, proj: Math.round(proj), reach, tdpGW: ch.cum.tdpGW ? r1(ch.cum.tdpGW * proj / ch.cum.v) : null,
+      v, proj: Math.round(proj), reach,
+      // Para la barra de la vista: lo entregado hasta hoy (con el trimestre en curso), la meta y la proyección a fin de 2026.
+      meta: { ahora: ch.cum.v, objetivo: 40e6, proy: Math.round(proj), unidad: 'millones' },
+      tdpGW: ch.cum.tdpGW ? r1(ch.cum.tdpGW * proj / ch.cum.v) : null,
       sentido: { adelantado: T('Llegaría antes de fin de 2026', 'Would arrive before the end of 2026'), compatible: T('Llegaría hacia fin de 2026', 'Would arrive around the end of 2026'), retrasado: T('Llegaría después de 2026', 'Would arrive after 2026') }[v],
       texto: T(`Entregados hasta el ${dia(lastEnd)}, último trimestre completo: ${mill(base)} de H100e${ch.cum.incomplete ? ` (${mill(ch.cum.v)} con lo que va del trimestre en curso)` : ''}. Al ritmo medio de los cuatro últimos trimestres completos (${mill(rate)} por trimestre), a fin de 2026 habría unos ${mill(proj)}, y los 40 millones se alcanzarían hacia ${mes(reach)}.`,
         `Delivered up to ${dia(lastEnd)}, the last complete quarter: ${mill(base)} H100e${ch.cum.incomplete ? ` (${mill(ch.cum.v)} with the current quarter so far)` : ''}. At the average pace of the last four complete quarters (${mill(rate)} per quarter), there would be about ${mill(proj)} by the end of 2026, and the 40 million would be reached around ${mes(reach)}.`)
