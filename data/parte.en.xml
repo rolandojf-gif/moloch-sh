@@ -6,33 +6,33 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 17:37:40 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 18:02:54 GMT</lastBuildDate>
   <item>
     <title>GLM 5.4 enters the AA index at rank 19</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/z-ai/glm-5.4</link>
     <guid isPermaLink="false">evaluacion|z-ai/glm-5.4|ii</guid>
-    <pubDate>Fri, 04 Dec 2026 17:37:40 GMT</pubDate>
+    <pubDate>Fri, 04 Dec 2026 18:02:54 GMT</pubDate>
     <description>GLM 5.4: first score on the Artificial Analysis Intelligence Index (42, v5). AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43. It is in the briefing because it receives its first AA score and enters the top 20 of the AA index (rank 19 of 58). Detected on 2026-12-04. Source: Artificial Analysis (https://artificialanalysis.ai/models/glm-5-4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Ant Digital raises the price of Ling 3.1 Flash by 300%</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.1-flash</link>
     <guid isPermaLink="false">precio|inclusionai/ling-3.1-flash|2026-12-04</guid>
-    <pubDate>Fri, 04 Dec 2026 17:37:40 GMT</pubDate>
+    <pubDate>Fri, 04 Dec 2026 18:02:54 GMT</pubDate>
     <description>Ant Digital raises the price of Ling 3.1 Flash on OpenRouter: input from $0.075 to $0.3 and output from $0.225 to $0.9 per million tokens. Its blended price on OpenRouter goes from $0.112 to $0.45 per million tokens. It is in the briefing because the lab itself raises its blended price by 300% (threshold: +50% or −33%). Detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/inclusionai/ling-3.1-flash/providers).</description>
   </item>
   <item>
     <title>Minimax halves the price of MiniMax M3.1 Flash</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/minimax/minimax-m3.1-flash</link>
     <guid isPermaLink="false">precio|minimax/minimax-m3.1-flash|2026-12-04</guid>
-    <pubDate>Fri, 04 Dec 2026 17:37:40 GMT</pubDate>
+    <pubDate>Fri, 04 Dec 2026 18:02:54 GMT</pubDate>
     <description>Minimax cuts the price of MiniMax M3.1 Flash on OpenRouter: input from $0.15 to $0.075 and output from $0.6 to $0.3 per million tokens. Its blended price on OpenRouter goes from $0.262 to $0.131 per million tokens. Of the 7 models with a similar AA index (±2 points of its 29), none costs less. It is in the briefing because the lab itself cuts its blended price by 50% (threshold: +50% or −33%). Detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/minimax/minimax-m3.1-flash/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Tencent cuts the price of Hy3 by 38%</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/tencent/hy3</link>
     <guid isPermaLink="false">precio|tencent/hy3|2026-12-04</guid>
-    <pubDate>Fri, 04 Dec 2026 17:37:40 GMT</pubDate>
+    <pubDate>Fri, 04 Dec 2026 18:02:54 GMT</pubDate>
     <description>Tencent cuts the price of Hy3 on OpenRouter: input from $0.132 to $0.0825 and output from $0.528 to $0.33 per million tokens. Its blended price on OpenRouter goes from $0.231 to $0.144 per million tokens. It is in the briefing because the lab itself cuts its blended price by 38% (threshold: +50% or −33%). Detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/tencent/hy3/providers).</description>
   </item>
   <item>

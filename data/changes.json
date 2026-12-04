@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-12-04T17:37:40Z",
+ "generated": "2026-12-04T18:02:54Z",
  "window": 7,
  "since": "2026-11-28",
  "base": "2026-12-03",
@@ -49,7 +49,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Qwen4 35B A3B (Alibaba (Qwen)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -85,7 +85,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/minimax/minimax-m4",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "MiniMax M4 (MiniMax) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -119,7 +119,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/z-ai/glm-5.4",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "GLM 5.4 (Z.ai (Zhipu)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -160,7 +160,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/amazon/ergo-1.0",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Amazon Ergo (Amazon) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -196,7 +196,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/stepfun/step-5",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Step 5 (StepFun) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -240,7 +240,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/glm-5-4",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "GLM 5.4: primera puntuación en el índice de inteligencia de Artificial Analysis (42, v5).",
    "data": {
@@ -280,7 +280,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Hy4 flash: primera puntuación en el índice de inteligencia de Artificial Analysis (24, v5).",
    "data": {
@@ -315,7 +315,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/minimax/minimax-m3.1-flash/providers",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Minimax baja el precio de MiniMax M3.1 Flash en OpenRouter: entrada de 0,15 $ a 0,075 $ y salida de 0,6 $ a 0,3 $ por millón de tokens.",
    "data": {
@@ -378,7 +378,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/inclusionai/ling-3.1-flash/providers",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Ant Digital sube el precio de Ling 3.1 Flash en OpenRouter: entrada de 0,075 $ a 0,3 $ y salida de 0,225 $ a 0,9 $ por millón de tokens.",
    "data": {
@@ -439,7 +439,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/tencent/hy4-preview/providers",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Tencent baja el precio de Hy4 preview en OpenRouter: entrada de 0,834 $ a 0,7506 $ y salida de 2,501 $ a 2,2509 $ por millón de tokens.",
    "data": {
@@ -495,7 +495,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/tencent/hy3/providers",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Tencent baja el precio de Hy3 en OpenRouter: entrada de 0,132 $ a 0,0825 $ y salida de 0,528 $ a 0,33 $ por millón de tokens.",
    "data": {
@@ -553,7 +553,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/models",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Step 5 Preview deja de figurar en el catálogo de OpenRouter.",
    "data": {
@@ -585,7 +585,7 @@
    "src": {
     "name": "OpenRouter · uso",
     "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-04T17:37:40Z"
+    "got": "2026-12-04T18:02:54Z"
    },
    "what": "Nemotron 3 Ultra entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,7 % de los tokens.",
    "data": {
