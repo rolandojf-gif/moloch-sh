@@ -126,28 +126,12 @@
   ", {p1} sin valoración": ", {p1} with no assessment",
   "{total} hitos": "{total} milestones",
   "sin valoración publicada": "no published assessment",
-  "sin estimación": "no estimate",
   "por delante": "ahead",
   "en plazo": "on track",
   "por detrás": "behind",
   "sin evaluar": "unassessed",
   "A {fecha}": "As of {fecha}",
   "{n} predicciones · {l} líneas": "{n} predictions · {l} tracks",
-  "Plazo vencido": "Deadline passed",
-  "Sin datos públicos, según estimaciones: {tallyEst}.": "Without public data, according to estimates: {tallyEst}.",
-  "se cumplirían": "would come true",
-  "irían por detrás": "would fall behind",
-  "<b>{n}</b> ya cumplida antes de fecha.": [
-   "<b>{n}</b> already met ahead of schedule.",
-   "<b>{n}</b> already met ahead of schedule."
-  ],
-  "Estimaciones: {tallyEst}.": "Estimates: {tallyEst}.",
-  "a tiempo o antes": "on time or early",
-  "tarde": "late",
-  "Ritmo según los autores": "Pace according to the authors",
-  "Estimación del {curDate} ({nota}) · ": "Estimate from {curDate} ({nota}) · ",
-  "velocidad frente al relato, no probabilidad": "speed against the story, not probability",
-  "Próximo corte": "Next milestone",
   "{n} predicción": [
    "{n} prediction",
    "{n} predictions"
@@ -1042,6 +1026,45 @@
   "{n} hito": [
    "{n} milestone",
    "{n} milestones"
+  ],
+  "Se cumplió": "Met",
+  "como preveía el escenario": "as the scenario predicted",
+  "Iba por delante": "Running ahead",
+  "del escenario": "of the scenario",
+  "Iba por detrás": "Running behind",
+  "Sin comprobar": "Unchecked",
+  "no hay datos públicos": "no public data",
+  "Calendario de las {n} predicciones, con la fecha de hoy": "Calendar of the {n} predictions, with today’s date",
+  "Último plazo · {d}": "Last deadline · {d}",
+  "Próximo · {d}": "Next · {d}",
+  "HOY": "TODAY",
+  "Desfase al vencer el plazo": "Gap at the deadline",
+  "≈ {n} meses": "≈ {n} months",
+  "Desfase de {n} meses; se da por cumplido entre {lo} y {hi}": "Gap of {n} months; taken as met between {lo} and {hi}",
+  "se cumple entre {lo} y {hi} meses": "met between {lo} and {hi} months",
+  "{n} M": "{n} M",
+  "Hoy {a}; meta {o}; proyección a la fecha del plazo {p}": "Today {a}; target {o}; projection to the deadline {p}",
+  "meta {x}": "target {x}",
+  "hoy {x}": "today {x}",
+  "al plazo ≈ {x}": "at the deadline ≈ {x}",
+  "Último veredicto": "Latest verdict",
+  "Próximo plazo": "Next deadline",
+  "ya cumplida antes de fecha": "already met ahead of time",
+  "para que venza": "until it expires",
+  "Qué predice": "What it predicts",
+  "<b>{n}</b> de {total} ya vencidas": "<b>{n}</b> of {total} already expired",
+  "Ritmo según los autores:": "Pace according to the authors:",
+  "Ese día vencía {n} más:": [
+   "{n} more expired that day:",
+   "{n} more expired that day:"
+  ],
+  "día": [
+   "day",
+   "days"
+  ],
+  "Vence el mismo día · {n} más": [
+   "{n} more expire the same day",
+   "{n} more expire the same day"
   ]
  }
 }
