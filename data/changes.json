@@ -1,13 +1,15 @@
 {
  "schema": 2,
- "generated": "2026-12-03T02:26:46Z",
+ "generated": "2026-12-04T17:37:40Z",
  "window": 7,
- "since": "2026-11-27",
- "base": "2026-12-02",
+ "since": "2026-11-28",
+ "base": "2026-12-03",
  "parte": {
-  "fecha": "2026-12-03",
+  "fecha": "2026-12-04",
   "noticias": [
-   "indicador|eci|2026-12-03"
+   "evaluacion|z-ai/glm-5.4|ii",
+   "precio|inclusionai/ling-3.1-flash|2026-12-04",
+   "precio|minimax/minimax-m3.1-flash|2026-12-04"
   ],
   "ultima": null,
   "reglas": [
@@ -38,6 +40,76 @@
  "items": [
   {
    "kind": "nuevo",
+   "key": "nuevo|qwen/qwen4-35b-a3b",
+   "model": "qwen/qwen4-35b-a3b",
+   "published": "2026-12-04",
+   "detected": "2026-12-04",
+   "date": "2026-12-04",
+   "mag": null,
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "Qwen4 35B A3B (Alibaba (Qwen)) aparece en el catálogo de OpenRouter.",
+   "data": {
+    "weights": "abiertos",
+    "in": 0.06,
+    "out": 0.36,
+    "ii": 25,
+    "eci": null,
+    "identity": "confirmada",
+    "rankAA": 40,
+    "of": 58
+   },
+   "i18n": {
+    "en": {
+     "what": "Qwen4 35B A3B (Alibaba (Qwen)) appears in the OpenRouter catalogue.",
+     "titular": "Qwen4 35B A3B (Alibaba (Qwen)) arrives on OpenRouter: rank 40 on the AA index",
+     "consecuencia": "AA index 25: 22 points behind the best open-weight model (Kimi K3.1 Pro). Rank 40 of 58. Blended price $0.135 per million tokens. Of the 7 models with a similar AA index (±2 points of its 25), 1 costs less; the cheapest is Hy4 flash, at $0.123."
+    }
+   },
+   "titular": "Qwen4 35B A3B (Alibaba (Qwen)) llega a OpenRouter: puesto 40 del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/qwen/qwen4-35b-a3b",
+   "consecuencia": "Índice de AA 25: a 22 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 40 de 58. Precio combinado 0,135 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 25), 1 cuesta menos; el más barato es Hy4 flash, a 0,123 $."
+  },
+  {
+   "kind": "nuevo",
+   "key": "nuevo|minimax/minimax-m4",
+   "model": "minimax/minimax-m4",
+   "published": "2026-12-03",
+   "detected": "2026-12-04",
+   "date": "2026-12-03",
+   "mag": null,
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/minimax/minimax-m4",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "MiniMax M4 (MiniMax) aparece en el catálogo de OpenRouter.",
+   "data": {
+    "weights": "abiertos",
+    "in": 0.8,
+    "out": 3.1,
+    "ii": null,
+    "eci": null,
+    "identity": "confirmada"
+   },
+   "i18n": {
+    "en": {
+     "what": "MiniMax M4 (MiniMax) appears in the OpenRouter catalogue.",
+     "titular": "MiniMax M4 (MiniMax) arrives on OpenRouter",
+     "consecuencia": "No independent score yet on Artificial Analysis or Epoch AI. Blended price $1.38 per million tokens."
+    }
+   },
+   "titular": "MiniMax M4 (MiniMax) llega a OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/minimax/minimax-m4",
+   "consecuencia": "Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI. Precio combinado 1,38 $ por millón de tokens."
+  },
+  {
+   "kind": "nuevo",
    "key": "nuevo|z-ai/glm-5.4",
    "model": "z-ai/glm-5.4",
    "published": "2026-12-02",
@@ -47,28 +119,35 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/z-ai/glm-5.4",
-    "got": "2026-12-03T02:26:46Z"
+    "got": "2026-12-04T17:37:40Z"
    },
    "what": "GLM 5.4 (Z.ai (Zhipu)) aparece en el catálogo de OpenRouter.",
    "data": {
     "weights": null,
     "in": 1.4,
     "out": 4.4,
-    "ii": null,
+    "ii": 42,
     "eci": null,
-    "identity": "confirmada"
+    "identity": "confirmada",
+    "rankAA": 19,
+    "of": 58
    },
    "i18n": {
     "en": {
      "what": "GLM 5.4 (Z.ai (Zhipu)) appears in the OpenRouter catalogue.",
-     "titular": "GLM 5.4 (Z.ai (Zhipu)) arrives on OpenRouter",
-     "consecuencia": "No independent score yet on Artificial Analysis or Epoch AI. Blended price $2.15 per million tokens."
+     "titular": "GLM 5.4 (Z.ai (Zhipu)) arrives on OpenRouter: rank 19 on the AA index",
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 19 of 58)",
+     "consecuencia": "AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43."
     }
    },
-   "titular": "GLM 5.4 (Z.ai (Zhipu)) llega a OpenRouter",
-   "importancia": null,
+   "titular": "GLM 5.4 (Z.ai (Zhipu)) llega a OpenRouter: puesto 19 del índice de AA",
+   "importancia": {
+    "tier": 3,
+    "w": 2,
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 58)"
+   },
    "ficha": "#modelos/z-ai/glm-5.4",
-   "consecuencia": "Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI. Precio combinado 2,15 $ por millón de tokens."
+   "consecuencia": "Índice de AA 42. Puesto 19 de 58. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
   },
   {
    "kind": "nuevo",
@@ -81,7 +160,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/amazon/ergo-1.0",
-    "got": "2026-12-03T02:26:46Z"
+    "got": "2026-12-04T17:37:40Z"
    },
    "what": "Amazon Ergo (Amazon) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -91,25 +170,20 @@
     "ii": 38,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 20,
-    "of": 56
+    "rankAA": 21,
+    "of": 58
    },
    "i18n": {
     "en": {
      "what": "Amazon Ergo (Amazon) appears in the OpenRouter catalogue.",
-     "titular": "Amazon Ergo (Amazon) arrives on OpenRouter: rank 20 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 20 of 56)",
-     "consecuencia": "AA index 38: 9 points behind the best open-weight model (Kimi K3.1 Pro). Rank 20 of 56. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2."
+     "titular": "Amazon Ergo (Amazon) arrives on OpenRouter: rank 21 on the AA index",
+     "consecuencia": "AA index 38: 9 points behind the best open-weight model (Kimi K3.1 Pro). Rank 21 of 58. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2."
     }
    },
-   "titular": "Amazon Ergo (Amazon) llega a OpenRouter: puesto 20 del índice de AA",
-   "importancia": {
-    "tier": 3,
-    "w": 1,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 56)"
-   },
+   "titular": "Amazon Ergo (Amazon) llega a OpenRouter: puesto 21 del índice de AA",
+   "importancia": null,
    "ficha": "#modelos/amazon/ergo-1.0",
-   "consecuencia": "Índice de AA 38: a 9 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 20 de 56. Precio combinado 1,5 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 38), 3 cuestan menos; el más barato es Muse Ember, a 0,2 $."
+   "consecuencia": "Índice de AA 38: a 9 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 21 de 58. Precio combinado 1,5 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 38), 3 cuestan menos; el más barato es Muse Ember, a 0,2 $."
   },
   {
    "kind": "nuevo",
@@ -122,35 +196,417 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/stepfun/step-5",
-    "got": "2026-12-03T02:26:46Z"
+    "got": "2026-12-04T17:37:40Z"
    },
    "what": "Step 5 (StepFun) aparece en el catálogo de OpenRouter.",
    "data": {
-    "weights": "cerrados",
+    "weights": null,
     "in": 1,
     "out": 2.7,
     "ii": 40,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 19,
-    "of": 56
+    "rankAA": 20,
+    "of": 58
    },
    "i18n": {
     "en": {
      "what": "Step 5 (StepFun) appears in the OpenRouter catalogue.",
-     "titular": "Step 5 (StepFun) arrives on OpenRouter: rank 19 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 19 of 56)",
-     "consecuencia": "AA index 40: 25 points behind the best closed model (Claude Fable 5.2). Rank 19 of 56. Blended price $1.43 per million tokens."
+     "titular": "Step 5 (StepFun) arrives on OpenRouter: rank 20 on the AA index",
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 20 of 58)",
+     "consecuencia": "AA index 40. Rank 20 of 58. Blended price $1.43 per million tokens."
     }
    },
-   "titular": "Step 5 (StepFun) llega a OpenRouter: puesto 19 del índice de AA",
+   "titular": "Step 5 (StepFun) llega a OpenRouter: puesto 20 del índice de AA",
+   "importancia": {
+    "tier": 3,
+    "w": 1,
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 58)"
+   },
+   "ficha": "#modelos/stepfun/step-5",
+   "consecuencia": "Índice de AA 40. Puesto 20 de 58. Precio combinado 1,43 $ por millón de tokens."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|z-ai/glm-5.4|ii",
+   "published": null,
+   "detected": "2026-12-04",
+   "date": "2026-12-04",
+   "mag": {
+    "v": 42,
+    "unit": "puntos AA"
+   },
+   "model": "z-ai/glm-5.4",
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/models/glm-5-4",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "GLM 5.4: primera puntuación en el índice de inteligencia de Artificial Analysis (42, v5).",
+   "data": {
+    "field": "ii",
+    "ii": 42,
+    "rankAA": 19,
+    "of": 58
+   },
+   "i18n": {
+    "en": {
+     "what": "GLM 5.4: first score on the Artificial Analysis Intelligence Index (42, v5).",
+     "titular": "GLM 5.4 enters the AA index at rank 19",
+     "porque": "it receives its first AA score and enters the top 20 of the AA index (rank 19 of 58)",
+     "consecuencia": "AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43."
+    }
+   },
+   "titular": "GLM 5.4 entra en el índice de AA en el puesto 19",
    "importancia": {
     "tier": 3,
     "w": 2,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 56)"
+    "porque": "recibe su primera puntuación de AA y entra en el top 20 del índice de AA (puesto 19 de 58)"
    },
-   "ficha": "#modelos/stepfun/step-5",
-   "consecuencia": "Índice de AA 40: a 25 puntos del mejor cerrado (Claude Fable 5.2). Puesto 19 de 56. Precio combinado 1,43 $ por millón de tokens."
+   "ficha": "#modelos/z-ai/glm-5.4",
+   "consecuencia": "Índice de AA 42. Puesto 19 de 58. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|tencent/hy4-flash|ii",
+   "published": null,
+   "detected": "2026-12-04",
+   "date": "2026-12-04",
+   "mag": {
+    "v": 24,
+    "unit": "puntos AA"
+   },
+   "model": "tencent/hy4-flash",
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "Hy4 flash: primera puntuación en el índice de inteligencia de Artificial Analysis (24, v5).",
+   "data": {
+    "field": "ii",
+    "ii": 24,
+    "rankAA": 42,
+    "of": 58
+   },
+   "i18n": {
+    "en": {
+     "what": "Hy4 flash: first score on the Artificial Analysis Intelligence Index (24, v5).",
+     "titular": "Hy4 flash enters the AA index at rank 42",
+     "consecuencia": "AA index 24: 23 points behind the best open-weight model (Kimi K3.1 Pro). Rank 42 of 58. Blended price $0.123 per million tokens. Of the 6 models with a similar AA index (±2 points of its 24), none costs less."
+    }
+   },
+   "titular": "Hy4 flash entra en el índice de AA en el puesto 42",
+   "importancia": null,
+   "ficha": "#modelos/tencent/hy4-flash",
+   "consecuencia": "Índice de AA 24: a 23 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 42 de 58. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 24), ninguno cuesta menos."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|minimax/minimax-m3.1-flash|2026-12-04",
+   "published": null,
+   "detected": "2026-12-04",
+   "date": "2026-12-04",
+   "mag": {
+    "v": -50,
+    "unit": "%"
+   },
+   "model": "minimax/minimax-m3.1-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/minimax/minimax-m3.1-flash/providers",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "Minimax baja el precio de MiniMax M3.1 Flash en OpenRouter: entrada de 0,15 $ a 0,075 $ y salida de 0,6 $ a 0,3 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Minimax",
+    "from": {
+     "in": 0.15,
+     "out": 0.6
+    },
+    "to": {
+     "in": 0.075,
+     "out": 0.3
+    },
+    "pct": -50,
+    "tiersFrom": [
+     [
+      0.15,
+      0.6
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.075,
+      0.3
+     ]
+    ],
+    "since": "2026-12-03",
+    "rankAA": 34,
+    "of": 58
+   },
+   "i18n": {
+    "en": {
+     "what": "Minimax cuts the price of MiniMax M3.1 Flash on OpenRouter: input from $0.15 to $0.075 and output from $0.6 to $0.3 per million tokens.",
+     "titular": "Minimax halves the price of MiniMax M3.1 Flash",
+     "porque": "the lab itself cuts its blended price by 50% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.262 to $0.131 per million tokens. Of the 7 models with a similar AA index (±2 points of its 29), none costs less."
+    }
+   },
+   "titular": "Minimax reduce a la mitad el precio de MiniMax M3.1 Flash",
+   "importancia": {
+    "tier": 5,
+    "w": 50,
+    "porque": "el propio laboratorio baja su precio combinado un 50 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/minimax/minimax-m3.1-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,262 $ a 0,131 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 29), ninguno cuesta menos."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|inclusionai/ling-3.1-flash|2026-12-04",
+   "published": null,
+   "detected": "2026-12-04",
+   "date": "2026-12-04",
+   "mag": {
+    "v": 300,
+    "unit": "%"
+   },
+   "model": "inclusionai/ling-3.1-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/inclusionai/ling-3.1-flash/providers",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "Ant Digital sube el precio de Ling 3.1 Flash en OpenRouter: entrada de 0,075 $ a 0,3 $ y salida de 0,225 $ a 0,9 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Ant Digital",
+    "from": {
+     "in": 0.075,
+     "out": 0.225
+    },
+    "to": {
+     "in": 0.3,
+     "out": 0.9
+    },
+    "pct": 300,
+    "tiersFrom": [
+     [
+      0.075,
+      0.225
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.3,
+      0.9
+     ]
+    ],
+    "since": "2026-12-03"
+   },
+   "i18n": {
+    "en": {
+     "what": "Ant Digital raises the price of Ling 3.1 Flash on OpenRouter: input from $0.075 to $0.3 and output from $0.225 to $0.9 per million tokens.",
+     "titular": "Ant Digital raises the price of Ling 3.1 Flash by 300%",
+     "porque": "the lab itself raises its blended price by 300% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.112 to $0.45 per million tokens."
+    }
+   },
+   "titular": "Ant Digital sube un 300 % el precio de Ling 3.1 Flash",
+   "importancia": {
+    "tier": 5,
+    "w": 300,
+    "porque": "el propio laboratorio sube su precio combinado un 300 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/inclusionai/ling-3.1-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,112 $ a 0,45 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|tencent/hy4-preview|2026-12-04",
+   "published": null,
+   "detected": "2026-12-04",
+   "date": "2026-12-04",
+   "mag": {
+    "v": -10,
+    "unit": "%"
+   },
+   "model": "tencent/hy4-preview",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/tencent/hy4-preview/providers",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "Tencent baja el precio de Hy4 preview en OpenRouter: entrada de 0,834 $ a 0,7506 $ y salida de 2,501 $ a 2,2509 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Tencent",
+    "from": {
+     "in": 0.834,
+     "out": 2.501
+    },
+    "to": {
+     "in": 0.7506,
+     "out": 2.2509
+    },
+    "pct": -10,
+    "tiersFrom": [
+     [
+      0.834,
+      2.501
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.7506,
+      2.2509
+     ]
+    ],
+    "since": "2026-12-03"
+   },
+   "i18n": {
+    "en": {
+     "what": "Tencent cuts the price of Hy4 preview on OpenRouter: input from $0.834 to $0.7506 and output from $2.501 to $2.2509 per million tokens.",
+     "titular": "Tencent cuts the price of Hy4 preview by 10%",
+     "consecuencia": "Its blended price on OpenRouter goes from $1.25 to $1.13 per million tokens."
+    }
+   },
+   "titular": "Tencent baja un 10 % el precio de Hy4 preview",
+   "importancia": null,
+   "ficha": "#modelos/tencent/hy4-preview",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 1,25 $ a 1,13 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|tencent/hy3|2026-12-04",
+   "published": null,
+   "detected": "2026-12-04",
+   "date": "2026-12-04",
+   "mag": {
+    "v": -37.5,
+    "unit": "%"
+   },
+   "model": "tencent/hy3",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/tencent/hy3/providers",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "Tencent baja el precio de Hy3 en OpenRouter: entrada de 0,132 $ a 0,0825 $ y salida de 0,528 $ a 0,33 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Tencent",
+    "from": {
+     "in": 0.132,
+     "out": 0.528
+    },
+    "to": {
+     "in": 0.0825,
+     "out": 0.33
+    },
+    "pct": -37.5,
+    "tiersFrom": [
+     [
+      0.132,
+      0.528
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.0825,
+      0.33
+     ]
+    ],
+    "since": "2026-12-03"
+   },
+   "i18n": {
+    "en": {
+     "what": "Tencent cuts the price of Hy3 on OpenRouter: input from $0.132 to $0.0825 and output from $0.528 to $0.33 per million tokens.",
+     "titular": "Tencent cuts the price of Hy3 by 38%",
+     "porque": "the lab itself cuts its blended price by 38% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.231 to $0.144 per million tokens."
+    }
+   },
+   "titular": "Tencent baja un 38 % el precio de Hy3",
+   "importancia": {
+    "tier": 5,
+    "w": 37.5,
+    "porque": "el propio laboratorio baja su precio combinado un 38 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/tencent/hy3",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,231 $ a 0,144 $ por millón de tokens."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|stepfun/step-5-preview|2026-12-04",
+   "published": null,
+   "detected": "2026-12-04",
+   "date": "2026-12-04",
+   "mag": null,
+   "model": "stepfun/step-5-preview",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "Step 5 Preview deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Step 5 Preview"
+   },
+   "i18n": {
+    "en": {
+     "what": "Step 5 Preview is no longer listed in the OpenRouter catalogue.",
+     "titular": "Step 5 Preview is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Step 5 Preview deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|nvidia/nemotron-3-ultra-550b-a55b-20260604:free|2026-12-04",
+   "published": "2026-12-03",
+   "detected": "2026-12-04",
+   "date": "2026-12-03",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-04T17:37:40Z"
+   },
+   "what": "Nemotron 3 Ultra entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,7 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+    "rank": 10,
+    "share": 1.7,
+    "tokens": 4428101540519,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Nemotron 3 Ultra enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.7% of tokens.",
+     "titular": "Nemotron 3 Ultra enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.7% of OpenRouter’s tokens from 2026-11-27 to 2026-12-03. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Nemotron 3 Ultra entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/nvidia/nemotron-3-ultra-550b-a55b",
+   "consecuencia": "1,7 % de los tokens de OpenRouter del 2026-11-27 al 2026-12-03. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
    "kind": "retirada",
@@ -1652,121 +2108,6 @@
    "importancia": null,
    "ficha": "#carrera/economia",
    "consecuencia": null
-  },
-  {
-   "kind": "evaluacion",
-   "key": "evaluacion|baidu/ernie-5.5-flash-preview|ii",
-   "published": null,
-   "detected": "2026-11-27",
-   "date": "2026-11-27",
-   "mag": {
-    "v": 31.3,
-    "unit": "puntos AA"
-   },
-   "model": "baidu/ernie-5.5-flash-preview",
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/models/ernie-5-5-flash",
-    "got": "2026-11-27T03:54:17Z"
-   },
-   "what": "ERNIE-5.5-Flash-Preview: primera puntuación en el índice de inteligencia de Artificial Analysis (31.3, v5).",
-   "data": {
-    "field": "ii",
-    "ii": 31.3,
-    "rankAA": 27,
-    "of": 54
-   },
-   "i18n": {
-    "en": {
-     "what": "ERNIE-5.5-Flash-Preview: first score on the Artificial Analysis Intelligence Index (31.3, v5).",
-     "titular": "ERNIE-5.5-Flash-Preview enters the AA index at rank 27",
-     "consecuencia": "AA index 31.3: 15.3 points behind the best open-weight model (Kimi K3.1 Pro). Rank 27 of 54. Free on OpenRouter at the time of the check."
-    }
-   },
-   "titular": "ERNIE-5.5-Flash-Preview entra en el índice de AA en el puesto 27",
-   "importancia": null,
-   "ficha": "#modelos/baidu/ernie-5.5-flash-preview",
-   "consecuencia": "Índice de AA 31,3: a 15,3 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 27 de 54. Gratis en OpenRouter en el momento de la consulta."
-  },
-  {
-   "kind": "evaluacion",
-   "key": "evaluacion|google/gemma-4-26b-a4b-it|ii",
-   "published": null,
-   "detected": "2026-11-27",
-   "date": "2026-11-27",
-   "mag": {
-    "v": 4,
-    "unit": "puntos AA"
-   },
-   "model": "google/gemma-4-26b-a4b-it",
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
-    "got": "2026-11-27T03:54:17Z"
-   },
-   "what": "Gemma 4 26B A4B : primera puntuación en el índice de inteligencia de Artificial Analysis (4, v5).",
-   "data": {
-    "field": "ii",
-    "ii": 4,
-    "rankAA": 53,
-    "of": 54
-   },
-   "i18n": {
-    "en": {
-     "what": "Gemma 4 26B A4B : first score on the Artificial Analysis Intelligence Index (4, v5).",
-     "titular": "Gemma 4 26B A4B  enters the AA index at rank 53",
-     "consecuencia": "AA index 4: 42.6 points behind the best open-weight model (Kimi K3.1 Pro). Rank 53 of 54. Blended price $0.262 per million tokens. Of the 5 models with a similar AA index (±2 points of its 4), 3 cost less; the cheapest is Nemotron 3.5 Lightning, at $0.039."
-    }
-   },
-   "titular": "Gemma 4 26B A4B  entra en el índice de AA en el puesto 53",
-   "importancia": null,
-   "ficha": "#modelos/google/gemma-4-26b-a4b-it",
-   "consecuencia": "Índice de AA 4: a 42,6 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 53 de 54. Precio combinado 0,262 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 4), 3 cuestan menos; el más barato es Nemotron 3.5 Lightning, a 0,039 $."
-  },
-  {
-   "kind": "uso",
-   "key": "uso|primero|deepseek/deepseek-v4.1-flash-20261017|2026-11-27",
-   "published": "2026-11-26",
-   "detected": "2026-11-27",
-   "date": "2026-11-26",
-   "mag": {
-    "v": 1,
-    "unit": "puesto"
-   },
-   "model": "deepseek/deepseek-v4.1-flash-1017",
-   "src": {
-    "name": "OpenRouter · uso",
-    "url": "https://openrouter.ai/rankings",
-    "got": "2026-11-27T03:54:17Z"
-   },
-   "what": "DeepSeek V4.1 Flash 1017 pasa a ser el modelo más usado en OpenRouter en los últimos 7 días (28,7 % de los tokens), por delante de Hy4 flash.",
-   "data": {
-    "sub": "primero",
-    "slug": "deepseek/deepseek-v4.1-flash-20261017",
-    "rank": 1,
-    "prevRank": 2,
-    "share": 28.7,
-    "tokens": 77193681700978,
-    "prev": "tencent/hy4-flash-20261116",
-    "prevName": "Hy4 flash",
-    "window": 7
-   },
-   "i18n": {
-    "en": {
-     "what": "DeepSeek V4.1 Flash 1017 becomes the most used model on OpenRouter over the last 7 days (28.7% of tokens), ahead of Hy4 flash.",
-     "titular": "DeepSeek V4.1 Flash 1017 becomes the most used model on OpenRouter",
-     "porque": "the most used model on OpenRouter over the last 7 days changes",
-     "consecuencia": "28.7% of OpenRouter’s tokens from 2026-11-20 to 2026-11-26; before, the first was Hy4 flash. This is usage on OpenRouter, not across the whole market."
-    }
-   },
-   "titular": "DeepSeek V4.1 Flash 1017 pasa a ser el modelo más usado en OpenRouter",
-   "importancia": {
-    "tier": 7,
-    "w": 0,
-    "porque": "cambia el modelo más usado en OpenRouter en los últimos 7 días"
-   },
-   "ficha": "#modelos/deepseek/deepseek-v4.1-flash-1017",
-   "consecuencia": "28,7 % de los tokens de OpenRouter del 2026-11-20 al 2026-11-26; antes el primero era Hy4 flash. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
    "kind": "indicador",

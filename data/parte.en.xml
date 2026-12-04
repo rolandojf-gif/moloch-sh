@@ -6,20 +6,48 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 02:26:46 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 17:37:40 GMT</lastBuildDate>
+  <item>
+    <title>GLM 5.4 enters the AA index at rank 19</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/z-ai/glm-5.4</link>
+    <guid isPermaLink="false">evaluacion|z-ai/glm-5.4|ii</guid>
+    <pubDate>Fri, 04 Dec 2026 17:37:40 GMT</pubDate>
+    <description>GLM 5.4: first score on the Artificial Analysis Intelligence Index (42, v5). AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43. It is in the briefing because it receives its first AA score and enters the top 20 of the AA index (rank 19 of 58). Detected on 2026-12-04. Source: Artificial Analysis (https://artificialanalysis.ai/models/glm-5-4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>Ant Digital raises the price of Ling 3.1 Flash by 300%</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.1-flash</link>
+    <guid isPermaLink="false">precio|inclusionai/ling-3.1-flash|2026-12-04</guid>
+    <pubDate>Fri, 04 Dec 2026 17:37:40 GMT</pubDate>
+    <description>Ant Digital raises the price of Ling 3.1 Flash on OpenRouter: input from $0.075 to $0.3 and output from $0.225 to $0.9 per million tokens. Its blended price on OpenRouter goes from $0.112 to $0.45 per million tokens. It is in the briefing because the lab itself raises its blended price by 300% (threshold: +50% or −33%). Detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/inclusionai/ling-3.1-flash/providers).</description>
+  </item>
+  <item>
+    <title>Minimax halves the price of MiniMax M3.1 Flash</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/minimax/minimax-m3.1-flash</link>
+    <guid isPermaLink="false">precio|minimax/minimax-m3.1-flash|2026-12-04</guid>
+    <pubDate>Fri, 04 Dec 2026 17:37:40 GMT</pubDate>
+    <description>Minimax cuts the price of MiniMax M3.1 Flash on OpenRouter: input from $0.15 to $0.075 and output from $0.6 to $0.3 per million tokens. Its blended price on OpenRouter goes from $0.262 to $0.131 per million tokens. Of the 7 models with a similar AA index (±2 points of its 29), none costs less. It is in the briefing because the lab itself cuts its blended price by 50% (threshold: +50% or −33%). Detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/minimax/minimax-m3.1-flash/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>Tencent cuts the price of Hy3 by 38%</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/tencent/hy3</link>
+    <guid isPermaLink="false">precio|tencent/hy3|2026-12-04</guid>
+    <pubDate>Fri, 04 Dec 2026 17:37:40 GMT</pubDate>
+    <description>Tencent cuts the price of Hy3 on OpenRouter: input from $0.132 to $0.0825 and output from $0.528 to $0.33 per million tokens. Its blended price on OpenRouter goes from $0.231 to $0.144 per million tokens. It is in the briefing because the lab itself cuts its blended price by 38% (threshold: +50% or −33%). Detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/tencent/hy3/providers).</description>
+  </item>
+  <item>
+    <title>GLM 5.4 (Z.ai (Zhipu)) arrives on OpenRouter: rank 19 on the AA index</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/z-ai/glm-5.4</link>
+    <guid isPermaLink="false">nuevo|z-ai/glm-5.4</guid>
+    <pubDate>Thu, 03 Dec 2026 05:00:00 GMT</pubDate>
+    <description>GLM 5.4 (Z.ai (Zhipu)) appears in the OpenRouter catalogue. AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 19 of 58). Published on 2026-12-02; detected on 2026-12-03. Source: OpenRouter (https://openrouter.ai/z-ai/glm-5.4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
   <item>
     <title>Claude Fable 5.2 becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-03</guid>
     <pubDate>Thu, 03 Dec 2026 02:26:46 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 172.9 points. It is in the briefing because the best model on Epoch’s ECI changes. Published on 2026-11-09; detected on 2026-12-03. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>Amazon Ergo (Amazon) arrives on OpenRouter: rank 20 on the AA index</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/amazon/ergo-1.0</link>
-    <guid isPermaLink="false">nuevo|amazon/ergo-1.0</guid>
-    <pubDate>Wed, 02 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Amazon Ergo (Amazon) appears in the OpenRouter catalogue. AA index 38: 9 points behind the best open-weight model (Kimi K3.1 Pro). Rank 20 of 56. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 20 of 56). Published on 2026-12-01; detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/amazon/ergo-1.0). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Google doubles the price of Gemini 4 Carbon</title>
@@ -36,11 +64,11 @@
     <description>Google raises the price of Gemini 4 Argon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens. Its blended price on OpenRouter goes from $4 to $8 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/google/gemini-4-argon/providers).</description>
   </item>
   <item>
-    <title>Step 5 (StepFun) arrives on OpenRouter: rank 19 on the AA index</title>
+    <title>Step 5 (StepFun) arrives on OpenRouter: rank 20 on the AA index</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/stepfun/step-5</link>
     <guid isPermaLink="false">nuevo|stepfun/step-5</guid>
     <pubDate>Tue, 01 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Step 5 (StepFun) appears in the OpenRouter catalogue. AA index 40: 25 points behind the best closed model (Claude Fable 5.2). Rank 19 of 56. Blended price $1.43 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 19 of 56). Published on 2026-11-30; detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/stepfun/step-5). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <description>Step 5 (StepFun) appears in the OpenRouter catalogue. AA index 40. Rank 20 of 58. Blended price $1.43 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 20 of 58). Published on 2026-11-30; detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/stepfun/step-5). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Tencent doubles the price of Hy4 flash</title>
