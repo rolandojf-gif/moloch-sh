@@ -30,7 +30,9 @@ const base = `http://127.0.0.1:${server.address().port}/`;
 
 const cat = JSON.parse(readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
 const modelId = (cat.models.find(m => m.aa?.intelligence?.v != null) || cat.models[0]).id;
-const manual = cat.models.find(m => m.license?.v === 'propietaria' && m.epoch?.how === 'emparejamiento manual')?.id;
+// Con licencia propietaria si lo hay; si no (los datos cambian a diario), cualquier emparejamiento manual: la licencia propietaria ya la cubre el aproximado.
+const manualM = cat.models.find(m => m.license?.v === 'propietaria' && m.epoch?.how === 'emparejamiento manual') || cat.models.find(m => m.epoch?.how === 'emparejamiento manual');
+const manual = manualM?.id, manualProp = manualM?.license?.v === 'propietaria' ? ['proprietary'] : [];
 const approximate = cat.models.find(m => m.license?.v === 'propietaria' && m.epoch?.how === 'nombre aproximado')?.id;
 const VIEWS = ['hoy', 'modelos', 'lanzamientos', 'carrera', 'ai2027'];
 // Lo mínimo que tiene que haber dibujado cada vista (están todas en el DOM aunque sólo se vea una).
@@ -41,14 +43,14 @@ const CASES = [
   { hash: 'carrera/evaluacion', view: 'carrera', target: /id="frente-evaluacion"[^>]*class="[^"]*flash|class="[^"]*flash[^"]*"[^>]*id="frente-evaluacion"/ },
   { hash: 'ai2027/swe85', view: 'ai2027', target: /id="hito-swe85"[^>]*class="[^"]*flash|class="[^"]*flash[^"]*"[^>]*id="hito-swe85"/ },
   ...(manual && approximate ? [
-    { hash: `modelos/${manual}`, view: 'modelos', translations: ['proprietary', 'manual match'] },
+    { hash: `modelos/${manual}`, view: 'modelos', translations: [...manualProp, 'manual match'] },
     { hash: `modelos/${approximate}`, view: 'modelos', translations: ['proprietary', 'approximate name match'] },
     { hash: `modelos/comparar/${manual},${approximate}`, view: 'modelos', translations: ['proprietary', 'manual match', 'approximate name match'], compare: true }
   ] : [])
 ];
 
 const fails = [];
-if (!manual || !approximate) fails.push('faltan modelos de muestra con licencia propietaria y emparejamientos Epoch manual/aproximado');
+if (!manual || !approximate) fails.push('faltan modelos de muestra con emparejamiento Epoch manual y con licencia propietaria y nombre aproximado');
 const unesc = x => x.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 for (const lang of ['es', 'en']) for (const [w, h] of [[1300, 900], [390, 844]]) {
   for (const c of CASES) {
