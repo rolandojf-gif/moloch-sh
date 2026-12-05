@@ -6,7 +6,21 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Fri, 04 Dec 2026 18:02:54 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 03:54:26 GMT</lastBuildDate>
+  <item>
+    <title>MiniMax M4 entra en el índice de AA en el puesto 14</title>
+    <link>https://moloch-sh.netlify.app/#modelos/minimax/minimax-m4</link>
+    <guid isPermaLink="false">evaluacion|minimax/minimax-m4|ii</guid>
+    <pubDate>Sat, 05 Dec 2026 03:54:26 GMT</pubDate>
+    <description>MiniMax M4: primera puntuación en el índice de inteligencia de Artificial Analysis (47, v5). Índice de AA 47: empata con el mejor abierto (Kimi K3.1 Pro). Puesto 14 de 59. Precio combinado 1,38 $ por millón de tokens. Está en el parte porque recibe su primera puntuación de AA y entra en el top 20 del índice de AA (puesto 14 de 59). Detectado el 2026-12-05. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/minimax-m4). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
+  </item>
+  <item>
+    <title>MiniMax M4 (MiniMax) llega a OpenRouter: puesto 14 del índice de AA</title>
+    <link>https://moloch-sh.netlify.app/#modelos/minimax/minimax-m4</link>
+    <guid isPermaLink="false">nuevo|minimax/minimax-m4</guid>
+    <pubDate>Fri, 04 Dec 2026 05:00:00 GMT</pubDate>
+    <description>MiniMax M4 (MiniMax) aparece en el catálogo de OpenRouter. Índice de AA 47: empata con el mejor abierto (Kimi K3.1 Pro). Puesto 14 de 59. Precio combinado 1,38 $ por millón de tokens. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 14 de 59). Publicado el 2026-12-03; detectado el 2026-12-04. Fuente: OpenRouter (https://openrouter.ai/minimax/minimax-m4). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
+  </item>
   <item>
     <title>GLM 5.4 entra en el índice de AA en el puesto 19</title>
     <link>https://moloch-sh.netlify.app/#modelos/z-ai/glm-5.4</link>
@@ -22,25 +36,11 @@
     <description>Ant Digital sube el precio de Ling 3.1 Flash en OpenRouter: entrada de 0,075 $ a 0,3 $ y salida de 0,225 $ a 0,9 $ por millón de tokens. Su precio combinado en OpenRouter pasa de 0,112 $ a 0,45 $ por millón de tokens. Está en el parte porque el propio laboratorio sube su precio combinado un 300 % (umbral: +50 % o −33 %). Detectado el 2026-12-04. Fuente: OpenRouter (https://openrouter.ai/inclusionai/ling-3.1-flash/providers).</description>
   </item>
   <item>
-    <title>Minimax reduce a la mitad el precio de MiniMax M3.1 Flash</title>
-    <link>https://moloch-sh.netlify.app/#modelos/minimax/minimax-m3.1-flash</link>
-    <guid isPermaLink="false">precio|minimax/minimax-m3.1-flash|2026-12-04</guid>
-    <pubDate>Fri, 04 Dec 2026 18:02:54 GMT</pubDate>
-    <description>Minimax baja el precio de MiniMax M3.1 Flash en OpenRouter: entrada de 0,15 $ a 0,075 $ y salida de 0,6 $ a 0,3 $ por millón de tokens. Su precio combinado en OpenRouter pasa de 0,262 $ a 0,131 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 29), ninguno cuesta menos. Está en el parte porque el propio laboratorio baja su precio combinado un 50 % (umbral: +50 % o −33 %). Detectado el 2026-12-04. Fuente: OpenRouter (https://openrouter.ai/minimax/minimax-m3.1-flash/providers). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
-  </item>
-  <item>
-    <title>Tencent baja un 38 % el precio de Hy3</title>
-    <link>https://moloch-sh.netlify.app/#modelos/tencent/hy3</link>
-    <guid isPermaLink="false">precio|tencent/hy3|2026-12-04</guid>
-    <pubDate>Fri, 04 Dec 2026 18:02:54 GMT</pubDate>
-    <description>Tencent baja el precio de Hy3 en OpenRouter: entrada de 0,132 $ a 0,0825 $ y salida de 0,528 $ a 0,33 $ por millón de tokens. Su precio combinado en OpenRouter pasa de 0,231 $ a 0,144 $ por millón de tokens. Está en el parte porque el propio laboratorio baja su precio combinado un 38 % (umbral: +50 % o −33 %). Detectado el 2026-12-04. Fuente: OpenRouter (https://openrouter.ai/tencent/hy3/providers).</description>
-  </item>
-  <item>
-    <title>GLM 5.4 (Z.ai (Zhipu)) llega a OpenRouter: puesto 19 del índice de AA</title>
+    <title>GLM 5.4 (Z.ai (Zhipu)) llega a OpenRouter: puesto 20 del índice de AA</title>
     <link>https://moloch-sh.netlify.app/#modelos/z-ai/glm-5.4</link>
     <guid isPermaLink="false">nuevo|z-ai/glm-5.4</guid>
     <pubDate>Thu, 03 Dec 2026 05:00:00 GMT</pubDate>
-    <description>GLM 5.4 (Z.ai (Zhipu)) aparece en el catálogo de OpenRouter. Índice de AA 42. Puesto 19 de 58. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 58). Publicado el 2026-12-02; detectado el 2026-12-03. Fuente: OpenRouter (https://openrouter.ai/z-ai/glm-5.4). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
+    <description>GLM 5.4 (Z.ai (Zhipu)) aparece en el catálogo de OpenRouter. Índice de AA 42. Puesto 20 de 59. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 59). Publicado el 2026-12-02; detectado el 2026-12-03. Fuente: OpenRouter (https://openrouter.ai/z-ai/glm-5.4). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
     <title>Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch</title>
@@ -62,13 +62,6 @@
     <guid isPermaLink="false">precio|google/gemini-4-argon|2026-12-02</guid>
     <pubDate>Wed, 02 Dec 2026 00:24:50 GMT</pubDate>
     <description>Google sube el precio de Gemini 4 Argon en OpenRouter: entrada de 2 $ a 4 $ y salida de 10 $ a 20 $ por millón de tokens. Su precio combinado en OpenRouter pasa de 4 $ a 8 $ por millón de tokens. Está en el parte porque el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %). Detectado el 2026-12-02. Fuente: OpenRouter (https://openrouter.ai/google/gemini-4-argon/providers).</description>
-  </item>
-  <item>
-    <title>Step 5 (StepFun) llega a OpenRouter: puesto 20 del índice de AA</title>
-    <link>https://moloch-sh.netlify.app/#modelos/stepfun/step-5</link>
-    <guid isPermaLink="false">nuevo|stepfun/step-5</guid>
-    <pubDate>Tue, 01 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Step 5 (StepFun) aparece en el catálogo de OpenRouter. Índice de AA 40. Puesto 20 de 58. Precio combinado 1,43 $ por millón de tokens. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 58). Publicado el 2026-11-30; detectado el 2026-12-01. Fuente: OpenRouter (https://openrouter.ai/stepfun/step-5). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
     <title>Tencent duplica el precio de Hy4 flash</title>
@@ -209,20 +202,6 @@
     <guid isPermaLink="false">indicador|eci|2026-11-05</guid>
     <pubDate>Thu, 05 Nov 2026 13:29:51 GMT</pubDate>
     <description>Mejor modelo en el ECI de Epoch: de 169,06 a 169,07 puntos (GPT-6 Astra). GPT-6 Astra, de OpenAI, con 169,1 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Publicado el 2026-09-03; detectado el 2026-11-05. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>GPT-6 Sol entra en el índice de AA en el puesto 10</title>
-    <link>https://moloch-sh.netlify.app/#modelos/openai/gpt-6-sol</link>
-    <guid isPermaLink="false">evaluacion|openai/gpt-6-sol|ii</guid>
-    <pubDate>Wed, 04 Nov 2026 03:54:36 GMT</pubDate>
-    <description>GPT-6 Sol: primera puntuación en el índice de inteligencia de Artificial Analysis (44.2, v5). Índice de AA 44,2: a 15,8 puntos del mejor cerrado (Gemini 4 Carbon). Puesto 10 de 35. Precio combinado 2 $ por millón de tokens. Está en el parte porque recibe su primera puntuación de AA y entra en el top 20 del índice de AA (puesto 10 de 35). Detectado el 2026-11-04. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/gpt-6-sol). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
-  </item>
-  <item>
-    <title>GPT-5.6 Terra entra en el índice de AA en el puesto 16</title>
-    <link>https://moloch-sh.netlify.app/#modelos/openai/gpt-5.6-terra</link>
-    <guid isPermaLink="false">evaluacion|openai/gpt-5.6-terra|ii</guid>
-    <pubDate>Wed, 04 Nov 2026 03:54:36 GMT</pubDate>
-    <description>GPT-5.6 Terra: primera puntuación en el índice de inteligencia de Artificial Analysis (32.3, v5). Índice de AA 32,3: a 27,7 puntos del mejor cerrado (Gemini 4 Carbon). Puesto 16 de 35. Precio combinado 2,25 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 32,3), 3 cuestan menos; el más barato es DeepSeek V4.1 Flash 1017, a 0,525 $. Está en el parte porque recibe su primera puntuación de AA y entra en el top 20 del índice de AA (puesto 16 de 35). Detectado el 2026-11-04. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/gpt-5-6-terra). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
 </channel>
 </rss>

@@ -1,15 +1,13 @@
 {
  "schema": 2,
- "generated": "2026-12-04T18:02:54Z",
+ "generated": "2026-12-05T03:54:26Z",
  "window": 7,
- "since": "2026-11-28",
- "base": "2026-12-03",
+ "since": "2026-11-29",
+ "base": "2026-12-04",
  "parte": {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-05",
   "noticias": [
-   "evaluacion|z-ai/glm-5.4|ii",
-   "precio|inclusionai/ling-3.1-flash|2026-12-04",
-   "precio|minimax/minimax-m3.1-flash|2026-12-04"
+   "evaluacion|minimax/minimax-m4|ii"
   ],
   "ultima": null,
   "reglas": [
@@ -49,7 +47,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-    "got": "2026-12-04T18:02:54Z"
+    "got": "2026-12-05T03:54:26Z"
    },
    "what": "Qwen4 35B A3B (Alibaba (Qwen)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -59,20 +57,20 @@
     "ii": 25,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 40,
-    "of": 58
+    "rankAA": 41,
+    "of": 59
    },
    "i18n": {
     "en": {
      "what": "Qwen4 35B A3B (Alibaba (Qwen)) appears in the OpenRouter catalogue.",
-     "titular": "Qwen4 35B A3B (Alibaba (Qwen)) arrives on OpenRouter: rank 40 on the AA index",
-     "consecuencia": "AA index 25: 22 points behind the best open-weight model (Kimi K3.1 Pro). Rank 40 of 58. Blended price $0.135 per million tokens. Of the 7 models with a similar AA index (±2 points of its 25), 1 costs less; the cheapest is Hy4 flash, at $0.123."
+     "titular": "Qwen4 35B A3B (Alibaba (Qwen)) arrives on OpenRouter: rank 41 on the AA index",
+     "consecuencia": "AA index 25: 22 points behind the best open-weight model (MiniMax M4). Rank 41 of 59. Blended price $0.135 per million tokens. Of the 7 models with a similar AA index (±2 points of its 25), 1 costs less; the cheapest is Hy4 flash, at $0.123."
     }
    },
-   "titular": "Qwen4 35B A3B (Alibaba (Qwen)) llega a OpenRouter: puesto 40 del índice de AA",
+   "titular": "Qwen4 35B A3B (Alibaba (Qwen)) llega a OpenRouter: puesto 41 del índice de AA",
    "importancia": null,
    "ficha": "#modelos/qwen/qwen4-35b-a3b",
-   "consecuencia": "Índice de AA 25: a 22 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 40 de 58. Precio combinado 0,135 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 25), 1 cuesta menos; el más barato es Hy4 flash, a 0,123 $."
+   "consecuencia": "Índice de AA 25: a 22 puntos del mejor abierto (MiniMax M4). Puesto 41 de 59. Precio combinado 0,135 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 25), 1 cuesta menos; el más barato es Hy4 flash, a 0,123 $."
   },
   {
    "kind": "nuevo",
@@ -85,28 +83,35 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/minimax/minimax-m4",
-    "got": "2026-12-04T18:02:54Z"
+    "got": "2026-12-05T03:54:26Z"
    },
    "what": "MiniMax M4 (MiniMax) aparece en el catálogo de OpenRouter.",
    "data": {
     "weights": "abiertos",
     "in": 0.8,
     "out": 3.1,
-    "ii": null,
+    "ii": 47,
     "eci": null,
-    "identity": "confirmada"
+    "identity": "confirmada",
+    "rankAA": 14,
+    "of": 59
    },
    "i18n": {
     "en": {
      "what": "MiniMax M4 (MiniMax) appears in the OpenRouter catalogue.",
-     "titular": "MiniMax M4 (MiniMax) arrives on OpenRouter",
-     "consecuencia": "No independent score yet on Artificial Analysis or Epoch AI. Blended price $1.38 per million tokens."
+     "titular": "MiniMax M4 (MiniMax) arrives on OpenRouter: rank 14 on the AA index",
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 14 of 59)",
+     "consecuencia": "AA index 47: ties with the best open-weight model (Kimi K3.1 Pro). Rank 14 of 59. Blended price $1.38 per million tokens."
     }
    },
-   "titular": "MiniMax M4 (MiniMax) llega a OpenRouter",
-   "importancia": null,
+   "titular": "MiniMax M4 (MiniMax) llega a OpenRouter: puesto 14 del índice de AA",
+   "importancia": {
+    "tier": 3,
+    "w": 7,
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 14 de 59)"
+   },
    "ficha": "#modelos/minimax/minimax-m4",
-   "consecuencia": "Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI. Precio combinado 1,38 $ por millón de tokens."
+   "consecuencia": "Índice de AA 47: empata con el mejor abierto (Kimi K3.1 Pro). Puesto 14 de 59. Precio combinado 1,38 $ por millón de tokens."
   },
   {
    "kind": "nuevo",
@@ -119,7 +124,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/z-ai/glm-5.4",
-    "got": "2026-12-04T18:02:54Z"
+    "got": "2026-12-05T03:54:26Z"
    },
    "what": "GLM 5.4 (Z.ai (Zhipu)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -129,25 +134,25 @@
     "ii": 42,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 19,
-    "of": 58
+    "rankAA": 20,
+    "of": 59
    },
    "i18n": {
     "en": {
      "what": "GLM 5.4 (Z.ai (Zhipu)) appears in the OpenRouter catalogue.",
-     "titular": "GLM 5.4 (Z.ai (Zhipu)) arrives on OpenRouter: rank 19 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 19 of 58)",
-     "consecuencia": "AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43."
+     "titular": "GLM 5.4 (Z.ai (Zhipu)) arrives on OpenRouter: rank 20 on the AA index",
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 20 of 59)",
+     "consecuencia": "AA index 42. Rank 20 of 59. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43."
     }
    },
-   "titular": "GLM 5.4 (Z.ai (Zhipu)) llega a OpenRouter: puesto 19 del índice de AA",
+   "titular": "GLM 5.4 (Z.ai (Zhipu)) llega a OpenRouter: puesto 20 del índice de AA",
    "importancia": {
     "tier": 3,
-    "w": 2,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 58)"
+    "w": 1,
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 59)"
    },
    "ficha": "#modelos/z-ai/glm-5.4",
-   "consecuencia": "Índice de AA 42. Puesto 19 de 58. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
+   "consecuencia": "Índice de AA 42. Puesto 20 de 59. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
   },
   {
    "kind": "nuevo",
@@ -160,7 +165,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/amazon/ergo-1.0",
-    "got": "2026-12-04T18:02:54Z"
+    "got": "2026-12-05T03:54:26Z"
    },
    "what": "Amazon Ergo (Amazon) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -170,20 +175,20 @@
     "ii": 38,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 21,
-    "of": 58
+    "rankAA": 22,
+    "of": 59
    },
    "i18n": {
     "en": {
      "what": "Amazon Ergo (Amazon) appears in the OpenRouter catalogue.",
-     "titular": "Amazon Ergo (Amazon) arrives on OpenRouter: rank 21 on the AA index",
-     "consecuencia": "AA index 38: 9 points behind the best open-weight model (Kimi K3.1 Pro). Rank 21 of 58. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2."
+     "titular": "Amazon Ergo (Amazon) arrives on OpenRouter: rank 22 on the AA index",
+     "consecuencia": "AA index 38: 9 points behind the best open-weight model (MiniMax M4). Rank 22 of 59. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2."
     }
    },
-   "titular": "Amazon Ergo (Amazon) llega a OpenRouter: puesto 21 del índice de AA",
+   "titular": "Amazon Ergo (Amazon) llega a OpenRouter: puesto 22 del índice de AA",
    "importancia": null,
    "ficha": "#modelos/amazon/ergo-1.0",
-   "consecuencia": "Índice de AA 38: a 9 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 21 de 58. Precio combinado 1,5 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 38), 3 cuestan menos; el más barato es Muse Ember, a 0,2 $."
+   "consecuencia": "Índice de AA 38: a 9 puntos del mejor abierto (MiniMax M4). Puesto 22 de 59. Precio combinado 1,5 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 38), 3 cuestan menos; el más barato es Muse Ember, a 0,2 $."
   },
   {
    "kind": "nuevo",
@@ -196,7 +201,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/stepfun/step-5",
-    "got": "2026-12-04T18:02:54Z"
+    "got": "2026-12-05T03:54:26Z"
    },
    "what": "Step 5 (StepFun) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -206,25 +211,161 @@
     "ii": 40,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 20,
-    "of": 58
+    "rankAA": 21,
+    "of": 59
    },
    "i18n": {
     "en": {
      "what": "Step 5 (StepFun) appears in the OpenRouter catalogue.",
-     "titular": "Step 5 (StepFun) arrives on OpenRouter: rank 20 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 20 of 58)",
-     "consecuencia": "AA index 40. Rank 20 of 58. Blended price $1.43 per million tokens."
+     "titular": "Step 5 (StepFun) arrives on OpenRouter: rank 21 on the AA index",
+     "consecuencia": "AA index 40. Rank 21 of 59. Blended price $1.43 per million tokens."
     }
    },
-   "titular": "Step 5 (StepFun) llega a OpenRouter: puesto 20 del índice de AA",
+   "titular": "Step 5 (StepFun) llega a OpenRouter: puesto 21 del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/stepfun/step-5",
+   "consecuencia": "Índice de AA 40. Puesto 21 de 59. Precio combinado 1,43 $ por millón de tokens."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|minimax/minimax-m4|ii",
+   "published": null,
+   "detected": "2026-12-05",
+   "date": "2026-12-05",
+   "mag": {
+    "v": 47,
+    "unit": "puntos AA"
+   },
+   "model": "minimax/minimax-m4",
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/models/minimax-m4",
+    "got": "2026-12-05T03:54:26Z"
+   },
+   "what": "MiniMax M4: primera puntuación en el índice de inteligencia de Artificial Analysis (47, v5).",
+   "data": {
+    "field": "ii",
+    "ii": 47,
+    "rankAA": 14,
+    "of": 59
+   },
+   "i18n": {
+    "en": {
+     "what": "MiniMax M4: first score on the Artificial Analysis Intelligence Index (47, v5).",
+     "titular": "MiniMax M4 enters the AA index at rank 14",
+     "porque": "it receives its first AA score and enters the top 20 of the AA index (rank 14 of 59)",
+     "consecuencia": "AA index 47: ties with the best open-weight model (Kimi K3.1 Pro). Rank 14 of 59. Blended price $1.38 per million tokens."
+    }
+   },
+   "titular": "MiniMax M4 entra en el índice de AA en el puesto 14",
    "importancia": {
     "tier": 3,
-    "w": 1,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 58)"
+    "w": 7,
+    "porque": "recibe su primera puntuación de AA y entra en el top 20 del índice de AA (puesto 14 de 59)"
    },
-   "ficha": "#modelos/stepfun/step-5",
-   "consecuencia": "Índice de AA 40. Puesto 20 de 58. Precio combinado 1,43 $ por millón de tokens."
+   "ficha": "#modelos/minimax/minimax-m4",
+   "consecuencia": "Índice de AA 47: empata con el mejor abierto (Kimi K3.1 Pro). Puesto 14 de 59. Precio combinado 1,38 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|amazon/nova-2-lite-v1|2026-12-05",
+   "published": null,
+   "detected": "2026-12-05",
+   "date": "2026-12-05",
+   "mag": {
+    "v": 10,
+    "unit": "%"
+   },
+   "model": "amazon/nova-2-lite-v1",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/amazon/nova-2-lite-v1/providers",
+    "got": "2026-12-05T03:54:26Z"
+   },
+   "what": "Amazon Bedrock sube el precio de Nova 2 Lite en OpenRouter: entrada de 0,3 $ a 0,33 $ y salida de 2,5 $ a 2,75 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Amazon Bedrock",
+    "from": {
+     "in": 0.3,
+     "out": 2.5
+    },
+    "to": {
+     "in": 0.33,
+     "out": 2.75
+    },
+    "pct": 10,
+    "tiersFrom": [
+     [
+      0.3,
+      2.5
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.33,
+      2.75
+     ]
+    ],
+    "since": "2026-12-04"
+   },
+   "i18n": {
+    "en": {
+     "what": "Amazon Bedrock raises the price of Nova 2 Lite on OpenRouter: input from $0.3 to $0.33 and output from $2.5 to $2.75 per million tokens.",
+     "titular": "Amazon Bedrock raises the price of Nova 2 Lite by 10%",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.85 to $0.935 per million tokens."
+    }
+   },
+   "titular": "Amazon Bedrock sube un 10 % el precio de Nova 2 Lite",
+   "importancia": null,
+   "ficha": "#modelos/amazon/nova-2-lite-v1",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,85 $ a 0,935 $ por millón de tokens."
+  },
+  {
+   "kind": "lider",
+   "key": "lider|open|minimax/minimax-m4|2026-12-05",
+   "published": null,
+   "detected": "2026-12-05",
+   "date": "2026-12-05",
+   "mag": {
+    "v": 0,
+    "unit": "puntos AA"
+   },
+   "model": "minimax/minimax-m4",
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/models/minimax-m4",
+    "got": "2026-12-05T03:54:26Z"
+   },
+   "what": "MiniMax M4 pasa a ser el mejor modelo abierto del catálogo en el índice de inteligencia de Artificial Analysis v5: 47 puntos, 0 más que Kimi K3.1 Pro (47). Su descripción en OpenRouter lo presenta como de pesos abiertos, pero aún no se pueden descargar.",
+   "data": {
+    "block": "abiertos",
+    "version": "5",
+    "from": {
+     "id": "moonshotai/kimi-k3.1-pro",
+     "n": "Kimi K3.1 Pro",
+     "ii": 47,
+     "iiNow": 47
+    },
+    "to": {
+     "id": "minimax/minimax-m4",
+     "n": "MiniMax M4",
+     "ii": 47
+    },
+    "margin": 0
+   },
+   "i18n": {
+    "en": {
+     "what": "MiniMax M4 becomes the best open-weight model in the catalogue on the Artificial Analysis Intelligence Index v5: 47 points, 0 more than Kimi K3.1 Pro (47). Its OpenRouter description presents it as open-weight, but it cannot be downloaded yet.",
+     "titular": "MiniMax M4 becomes the best open-weight model on the AA index",
+     "consecuencia": "The gap between the best closed and the best open-weight model on the AA index stands at 18 points (18 the day before). It does not equate to months of lag."
+    }
+   },
+   "titular": "MiniMax M4 pasa a ser el mejor modelo abierto del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/minimax/minimax-m4",
+   "consecuencia": "La distancia entre el mejor cerrado y el mejor abierto en el índice de AA queda en 18 puntos (18 el día anterior). No equivale a meses de retraso."
   },
   {
    "kind": "evaluacion",
@@ -303,69 +444,6 @@
   },
   {
    "kind": "precio",
-   "key": "precio|minimax/minimax-m3.1-flash|2026-12-04",
-   "published": null,
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": {
-    "v": -50,
-    "unit": "%"
-   },
-   "model": "minimax/minimax-m3.1-flash",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/minimax/minimax-m3.1-flash/providers",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "Minimax baja el precio de MiniMax M3.1 Flash en OpenRouter: entrada de 0,15 $ a 0,075 $ y salida de 0,6 $ a 0,3 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "Minimax",
-    "from": {
-     "in": 0.15,
-     "out": 0.6
-    },
-    "to": {
-     "in": 0.075,
-     "out": 0.3
-    },
-    "pct": -50,
-    "tiersFrom": [
-     [
-      0.15,
-      0.6
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.075,
-      0.3
-     ]
-    ],
-    "since": "2026-12-03",
-    "rankAA": 34,
-    "of": 58
-   },
-   "i18n": {
-    "en": {
-     "what": "Minimax cuts the price of MiniMax M3.1 Flash on OpenRouter: input from $0.15 to $0.075 and output from $0.6 to $0.3 per million tokens.",
-     "titular": "Minimax halves the price of MiniMax M3.1 Flash",
-     "porque": "the lab itself cuts its blended price by 50% (threshold: +50% or −33%)",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.262 to $0.131 per million tokens. Of the 7 models with a similar AA index (±2 points of its 29), none costs less."
-    }
-   },
-   "titular": "Minimax reduce a la mitad el precio de MiniMax M3.1 Flash",
-   "importancia": {
-    "tier": 5,
-    "w": 50,
-    "porque": "el propio laboratorio baja su precio combinado un 50 % (umbral: +50 % o −33 %)"
-   },
-   "ficha": "#modelos/minimax/minimax-m3.1-flash",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,262 $ a 0,131 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 29), ninguno cuesta menos."
-  },
-  {
-   "kind": "precio",
    "key": "precio|inclusionai/ling-3.1-flash|2026-12-04",
    "published": null,
    "detected": "2026-12-04",
@@ -424,123 +502,6 @@
    },
    "ficha": "#modelos/inclusionai/ling-3.1-flash",
    "consecuencia": "Su precio combinado en OpenRouter pasa de 0,112 $ a 0,45 $ por millón de tokens."
-  },
-  {
-   "kind": "precio",
-   "key": "precio|tencent/hy4-preview|2026-12-04",
-   "published": null,
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": {
-    "v": -10,
-    "unit": "%"
-   },
-   "model": "tencent/hy4-preview",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/tencent/hy4-preview/providers",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "Tencent baja el precio de Hy4 preview en OpenRouter: entrada de 0,834 $ a 0,7506 $ y salida de 2,501 $ a 2,2509 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "Tencent",
-    "from": {
-     "in": 0.834,
-     "out": 2.501
-    },
-    "to": {
-     "in": 0.7506,
-     "out": 2.2509
-    },
-    "pct": -10,
-    "tiersFrom": [
-     [
-      0.834,
-      2.501
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.7506,
-      2.2509
-     ]
-    ],
-    "since": "2026-12-03"
-   },
-   "i18n": {
-    "en": {
-     "what": "Tencent cuts the price of Hy4 preview on OpenRouter: input from $0.834 to $0.7506 and output from $2.501 to $2.2509 per million tokens.",
-     "titular": "Tencent cuts the price of Hy4 preview by 10%",
-     "consecuencia": "Its blended price on OpenRouter goes from $1.25 to $1.13 per million tokens."
-    }
-   },
-   "titular": "Tencent baja un 10 % el precio de Hy4 preview",
-   "importancia": null,
-   "ficha": "#modelos/tencent/hy4-preview",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 1,25 $ a 1,13 $ por millón de tokens."
-  },
-  {
-   "kind": "precio",
-   "key": "precio|tencent/hy3|2026-12-04",
-   "published": null,
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": {
-    "v": -37.5,
-    "unit": "%"
-   },
-   "model": "tencent/hy3",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/tencent/hy3/providers",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "Tencent baja el precio de Hy3 en OpenRouter: entrada de 0,132 $ a 0,0825 $ y salida de 0,528 $ a 0,33 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "Tencent",
-    "from": {
-     "in": 0.132,
-     "out": 0.528
-    },
-    "to": {
-     "in": 0.0825,
-     "out": 0.33
-    },
-    "pct": -37.5,
-    "tiersFrom": [
-     [
-      0.132,
-      0.528
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.0825,
-      0.33
-     ]
-    ],
-    "since": "2026-12-03"
-   },
-   "i18n": {
-    "en": {
-     "what": "Tencent cuts the price of Hy3 on OpenRouter: input from $0.132 to $0.0825 and output from $0.528 to $0.33 per million tokens.",
-     "titular": "Tencent cuts the price of Hy3 by 38%",
-     "porque": "the lab itself cuts its blended price by 38% (threshold: +50% or −33%)",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.231 to $0.144 per million tokens."
-    }
-   },
-   "titular": "Tencent baja un 38 % el precio de Hy3",
-   "importancia": {
-    "tier": 5,
-    "w": 37.5,
-    "porque": "el propio laboratorio baja su precio combinado un 38 % (umbral: +50 % o −33 %)"
-   },
-   "ficha": "#modelos/tencent/hy3",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,231 $ a 0,144 $ por millón de tokens."
   },
   {
    "kind": "retirada",
@@ -1640,476 +1601,6 @@
    "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
-   "kind": "evaluacion",
-   "key": "evaluacion|google/gemini-4-neon|eci",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": 171.79,
-    "unit": "puntos ECI"
-   },
-   "model": "google/gemini-4-neon",
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Gemini 4 Neon: primera puntuación en el índice ECI de Epoch AI (171.79).",
-   "data": {
-    "field": "eci",
-    "eci": 171.79,
-    "rankAA": 3,
-    "of": 54
-   },
-   "i18n": {
-    "en": {
-     "what": "Gemini 4 Neon: first score on Epoch AI’s ECI (171.79).",
-     "titular": "Epoch AI scores Gemini 4 Neon on the ECI for the first time",
-     "consecuencia": "AA index 61.5: 3.3 points behind the best closed model (Claude Fable 5.2). Rank 3 of 54. Blended price $6 per million tokens."
-    }
-   },
-   "titular": "Epoch AI puntúa por primera vez Gemini 4 Neon en el ECI",
-   "importancia": null,
-   "ficha": "#modelos/google/gemini-4-neon",
-   "consecuencia": "Índice de AA 61,5: a 3,3 puntos del mejor cerrado (Claude Fable 5.2). Puesto 3 de 54. Precio combinado 6 $ por millón de tokens."
-  },
-  {
-   "kind": "evaluacion",
-   "key": "evaluacion|openai/gpt-6.2-sol|eci",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": 162.63,
-    "unit": "puntos ECI"
-   },
-   "model": "openai/gpt-6.2-sol",
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "GPT-6.2 Sol: primera puntuación en el índice ECI de Epoch AI (162.63).",
-   "data": {
-    "field": "eci",
-    "eci": 162.63,
-    "rankAA": 6,
-    "of": 54
-   },
-   "i18n": {
-    "en": {
-     "what": "GPT-6.2 Sol: first score on Epoch AI’s ECI (162.63).",
-     "titular": "Epoch AI scores GPT-6.2 Sol on the ECI for the first time",
-     "consecuencia": "AA index 57.3: 7.5 points behind the best closed model (Claude Fable 5.2). Rank 6 of 54. Blended price $4 per million tokens."
-    }
-   },
-   "titular": "Epoch AI puntúa por primera vez GPT-6.2 Sol en el ECI",
-   "importancia": null,
-   "ficha": "#modelos/openai/gpt-6.2-sol",
-   "consecuencia": "Índice de AA 57,3: a 7,5 puntos del mejor cerrado (Claude Fable 5.2). Puesto 6 de 54. Precio combinado 4 $ por millón de tokens."
-  },
-  {
-   "kind": "evaluacion",
-   "key": "evaluacion|qwen/qwen4-max|eci",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": 159.97,
-    "unit": "puntos ECI"
-   },
-   "model": "qwen/qwen4-max",
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Qwen4 Max: primera puntuación en el índice ECI de Epoch AI (159.97).",
-   "data": {
-    "field": "eci",
-    "eci": 159.97,
-    "rankAA": 18,
-    "of": 54
-   },
-   "i18n": {
-    "en": {
-     "what": "Qwen4 Max: first score on Epoch AI’s ECI (159.97).",
-     "titular": "Epoch AI scores Qwen4 Max on the ECI for the first time",
-     "consecuencia": "AA index 42.8: 22 points behind the best closed model (Claude Fable 5.2). Rank 18 of 54. Blended price $2.14 per million tokens. Of the 3 models with a similar AA index (±2 points of its 42.8), none costs less."
-    }
-   },
-   "titular": "Epoch AI puntúa por primera vez Qwen4 Max en el ECI",
-   "importancia": null,
-   "ficha": "#modelos/qwen/qwen4-max",
-   "consecuencia": "Índice de AA 42,8: a 22 puntos del mejor cerrado (Claude Fable 5.2). Puesto 18 de 54. Precio combinado 2,14 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 42,8), ninguno cuesta menos."
-  },
-  {
-   "kind": "precio",
-   "key": "precio|inclusionai/ling-3.2-flash|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": null,
-   "model": "inclusionai/ling-3.2-flash",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/inclusionai/ling-3.2-flash/providers",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Ant Digital empieza a cobrar Ling 3.2 Flash en OpenRouter: 0,3 $ de entrada y 0,9 $ de salida por millón de tokens. Hasta ahora era gratis.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "cobra",
-    "provider": "Ant Digital",
-    "from": {
-     "in": 0,
-     "out": 0
-    },
-    "to": {
-     "in": 0.3,
-     "out": 0.9
-    },
-    "pct": null,
-    "tiersFrom": [
-     [
-      0,
-      0
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.3,
-      0.9
-     ]
-    ],
-    "since": "2026-11-27"
-   },
-   "i18n": {
-    "en": {
-     "what": "Ant Digital starts charging for Ling 3.2 Flash on OpenRouter: $0.3 input and $0.9 output per million tokens. Until now it was free.",
-     "titular": "Ant Digital starts charging for inclusionai/ling-3.2-flash on OpenRouter",
-     "porque": "the lab itself starts charging for it on OpenRouter, where it was free",
-     "consecuencia": "Its blended price on OpenRouter goes from free to $0.45 per million tokens."
-    }
-   },
-   "titular": "Ant Digital empieza a cobrar inclusionai/ling-3.2-flash en OpenRouter",
-   "importancia": {
-    "tier": 5,
-    "w": 100,
-    "porque": "el propio laboratorio empieza a cobrarlo en OpenRouter, donde era gratis"
-   },
-   "ficha": null,
-   "consecuencia": "Su precio combinado en OpenRouter pasa de gratis a 0,45 $ por millón de tokens."
-  },
-  {
-   "kind": "evaluacion",
-   "key": "evaluacion|meta/muse-ember|eci",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": 158.7,
-    "unit": "puntos ECI"
-   },
-   "model": "meta/muse-ember",
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Muse Ember: primera puntuación en el índice ECI de Epoch AI (158.7).",
-   "data": {
-    "field": "eci",
-    "eci": 158.7,
-    "rankAA": 21,
-    "of": 54
-   },
-   "i18n": {
-    "en": {
-     "what": "Muse Ember: first score on Epoch AI’s ECI (158.7).",
-     "titular": "Epoch AI scores Muse Ember on the ECI for the first time",
-     "consecuencia": "AA index 36.1: 28.7 points behind the best closed model (Claude Fable 5.2). Rank 21 of 54. Blended price $0.2 per million tokens. Of the 4 models with a similar AA index (±2 points of its 36.1), none costs less."
-    }
-   },
-   "titular": "Epoch AI puntúa por primera vez Muse Ember en el ECI",
-   "importancia": null,
-   "ficha": "#modelos/meta/muse-ember",
-   "consecuencia": "Índice de AA 36,1: a 28,7 puntos del mejor cerrado (Claude Fable 5.2). Puesto 21 de 54. Precio combinado 0,2 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 36,1), ninguno cuesta menos."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|qwen/qwen3-235b-a22b-thinking-2507|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": null,
-   "model": "qwen/qwen3-235b-a22b-thinking-2507",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Qwen3 235B A22B Thinking 2507 deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Qwen3 235B A22B Thinking 2507"
-   },
-   "i18n": {
-    "en": {
-     "what": "Qwen3 235B A22B Thinking 2507 is no longer listed in the OpenRouter catalogue.",
-     "titular": "Qwen3 235B A22B Thinking 2507 is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Qwen3 235B A22B Thinking 2507 deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|usCn|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": -0.15,
-    "pct": -1.2,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Distancia EE. UU. − China en el ECI: de 12,2 a 12,05 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
-   "data": {
-    "ind": "usCn",
-    "path": "eci.gapUsCn",
-    "from": 12.2,
-    "to": 12.05
-   },
-   "i18n": {
-    "en": {
-     "what": "US − China gap on the ECI: from 12.2 to 12.05 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
-     "titular": "The US − China gap on the ECI falls from 12.2 to 12.1 points",
-     "consecuencia": "Claude Fable 5.2 (Anthropic, 173.2) versus Kimi K3.1 Pro (Moonshot, 161.1). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “China, about six months behind with 12% of the compute”."
-    }
-   },
-   "titular": "La distancia EE. UU. − China en el ECI baja de 12,2 a 12,1 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "Claude Fable 5.2 (Anthropic, 173,2) frente a Kimi K3.1 Pro (Moonshot, 161,1). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «China, unos seis meses por detrás con el 12 % del cómputo»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|closedOpen|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": -0.15,
-    "pct": -1.2,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Distancia cerrados − abiertos en el ECI: de 12,2 a 12,05 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
-   "data": {
-    "ind": "closedOpen",
-    "path": "eci.gapClosedOpen",
-    "from": 12.2,
-    "to": 12.05
-   },
-   "i18n": {
-    "en": {
-     "what": "Closed − open gap on the ECI: from 12.2 to 12.05 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
-     "titular": "The closed − open gap on the ECI falls from 12.2 to 12.1 points",
-     "consecuencia": "Claude Fable 5.2 (Anthropic, 173.2) versus Kimi K3.1 Pro (Moonshot, 161.1). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”."
-    }
-   },
-   "titular": "La distancia cerrados − abiertos en el ECI baja de 12,2 a 12,1 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "Claude Fable 5.2 (Anthropic, 173,2) frente a Kimi K3.1 Pro (Moonshot, 161,1). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|labs|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": 0.79,
-    "pct": 136.2,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Distancia entre los dos primeros laboratorios en el ECI: de 0,58 a 1,37 puntos (Anthropic frente a Google DeepMind).",
-   "data": {
-    "ind": "labs",
-    "path": "eci.gapLabs",
-    "from": 0.58,
-    "to": 1.37
-   },
-   "i18n": {
-    "en": {
-     "what": "Gap between the top two labs on the ECI: from 0.58 to 1.37 points (Anthropic versus Google DeepMind).",
-     "titular": "The gap between the top two labs on the ECI rises from 0.6 to 1.4 points",
-     "consecuencia": "Claude Fable 5.2 (Anthropic, 173.2) versus Gemini 4 Neon (Google DeepMind, 171.8), with overlapping confidence intervals. In AI 2027 it is evidence for “Rivals 3 to 9 months behind”."
-    }
-   },
-   "titular": "La distancia entre los dos primeros laboratorios en el ECI sube de 0,6 a 1,4 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "Claude Fable 5.2 (Anthropic, 173,2) frente a Gemini 4 Neon (Google DeepMind, 171,8), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|dcMW|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": 331,
-    "pct": 2.2,
-    "unit": "MW"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/data/data-centers",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 15.122 a 15.453 MW.",
-   "data": {
-    "ind": "dcMW",
-    "path": "dc.now",
-    "from": 15122,
-    "to": 15453
-   },
-   "i18n": {
-    "en": {
-     "what": "IT power in service at the data centres Epoch tracks: from 15,122 to 15,453 MW.",
-     "titular": "The power in service at the data centres Epoch tracks rises to 15,453 MW",
-     "consecuencia": "99 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
-    }
-   },
-   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 15.453 MW",
-   "importancia": null,
-   "ficha": "#carrera/computo",
-   "consecuencia": "99 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|rate12m|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": -0.3,
-    "pct": -1.5,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Avance de la frontera del ECI en 12 meses: de 20,4 a 20,1 puntos.",
-   "data": {
-    "ind": "rate12m",
-    "path": "eci.rate12m",
-    "from": 20.4,
-    "to": 20.1
-   },
-   "i18n": {
-    "en": {
-     "what": "Frontier gain on the ECI over 12 months: from 20.4 to 20.1 points.",
-     "titular": "Frontier gain on the ECI over 12 months: from 20.4 to 20.1 points."
-    }
-   },
-   "titular": "Avance de la frontera del ECI en 12 meses: de 20,4 a 20,1 puntos.",
-   "importancia": null,
-   "ficha": "#carrera/evaluacion",
-   "consecuencia": null
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|dcPlan26|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": 688,
-    "pct": 3.1,
-    "unit": "MW"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 22.087 a 22.775 MW.",
-   "data": {
-    "ind": "dcPlan26",
-    "path": "dc.plan",
-    "from": 22087,
-    "to": 22775
-   },
-   "i18n": {
-    "en": {
-     "what": "Power planned for the end of 2026 in Epoch’s schedule: from 22,087 to 22,775 MW.",
-     "titular": "Power planned for the end of 2026 in Epoch’s schedule: from 22,087 to 22,775 MW.",
-     "consecuencia": "In AI 2027 it is evidence for “AI power in 2026”."
-    }
-   },
-   "titular": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 22.087 a 22.775 MW.",
-   "importancia": null,
-   "ficha": "#carrera/computo",
-   "consecuencia": "En AI 2027 es evidencia de «Potencia de la IA en 2026»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|capexB|2026-11-28",
-   "published": null,
-   "detected": "2026-11-28",
-   "date": "2026-11-28",
-   "mag": {
-    "v": 12.5,
-    "pct": 2.2,
-    "unit": "mil millones de $"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/data/data-centers",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Coste de capital de los centros que sigue Epoch: de 573 a 585 mil millones de $.",
-   "data": {
-    "ind": "capexB",
-    "path": "dc.capex",
-    "from": 572.9,
-    "to": 585.4
-   },
-   "i18n": {
-    "en": {
-     "what": "Capital cost of the data centres Epoch tracks: from 573 to 585 billion dollars.",
-     "titular": "Capital cost of the data centres Epoch tracks: from 573 to 585 billion dollars."
-    }
-   },
-   "titular": "Coste de capital de los centros que sigue Epoch: de 573 a 585 mil millones de $.",
-   "importancia": null,
-   "ficha": "#carrera/economia",
-   "consecuencia": null
-  },
-  {
    "kind": "indicador",
    "key": "indicador|eci|2026-12-03",
    "published": "2026-11-09",
@@ -2148,46 +1639,6 @@
    },
    "ficha": "#carrera",
    "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,9 puntos."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-11-28",
-   "published": "2026-11-09",
-   "detected": "2026-11-28",
-   "date": "2026-11-09",
-   "mag": {
-    "v": -0.24,
-    "pct": -0.1,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 173,4 a 173,16 puntos (Claude Fable 5.2).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 173.4,
-    "to": 173.16
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 173.4 to 173.16 points (Claude Fable 5.2).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.2 points."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,2 puntos."
   }
  ]
 }
