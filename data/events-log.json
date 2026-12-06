@@ -218,6 +218,72 @@
  ],
  "events": [
   {
+   "kind": "retirada",
+   "key": "retirada|mistralai/devstral-2512|2026-12-06",
+   "published": null,
+   "detected": "2026-12-06",
+   "date": "2026-12-06",
+   "mag": null,
+   "model": "mistralai/devstral-2512",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-06T03:53:56Z"
+   },
+   "what": "Devstral 2 2512 deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Devstral 2 2512"
+   },
+   "i18n": {
+    "en": {
+     "what": "Devstral 2 2512 is no longer listed in the OpenRouter catalogue.",
+     "titular": "Devstral 2 2512 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Devstral 2 2512 deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|z-ai/glm-5.3-20260816|2026-12-06",
+   "published": "2026-12-05",
+   "detected": "2026-12-06",
+   "date": "2026-12-05",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "z-ai/glm-5.3",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-06T03:53:56Z"
+   },
+   "what": "GLM 5.3 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,6 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "z-ai/glm-5.3-20260816",
+    "rank": 10,
+    "share": 1.6,
+    "tokens": 4016484913774,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "GLM 5.3 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.6% of tokens.",
+     "titular": "GLM 5.3 enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.6% of OpenRouter’s tokens from 2026-11-29 to 2026-12-05. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "GLM 5.3 entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/z-ai/glm-5.3",
+   "consecuencia": "1,6 % de los tokens de OpenRouter del 2026-11-29 al 2026-12-05. Es el uso en OpenRouter, no en todo el mercado."
+  },
+  {
    "kind": "evaluacion",
    "key": "evaluacion|minimax/minimax-m4|ii",
    "published": null,
