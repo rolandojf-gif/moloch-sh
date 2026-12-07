@@ -6,7 +6,14 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 06 Dec 2026 03:53:56 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 03:54:02 GMT</lastBuildDate>
+  <item>
+    <title>Baidu starts charging for ERNIE-5.5-Flash-Preview on OpenRouter</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/baidu/ernie-5.5-flash-preview</link>
+    <guid isPermaLink="false">precio|baidu/ernie-5.5-flash-preview|2026-12-07</guid>
+    <pubDate>Mon, 07 Dec 2026 03:54:02 GMT</pubDate>
+    <description>Baidu starts charging for ERNIE-5.5-Flash-Preview on OpenRouter: $0.28 input and $1.13 output per million tokens. Until now it was free. Its blended price on OpenRouter goes from free to $0.493 per million tokens. Of the 7 models with a similar AA index (±2 points of its 31), 1 costs less; the cheapest is MiniMax M3.1 Flash, at $0.262. It is in the briefing because the lab itself starts charging for it on OpenRouter, where it was free. Detected on 2026-12-07. Source: OpenRouter (https://openrouter.ai/baidu/ernie-5.5-flash-preview/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
   <item>
     <title>MiniMax M4 enters the AA index at rank 14</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/minimax/minimax-m4</link>
@@ -19,7 +26,7 @@
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/minimax/minimax-m4</link>
     <guid isPermaLink="false">nuevo|minimax/minimax-m4</guid>
     <pubDate>Fri, 04 Dec 2026 05:00:00 GMT</pubDate>
-    <description>MiniMax M4 (MiniMax) appears in the OpenRouter catalogue. AA index 47: ties with the best open-weight model (Kimi K3.1 Pro). Rank 14 of 59. Blended price $1.38 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 14 of 59). Published on 2026-12-03; detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/minimax/minimax-m4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <description>MiniMax M4 (MiniMax) appears in the OpenRouter catalogue. AA index 47: ties with the best open-weight model (Kimi K3.1 Pro). Rank 14 of 60. Blended price $1.38 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 14 of 60). Published on 2026-12-03; detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/minimax/minimax-m4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>GLM 5.4 enters the AA index at rank 19</title>
@@ -40,7 +47,7 @@
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/z-ai/glm-5.4</link>
     <guid isPermaLink="false">nuevo|z-ai/glm-5.4</guid>
     <pubDate>Thu, 03 Dec 2026 05:00:00 GMT</pubDate>
-    <description>GLM 5.4 (Z.ai (Zhipu)) appears in the OpenRouter catalogue. AA index 42. Rank 20 of 59. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 20 of 59). Published on 2026-12-02; detected on 2026-12-03. Source: OpenRouter (https://openrouter.ai/z-ai/glm-5.4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <description>GLM 5.4 (Z.ai (Zhipu)) appears in the OpenRouter catalogue. AA index 42. Rank 20 of 60. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 20 of 60). Published on 2026-12-02; detected on 2026-12-03. Source: OpenRouter (https://openrouter.ai/z-ai/glm-5.4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Claude Fable 5.2 becomes the best model on Epoch’s ECI</title>
@@ -71,8 +78,8 @@
     <description>Tencent raises the price of Hy4 flash on OpenRouter: input from $0.035 to $0.07 and output from $0.1405 to $0.281 per million tokens. Its blended price on OpenRouter goes from $0.061 to $0.123 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/tencent/hy4-flash/providers).</description>
   </item>
   <item>
-    <title>Ant Digital starts charging for inclusionai/ling-3.2-flash on OpenRouter</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#hoy</link>
+    <title>Ant Digital starts charging for Ling 3.2 Flash on OpenRouter</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.2-flash</link>
     <guid isPermaLink="false">precio|inclusionai/ling-3.2-flash|2026-11-28</guid>
     <pubDate>Sat, 28 Nov 2026 03:54:07 GMT</pubDate>
     <description>Ant Digital starts charging for Ling 3.2 Flash on OpenRouter: $0.3 input and $0.9 output per million tokens. Until now it was free. Its blended price on OpenRouter goes from free to $0.45 per million tokens. It is in the briefing because the lab itself starts charging for it on OpenRouter, where it was free. Detected on 2026-11-28. Source: OpenRouter (https://openrouter.ai/inclusionai/ling-3.2-flash/providers).</description>

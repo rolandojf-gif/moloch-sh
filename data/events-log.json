@@ -218,6 +218,66 @@
  ],
  "events": [
   {
+   "kind": "precio",
+   "key": "precio|baidu/ernie-5.5-flash-preview|2026-12-07",
+   "published": null,
+   "detected": "2026-12-07",
+   "date": "2026-12-07",
+   "mag": null,
+   "model": "baidu/ernie-5.5-flash-preview",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview/providers",
+    "got": "2026-12-07T03:54:02Z"
+   },
+   "what": "Baidu empieza a cobrar ERNIE-5.5-Flash-Preview en OpenRouter: 0,28 $ de entrada y 1,13 $ de salida por millón de tokens. Hasta ahora era gratis.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "cobra",
+    "provider": "Baidu",
+    "from": {
+     "in": 0,
+     "out": 0
+    },
+    "to": {
+     "in": 0.28,
+     "out": 1.13
+    },
+    "pct": null,
+    "tiersFrom": [
+     [
+      0,
+      0
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.28,
+      1.13
+     ]
+    ],
+    "since": "2026-12-06",
+    "rankAA": 32,
+    "of": 60
+   },
+   "i18n": {
+    "en": {
+     "what": "Baidu starts charging for ERNIE-5.5-Flash-Preview on OpenRouter: $0.28 input and $1.13 output per million tokens. Until now it was free.",
+     "titular": "Baidu starts charging for ERNIE-5.5-Flash-Preview on OpenRouter",
+     "porque": "the lab itself starts charging for it on OpenRouter, where it was free",
+     "consecuencia": "Its blended price on OpenRouter goes from free to $0.493 per million tokens. Of the 7 models with a similar AA index (±2 points of its 31), 1 costs less; the cheapest is MiniMax M3.1 Flash, at $0.262."
+    }
+   },
+   "titular": "Baidu empieza a cobrar ERNIE-5.5-Flash-Preview en OpenRouter",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio empieza a cobrarlo en OpenRouter, donde era gratis"
+   },
+   "ficha": "#modelos/baidu/ernie-5.5-flash-preview",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de gratis a 0,493 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 31), 1 cuesta menos; el más barato es MiniMax M3.1 Flash, a 0,262 $."
+  },
+  {
    "kind": "retirada",
    "key": "retirada|mistralai/devstral-2512|2026-12-06",
    "published": null,
@@ -652,7 +712,7 @@
    },
    "titular": "Ling 3.2 Flash deja de figurar en OpenRouter",
    "importancia": null,
-   "ficha": null,
+   "ficha": "#modelos/inclusionai/ling-3.2-flash",
    "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
@@ -1806,18 +1866,18 @@
    "i18n": {
     "en": {
      "what": "Ant Digital starts charging for Ling 3.2 Flash on OpenRouter: $0.3 input and $0.9 output per million tokens. Until now it was free.",
-     "titular": "Ant Digital starts charging for inclusionai/ling-3.2-flash on OpenRouter",
+     "titular": "Ant Digital starts charging for Ling 3.2 Flash on OpenRouter",
      "porque": "the lab itself starts charging for it on OpenRouter, where it was free",
      "consecuencia": "Its blended price on OpenRouter goes from free to $0.45 per million tokens."
     }
    },
-   "titular": "Ant Digital empieza a cobrar inclusionai/ling-3.2-flash en OpenRouter",
+   "titular": "Ant Digital empieza a cobrar Ling 3.2 Flash en OpenRouter",
    "importancia": {
     "tier": 5,
     "w": 100,
     "porque": "el propio laboratorio empieza a cobrarlo en OpenRouter, donde era gratis"
    },
-   "ficha": null,
+   "ficha": "#modelos/inclusionai/ling-3.2-flash",
    "consecuencia": "Su precio combinado en OpenRouter pasa de gratis a 0,45 $ por millón de tokens."
   },
   {

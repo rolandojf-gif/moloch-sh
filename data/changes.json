@@ -1,23 +1,15 @@
 {
  "schema": 2,
- "generated": "2026-12-06T03:53:56Z",
+ "generated": "2026-12-07T03:54:02Z",
  "window": 7,
- "since": "2026-11-30",
- "base": "2026-12-05",
+ "since": "2026-12-01",
+ "base": "2026-12-06",
  "parte": {
-  "fecha": "2026-12-06",
-  "noticias": [],
-  "ultima": {
-   "key": "evaluacion|minimax/minimax-m4|ii",
-   "fecha": "2026-12-05",
-   "titular": "MiniMax M4 entra en el índice de AA en el puesto 14",
-   "ficha": "#modelos/minimax/minimax-m4",
-   "i18n": {
-    "en": {
-     "titular": "MiniMax M4 enters the AA index at rank 14"
-    }
-   }
-  },
+  "fecha": "2026-12-07",
+  "noticias": [
+   "precio|baidu/ernie-5.5-flash-preview|2026-12-07"
+  ],
+  "ultima": null,
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -55,7 +47,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-    "got": "2026-12-06T03:53:56Z"
+    "got": "2026-12-07T03:54:02Z"
    },
    "what": "Qwen4 35B A3B (Alibaba (Qwen)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -65,20 +57,20 @@
     "ii": 25,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 41,
-    "of": 59
+    "rankAA": 42,
+    "of": 60
    },
    "i18n": {
     "en": {
      "what": "Qwen4 35B A3B (Alibaba (Qwen)) appears in the OpenRouter catalogue.",
-     "titular": "Qwen4 35B A3B (Alibaba (Qwen)) arrives on OpenRouter: rank 41 on the AA index",
-     "consecuencia": "AA index 25: 22 points behind the best open-weight model (MiniMax M4). Rank 41 of 59. Blended price $0.135 per million tokens. Of the 7 models with a similar AA index (±2 points of its 25), 1 costs less; the cheapest is Hy4 flash, at $0.123."
+     "titular": "Qwen4 35B A3B (Alibaba (Qwen)) arrives on OpenRouter: rank 42 on the AA index",
+     "consecuencia": "AA index 25: 22 points behind the best open-weight model (MiniMax M4). Rank 42 of 60. Blended price $0.135 per million tokens. Of the 7 models with a similar AA index (±2 points of its 25), 1 costs less; the cheapest is Hy4 flash, at $0.123."
     }
    },
-   "titular": "Qwen4 35B A3B (Alibaba (Qwen)) llega a OpenRouter: puesto 41 del índice de AA",
+   "titular": "Qwen4 35B A3B (Alibaba (Qwen)) llega a OpenRouter: puesto 42 del índice de AA",
    "importancia": null,
    "ficha": "#modelos/qwen/qwen4-35b-a3b",
-   "consecuencia": "Índice de AA 25: a 22 puntos del mejor abierto (MiniMax M4). Puesto 41 de 59. Precio combinado 0,135 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 25), 1 cuesta menos; el más barato es Hy4 flash, a 0,123 $."
+   "consecuencia": "Índice de AA 25: a 22 puntos del mejor abierto (MiniMax M4). Puesto 42 de 60. Precio combinado 0,135 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 25), 1 cuesta menos; el más barato es Hy4 flash, a 0,123 $."
   },
   {
    "kind": "nuevo",
@@ -91,7 +83,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/minimax/minimax-m4",
-    "got": "2026-12-06T03:53:56Z"
+    "got": "2026-12-07T03:54:02Z"
    },
    "what": "MiniMax M4 (MiniMax) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -102,24 +94,24 @@
     "eci": null,
     "identity": "confirmada",
     "rankAA": 14,
-    "of": 59
+    "of": 60
    },
    "i18n": {
     "en": {
      "what": "MiniMax M4 (MiniMax) appears in the OpenRouter catalogue.",
      "titular": "MiniMax M4 (MiniMax) arrives on OpenRouter: rank 14 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 14 of 59)",
-     "consecuencia": "AA index 47: ties with the best open-weight model (Kimi K3.1 Pro). Rank 14 of 59. Blended price $1.38 per million tokens."
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 14 of 60)",
+     "consecuencia": "AA index 47: ties with the best open-weight model (Kimi K3.1 Pro). Rank 14 of 60. Blended price $1.38 per million tokens."
     }
    },
    "titular": "MiniMax M4 (MiniMax) llega a OpenRouter: puesto 14 del índice de AA",
    "importancia": {
     "tier": 3,
     "w": 7,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 14 de 59)"
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 14 de 60)"
    },
    "ficha": "#modelos/minimax/minimax-m4",
-   "consecuencia": "Índice de AA 47: empata con el mejor abierto (Kimi K3.1 Pro). Puesto 14 de 59. Precio combinado 1,38 $ por millón de tokens."
+   "consecuencia": "Índice de AA 47: empata con el mejor abierto (Kimi K3.1 Pro). Puesto 14 de 60. Precio combinado 1,38 $ por millón de tokens."
   },
   {
    "kind": "nuevo",
@@ -132,7 +124,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/z-ai/glm-5.4",
-    "got": "2026-12-06T03:53:56Z"
+    "got": "2026-12-07T03:54:02Z"
    },
    "what": "GLM 5.4 (Z.ai (Zhipu)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -143,24 +135,24 @@
     "eci": null,
     "identity": "confirmada",
     "rankAA": 20,
-    "of": 59
+    "of": 60
    },
    "i18n": {
     "en": {
      "what": "GLM 5.4 (Z.ai (Zhipu)) appears in the OpenRouter catalogue.",
      "titular": "GLM 5.4 (Z.ai (Zhipu)) arrives on OpenRouter: rank 20 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 20 of 59)",
-     "consecuencia": "AA index 42. Rank 20 of 59. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43."
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 20 of 60)",
+     "consecuencia": "AA index 42. Rank 20 of 60. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43."
     }
    },
    "titular": "GLM 5.4 (Z.ai (Zhipu)) llega a OpenRouter: puesto 20 del índice de AA",
    "importancia": {
     "tier": 3,
     "w": 1,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 59)"
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 20 de 60)"
    },
    "ficha": "#modelos/z-ai/glm-5.4",
-   "consecuencia": "Índice de AA 42. Puesto 20 de 59. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
+   "consecuencia": "Índice de AA 42. Puesto 20 de 60. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
   },
   {
    "kind": "nuevo",
@@ -173,7 +165,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/amazon/ergo-1.0",
-    "got": "2026-12-06T03:53:56Z"
+    "got": "2026-12-07T03:54:02Z"
    },
    "what": "Amazon Ergo (Amazon) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -184,55 +176,116 @@
     "eci": null,
     "identity": "confirmada",
     "rankAA": 22,
-    "of": 59
+    "of": 60
    },
    "i18n": {
     "en": {
      "what": "Amazon Ergo (Amazon) appears in the OpenRouter catalogue.",
      "titular": "Amazon Ergo (Amazon) arrives on OpenRouter: rank 22 on the AA index",
-     "consecuencia": "AA index 38: 9 points behind the best open-weight model (MiniMax M4). Rank 22 of 59. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2."
+     "consecuencia": "AA index 38: 9 points behind the best open-weight model (MiniMax M4). Rank 22 of 60. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2."
     }
    },
    "titular": "Amazon Ergo (Amazon) llega a OpenRouter: puesto 22 del índice de AA",
    "importancia": null,
    "ficha": "#modelos/amazon/ergo-1.0",
-   "consecuencia": "Índice de AA 38: a 9 puntos del mejor abierto (MiniMax M4). Puesto 22 de 59. Precio combinado 1,5 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 38), 3 cuestan menos; el más barato es Muse Ember, a 0,2 $."
+   "consecuencia": "Índice de AA 38: a 9 puntos del mejor abierto (MiniMax M4). Puesto 22 de 60. Precio combinado 1,5 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 38), 3 cuestan menos; el más barato es Muse Ember, a 0,2 $."
   },
   {
    "kind": "nuevo",
-   "key": "nuevo|stepfun/step-5",
-   "model": "stepfun/step-5",
-   "published": "2026-11-30",
-   "detected": "2026-12-01",
-   "date": "2026-11-30",
+   "key": "sinapi|inclusionai/ling-3.2-flash",
+   "model": "inclusionai/ling-3.2-flash",
+   "published": "2026-12-05",
+   "detected": "2026-11-14",
+   "date": "2026-12-05",
    "mag": null,
    "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/stepfun/step-5",
-    "got": "2026-12-06T03:53:56Z"
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/models/ling-3-2-flash",
+    "got": "2026-12-07T03:54:02Z"
    },
-   "what": "Step 5 (StepFun) aparece en el catálogo de OpenRouter.",
+   "what": "Ling 3.2 Flash (Ant Group (inclusionAI)) aparece puntuado en Artificial Analysis con 33 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
-    "weights": null,
-    "in": 1,
-    "out": 2.7,
-    "ii": 40,
+    "sub": "sin-api",
+    "weights": "cerrados",
+    "in": null,
+    "out": null,
+    "ii": 33,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 21,
-    "of": 59
+    "rankAA": 28,
+    "of": 60
    },
    "i18n": {
     "en": {
-     "what": "Step 5 (StepFun) appears in the OpenRouter catalogue.",
-     "titular": "Step 5 (StepFun) arrives on OpenRouter: rank 21 on the AA index",
-     "consecuencia": "AA index 40. Rank 21 of 59. Blended price $1.43 per million tokens."
+     "what": "Ling 3.2 Flash (Ant Group (inclusionAI)) appears scored on Artificial Analysis with 33 points, still without a public API: it is not on OpenRouter.",
+     "titular": "Ling 3.2 Flash (Ant Group (inclusionAI)) enters the AA index at rank 28, still without a public API",
+     "consecuencia": "AA index 33: 32 points behind the best closed model (Claude Fable 5.2). Rank 28 of 60. It is not on OpenRouter yet: no public API and no price."
     }
    },
-   "titular": "Step 5 (StepFun) llega a OpenRouter: puesto 21 del índice de AA",
+   "titular": "Ling 3.2 Flash (Ant Group (inclusionAI)) entra en el índice de AA en el puesto 28, aún sin API pública",
    "importancia": null,
-   "ficha": "#modelos/stepfun/step-5",
-   "consecuencia": "Índice de AA 40. Puesto 21 de 59. Precio combinado 1,43 $ por millón de tokens."
+   "ficha": "#modelos/inclusionai/ling-3.2-flash",
+   "consecuencia": "Índice de AA 33: a 32 puntos del mejor cerrado (Claude Fable 5.2). Puesto 28 de 60. Aún no está en OpenRouter: sin API pública ni precio."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|baidu/ernie-5.5-flash-preview|2026-12-07",
+   "published": null,
+   "detected": "2026-12-07",
+   "date": "2026-12-07",
+   "mag": null,
+   "model": "baidu/ernie-5.5-flash-preview",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview/providers",
+    "got": "2026-12-07T03:54:02Z"
+   },
+   "what": "Baidu empieza a cobrar ERNIE-5.5-Flash-Preview en OpenRouter: 0,28 $ de entrada y 1,13 $ de salida por millón de tokens. Hasta ahora era gratis.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "cobra",
+    "provider": "Baidu",
+    "from": {
+     "in": 0,
+     "out": 0
+    },
+    "to": {
+     "in": 0.28,
+     "out": 1.13
+    },
+    "pct": null,
+    "tiersFrom": [
+     [
+      0,
+      0
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.28,
+      1.13
+     ]
+    ],
+    "since": "2026-12-06",
+    "rankAA": 32,
+    "of": 60
+   },
+   "i18n": {
+    "en": {
+     "what": "Baidu starts charging for ERNIE-5.5-Flash-Preview on OpenRouter: $0.28 input and $1.13 output per million tokens. Until now it was free.",
+     "titular": "Baidu starts charging for ERNIE-5.5-Flash-Preview on OpenRouter",
+     "porque": "the lab itself starts charging for it on OpenRouter, where it was free",
+     "consecuencia": "Its blended price on OpenRouter goes from free to $0.493 per million tokens. Of the 7 models with a similar AA index (±2 points of its 31), 1 costs less; the cheapest is MiniMax M3.1 Flash, at $0.262."
+    }
+   },
+   "titular": "Baidu empieza a cobrar ERNIE-5.5-Flash-Preview en OpenRouter",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio empieza a cobrarlo en OpenRouter, donde era gratis"
+   },
+   "ficha": "#modelos/baidu/ernie-5.5-flash-preview",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de gratis a 0,493 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 31), 1 cuesta menos; el más barato es MiniMax M3.1 Flash, a 0,262 $."
   },
   {
    "kind": "retirada",
@@ -669,7 +722,7 @@
    },
    "titular": "Ling 3.2 Flash deja de figurar en OpenRouter",
    "importancia": null,
-   "ficha": null,
+   "ficha": "#modelos/inclusionai/ling-3.2-flash",
    "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
