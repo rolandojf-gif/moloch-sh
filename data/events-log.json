@@ -218,6 +218,67 @@
  ],
  "events": [
   {
+   "kind": "retirada",
+   "key": "retirada|amazon/nova-premier-v1|2026-12-08",
+   "published": null,
+   "detected": "2026-12-08",
+   "date": "2026-12-08",
+   "mag": null,
+   "model": "amazon/nova-premier-v1",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-08T03:53:57Z"
+   },
+   "what": "Nova Premier 1.0 deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Nova Premier 1.0"
+   },
+   "i18n": {
+    "en": {
+     "what": "Nova Premier 1.0 is no longer listed in the OpenRouter catalogue.",
+     "titular": "Nova Premier 1.0 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Nova Premier 1.0 deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "pesos",
+   "key": "pesos|inclusionai/ling-3.2-flash",
+   "published": "2026-12-07",
+   "detected": "2026-12-08",
+   "date": "2026-12-07",
+   "mag": null,
+   "model": "inclusionai/ling-3.2-flash",
+   "src": {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    "got": "2026-12-08T03:53:57Z"
+   },
+   "what": "Ling 3.2 Flash: pesos descargables en Hugging Face (licencia mit).",
+   "data": {
+    "license": "mit",
+    "weightsSrc": "hf",
+    "rankAA": 28,
+    "of": 60
+   },
+   "i18n": {
+    "en": {
+     "what": "Ling 3.2 Flash: downloadable weights on Hugging Face (licence mit).",
+     "titular": "Open weights for Ling 3.2 Flash, rank 28 on the AA index",
+     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: mit. AA index 33: 14 points behind the best open-weight model (MiniMax M4). Rank 28 of 60."
+    }
+   },
+   "titular": "Pesos abiertos de Ling 3.2 Flash, puesto 28 del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/inclusionai/ling-3.2-flash",
+   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: mit. Índice de AA 33: a 14 puntos del mejor abierto (MiniMax M4). Puesto 28 de 60."
+  },
+  {
    "kind": "precio",
    "key": "precio|baidu/ernie-5.5-flash-preview|2026-12-07",
    "published": null,
@@ -685,35 +746,6 @@
    "importancia": null,
    "ficha": "#modelos/nvidia/nemotron-3-ultra-550b-a55b",
    "consecuencia": "1,7 % de los tokens de OpenRouter del 2026-11-27 al 2026-12-03. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|inclusionai/ling-3.2-flash|2026-12-03",
-   "published": null,
-   "detected": "2026-12-03",
-   "date": "2026-12-03",
-   "mag": null,
-   "model": "inclusionai/ling-3.2-flash",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-03T02:26:46Z"
-   },
-   "what": "Ling 3.2 Flash deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Ling 3.2 Flash"
-   },
-   "i18n": {
-    "en": {
-     "what": "Ling 3.2 Flash is no longer listed in the OpenRouter catalogue.",
-     "titular": "Ling 3.2 Flash is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Ling 3.2 Flash deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": "#modelos/inclusionai/ling-3.2-flash",
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
    "kind": "retirada",

@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Mon, 07 Dec 2026 03:54:02 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 03:53:57 GMT</lastBuildDate>
   <item>
     <title>Baidu empieza a cobrar ERNIE-5.5-Flash-Preview en OpenRouter</title>
     <link>https://moloch-sh.netlify.app/#modelos/baidu/ernie-5.5-flash-preview</link>
@@ -174,13 +174,6 @@
     <guid isPermaLink="false">indicador|aaUsCn|2026-11-09</guid>
     <pubDate>Mon, 09 Nov 2026 21:20:46 GMT</pubDate>
     <description>Distancia EE. UU. − China en el índice de AA: de 13,5 a 18,1 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro). Está en el parte porque la distancia EE. UU. − China en el índice de AA cambia al menos 2 puntos. Detectado el 2026-11-09. Fuente: Artificial Analysis (https://artificialanalysis.ai/leaderboards/models). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
-  </item>
-  <item>
-    <title>Anthropic: 81 mil millones de $ de ingresos anualizados</title>
-    <link>https://moloch-sh.netlify.app/#carrera/economia</link>
-    <guid isPermaLink="false">indicador|revLeader|2026-11-07</guid>
-    <pubDate>Sat, 07 Nov 2026 11:56:14 GMT</pubDate>
-    <description>Mayores ingresos anualizados: de 65 a 81 mil millones de $ (Anthropic). Anthropic, Annualized run rate, confianza de Epoch: Likely. En AI 2027 es evidencia de «Ingresos de OpenBrain en 2026» y «55.000 millones anualizados y 2,5 billones de valoración». Está en el parte porque la cifra cambia un 25 % (umbral: 10 %). Publicado el 2026-10-31; detectado el 2026-11-07. Fuente: Epoch AI (https://www.ft.com/content/314e17df-e7af-4814-b208-70a0557cb452?syn-25a6b1a6=1).</description>
   </item>
 </channel>
 </rss>

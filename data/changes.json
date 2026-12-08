@@ -1,15 +1,23 @@
 {
  "schema": 2,
- "generated": "2026-12-07T03:54:02Z",
+ "generated": "2026-12-08T03:53:57Z",
  "window": 7,
- "since": "2026-12-01",
- "base": "2026-12-06",
+ "since": "2026-12-02",
+ "base": "2026-12-07",
  "parte": {
-  "fecha": "2026-12-07",
-  "noticias": [
-   "precio|baidu/ernie-5.5-flash-preview|2026-12-07"
-  ],
-  "ultima": null,
+  "fecha": "2026-12-08",
+  "noticias": [],
+  "ultima": {
+   "key": "precio|baidu/ernie-5.5-flash-preview|2026-12-07",
+   "fecha": "2026-12-07",
+   "titular": "Baidu empieza a cobrar ERNIE-5.5-Flash-Preview en OpenRouter",
+   "ficha": "#modelos/baidu/ernie-5.5-flash-preview",
+   "i18n": {
+    "en": {
+     "titular": "Baidu starts charging for ERNIE-5.5-Flash-Preview on OpenRouter"
+    }
+   }
+  },
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -47,7 +55,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-    "got": "2026-12-07T03:54:02Z"
+    "got": "2026-12-08T03:53:57Z"
    },
    "what": "Qwen4 35B A3B (Alibaba (Qwen)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -83,7 +91,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/minimax/minimax-m4",
-    "got": "2026-12-07T03:54:02Z"
+    "got": "2026-12-08T03:53:57Z"
    },
    "what": "MiniMax M4 (MiniMax) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -124,7 +132,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/z-ai/glm-5.4",
-    "got": "2026-12-07T03:54:02Z"
+    "got": "2026-12-08T03:53:57Z"
    },
    "what": "GLM 5.4 (Z.ai (Zhipu)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -155,77 +163,65 @@
    "consecuencia": "Índice de AA 42. Puesto 20 de 60. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
   },
   {
-   "kind": "nuevo",
-   "key": "nuevo|amazon/ergo-1.0",
-   "model": "amazon/ergo-1.0",
-   "published": "2026-12-01",
-   "detected": "2026-12-02",
-   "date": "2026-12-01",
+   "kind": "retirada",
+   "key": "retirada|amazon/nova-premier-v1|2026-12-08",
+   "published": null,
+   "detected": "2026-12-08",
+   "date": "2026-12-08",
    "mag": null,
+   "model": "amazon/nova-premier-v1",
    "src": {
     "name": "OpenRouter",
-    "url": "https://openrouter.ai/amazon/ergo-1.0",
-    "got": "2026-12-07T03:54:02Z"
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-08T03:53:57Z"
    },
-   "what": "Amazon Ergo (Amazon) aparece en el catálogo de OpenRouter.",
+   "what": "Nova Premier 1.0 deja de figurar en el catálogo de OpenRouter.",
    "data": {
-    "weights": "abiertos",
-    "in": 1,
-    "out": 3,
-    "ii": 38,
-    "eci": null,
-    "identity": "confirmada",
-    "rankAA": 22,
-    "of": 60
+    "name": "Nova Premier 1.0"
    },
    "i18n": {
     "en": {
-     "what": "Amazon Ergo (Amazon) appears in the OpenRouter catalogue.",
-     "titular": "Amazon Ergo (Amazon) arrives on OpenRouter: rank 22 on the AA index",
-     "consecuencia": "AA index 38: 9 points behind the best open-weight model (MiniMax M4). Rank 22 of 60. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2."
+     "what": "Nova Premier 1.0 is no longer listed in the OpenRouter catalogue.",
+     "titular": "Nova Premier 1.0 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
     }
    },
-   "titular": "Amazon Ergo (Amazon) llega a OpenRouter: puesto 22 del índice de AA",
+   "titular": "Nova Premier 1.0 deja de figurar en OpenRouter",
    "importancia": null,
-   "ficha": "#modelos/amazon/ergo-1.0",
-   "consecuencia": "Índice de AA 38: a 9 puntos del mejor abierto (MiniMax M4). Puesto 22 de 60. Precio combinado 1,5 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 38), 3 cuestan menos; el más barato es Muse Ember, a 0,2 $."
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
-   "kind": "nuevo",
-   "key": "sinapi|inclusionai/ling-3.2-flash",
-   "model": "inclusionai/ling-3.2-flash",
-   "published": "2026-12-05",
-   "detected": "2026-11-14",
-   "date": "2026-12-05",
+   "kind": "pesos",
+   "key": "pesos|inclusionai/ling-3.2-flash",
+   "published": "2026-12-07",
+   "detected": "2026-12-08",
+   "date": "2026-12-07",
    "mag": null,
+   "model": "inclusionai/ling-3.2-flash",
    "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/models/ling-3-2-flash",
-    "got": "2026-12-07T03:54:02Z"
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    "got": "2026-12-08T03:53:57Z"
    },
-   "what": "Ling 3.2 Flash (Ant Group (inclusionAI)) aparece puntuado en Artificial Analysis con 33 puntos, aún sin API pública: no está en OpenRouter.",
+   "what": "Ling 3.2 Flash: pesos descargables en Hugging Face (licencia mit).",
    "data": {
-    "sub": "sin-api",
-    "weights": "cerrados",
-    "in": null,
-    "out": null,
-    "ii": 33,
-    "eci": null,
-    "identity": "confirmada",
+    "license": "mit",
+    "weightsSrc": "hf",
     "rankAA": 28,
     "of": 60
    },
    "i18n": {
     "en": {
-     "what": "Ling 3.2 Flash (Ant Group (inclusionAI)) appears scored on Artificial Analysis with 33 points, still without a public API: it is not on OpenRouter.",
-     "titular": "Ling 3.2 Flash (Ant Group (inclusionAI)) enters the AA index at rank 28, still without a public API",
-     "consecuencia": "AA index 33: 32 points behind the best closed model (Claude Fable 5.2). Rank 28 of 60. It is not on OpenRouter yet: no public API and no price."
+     "what": "Ling 3.2 Flash: downloadable weights on Hugging Face (licence mit).",
+     "titular": "Open weights for Ling 3.2 Flash, rank 28 on the AA index",
+     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: mit. AA index 33: 14 points behind the best open-weight model (MiniMax M4). Rank 28 of 60."
     }
    },
-   "titular": "Ling 3.2 Flash (Ant Group (inclusionAI)) entra en el índice de AA en el puesto 28, aún sin API pública",
+   "titular": "Pesos abiertos de Ling 3.2 Flash, puesto 28 del índice de AA",
    "importancia": null,
    "ficha": "#modelos/inclusionai/ling-3.2-flash",
-   "consecuencia": "Índice de AA 33: a 32 puntos del mejor cerrado (Claude Fable 5.2). Puesto 28 de 60. Aún no está en OpenRouter: sin API pública ni precio."
+   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: mit. Índice de AA 33: a 14 puntos del mejor abierto (MiniMax M4). Puesto 28 de 60."
   },
   {
    "kind": "precio",
@@ -695,35 +691,6 @@
    "importancia": null,
    "ficha": "#modelos/nvidia/nemotron-3-ultra-550b-a55b",
    "consecuencia": "1,7 % de los tokens de OpenRouter del 2026-11-27 al 2026-12-03. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|inclusionai/ling-3.2-flash|2026-12-03",
-   "published": null,
-   "detected": "2026-12-03",
-   "date": "2026-12-03",
-   "mag": null,
-   "model": "inclusionai/ling-3.2-flash",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-03T02:26:46Z"
-   },
-   "what": "Ling 3.2 Flash deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Ling 3.2 Flash"
-   },
-   "i18n": {
-    "en": {
-     "what": "Ling 3.2 Flash is no longer listed in the OpenRouter catalogue.",
-     "titular": "Ling 3.2 Flash is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Ling 3.2 Flash deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": "#modelos/inclusionai/ling-3.2-flash",
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
    "kind": "retirada",
@@ -1535,165 +1502,6 @@
     }
    },
    "titular": "Coste de capital de los centros que sigue Epoch: de 593 a 613 mil millones de $.",
-   "importancia": null,
-   "ficha": "#carrera/economia",
-   "consecuencia": null
-  },
-  {
-   "kind": "precio",
-   "key": "precio|tencent/hy4-flash|2026-12-01",
-   "published": null,
-   "detected": "2026-12-01",
-   "date": "2026-12-01",
-   "mag": {
-    "v": 100,
-    "unit": "%"
-   },
-   "model": "tencent/hy4-flash",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/tencent/hy4-flash/providers",
-    "got": "2026-12-01T03:53:49Z"
-   },
-   "what": "Tencent sube el precio de Hy4 flash en OpenRouter: entrada de 0,035 $ a 0,07 $ y salida de 0,1405 $ a 0,281 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "Tencent",
-    "from": {
-     "in": 0.035,
-     "out": 0.1405
-    },
-    "to": {
-     "in": 0.07,
-     "out": 0.281
-    },
-    "pct": 100,
-    "tiersFrom": [
-     [
-      0.035,
-      0.1405
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.07,
-      0.281
-     ]
-    ],
-    "since": "2026-11-30"
-   },
-   "i18n": {
-    "en": {
-     "what": "Tencent raises the price of Hy4 flash on OpenRouter: input from $0.035 to $0.07 and output from $0.1405 to $0.281 per million tokens.",
-     "titular": "Tencent doubles the price of Hy4 flash",
-     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.061 to $0.123 per million tokens."
-    }
-   },
-   "titular": "Tencent duplica el precio de Hy4 flash",
-   "importancia": {
-    "tier": 5,
-    "w": 100,
-    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
-   },
-   "ficha": "#modelos/tencent/hy4-flash",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,061 $ a 0,123 $ por millón de tokens."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|inclusionai/ling-3.0-tiny|2026-12-01",
-   "published": null,
-   "detected": "2026-12-01",
-   "date": "2026-12-01",
-   "mag": null,
-   "model": "inclusionai/ling-3.0-tiny",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-01T03:53:49Z"
-   },
-   "what": "Ling 3.0 Tiny deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Ling 3.0 Tiny"
-   },
-   "i18n": {
-    "en": {
-     "what": "Ling 3.0 Tiny is no longer listed in the OpenRouter catalogue.",
-     "titular": "Ling 3.0 Tiny is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Ling 3.0 Tiny deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|dcMW|2026-12-01",
-   "published": null,
-   "detected": "2026-12-01",
-   "date": "2026-12-01",
-   "mag": {
-    "v": 205,
-    "pct": 1.3,
-    "unit": "MW"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/data/data-centers",
-    "got": "2026-12-01T03:53:49Z"
-   },
-   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 15.453 a 15.658 MW.",
-   "data": {
-    "ind": "dcMW",
-    "path": "dc.now",
-    "from": 15453,
-    "to": 15658
-   },
-   "i18n": {
-    "en": {
-     "what": "IT power in service at the data centres Epoch tracks: from 15,453 to 15,658 MW.",
-     "titular": "The power in service at the data centres Epoch tracks rises to 15,658 MW",
-     "consecuencia": "99 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
-    }
-   },
-   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 15.658 MW",
-   "importancia": null,
-   "ficha": "#carrera/computo",
-   "consecuencia": "99 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|capexB|2026-12-01",
-   "published": null,
-   "detected": "2026-12-01",
-   "date": "2026-12-01",
-   "mag": {
-    "v": 7.8,
-    "pct": 1.3,
-    "unit": "mil millones de $"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/data/data-centers",
-    "got": "2026-12-01T03:53:49Z"
-   },
-   "what": "Coste de capital de los centros que sigue Epoch: de 585 a 593 mil millones de $.",
-   "data": {
-    "ind": "capexB",
-    "path": "dc.capex",
-    "from": 585.4,
-    "to": 593.2
-   },
-   "i18n": {
-    "en": {
-     "what": "Capital cost of the data centres Epoch tracks: from 585 to 593 billion dollars.",
-     "titular": "Capital cost of the data centres Epoch tracks: from 585 to 593 billion dollars."
-    }
-   },
-   "titular": "Coste de capital de los centros que sigue Epoch: de 585 a 593 mil millones de $.",
    "importancia": null,
    "ficha": "#carrera/economia",
    "consecuencia": null
