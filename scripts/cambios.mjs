@@ -26,11 +26,12 @@ const at = (o, path) => path.split('.').reduce((x, k) => x?.[k], o);
 
 /* Indicadores de La carrera que se vigilan: clave de la instantánea diaria, indicador de la web (path, el de
    js/indicadores.js), hecho de data/indicadores.json que lo contiene (fact, si no es el mismo), cómo se lee su valor
-   (get) y cómo se cuenta. «desde»: primera instantánea que lo guarda. */
+   (get) y cómo se cuenta. «desde»: primera instantánea que lo guarda. «modelDate»: f.asOf es la fecha de lanzamiento
+   del modelo, no la fecha en que Epoch/METR publicó el resultado (así que el cambio no lleva «published»). */
 const vs = (A, B, F) => `${A} ${F.t('frente a', 'versus')} ${B}`;
 const de = (f, F) => f.of ? `${F.t('de', 'of')} ${f.of}` : null;
 const IND = [
-  { k: 'eci', path: 'eci.frontier', label: 'Mejor modelo en el ECI de Epoch', unit: 'puntos ECI', n: (v, F) => F.n(v), u: 'puntos', ctx: f => f.model,
+  { k: 'eci', path: 'eci.frontier', modelDate: true, label: 'Mejor modelo en el ECI de Epoch', unit: 'puntos ECI', n: (v, F) => F.n(v), u: 'puntos', ctx: f => f.model,
     en: { label: 'Best model on Epoch’s ECI', u: 'points' } },
   { k: 'usCn', path: 'eci.gapUsCn', label: 'Distancia EE. UU. − China en el ECI', unit: 'puntos ECI', n: (v, F) => F.n(v), u: 'puntos', ctx: (f, F) => f.us && f.cn ? vs(f.us.model, f.cn.model, F) : null,
     en: { label: 'US − China gap on the ECI', u: 'points' } },
@@ -44,7 +45,7 @@ const IND = [
     en: { label: 'AI chips delivered, cumulative', u: 'million H100e' } },
   { k: 'revLeader', path: 'companies.leader', label: 'Mayores ingresos anualizados', unit: '$', n: (v, F) => F.n(v / 1e9, 1), u: 'mil millones de $', ctx: f => f.company,
     en: { label: 'Highest annualised revenue', u: 'billion dollars' } },
-  { k: 'metrP80h', path: 'metr.sota', label: 'Horizonte al 80 % del modelo puntero (METR)', unit: 'h', n: (v, F) => F.n(v, 1), u: 'h',
+  { k: 'metrP80h', path: 'metr.sota', modelDate: true, label: 'Horizonte al 80 % del modelo puntero (METR)', unit: 'h', n: (v, F) => F.n(v, 1), u: 'h',
     en: { label: 'METR 80% horizon of the leading model', u: 'h' } },
   { k: 'rate12m', path: 'eci.rate12m', label: 'Avance de la frontera del ECI en 12 meses', unit: 'puntos ECI', n: (v, F) => F.n(v, 1), u: 'puntos', desde: '2026-10-23',
     en: { label: 'Frontier gain on the ECI over 12 months', u: 'points' } },
@@ -54,11 +55,11 @@ const IND = [
     en: { label: 'Nominal consumption (TDP) of the chips delivered', u: 'GW' } },
   { k: 'capexB', path: 'dc.capex', fact: 'dc.now', get: f => f.capexB, label: 'Coste de capital de los centros que sigue Epoch', unit: 'mil millones de $', n: (v, F) => F.n(v, 0), u: 'mil millones de $', desde: '2026-10-23',
     en: { label: 'Capital cost of the data centres Epoch tracks', u: 'billion dollars' } },
-  { k: 'metrRatio', path: 'metr.ratio', fact: 'metr.sota', get: f => f.ratio, label: 'Relación entre los horizontes al 80 % y al 50 % de METR', unit: '', n: (v, F) => F.n(v, 2), u: '', desde: '2026-10-23',
+  { k: 'metrRatio', path: 'metr.ratio', fact: 'metr.sota', modelDate: true, get: f => f.ratio, label: 'Relación entre los horizontes al 80 % y al 50 % de METR', unit: '', n: (v, F) => F.n(v, 2), u: '', desde: '2026-10-23',
     en: { label: 'Ratio between METR’s 80% and 50% horizons', u: '' } },
-  { k: 'sweBest', path: 'bench.sweBest', label: 'Mejor SWE-bench Verified en las ejecuciones de Epoch', unit: '%', n: (v, F) => F.n(v, 1), u: '%', ctx: f => f.model, desde: '2026-10-23',
+  { k: 'sweBest', path: 'bench.sweBest', modelDate: true, label: 'Mejor SWE-bench Verified en las ejecuciones de Epoch', unit: '%', n: (v, F) => F.n(v, 1), u: '%', ctx: f => f.model, desde: '2026-10-23',
     en: { label: 'Best SWE-bench Verified in Epoch’s runs', u: '%' } },
-  { k: 'mirror', path: 'bench.mirror', label: 'Mejor resultado en MirrorCode (ejecuciones de Epoch)', unit: '%', n: (v, F) => F.n(v, 1), u: '%', ctx: f => f.model, desde: '2026-10-23',
+  { k: 'mirror', path: 'bench.mirror', modelDate: true, label: 'Mejor resultado en MirrorCode (ejecuciones de Epoch)', unit: '%', n: (v, F) => F.n(v, 1), u: '%', ctx: f => f.model, desde: '2026-10-23',
     en: { label: 'Best MirrorCode result (Epoch runs)', u: '%' } },
   // Las mismas distancias con el índice de AA, al día. Con un cambio de versión del índice no se comparan (aa: true).
   { k: 'aaUsCn', path: 'aa.gapUsCn', aa: true, label: 'Distancia EE. UU. − China en el índice de AA', unit: 'puntos AA', n: (v, F) => F.n(v, 1), u: 'puntos', ctx: (f, F) => f.us && f.cn ? vs(f.us.model, f.cn.model, F) : null, desde: '2026-10-24',
@@ -74,6 +75,7 @@ const IND = [
   { k: 'ediOpen', path: 'edi.open', label: 'Evaluaciones del ECI que el mejor modelo aún no resuelve a medias', unit: 'evaluaciones', n: (v, F) => F.n(v, 0), u: 'evaluaciones', ctx: de, desde: '2026-10-25',
     en: { label: 'ECI evaluations the best model does not yet half-solve', u: 'evaluations' } }
 ];
+const MODEL_DATE_IND = new Set(IND.filter(d => d.modelDate).map(d => d.k));
 const factOf = (ind, d) => at(ind, d.fact || d.path);
 const valueOf = (ind, d) => { const f = factOf(ind, d); return f ? (d.get ? d.get(f) : f.v) ?? null : null; };
 /* Valores de la instantánea diaria (clave k de cada indicador vigilado).
@@ -235,7 +237,7 @@ export function detectChanges(ctx) {
     if (a == null || b == null || f.stale || f.detenida || f.incompleto || r2(a) === r2(b)) continue;
     if (d.aa && (base.aaIndexVersion ?? null) !== (f.version ?? null)) continue;
     out.push(item('indicador', `indicador|${d.k}|${TODAY}`, {
-      published: f.asOf && f.asOf !== (f.got || '').slice(0, 10) ? f.asOf : null,
+      published: !d.modelDate && f.asOf && f.asOf !== (f.got || '').slice(0, 10) ? f.asOf : null,
       mag: { v: r2(b - a), pct: a ? r1((b - a) / a * 100) : null, unit: d.unit },
       src: { name: SRC_NAME[f.src] || f.src, url: f.url, got: f.got || NOW_ISO },
       what: both(F => {
@@ -334,12 +336,16 @@ export function novedades(models, ctx, rk) {
   return or.concat(aa);
 }
 
-/* Clave y fechas de los acontecimientos registrados antes de que existiera este módulo. */
+/* Clave y fechas de los acontecimientos registrados antes de que existiera este módulo, y limpieza de
+   fechas de lanzamiento de modelo guardadas como «published» en indicadores de evaluación. */
 function migrate(e) {
-  if (e.key) return e;
-  const detected = (e.src?.got || '').slice(0, 10) || e.date;
-  const key = e.kind === 'pesos' ? `pesos|${e.model}` : e.kind === 'evaluacion' ? `evaluacion|${e.model}|${e.data?.field || ''}` : `${e.kind}|${e.model}|${e.date}`;
-  return { ...e, key, published: e.kind === 'pesos' && e.date !== detected ? e.date : null, detected, mag: e.kind === 'precio' && e.data?.pct != null ? { v: e.data.pct, unit: '%' } : null };
+  if (!e.key) {
+    const detected = (e.src?.got || '').slice(0, 10) || e.date;
+    const key = e.kind === 'pesos' ? `pesos|${e.model}` : e.kind === 'evaluacion' ? `evaluacion|${e.model}|${e.data?.field || ''}` : `${e.kind}|${e.model}|${e.date}`;
+    e = { ...e, key, published: e.kind === 'pesos' && e.date !== detected ? e.date : null, detected, mag: e.kind === 'precio' && e.data?.pct != null ? { v: e.data.pct, unit: '%' } : null };
+  }
+  if (e.kind === 'indicador' && MODEL_DATE_IND.has(e.data?.ind) && e.published) return { ...e, published: null, date: e.detected };
+  return e;
 }
 
 /* Registro acumulado: lo detectado hoy se recalcula entero en cada recogida del día (siempre contra la misma base),
