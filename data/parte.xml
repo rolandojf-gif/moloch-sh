@@ -6,13 +6,13 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Wed, 09 Dec 2026 03:53:48 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 06:11:50 GMT</lastBuildDate>
   <item>
     <title>Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 98,9 %</title>
     <link>https://moloch-sh.netlify.app/#carrera/agentes</link>
     <guid isPermaLink="false">indicador|mirror|2026-12-09</guid>
-    <pubDate>Wed, 09 Dec 2026 03:53:48 GMT</pubDate>
-    <description>Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 98,9 % (Claude Fable 5.2 (max)). Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano». Está en el parte porque nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR. Publicado el 2026-11-09; detectado el 2026-12-09. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
+    <pubDate>Wed, 09 Dec 2026 06:11:50 GMT</pubDate>
+    <description>Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 98,9 % (Claude Fable 5.2 (max)). Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano». Está en el parte porque nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR. Detectado el 2026-12-09. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
   </item>
   <item>
     <title>Baidu empieza a cobrar ERNIE-5.5-Flash-Preview en OpenRouter</title>
@@ -54,7 +54,7 @@
     <link>https://moloch-sh.netlify.app/#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-03</guid>
     <pubDate>Thu, 03 Dec 2026 02:26:46 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 173,16 a 172,87 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 172,9 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Publicado el 2026-11-09; detectado el 2026-12-03. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+    <description>Mejor modelo en el ECI de Epoch: de 173,16 a 172,87 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 172,9 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-03. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>Google duplica el precio de Gemini 4 Carbon</title>
@@ -89,7 +89,7 @@
     <link>https://moloch-sh.netlify.app/#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-11-28</guid>
     <pubDate>Sat, 28 Nov 2026 03:54:07 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 173,4 a 173,16 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 173,2 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Publicado el 2026-11-09; detectado el 2026-11-28. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+    <description>Mejor modelo en el ECI de Epoch: de 173,4 a 173,16 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 173,2 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-11-28. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>DeepSeek V4.1 Flash 1017 pasa a ser el modelo más usado en OpenRouter</title>
@@ -103,7 +103,7 @@
     <link>https://moloch-sh.netlify.app/#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-11-21</guid>
     <pubDate>Sat, 21 Nov 2026 03:54:14 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 174,17 a 173,4 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 173,4 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Publicado el 2026-11-09; detectado el 2026-11-21. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+    <description>Mejor modelo en el ECI de Epoch: de 174,17 a 173,4 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 173,4 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-11-21. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>Epoch eleva a 39,2 millones de H100e los chips de IA entregados</title>
@@ -138,7 +138,7 @@
     <link>https://moloch-sh.netlify.app/#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-11-12</guid>
     <pubDate>Thu, 12 Nov 2026 19:30:52 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 174,24 a 173,44 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 173,4 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,1 a 3,7 puntos. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Publicado el 2026-11-09; detectado el 2026-11-12. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+    <description>Mejor modelo en el ECI de Epoch: de 174,24 a 173,44 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 173,4 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,1 a 3,7 puntos. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-11-12. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>AI 2027: «Horizonte de unas tres semanas de trabajo» va por delante del escenario</title>
@@ -152,14 +152,14 @@
     <link>https://moloch-sh.netlify.app/#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-11-10</guid>
     <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 169,07 a 174,24 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 174,2 puntos. Distancias en el ECI: EE. UU. − China, de 9,8 a 12,2 puntos; cerrados − abiertos, de 9,8 a 12,2; entre los dos primeros laboratorios, de 0,7 a 5,1. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Publicado el 2026-11-09; detectado el 2026-11-10. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+    <description>Mejor modelo en el ECI de Epoch: de 169,07 a 174,24 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 174,2 puntos. Distancias en el ECI: EE. UU. − China, de 9,8 a 12,2 puntos; cerrados − abiertos, de 9,8 a 12,2; entre los dos primeros laboratorios, de 0,7 a 5,1. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-11-10. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 97,8 %</title>
     <link>https://moloch-sh.netlify.app/#carrera/agentes</link>
     <guid isPermaLink="false">indicador|mirror|2026-11-10</guid>
     <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
-    <description>Mejor resultado en MirrorCode (ejecuciones de Epoch): de 78,9 a 97,8 % (Claude Sonnet 5.5 (max)). Antes, 78,9 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano». Está en el parte porque nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR. Publicado el 2026-09-28; detectado el 2026-11-10. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
+    <description>Mejor resultado en MirrorCode (ejecuciones de Epoch): de 78,9 a 97,8 % (Claude Sonnet 5.5 (max)). Antes, 78,9 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano». Está en el parte porque nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR. Detectado el 2026-11-10. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
   </item>
   <item>
     <title>Claude Fable 5.2 pasa a ser el mejor modelo cerrado del índice de AA</title>

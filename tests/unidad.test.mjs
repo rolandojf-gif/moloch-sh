@@ -9,7 +9,7 @@ import { resolve } from '../js/valoracion.js';
 import { importancia, enrich, parte, rss, causa } from '../scripts/parte.mjs';
 import { unzip, raceOf, ediBlock, collectIndicators, chipsBlock, companiesBlock, checks } from '../scripts/indicadores.mjs';
 import { sameModelName, aaOnlyCandidates, matchCatalogAA } from '../scripts/emparejar.mjs';
-import { labPrices, vaiven, usoVaiven } from '../scripts/cambios.mjs';
+import { labPrices, vaiven, usoVaiven, detectChanges, mergeLog } from '../scripts/cambios.mjs';
 import { endpointTier, openWeightDesc } from '../scripts/collect.mjs';
 
 const fixture = name => new URL(`./fixtures/${name}`, import.meta.url);
@@ -463,4 +463,32 @@ test('selectCarryover: elige hasta tres noticias vigentes distintas ignorando ca
   assert.deepEqual(selectCarryover([{ key: 'm1', importancia: null }], 3), []);
 });
 
+test('indicadores de evaluación: la fecha de lanzamiento del modelo no se publica como fecha del récord', () => {
+  const TODAY = '2026-12-09', NOW_ISO = '2026-12-09T03:53:48Z';
+  const f = (v, asOf, extra = {}) => ({ v, src: 'epoch', url: 'https://epoch.ai/x', asOf, got: NOW_ISO, ...extra });
+  const { items } = detectChanges({
+    models: [], listed: new Set(), TODAY, NOW_ISO, hoyFrom: '2026-12-03',
+    base: { date: '2026-12-08', models: {}, ind: { mirror: 97.8, eci: 170, sweBest: 80, metrP80h: 12, metrRatio: 3, revLeader: 20e9 } },
+    ind: {
+      bench: { mirror: f(98.9, '2026-11-09', { model: 'Claude Fable 5.2 (max)' }), sweBest: f(81.5, '2026-11-09', { model: 'Claude Fable 5.2 (max)' }) },
+      eci: { frontier: f(172.1, '2026-11-09', { model: 'Claude Fable 5.2' }) },
+      metr: { sota: f(14.5, '2026-10-01', { src: 'metr', url: 'https://metr.org/x', ratio: 3.4 }) },
+      companies: { leader: f(25e9, '2026-10-31', { company: 'Lab' }) }
+    }
+  });
+  const byInd = new Map(items.map(e => [e.data.ind, e]));
+  for (const k of ['mirror', 'eci', 'sweBest', 'metrP80h', 'metrRatio']) {
+    assert.equal(byInd.get(k).published, null, `${k}: no lleva published con la fecha del modelo`);
+    assert.equal(byInd.get(k).date, TODAY, `${k}: date usa la fecha de detección`);
+  }
+  assert.equal(byInd.get('revLeader').published, '2026-10-31', 'ingresos sí conserva la fecha del informe');
+  assert.equal(byInd.get('revLeader').date, '2026-10-31');
 
+  const cleaned = mergeLog([
+    { kind: 'indicador', key: 'indicador|mirror|2026-11-10', published: '2026-09-28', detected: '2026-11-10', date: '2026-09-28', data: { ind: 'mirror' } },
+    { kind: 'indicador', key: 'indicador|revLeader|2026-11-10', published: '2026-10-31', detected: '2026-11-10', date: '2026-10-31', data: { ind: 'revLeader' } }
+  ], [], TODAY);
+  assert.equal(cleaned.find(e => e.data.ind === 'mirror').published, null);
+  assert.equal(cleaned.find(e => e.data.ind === 'mirror').date, '2026-11-10');
+  assert.equal(cleaned.find(e => e.data.ind === 'revLeader').published, '2026-10-31');
+});
