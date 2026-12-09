@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-12-09T03:53:48Z",
+ "generated": "2026-12-09T06:11:50Z",
  "window": 7,
  "since": "2026-12-03",
  "base": "2026-12-08",
@@ -47,7 +47,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "Muse Ember 1.1 (Meta) aparece en el catálogo de OpenRouter, de momento sólo como variante :free.",
    "data": {
@@ -83,7 +83,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "Qwen4 35B A3B (Alibaba (Qwen)) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -119,7 +119,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/minimax/minimax-m4",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "MiniMax M4 (MiniMax) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -163,7 +163,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen3.8-flash/providers",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "Alibaba baja el precio de Qwen3.8 Flash en OpenRouter: entrada de 0,15 $ a 0,113 $ y salida de 0,47 $ a 0,382 $ por millón de tokens.",
    "data": {
@@ -221,7 +221,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen3.7-plus/providers",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "Alibaba baja el precio de Qwen3.7 Plus en OpenRouter: entrada de 0,32 $ a 0,2208 $ y salida de 1,28 $ a 0,8808 $ por millón de tokens.",
    "data": {
@@ -264,6 +264,46 @@
    "consecuencia": "Su precio combinado en OpenRouter pasa de 0,56 $ a 0,386 $ por millón de tokens."
   },
   {
+   "kind": "indicador",
+   "key": "indicador|mirror|2026-12-09",
+   "published": null,
+   "detected": "2026-12-09",
+   "date": "2026-12-09",
+   "mag": {
+    "v": 1.1,
+    "pct": 1.1,
+    "unit": "%"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "got": "2026-12-09T06:11:50Z"
+   },
+   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 98,9 % (Claude Fable 5.2 (max)).",
+   "data": {
+    "ind": "mirror",
+    "path": "bench.mirror",
+    "from": 97.8,
+    "to": 98.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Best MirrorCode result (Epoch runs): from 97.8 to 98.9% (Claude Fable 5.2 (max)).",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 98.9%",
+     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
+     "consecuencia": "Before, 97.8%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
+    }
+   },
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 98,9 %",
+   "importancia": {
+    "tier": 6,
+    "w": 90,
+    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
+   },
+   "ficha": "#carrera/agentes",
+   "consecuencia": "Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
+  },
+  {
    "kind": "uso",
    "key": "uso|entra|google/gemini-4-neon-20261118|2026-12-09",
    "published": "2026-12-08",
@@ -277,7 +317,7 @@
    "src": {
     "name": "OpenRouter · uso",
     "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "Gemini 4 Neon entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,6 % de los tokens.",
    "data": {
@@ -1208,6 +1248,46 @@
    "consecuencia": "Claude Fable 5.2 (Anthropic, 65) frente a GPT-6.2 Astra (OpenAI, 62). Unos puntos del índice de AA no equivalen a meses de retraso."
   },
   {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": -0.29,
+    "pct": -0.2,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 173,16 a 172,87 puntos (Claude Fable 5.2).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 173.16,
+    "to": 172.87
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.9 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,9 puntos."
+  },
+  {
    "kind": "uso",
    "key": "uso|entra|google/gemini-4-neon-20261118|2026-12-03",
    "published": "2026-12-02",
@@ -1243,86 +1323,6 @@
    "importancia": null,
    "ficha": "#modelos/google/gemini-4-neon",
    "consecuencia": "1,7 % de los tokens de OpenRouter del 2026-11-26 al 2026-12-02. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|mirror|2026-12-09",
-   "published": "2026-11-09",
-   "detected": "2026-12-09",
-   "date": "2026-11-09",
-   "mag": {
-    "v": 1.1,
-    "pct": 1.1,
-    "unit": "%"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/mirrorcode",
-    "got": "2026-12-09T03:53:48Z"
-   },
-   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 98,9 % (Claude Fable 5.2 (max)).",
-   "data": {
-    "ind": "mirror",
-    "path": "bench.mirror",
-    "from": 97.8,
-    "to": 98.9
-   },
-   "i18n": {
-    "en": {
-     "what": "Best MirrorCode result (Epoch runs): from 97.8 to 98.9% (Claude Fable 5.2 (max)).",
-     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 98.9%",
-     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
-     "consecuencia": "Before, 97.8%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
-    }
-   },
-   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 98,9 %",
-   "importancia": {
-    "tier": 6,
-    "w": 90,
-    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
-   },
-   "ficha": "#carrera/agentes",
-   "consecuencia": "Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-12-03",
-   "published": "2026-11-09",
-   "detected": "2026-12-03",
-   "date": "2026-11-09",
-   "mag": {
-    "v": -0.29,
-    "pct": -0.2,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-03T02:26:46Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 173,16 a 172,87 puntos (Claude Fable 5.2).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 173.16,
-    "to": 172.87
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.9 points."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,9 puntos."
   }
  ]
 }

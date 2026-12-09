@@ -231,7 +231,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen3.8-flash/providers",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "Alibaba baja el precio de Qwen3.8 Flash en OpenRouter: entrada de 0,15 $ a 0,113 $ y salida de 0,47 $ a 0,382 $ por millón de tokens.",
    "data": {
@@ -289,7 +289,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/qwen/qwen3.7-plus/providers",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "Alibaba baja el precio de Qwen3.7 Plus en OpenRouter: entrada de 0,32 $ a 0,2208 $ y salida de 1,28 $ a 0,8808 $ por millón de tokens.",
    "data": {
@@ -332,6 +332,46 @@
    "consecuencia": "Su precio combinado en OpenRouter pasa de 0,56 $ a 0,386 $ por millón de tokens."
   },
   {
+   "kind": "indicador",
+   "key": "indicador|mirror|2026-12-09",
+   "published": null,
+   "detected": "2026-12-09",
+   "date": "2026-12-09",
+   "mag": {
+    "v": 1.1,
+    "pct": 1.1,
+    "unit": "%"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "got": "2026-12-09T06:11:50Z"
+   },
+   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 98,9 % (Claude Fable 5.2 (max)).",
+   "data": {
+    "ind": "mirror",
+    "path": "bench.mirror",
+    "from": 97.8,
+    "to": 98.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Best MirrorCode result (Epoch runs): from 97.8 to 98.9% (Claude Fable 5.2 (max)).",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 98.9%",
+     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
+     "consecuencia": "Before, 97.8%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
+    }
+   },
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 98,9 %",
+   "importancia": {
+    "tier": 6,
+    "w": 90,
+    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
+   },
+   "ficha": "#carrera/agentes",
+   "consecuencia": "Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
+  },
+  {
    "kind": "uso",
    "key": "uso|entra|google/gemini-4-neon-20261118|2026-12-09",
    "published": "2026-12-08",
@@ -345,7 +385,7 @@
    "src": {
     "name": "OpenRouter · uso",
     "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-09T03:53:48Z"
+    "got": "2026-12-09T06:11:50Z"
    },
    "what": "Gemini 4 Neon entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,6 % de los tokens.",
    "data": {
@@ -1274,6 +1314,46 @@
    "importancia": null,
    "ficha": "#carrera/coordinacion",
    "consecuencia": "Claude Fable 5.2 (Anthropic, 65) frente a GPT-6.2 Astra (OpenAI, 62). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-12-03",
+   "published": null,
+   "detected": "2026-12-03",
+   "date": "2026-12-03",
+   "mag": {
+    "v": -0.29,
+    "pct": -0.2,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-03T02:26:46Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 173,16 a 172,87 puntos (Claude Fable 5.2).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 173.16,
+    "to": 172.87
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.9 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,9 puntos."
   },
   {
    "kind": "uso",
@@ -2371,6 +2451,46 @@
    "consecuencia": null
   },
   {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-11-28",
+   "published": null,
+   "detected": "2026-11-28",
+   "date": "2026-11-28",
+   "mag": {
+    "v": -0.24,
+    "pct": -0.1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-11-28T03:54:07Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 173,4 a 173,16 puntos (Claude Fable 5.2).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 173.4,
+    "to": 173.16
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 173.4 to 173.16 points (Claude Fable 5.2).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.2 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,2 puntos."
+  },
+  {
    "kind": "evaluacion",
    "key": "evaluacion|baidu/ernie-5.5-flash-preview|ii",
    "published": null,
@@ -3113,6 +3233,46 @@
    "importancia": null,
    "ficha": "#carrera/evaluacion",
    "consecuencia": null
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-11-21",
+   "published": null,
+   "detected": "2026-11-21",
+   "date": "2026-11-21",
+   "mag": {
+    "v": -0.77,
+    "pct": -0.4,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-11-21T03:54:14Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 174,17 a 173,4 puntos (Claude Fable 5.2).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 174.17,
+    "to": 173.4
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 174.17 to 173.4 points (Claude Fable 5.2).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.4 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,4 puntos."
   },
   {
    "kind": "retirada",
@@ -4260,6 +4420,46 @@
    "consecuencia": null
   },
   {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-11-12",
+   "published": null,
+   "detected": "2026-11-12",
+   "date": "2026-11-12",
+   "mag": {
+    "v": -0.8,
+    "pct": -0.5,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-11-12T19:30:52Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 174,24 a 173,44 puntos (Claude Fable 5.2).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 174.24,
+    "to": 173.44
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 174.24 to 173.44 points (Claude Fable 5.2).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.4 points. ECI gaps: between the top two labs, from 5.1 to 3.7 points. A few ECI points do not equate to months of lag."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,4 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,1 a 3,7 puntos. Unos puntos ECI no equivalen a meses de retraso."
+  },
+  {
    "kind": "uso",
    "key": "uso|entra|openai/gpt-6.1-sol-20260929|2026-11-12",
    "published": "2026-11-11",
@@ -4663,210 +4863,10 @@
   },
   {
    "kind": "indicador",
-   "key": "indicador|mirror|2026-12-09",
-   "published": "2026-11-09",
-   "detected": "2026-12-09",
-   "date": "2026-11-09",
-   "mag": {
-    "v": 1.1,
-    "pct": 1.1,
-    "unit": "%"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/mirrorcode",
-    "got": "2026-12-09T03:53:48Z"
-   },
-   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 98,9 % (Claude Fable 5.2 (max)).",
-   "data": {
-    "ind": "mirror",
-    "path": "bench.mirror",
-    "from": 97.8,
-    "to": 98.9
-   },
-   "i18n": {
-    "en": {
-     "what": "Best MirrorCode result (Epoch runs): from 97.8 to 98.9% (Claude Fable 5.2 (max)).",
-     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 98.9%",
-     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
-     "consecuencia": "Before, 97.8%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
-    }
-   },
-   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 98,9 %",
-   "importancia": {
-    "tier": 6,
-    "w": 90,
-    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
-   },
-   "ficha": "#carrera/agentes",
-   "consecuencia": "Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-12-03",
-   "published": "2026-11-09",
-   "detected": "2026-12-03",
-   "date": "2026-11-09",
-   "mag": {
-    "v": -0.29,
-    "pct": -0.2,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-03T02:26:46Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 173,16 a 172,87 puntos (Claude Fable 5.2).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 173.16,
-    "to": 172.87
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.9 points."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,9 puntos."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-11-28",
-   "published": "2026-11-09",
-   "detected": "2026-11-28",
-   "date": "2026-11-09",
-   "mag": {
-    "v": -0.24,
-    "pct": -0.1,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-28T03:54:07Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 173,4 a 173,16 puntos (Claude Fable 5.2).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 173.4,
-    "to": 173.16
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 173.4 to 173.16 points (Claude Fable 5.2).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.2 points."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,2 puntos."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-11-21",
-   "published": "2026-11-09",
-   "detected": "2026-11-21",
-   "date": "2026-11-09",
-   "mag": {
-    "v": -0.77,
-    "pct": -0.4,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-21T03:54:14Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 174,17 a 173,4 puntos (Claude Fable 5.2).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 174.17,
-    "to": 173.4
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 174.17 to 173.4 points (Claude Fable 5.2).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.4 points."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,4 puntos."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-11-12",
-   "published": "2026-11-09",
-   "detected": "2026-11-12",
-   "date": "2026-11-09",
-   "mag": {
-    "v": -0.8,
-    "pct": -0.5,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-12T19:30:52Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 174,24 a 173,44 puntos (Claude Fable 5.2).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 174.24,
-    "to": 173.44
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 174.24 to 173.44 points (Claude Fable 5.2).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.4 points. ECI gaps: between the top two labs, from 5.1 to 3.7 points. A few ECI points do not equate to months of lag."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,4 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,1 a 3,7 puntos. Unos puntos ECI no equivalen a meses de retraso."
-  },
-  {
-   "kind": "indicador",
    "key": "indicador|eci|2026-11-10",
-   "published": "2026-11-09",
+   "published": null,
    "detected": "2026-11-10",
-   "date": "2026-11-09",
+   "date": "2026-11-10",
    "mag": {
     "v": 5.17,
     "pct": 3.1,
@@ -4900,6 +4900,46 @@
    },
    "ficha": "#carrera",
    "consecuencia": "Claude Fable 5.2, de Anthropic, con 174,2 puntos. Distancias en el ECI: EE. UU. − China, de 9,8 a 12,2 puntos; cerrados − abiertos, de 9,8 a 12,2; entre los dos primeros laboratorios, de 0,7 a 5,1. Unos puntos ECI no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|mirror|2026-11-10",
+   "published": null,
+   "detected": "2026-11-10",
+   "date": "2026-11-10",
+   "mag": {
+    "v": 18.9,
+    "pct": 24,
+    "unit": "%"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "got": "2026-11-10T21:48:45Z"
+   },
+   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 78,9 a 97,8 % (Claude Sonnet 5.5 (max)).",
+   "data": {
+    "ind": "mirror",
+    "path": "bench.mirror",
+    "from": 78.9,
+    "to": 97.8
+   },
+   "i18n": {
+    "en": {
+     "what": "Best MirrorCode result (Epoch runs): from 78.9 to 97.8% (Claude Sonnet 5.5 (max)).",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 97.8%",
+     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
+     "consecuencia": "Before, 78.9%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
+    }
+   },
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 97,8 %",
+   "importancia": {
+    "tier": 6,
+    "w": 90,
+    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
+   },
+   "ficha": "#carrera/agentes",
+   "consecuencia": "Antes, 78,9 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
   },
   {
    "kind": "retirada",
@@ -5897,6 +5937,46 @@
    "consecuencia": null
   },
   {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-11-05",
+   "published": null,
+   "detected": "2026-11-05",
+   "date": "2026-11-05",
+   "mag": {
+    "v": 0.01,
+    "pct": 0,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-11-05T13:29:51Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 169,06 a 169,07 puntos (GPT-6 Astra).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 169.06,
+    "to": 169.07
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 169.06 to 169.07 points (GPT-6 Astra).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "GPT-6 Astra, from OpenAI, with 169.1 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "GPT-6 Astra, de OpenAI, con 169,1 puntos."
+  },
+  {
    "kind": "evaluacion",
    "key": "evaluacion|openai/gpt-6-sol|ii",
    "published": null,
@@ -6295,6 +6375,41 @@
   },
   {
    "kind": "indicador",
+   "key": "indicador|mirror|2026-11-02",
+   "published": null,
+   "detected": "2026-11-02",
+   "date": "2026-11-02",
+   "mag": {
+    "v": -18.9,
+    "pct": -19.3,
+    "unit": "%"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "got": "2026-11-02T03:54:04Z"
+   },
+   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 78,9 % (Claude Opus 5.5 (high)).",
+   "data": {
+    "ind": "mirror",
+    "path": "bench.mirror",
+    "from": 97.8,
+    "to": 78.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Best MirrorCode result (Epoch runs): from 97.8 to 78.9% (Claude Opus 5.5 (high)).",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 78.9%",
+     "consecuencia": "Before, 97.8%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
+    }
+   },
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 78,9 %",
+   "importancia": null,
+   "ficha": "#carrera/agentes",
+   "consecuencia": "Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
+  },
+  {
+   "kind": "indicador",
    "key": "indicador|dcMW|2026-11-01",
    "published": null,
    "detected": "2026-11-01",
@@ -6543,6 +6658,46 @@
    "importancia": null,
    "ficha": "#carrera/coordinacion",
    "consecuencia": "GPT-6 Astra (OpenAI, 169,1) frente a Claude Opus 5.5 (Anthropic, 168,4), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-10-31",
+   "published": null,
+   "detected": "2026-10-31",
+   "date": "2026-10-31",
+   "mag": {
+    "v": 0.14,
+    "pct": 0.1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-10-31T03:54:09Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 168,92 a 169,06 puntos (GPT-6 Astra).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 168.92,
+    "to": 169.06
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 168.92 to 169.06 points (GPT-6 Astra).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "GPT-6 Astra, from OpenAI, with 169.1 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "GPT-6 Astra, de OpenAI, con 169,1 puntos."
   },
   {
    "kind": "evaluacion",
@@ -7035,6 +7190,86 @@
    },
    "ficha": "#ai2027/horizonte3s",
    "consecuencia": "Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas, y el último modelo que ha medido se publicó el 7 abr 2026. El observatorio lo contrasta con MirrorCode, de Epoch y METR: reimplementar programas enteros a partir de su comportamiento, con tareas que a un ingeniero le llevarían semanas. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. Regla (lectura del observatorio): «compatible» si al vencer el plazo el mejor resultado llega al 80 %. MirrorCode sólo cubre programación y su puntuación no es el porcentaje de éxito en tareas de tres semanas. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|mirror|2026-10-30",
+   "published": null,
+   "detected": "2026-10-30",
+   "date": "2026-10-30",
+   "mag": {
+    "v": 20.4,
+    "pct": 26.4,
+    "unit": "%"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "got": "2026-10-30T20:14:30Z"
+   },
+   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 77,4 a 97,8 % (Claude Sonnet 5.5 (max)).",
+   "data": {
+    "ind": "mirror",
+    "path": "bench.mirror",
+    "from": 77.4,
+    "to": 97.8
+   },
+   "i18n": {
+    "en": {
+     "what": "Best MirrorCode result (Epoch runs): from 77.4 to 97.8% (Claude Sonnet 5.5 (max)).",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 97.8%",
+     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
+     "consecuencia": "Before, 77.4%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
+    }
+   },
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 97,8 %",
+   "importancia": {
+    "tier": 6,
+    "w": 90,
+    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
+   },
+   "ficha": "#carrera/agentes",
+   "consecuencia": "Antes, 77,4 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-10-30",
+   "published": null,
+   "detected": "2026-10-30",
+   "date": "2026-10-30",
+   "mag": {
+    "v": 0.09,
+    "pct": 0.1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-10-30T20:14:30Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 168,83 a 168,92 puntos (GPT-6 Astra).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 168.83,
+    "to": 168.92
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 168.83 to 168.92 points (GPT-6 Astra).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "GPT-6 Astra, from OpenAI, with 168.9 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "GPT-6 Astra, de OpenAI, con 168,9 puntos."
   },
   {
    "kind": "pesos",
@@ -7870,241 +8105,6 @@
    "importancia": null,
    "ficha": "#modelos/mistralai/mistral-large-4-0",
    "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: other. Índice de AA 25,3: a 20,7 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 22 de 29."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|mirror|2026-11-10",
-   "published": "2026-09-28",
-   "detected": "2026-11-10",
-   "date": "2026-09-28",
-   "mag": {
-    "v": 18.9,
-    "pct": 24,
-    "unit": "%"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/mirrorcode",
-    "got": "2026-11-10T21:48:45Z"
-   },
-   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 78,9 a 97,8 % (Claude Sonnet 5.5 (max)).",
-   "data": {
-    "ind": "mirror",
-    "path": "bench.mirror",
-    "from": 78.9,
-    "to": 97.8
-   },
-   "i18n": {
-    "en": {
-     "what": "Best MirrorCode result (Epoch runs): from 78.9 to 97.8% (Claude Sonnet 5.5 (max)).",
-     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 97.8%",
-     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
-     "consecuencia": "Before, 78.9%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
-    }
-   },
-   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 97,8 %",
-   "importancia": {
-    "tier": 6,
-    "w": 90,
-    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
-   },
-   "ficha": "#carrera/agentes",
-   "consecuencia": "Antes, 78,9 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|mirror|2026-10-30",
-   "published": "2026-09-28",
-   "detected": "2026-10-30",
-   "date": "2026-09-28",
-   "mag": {
-    "v": 20.4,
-    "pct": 26.4,
-    "unit": "%"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/mirrorcode",
-    "got": "2026-10-30T20:14:30Z"
-   },
-   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 77,4 a 97,8 % (Claude Sonnet 5.5 (max)).",
-   "data": {
-    "ind": "mirror",
-    "path": "bench.mirror",
-    "from": 77.4,
-    "to": 97.8
-   },
-   "i18n": {
-    "en": {
-     "what": "Best MirrorCode result (Epoch runs): from 77.4 to 97.8% (Claude Sonnet 5.5 (max)).",
-     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 97.8%",
-     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
-     "consecuencia": "Before, 77.4%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
-    }
-   },
-   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 97,8 %",
-   "importancia": {
-    "tier": 6,
-    "w": 90,
-    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
-   },
-   "ficha": "#carrera/agentes",
-   "consecuencia": "Antes, 77,4 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|mirror|2026-11-02",
-   "published": "2026-09-22",
-   "detected": "2026-11-02",
-   "date": "2026-09-22",
-   "mag": {
-    "v": -18.9,
-    "pct": -19.3,
-    "unit": "%"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/mirrorcode",
-    "got": "2026-11-02T03:54:04Z"
-   },
-   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 78,9 % (Claude Opus 5.5 (high)).",
-   "data": {
-    "ind": "mirror",
-    "path": "bench.mirror",
-    "from": 97.8,
-    "to": 78.9
-   },
-   "i18n": {
-    "en": {
-     "what": "Best MirrorCode result (Epoch runs): from 97.8 to 78.9% (Claude Opus 5.5 (high)).",
-     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 78.9%",
-     "consecuencia": "Before, 97.8%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
-    }
-   },
-   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 78,9 %",
-   "importancia": null,
-   "ficha": "#carrera/agentes",
-   "consecuencia": "Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-11-05",
-   "published": "2026-09-03",
-   "detected": "2026-11-05",
-   "date": "2026-09-03",
-   "mag": {
-    "v": 0.01,
-    "pct": 0,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-11-05T13:29:51Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 169,06 a 169,07 puntos (GPT-6 Astra).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 169.06,
-    "to": 169.07
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 169.06 to 169.07 points (GPT-6 Astra).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "GPT-6 Astra, from OpenAI, with 169.1 points."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "GPT-6 Astra, de OpenAI, con 169,1 puntos."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-10-31",
-   "published": "2026-09-03",
-   "detected": "2026-10-31",
-   "date": "2026-09-03",
-   "mag": {
-    "v": 0.14,
-    "pct": 0.1,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-10-31T03:54:09Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 168,92 a 169,06 puntos (GPT-6 Astra).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 168.92,
-    "to": 169.06
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 168.92 to 169.06 points (GPT-6 Astra).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "GPT-6 Astra, from OpenAI, with 169.1 points."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "GPT-6 Astra, de OpenAI, con 169,1 puntos."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-10-30",
-   "published": "2026-09-03",
-   "detected": "2026-10-30",
-   "date": "2026-09-03",
-   "mag": {
-    "v": 0.09,
-    "pct": 0.1,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-10-30T20:14:30Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 168,83 a 168,92 puntos (GPT-6 Astra).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 168.83,
-    "to": 168.92
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 168.83 to 168.92 points (GPT-6 Astra).",
-     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "GPT-6 Astra, from OpenAI, with 168.9 points."
-    }
-   },
-   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "GPT-6 Astra, de OpenAI, con 168,9 puntos."
   },
   {
    "kind": "pesos",
