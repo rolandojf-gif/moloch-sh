@@ -218,6 +218,157 @@
  ],
  "events": [
   {
+   "kind": "precio",
+   "key": "precio|qwen/qwen3.8-flash|2026-12-09",
+   "published": null,
+   "detected": "2026-12-09",
+   "date": "2026-12-09",
+   "mag": {
+    "v": -21.6,
+    "unit": "%"
+   },
+   "model": "qwen/qwen3.8-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/qwen/qwen3.8-flash/providers",
+    "got": "2026-12-09T03:53:48Z"
+   },
+   "what": "Alibaba baja el precio de Qwen3.8 Flash en OpenRouter: entrada de 0,15 $ a 0,113 $ y salida de 0,47 $ a 0,382 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Alibaba",
+    "from": {
+     "in": 0.15,
+     "out": 0.47
+    },
+    "to": {
+     "in": 0.113,
+     "out": 0.382
+    },
+    "pct": -21.6,
+    "tiersFrom": [
+     [
+      0.15,
+      0.47
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.113,
+      0.382
+     ]
+    ],
+    "since": "2026-12-08",
+    "rankAA": 39,
+    "of": 61
+   },
+   "i18n": {
+    "en": {
+     "what": "Alibaba cuts the price of Qwen3.8 Flash on OpenRouter: input from $0.15 to $0.113 and output from $0.47 to $0.382 per million tokens.",
+     "titular": "Alibaba cuts the price of Qwen3.8 Flash by 22%",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.23 to $0.18 per million tokens. Of the 6 models with a similar AA index (±2 points of its 28), 1 costs less; the cheapest is MiMo-V2.6-Flash, at $0.175."
+    }
+   },
+   "titular": "Alibaba baja un 22 % el precio de Qwen3.8 Flash",
+   "importancia": null,
+   "ficha": "#modelos/qwen/qwen3.8-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,23 $ a 0,18 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 28), 1 cuesta menos; el más barato es MiMo-V2.6-Flash, a 0,175 $."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|qwen/qwen3.7-plus|2026-12-09",
+   "published": null,
+   "detected": "2026-12-09",
+   "date": "2026-12-09",
+   "mag": {
+    "v": -31.1,
+    "unit": "%"
+   },
+   "model": "qwen/qwen3.7-plus",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/qwen/qwen3.7-plus/providers",
+    "got": "2026-12-09T03:53:48Z"
+   },
+   "what": "Alibaba baja el precio de Qwen3.7 Plus en OpenRouter: entrada de 0,32 $ a 0,2208 $ y salida de 1,28 $ a 0,8808 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Alibaba",
+    "from": {
+     "in": 0.32,
+     "out": 1.28
+    },
+    "to": {
+     "in": 0.2208,
+     "out": 0.8808
+    },
+    "pct": -31.1,
+    "tiersFrom": [
+     [
+      0.32,
+      1.28
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.2208,
+      0.8808
+     ]
+    ],
+    "since": "2026-12-08"
+   },
+   "i18n": {
+    "en": {
+     "what": "Alibaba cuts the price of Qwen3.7 Plus on OpenRouter: input from $0.32 to $0.2208 and output from $1.28 to $0.8808 per million tokens.",
+     "titular": "Alibaba cuts the price of Qwen3.7 Plus by 31%",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.56 to $0.386 per million tokens."
+    }
+   },
+   "titular": "Alibaba baja un 31 % el precio de Qwen3.7 Plus",
+   "importancia": null,
+   "ficha": "#modelos/qwen/qwen3.7-plus",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,56 $ a 0,386 $ por millón de tokens."
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|google/gemini-4-neon-20261118|2026-12-09",
+   "published": "2026-12-08",
+   "detected": "2026-12-09",
+   "date": "2026-12-08",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "google/gemini-4-neon",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-09T03:53:48Z"
+   },
+   "what": "Gemini 4 Neon entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,6 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "google/gemini-4-neon-20261118",
+    "rank": 10,
+    "share": 1.6,
+    "tokens": 3551005412102,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Gemini 4 Neon enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.6% of tokens.",
+     "titular": "Gemini 4 Neon enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.6% of OpenRouter’s tokens from 2026-12-02 to 2026-12-08. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Gemini 4 Neon entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/google/gemini-4-neon",
+   "consecuencia": "1,6 % de los tokens de OpenRouter del 2026-12-02 al 2026-12-08. Es el uso en OpenRouter, no en todo el mercado."
+  },
+  {
    "kind": "retirada",
    "key": "retirada|amazon/nova-premier-v1|2026-12-08",
    "published": null,
@@ -4512,6 +4663,46 @@
   },
   {
    "kind": "indicador",
+   "key": "indicador|mirror|2026-12-09",
+   "published": "2026-11-09",
+   "detected": "2026-12-09",
+   "date": "2026-11-09",
+   "mag": {
+    "v": 1.1,
+    "pct": 1.1,
+    "unit": "%"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "got": "2026-12-09T03:53:48Z"
+   },
+   "what": "Mejor resultado en MirrorCode (ejecuciones de Epoch): de 97,8 a 98,9 % (Claude Fable 5.2 (max)).",
+   "data": {
+    "ind": "mirror",
+    "path": "bench.mirror",
+    "from": 97.8,
+    "to": 98.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Best MirrorCode result (Epoch runs): from 97.8 to 98.9% (Claude Fable 5.2 (max)).",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 98.9%",
+     "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
+     "consecuencia": "Before, 97.8%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
+    }
+   },
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 98,9 %",
+   "importancia": {
+    "tier": 6,
+    "w": 90,
+    "porque": "nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR"
+   },
+   "ficha": "#carrera/agentes",
+   "consecuencia": "Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
+  },
+  {
+   "kind": "indicador",
    "key": "indicador|eci|2026-12-03",
    "published": "2026-11-09",
    "detected": "2026-12-03",
@@ -7706,12 +7897,12 @@
    "i18n": {
     "en": {
      "what": "Best MirrorCode result (Epoch runs): from 78.9 to 97.8% (Claude Sonnet 5.5 (max)).",
-     "titular": "Claude Sonnet 5.5 (max) sets a new MirrorCode record: 97.8%",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 97.8%",
      "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
      "consecuencia": "Before, 78.9%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
     }
    },
-   "titular": "Claude Sonnet 5.5 (max) marca un nuevo récord en MirrorCode: 97,8 %",
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 97,8 %",
    "importancia": {
     "tier": 6,
     "w": 90,
@@ -7746,12 +7937,12 @@
    "i18n": {
     "en": {
      "what": "Best MirrorCode result (Epoch runs): from 77.4 to 97.8% (Claude Sonnet 5.5 (max)).",
-     "titular": "Claude Sonnet 5.5 (max) sets a new MirrorCode record: 97.8%",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 97.8%",
      "porque": "a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR",
      "consecuencia": "Before, 77.4%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
     }
    },
-   "titular": "Claude Sonnet 5.5 (max) marca un nuevo récord en MirrorCode: 97,8 %",
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 97,8 %",
    "importancia": {
     "tier": 6,
     "w": 90,
@@ -7786,11 +7977,11 @@
    "i18n": {
     "en": {
      "what": "Best MirrorCode result (Epoch runs): from 97.8 to 78.9% (Claude Opus 5.5 (high)).",
-     "titular": "Claude Sonnet 5.5 (max) sets a new MirrorCode record: 78.9%",
+     "titular": "Claude Fable 5.2 (max) sets a new MirrorCode record: 78.9%",
      "consecuencia": "Before, 97.8%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”."
     }
    },
-   "titular": "Claude Sonnet 5.5 (max) marca un nuevo récord en MirrorCode: 78,9 %",
+   "titular": "Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 78,9 %",
    "importancia": null,
    "ficha": "#carrera/agentes",
    "consecuencia": "Antes, 97,8 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano»."
