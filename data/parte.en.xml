@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 09 Dec 2026 06:11:50 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 03:53:47 GMT</lastBuildDate>
   <item>
     <title>Claude Fable 5.2 (max) sets a new MirrorCode record: 98.9%</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera/agentes</link>
@@ -27,13 +27,6 @@
     <guid isPermaLink="false">evaluacion|minimax/minimax-m4|ii</guid>
     <pubDate>Sat, 05 Dec 2026 03:54:26 GMT</pubDate>
     <description>MiniMax M4: first score on the Artificial Analysis Intelligence Index (47, v5). AA index 47: ties with the best open-weight model (Kimi K3.1 Pro). Rank 14 of 59. Blended price $1.38 per million tokens. It is in the briefing because it receives its first AA score and enters the top 20 of the AA index (rank 14 of 59). Detected on 2026-12-05. Source: Artificial Analysis (https://artificialanalysis.ai/models/minimax-m4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
-  </item>
-  <item>
-    <title>MiniMax M4 (MiniMax) arrives on OpenRouter: rank 14 on the AA index</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/minimax/minimax-m4</link>
-    <guid isPermaLink="false">nuevo|minimax/minimax-m4</guid>
-    <pubDate>Fri, 04 Dec 2026 05:00:00 GMT</pubDate>
-    <description>MiniMax M4 (MiniMax) appears in the OpenRouter catalogue. AA index 47: ties with the best open-weight model (Kimi K3.1 Pro). Rank 14 of 61. Blended price $1.38 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 14 of 61). Published on 2026-12-03; detected on 2026-12-04. Source: OpenRouter (https://openrouter.ai/minimax/minimax-m4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>GLM 5.4 enters the AA index at rank 19</title>
@@ -160,20 +153,6 @@
     <guid isPermaLink="false">indicador|mirror|2026-11-10</guid>
     <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
     <description>Best MirrorCode result (Epoch runs): from 78.9 to 97.8% (Claude Sonnet 5.5 (max)). Before, 78.9%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”. It is in the briefing because a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR. Detected on 2026-11-10. Source: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
-  </item>
-  <item>
-    <title>Claude Fable 5.2 becomes the best closed model on the AA index</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/anthropic/claude-fable-5.2</link>
-    <guid isPermaLink="false">lider|closed|anthropic/claude-fable-5.2|2026-11-09</guid>
-    <pubDate>Mon, 09 Nov 2026 21:20:46 GMT</pubDate>
-    <description>Claude Fable 5.2 becomes the best closed model in the catalogue on the Artificial Analysis Intelligence Index v5: 64.6 points, 4.6 more than Gemini 4 Carbon (60). The gap between the best closed and the best open-weight model on the AA index stands at 18.1 points (13.5 the day before). It does not equate to months of lag. It is in the briefing because the best closed model changes with the same AA index version and a margin of 4.6 points (minimum 1). Detected on 2026-11-09. Source: Artificial Analysis (https://artificialanalysis.ai/models/claude-fable-5-2). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
-  </item>
-  <item>
-    <title>The US − China gap on the AA index rises from 13.5 to 18.1 points</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#carrera/coordinacion</link>
-    <guid isPermaLink="false">indicador|aaUsCn|2026-11-09</guid>
-    <pubDate>Mon, 09 Nov 2026 21:20:46 GMT</pubDate>
-    <description>US − China gap on the AA index: from 13.5 to 18.1 points (Claude Fable 5.2 versus Kimi K3.1 Pro). It is in the briefing because the US − China gap on the AA index changes by at least 2 points. Detected on 2026-11-09. Source: Artificial Analysis (https://artificialanalysis.ai/leaderboards/models). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
 </channel>
 </rss>

@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Wed, 09 Dec 2026 06:11:50 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 03:53:47 GMT</lastBuildDate>
   <item>
     <title>Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 98,9 %</title>
     <link>https://moloch-sh.netlify.app/#carrera/agentes</link>
@@ -27,13 +27,6 @@
     <guid isPermaLink="false">evaluacion|minimax/minimax-m4|ii</guid>
     <pubDate>Sat, 05 Dec 2026 03:54:26 GMT</pubDate>
     <description>MiniMax M4: primera puntuación en el índice de inteligencia de Artificial Analysis (47, v5). Índice de AA 47: empata con el mejor abierto (Kimi K3.1 Pro). Puesto 14 de 59. Precio combinado 1,38 $ por millón de tokens. Está en el parte porque recibe su primera puntuación de AA y entra en el top 20 del índice de AA (puesto 14 de 59). Detectado el 2026-12-05. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/minimax-m4). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
-  </item>
-  <item>
-    <title>MiniMax M4 (MiniMax) llega a OpenRouter: puesto 14 del índice de AA</title>
-    <link>https://moloch-sh.netlify.app/#modelos/minimax/minimax-m4</link>
-    <guid isPermaLink="false">nuevo|minimax/minimax-m4</guid>
-    <pubDate>Fri, 04 Dec 2026 05:00:00 GMT</pubDate>
-    <description>MiniMax M4 (MiniMax) aparece en el catálogo de OpenRouter. Índice de AA 47: empata con el mejor abierto (Kimi K3.1 Pro). Puesto 14 de 61. Precio combinado 1,38 $ por millón de tokens. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 14 de 61). Publicado el 2026-12-03; detectado el 2026-12-04. Fuente: OpenRouter (https://openrouter.ai/minimax/minimax-m4). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
     <title>GLM 5.4 entra en el índice de AA en el puesto 19</title>
@@ -160,20 +153,6 @@
     <guid isPermaLink="false">indicador|mirror|2026-11-10</guid>
     <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
     <description>Mejor resultado en MirrorCode (ejecuciones de Epoch): de 78,9 a 97,8 % (Claude Sonnet 5.5 (max)). Antes, 78,9 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano». Está en el parte porque nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR. Detectado el 2026-11-10. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
-  </item>
-  <item>
-    <title>Claude Fable 5.2 pasa a ser el mejor modelo cerrado del índice de AA</title>
-    <link>https://moloch-sh.netlify.app/#modelos/anthropic/claude-fable-5.2</link>
-    <guid isPermaLink="false">lider|closed|anthropic/claude-fable-5.2|2026-11-09</guid>
-    <pubDate>Mon, 09 Nov 2026 21:20:46 GMT</pubDate>
-    <description>Claude Fable 5.2 pasa a ser el mejor modelo cerrado del catálogo en el índice de inteligencia de Artificial Analysis v5: 64,6 puntos, 4,6 más que Gemini 4 Carbon (60). La distancia entre el mejor cerrado y el mejor abierto en el índice de AA queda en 18,1 puntos (13,5 el día anterior). No equivale a meses de retraso. Está en el parte porque cambia el mejor modelo cerrado con la misma versión del índice de AA y 4,6 puntos de margen (mínimo 1). Detectado el 2026-11-09. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/claude-fable-5-2). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
-  </item>
-  <item>
-    <title>La distancia EE. UU. − China en el índice de AA sube de 13,5 a 18,1 puntos</title>
-    <link>https://moloch-sh.netlify.app/#carrera/coordinacion</link>
-    <guid isPermaLink="false">indicador|aaUsCn|2026-11-09</guid>
-    <pubDate>Mon, 09 Nov 2026 21:20:46 GMT</pubDate>
-    <description>Distancia EE. UU. − China en el índice de AA: de 13,5 a 18,1 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro). Está en el parte porque la distancia EE. UU. − China en el índice de AA cambia al menos 2 puntos. Detectado el 2026-11-09. Fuente: Artificial Analysis (https://artificialanalysis.ai/leaderboards/models). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
 </channel>
 </rss>

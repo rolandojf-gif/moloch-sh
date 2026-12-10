@@ -218,62 +218,70 @@
  ],
  "events": [
   {
-   "kind": "precio",
-   "key": "precio|qwen/qwen3.8-flash|2026-12-09",
+   "kind": "retirada",
+   "key": "retirada|tencent/hy4-preview|2026-12-10",
    "published": null,
-   "detected": "2026-12-09",
-   "date": "2026-12-09",
-   "mag": {
-    "v": -21.6,
-    "unit": "%"
-   },
-   "model": "qwen/qwen3.8-flash",
+   "detected": "2026-12-10",
+   "date": "2026-12-10",
+   "mag": null,
+   "model": "tencent/hy4-preview",
    "src": {
     "name": "OpenRouter",
-    "url": "https://openrouter.ai/qwen/qwen3.8-flash/providers",
-    "got": "2026-12-09T06:11:50Z"
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-10T03:53:47Z"
    },
-   "what": "Alibaba baja el precio de Qwen3.8 Flash en OpenRouter: entrada de 0,15 $ a 0,113 $ y salida de 0,47 $ a 0,382 $ por millón de tokens.",
+   "what": "Hy4 preview deja de figurar en el catálogo de OpenRouter.",
    "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "Alibaba",
-    "from": {
-     "in": 0.15,
-     "out": 0.47
-    },
-    "to": {
-     "in": 0.113,
-     "out": 0.382
-    },
-    "pct": -21.6,
-    "tiersFrom": [
-     [
-      0.15,
-      0.47
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.113,
-      0.382
-     ]
-    ],
-    "since": "2026-12-08",
-    "rankAA": 39,
-    "of": 61
+    "name": "Hy4 preview"
    },
    "i18n": {
     "en": {
-     "what": "Alibaba cuts the price of Qwen3.8 Flash on OpenRouter: input from $0.15 to $0.113 and output from $0.47 to $0.382 per million tokens.",
-     "titular": "Alibaba cuts the price of Qwen3.8 Flash by 22%",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.23 to $0.18 per million tokens. Of the 6 models with a similar AA index (±2 points of its 28), 1 costs less; the cheapest is MiMo-V2.6-Flash, at $0.175."
+     "what": "Hy4 preview is no longer listed in the OpenRouter catalogue.",
+     "titular": "Hy4 preview is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
     }
    },
-   "titular": "Alibaba baja un 22 % el precio de Qwen3.8 Flash",
+   "titular": "Hy4 preview deja de figurar en OpenRouter",
    "importancia": null,
-   "ficha": "#modelos/qwen/qwen3.8-flash",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,23 $ a 0,18 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 28), 1 cuesta menos; el más barato es MiMo-V2.6-Flash, a 0,175 $."
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|anthropic/claude-haiku-5.5-20261007|2026-12-10",
+   "published": "2026-12-09",
+   "detected": "2026-12-10",
+   "date": "2026-12-09",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "anthropic/claude-haiku-5.5",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-10T03:53:47Z"
+   },
+   "what": "Claude Haiku 5.5 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,5 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "anthropic/claude-haiku-5.5-20261007",
+    "rank": 10,
+    "share": 1.5,
+    "tokens": 3515124668118,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Claude Haiku 5.5 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.5% of tokens.",
+     "titular": "Claude Haiku 5.5 enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.5% of OpenRouter’s tokens from 2026-12-03 to 2026-12-09. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Claude Haiku 5.5 entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/anthropic/claude-haiku-5.5",
+   "consecuencia": "1,5 % de los tokens de OpenRouter del 2026-12-03 al 2026-12-09. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
    "kind": "precio",
