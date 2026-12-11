@@ -232,7 +232,10 @@ export function speed(m) {
   // incluido el tiempo de pensar. Su «primer token» no sirve para comparar: en los modelos que muestran el razonamiento
   // es el primer token pensado (un segundo) y en los que lo ocultan, la respuesta (minutos).
   const cfg = a && ((/\(([^)]*)\)\s*$/.exec(a.name || '') || [])[1] || null);
-  if (a && a.tps && a.tps.v) return { tps: a.tps.v, lat: a.ttfa?.v ?? null, f: a.tps, fl: a.ttfa, aa: true, provider: t('referencia de AA{p1}', { p1: cfg ? t(', configuración {cfg}', { cfg }) : '' }), short: `AA${cfg ? `, ${cfg}` : ''}`, cfg };
+  if (a?.tps?.v > 0 || a?.ttfa?.v != null) {
+    return { tps: a.tps?.v || null, lat: a.ttfa?.v ?? null, f: a.tps, fl: a.ttfa, aa: true,
+      provider: t('referencia de AA{p1}', { p1: cfg ? t(', configuración {cfg}', { cfg }) : '' }), short: `AA${cfg ? `, ${cfg}` : ''}`, cfg };
+  }
   const eps = (m.endpoints || []).filter(e => e.tps);
   if (!eps.length) return null;
   const e = eps.slice().sort((x, y) => y.tps - x.tps)[0];

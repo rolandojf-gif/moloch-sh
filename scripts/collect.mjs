@@ -334,6 +334,44 @@ function epochFrontier(rows) {
 }
 
 /* ── Artificial Analysis ────────────────────────────────────────────────── */
+// AA v3 publica medias. Los catálogos anteriores usaban medianas, anidadas o en la raíz.
+export function performanceAA(row, url) {
+  function measure(key, note) {
+    const mean = row.performance_v3?.['mean_' + key];
+    const median = 'median_' + key;
+    const old = row.performance?.[median] ?? row[median];
+    const legacy = key === 'time_to_first_answer_token_seconds'
+      ? row.performance?.median_time_to_first_answer_token ?? row.median_time_to_first_answer_token : null;
+    const valid = value => Number.isFinite(value) && value > 0;
+    const value = [mean, old, legacy].find(valid);
+    if (value === undefined) return fact(null, 'aa', url);
+    return fact(value, 'aa', url, TODAY, { statistic: valid(mean) ? 'mean' : 'median', ...(note ? { note } : {}) });
+  }
+  return {
+    tps: measure('output_tokens_per_second'),
+    ttft: measure('time_to_first_token_seconds'),
+    ttfa: measure('time_to_first_answer_token_seconds', 'incluye el razonamiento previo a la respuesta')
+  };
+}
+
+// Una respuesta con índices puede haber perdido una columna entera de rendimiento.
+// Conservamos sólo mediciones de la misma configuración y con la fecha original.
+export function retainPerformance(models, prevMap) {
+  const missing = ['tps', 'ttft', 'ttfa'].filter(key =>
+    !models.some(m => m.aa?.[key]?.v != null) &&
+    models.some(m => prevMap.get(m.id)?.aa?.[key]?.v != null));
+  if (!missing.length) return null;
+  for (const { id, aa } of models) {
+    const previous = prevMap.get(id)?.aa;
+    if (!aa?.slug || previous?.slug !== aa.slug || previous.name !== aa.name) continue;
+    for (const key of missing) {
+      if (previous[key]?.v != null) aa[key] = { ...previous[key], stale: true };
+    }
+  }
+  return failedStatus('faltan métricas de rendimiento de Artificial Analysis; se muestra la última medición disponible',
+    'some Artificial Analysis performance metrics are missing; showing the last available measurement', { missing });
+}
+
 async function loadAA(permiso) {
   if (!AA_KEY && !FIXTURES) { log('AA_API_KEY ausente'); return null; }
   if (permiso?.estado !== 'permitido') { log('Artificial Analysis sin permiso en data/curated/permisos.json: no se publican sus datos'); return null; }
@@ -595,9 +633,7 @@ function buildModel(m, lab, endpoints, hf, aaMatch, prev, ep, epochOv, pesosOv) 
       intelligence: fact(ev.artificial_analysis_intelligence_index ?? null, 'aa', aaUrl, TODAY, { note: `Artificial Analysis Intelligence Index${aaMatch.version ? ` v${aaMatch.version}` : ''}, configuración «${r.name}»; ${nowNote}` }),
       ...(ev.artificial_analysis_coding_index != null ? { coding: fact(ev.artificial_analysis_coding_index, 'aa', aaUrl, TODAY, { note: `Artificial Analysis Coding Index; ${nowNote}` }) } : {}),
       ...(ev.artificial_analysis_agentic_index != null ? { agentic: fact(ev.artificial_analysis_agentic_index, 'aa', aaUrl, TODAY, { note: `Artificial Analysis Agentic Index; ${nowNote}` }) } : {}),
-      tps: fact(r.performance?.median_output_tokens_per_second ?? r.median_output_tokens_per_second, 'aa', aaUrl, TODAY, { note: 'mediana de AA para el proveedor de referencia del laboratorio' }),
-      ttft: fact(r.performance?.median_time_to_first_token_seconds ?? r.median_time_to_first_token_seconds, 'aa', aaUrl),
-      ttfa: fact(r.performance?.median_time_to_first_answer_token_seconds ?? r.median_time_to_first_answer_token_seconds ?? r.performance?.median_time_to_first_answer_token ?? r.median_time_to_first_answer_token, 'aa', aaUrl, TODAY, { note: 'incluye el razonamiento previo a la respuesta' }),
+      ...performanceAA(r, aaUrl),
       release: fact(r.release_date || null, 'aa', aaUrl, r.release_date || TODAY, { note: 'fecha del modelo según AA' }),
       blended: fact(blendAA, 'aa', aaUrl, TODAY, { note: 'precio de AA, mezcla 3:1 entrada/salida' })
     };
@@ -929,7 +965,9 @@ async function main() {
   try { orModels = await loadOpenRouter(labs, excl); }
   catch (e) { console.error('[collect] OpenRouter falló; no se escribe nada:', e.message); process.exit(2); }
 
-  const aaPrevGot = prevCatalog?.status?.aa?.ok && prevCatalog.models.some(m => m.aa?.ttfa?.v != null && m.aa?.tps?.v > 0) ? prevCatalog.status.aa.got : null;
+  const prevAA = prevCatalog?.status?.aa;
+  const missingSpeed = prevCatalog?.models?.some(m => m.aa?.ttfa) && !prevCatalog.models.some(m => m.aa?.ttfa?.v != null);
+  const aaPrevGot = prevAA?.ok && !prevCatalog.status.aaPerformance && !missingSpeed ? prevAA.got : null;
   // AA_FRESH (entrada «aa_fresca» de la ejecución manual) obliga a consultar AA aunque haya una consulta reciente.
   const aaReuse = (!FIXTURES || process.env.AA_TEST_REUSE === '1') && !process.env.AA_FRESH && aaPrevGot && (NOW - new Date(aaPrevGot)) / 3600e3 < AA_REUSE_H && prevCatalog?.models?.some(m => m.aa);
   if (aaReuse) log(`Artificial Analysis: se reutiliza la consulta de ${aaPrevGot} (menos de ${AA_REUSE_H} h) para no gastar el cupo diario`);
@@ -1037,17 +1075,12 @@ async function main() {
   }
   if (aaOnly.length) log(`AA sin OpenRouter (${aaOnly.length}): ${aaOnly.map(m => `${m.id} «${m.aa?.name}» ${m.aa?.intelligence?.v ?? '—'}`).join(' | ')}`);
   models.push(...aaOnly);
-  if (aaRows && !models.some(m => m.aa?.ttfa?.v != null)) {
-    const keys = new Set();
-    for (const row of aaRows) {
-      for (const [k, v] of Object.entries(row)) {
-        if (v && typeof v === 'object') {
-          for (const field of Object.keys(v)) keys.add(k + '.' + field);
-        } else keys.add(k);
-      }
+  if (aaRows) {
+    const partial = retainPerformance(models, prevMap);
+    if (partial) {
+      status.aaPerformance = partial;
+      console.warn(`::warning title=Rendimiento de Artificial Analysis::Sin mediciones nuevas de ${partial.missing.join(', ')}`);
     }
-    status.aa.performanceFields = [...keys].filter(k => /token|latency|speed|performance|throughput|ttft|ttfa/i.test(k)).sort();
-    log('AA sin latencia. Campos de rendimiento:', status.aa.performanceFields);
   }
   if (status.hf.failed) status.hf.ok = status.hf.failed < models.length / 4;
   // Desde cuándo constan los pesos anunciados de cada modelo: se arrastra de la recogida anterior; la primera vez, de la
@@ -1177,7 +1210,7 @@ async function main() {
       blended: 'Precio combinado = (3 × entrada + salida) / 4, en USD por millón de tokens, como Artificial Analysis.',
       price: 'Precio: la tarifa estándar que cobra el propio laboratorio cuando sirve el modelo en OpenRouter (sin contar niveles promocionales como flex ni tarifas prioritarias más caras, salvo si no ofrece tarifa estándar); si no lo sirve, el proveedor estándar más barato, nombrado y con su cuantización cuando OpenRouter la publica (puede no ser la versión que evalúan AA o Epoch). Si no se pueden leer los proveedores de un modelo, se usa temporalmente el precio de referencia de OpenRouter, marcado como tal. Sólo se registran como cambio de precio los del propio laboratorio, y no cuando el precio nuevo ya se vio en los 14 días anteriores o el anterior vuelve en los 14 siguientes: algunos laboratorios cobran distinto según la hora.',
       weights: '«Abiertos» con un repositorio público en Hugging Face, enlazado por OpenRouter o con el mismo nombre en la organización del laboratorio. Sin repositorio, la clasificación de Epoch si la hay; si no, «abiertos · anunciados» cuando su descripción de OpenRouter lo presenta como de pesos abiertos (no consta quién la redacta, así que no se atribuye al laboratorio; cuenta como abierto, aunque aún no se pueda descargar), y si no, «cerrados», marcado como inferido. La licencia procede de la ficha de Hugging Face.',
-      speed: 'La velocidad depende de quién sirve el modelo. Se muestra la mediana que mide Artificial Analysis en el proveedor de referencia, con la misma configuración que da su puntuación; con el razonamiento al máximo, la latencia (tiempo hasta el primer token) incluye el tiempo de pensar y puede llegar a minutos. Si AA no la tiene, la del proveedor más rápido de OpenRouter cuando su API la publica.',
+      speed: 'Artificial Analysis mide la velocidad y el tiempo hasta el primer token de la respuesta, incluido el razonamiento. La versión 3 publica medias y las versiones anteriores, medianas. Si faltan ambas medidas, se muestra el proveedor más rápido de OpenRouter cuando hay datos.',
       window: `Entran los modelos de los laboratorios seguidos dados de alta en OpenRouter en los últimos ${WINDOW_DAYS} días, y los que Artificial Analysis ya puntúa sin que estén en OpenRouter (publicados en los últimos ${AA_ONLY_DAYS} días), marcados «sin API pública» y sin precio hasta que llegan.`
     },
     models,

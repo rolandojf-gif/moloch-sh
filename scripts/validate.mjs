@@ -16,6 +16,10 @@ function catSourceOk(src, where) {
   const st = c.status?.[src];
   if (!st?.ok) return false;
   if (src === 'hf' && st.failed > 0) return false;
+  if (src === 'aa' && c.status.aaPerformance?.ok === false) {
+    const metric = /\.aa\.(tps|ttft|ttfa)$/.exec(where)?.[1];
+    if (metric && c.status.aaPerformance.missing?.includes(metric)) return false;
+  }
   if (src === 'epoch' && st.note && /\.epoch\.swe$/.test(where)) return false;
   return true;
 }

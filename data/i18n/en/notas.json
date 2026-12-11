@@ -1,5 +1,6 @@
 {
  "exact": {
+  "Artificial Analysis mide la velocidad y el tiempo hasta el primer token de la respuesta, incluido el razonamiento. La versión 3 publica medias y las versiones anteriores, medianas. Si faltan ambas medidas, se muestra el proveedor más rápido de OpenRouter cuando hay datos.": "Artificial Analysis measures speed and time to the first answer token, including reasoning. Version 3 reports means and earlier versions report medians. If both measurements are missing, the fastest OpenRouter provider is shown where data is available.",
   "fecha de alta en OpenRouter": "date listed on OpenRouter",
   "mediana de AA para el proveedor de referencia del laboratorio": "AA median for the lab’s reference provider",
   "fecha del modelo según AA": "model date according to AA",

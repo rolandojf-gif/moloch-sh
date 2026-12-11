@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fmtDate, fmtDateTime, num, usd, aaRace, aaCoverage } from '../js/fmt.js';
+import { fmtDate, fmtDateTime, num, usd, aaRace, aaCoverage, speed } from '../js/fmt.js';
 import { selectCarryover } from '../js/hoy-hero.js';
 import { resolve } from '../js/valoracion.js';
 import { importancia, enrich, parte, rss, causa } from '../scripts/parte.mjs';
@@ -13,6 +13,17 @@ import { labPrices, vaiven, usoVaiven, detectChanges, mergeLog } from '../script
 import { endpointTier, openWeightDesc } from '../scripts/collect.mjs';
 
 const fixture = name => new URL(`./fixtures/${name}`, import.meta.url);
+
+test('Modelos muestra la espera aunque falte la velocidad y distingue la respuesta del primer token de razonamiento', () => {
+  const aa = { tps: { v: null }, ttfa: { v: 4.5 }, ttft: { v: 0.3 } };
+  assert.equal(speed({ aa }).lat, 4.5);
+  assert.equal(speed({ aa }).tps, null);
+  aa.ttfa.v = null;
+  assert.equal(speed({ aa }), null);
+  aa.tps.v = 20;
+  assert.equal(speed({ aa }).lat, null);
+  assert.equal(speed({ aa }).tps, 20);
+});
 
 test('formato en español: fechas en UTC, decimales con coma, miles con punto', () => {
   assert.equal(fmtDate('2026-10-25'), '25 oct 2026');

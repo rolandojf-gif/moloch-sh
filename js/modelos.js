@@ -72,8 +72,9 @@ function rows(pareto = paretoSet()) {
 function speedCell(m) {
   const s = speed(m);
   if (!s) return nd();
-  const lat = s.lat !== null && s.lat !== undefined ? `${num(s.lat, 2)} s` : t('sin datos');
-  return `<span class="big">${num(s.tps, 0)}</span> ${t('tok/s{src}', { src: src(s.f) })}<span class="m-sub" title="${esc(s.provider)}">${s.aa ? t('respuesta en') : t('primer token en')} ${lat}</span>${s.aa ? '' : `<span class="m-sub" title="${esc(s.provider)}">${esc(s.short)}</span>`}`;
+  const rate = s.tps == null ? nd() : `<span class="big">${num(s.tps, 0)}</span> ${t('tok/s{src}', { src: src(s.f) })}`;
+  const lat = s.lat == null ? t('sin datos') : `${num(s.lat, 2)} s${src(s.fl)}`;
+  return `${rate}<span class="m-sub" title="${esc(s.provider)}">${s.aa ? t('respuesta en') : t('primer token en')} ${lat}</span>${s.aa ? '' : `<span class="m-sub" title="${esc(s.provider)}">${esc(s.short)}</span>`}`;
 }
 
 /* «Frente a otros modelos»: dónde queda el modelo en la carrera frente a tres referencias del catálogo. Describe su
@@ -256,7 +257,7 @@ function renderCompare() {
     ...(hasAgentic ? [[t('Agentes (AA)'), m => m.aa?.agentic ? fact(m.aa.agentic, v => num(v)) : nd(), m => agentic(m), 'max']] : []),
     [t('Capacidad (ECI)'), m => m.epoch ? `${fact(m.epoch.eci, v => num(v))}${m.epoch.how && m.epoch.how !== 'nombre' ? `<span class="m-sub">${esc(tr(m.epoch.how))}</span>` : ''}` : nd(), m => eci(m), 'max'],
     [t('SWE-bench Verified'), m => m.epoch ? fact(m.epoch.swe, v => num(v) + ' %') : nd(), m => swe(m), 'max'],
-    [t('Velocidad (tok/s)'), (m, i) => sp[i] ? `${num(sp[i].tps, 0)}${src(sp[i].f)} <span class="m-sub">${esc(sp[i].provider)}</span>` : nd(), (m, i) => sp[i]?.tps ?? null, 'max'],
+    [t('Velocidad (tok/s)'), (m, i) => sp[i]?.tps != null ? `${num(sp[i].tps, 0)}${src(sp[i].f)} <span class="m-sub">${esc(sp[i].provider)}</span>` : nd(), (m, i) => sp[i]?.tps ?? null, 'max'],
     // Sólo compiten las latencias de AA (hasta la respuesta); la del proveedor mide otra cosa.
     [t('Latencia (hasta la respuesta)'), (m, i) => sp[i] && sp[i].lat !== null && sp[i].lat !== undefined ? `${num(sp[i].lat, 2)} s${src(sp[i].fl)}${sp[i].aa ? '' : ` <span class="m-sub">${t('primer token, proveedor')}</span>`}` : nd(), (m, i) => sp[i]?.aa ? sp[i].lat ?? null : null, 'min'],
     [t('Entrada / M'), m => fact(m.price.in, usd), m => m.price.in.v, 'min', true],
