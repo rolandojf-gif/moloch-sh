@@ -52,6 +52,9 @@ test('recogida con respuestas grabadas, validación y parte', { timeout: 300000 
   assert.equal(carbon.orCreated.v, null);
   assert.equal(byId.get('anthropic/claude-opus-5.5').aa?.slug, 'claude-opus-5-5', 'los de OpenRouter se siguen emparejando');
   assert.equal(byId.get('anthropic/claude-opus-5.5').aaOnly, undefined);
+  const claude = byId.get('anthropic/claude-opus-5.5').aa;
+  assert.deepEqual([claude.tps.v, claude.ttft.v, claude.ttfa.v], [53.8, 0.6, 7.4]);
+  assert.equal(claude.ttfa.statistic, 'mean');
   assert.equal(cat.status.openrouter.ok, true);
   assert.equal(cat.status.epoch.ok, false, 'una fuente sin respuesta queda marcada como fallida');
 
@@ -66,6 +69,33 @@ test('recogida con respuestas grabadas, validación y parte', { timeout: 300000 
   assert.ok(ch.items.some(e => e.key === 'sinapi|google/gemini-4-carbon'), 'su aparición figura en Hoy');
   assert.equal(read(`data/history/${cat.generated.slice(0, 10)}.json`).models['google/gemini-4-carbon'].ao, 1, 'la instantánea lo marca para no darlo por retirado');
   assert.ok(Object.values(read('data/indicadores.json').checks || {}).every(k => k.i18n?.en?.texto), 'las comprobaciones de AI 2027 llevan su inglés');
+
+  // La fuente sigue respondiendo con índices válidos, pero desaparecen las tres series de rendimiento.
+  const row = aa.data[0], performance = row.performance_v3;
+  delete row.performance_v3;
+  row.evaluations.artificial_analysis_intelligence_index = 71;
+  function collectAgain() {
+    writeFileSync(aaFx, JSON.stringify(aa));
+    for (const script of ['scripts/collect.mjs', 'scripts/validate.mjs']) {
+      const result = run(script);
+      assert.equal(result.status, 0, result.stdout + result.stderr);
+    }
+    const { status, models } = read('data/catalog.json');
+    return { status, aa: models.find(m => m.id === 'anthropic/claude-opus-5.5').aa };
+  }
+  const partial = collectAgain();
+  assert.equal(partial.status.aa.ok, true);
+  assert.equal(partial.status.aaPerformance.ok, false);
+  assert.deepEqual(partial.status.aaPerformance.missing, ['tps', 'ttft', 'ttfa']);
+  assert.equal(partial.aa.intelligence.v, 71);
+  for (const key of partial.status.aaPerformance.missing) {
+    assert.deepEqual(partial.aa[key], { ...claude[key], stale: true });
+  }
+  row.performance_v3 = { ...performance, mean_time_to_first_answer_token_seconds: 6.2 };
+  const recovered = collectAgain();
+  assert.equal(recovered.status.aaPerformance, undefined);
+  assert.equal(recovered.aa.ttfa.v, 6.2);
+  assert.equal(recovered.aa.ttfa.stale, undefined);
 });
 
 test('reutilización de AA: conserva puntuaciones sin stale, limpia stale heredado y validate bloquea incoherencias', { timeout: 300000 }, t => {

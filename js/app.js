@@ -1,5 +1,5 @@
 /* MOLOCH.SH · observatorio — carga de datos, navegación y tema. */
-import { t, tr, L, lang, setLang, loadLang, applyStatic, initialLang, i18nEnabled, persistLang, missing, clearMissing } from './i18n.js';
+import { t, tn, tr, L, lang, setLang, loadLang, applyStatic, initialLang, i18nEnabled, persistLang, missing, clearMissing } from './i18n.js';
 import { esc, setSources, fmtDate, fmtDateTime, daysAgo } from './fmt.js';
 import { renderHoy } from './hoy.js';
 import { renderModelos, showModelPath } from './modelos.js';
@@ -46,7 +46,7 @@ function renderFreshness(d) {
   const warn = age > 7 ? t(' · DATOS DESACTUALIZADOS') : age > 1.5 ? t(' · comprobar la recogida') : '';
   const reqEntries = Object.entries(c.status || {}).filter(([, s]) => !s.optional);
   const st = reqEntries.map(([k, s]) => {
-    const name = c.sources?.[k]?.name || k;
+    const name = k === 'aaPerformance' ? 'Artificial Analysis' : c.sources?.[k]?.name || k;
     const home = HOME[k] || HOME[name];
     const lbl = home ? `<a href="${home}" target="_blank" rel="noopener">${esc(tr(name))}</a>` : esc(tr(name));
     return s.ok ? `<span class="st-ok">● ${lbl}</span>` : `<span class="st-bad" title="${esc(L(s, 'reason', s.reason || ''))}">○ ${lbl}: ${esc(s.reason ? L(s, 'reason') : t('sin datos'))}</span>`;

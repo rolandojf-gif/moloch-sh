@@ -72,8 +72,10 @@ function rows(pareto = paretoSet()) {
 function speedCell(m) {
   const s = speed(m);
   if (!s) return nd();
-  const lat = s.lat !== null && s.lat !== undefined ? `${num(s.lat, 2)} s` : t('sin datos');
-  return `<span class="big">${num(s.tps, 0)}</span> ${t('tok/s{src}', { src: src(s.f) })}<span class="m-sub" title="${esc(s.provider)}">${s.aa ? t('respuesta en') : t('primer token en')} ${lat}</span>${s.aa ? '' : `<span class="m-sub" title="${esc(s.provider)}">${esc(s.short)}</span>`}`;
+  const rate = s.tps == null ? nd() : `<span class="big">${num(s.tps, 0)}</span> ${t('tok/s{src}', { src: src(s.f) })}`;
+  const label = s.aa ? t('respuesta en') : t('primer token en');
+  const latency = s.lat == null ? '' : `<span class="m-sub" title="${esc(s.provider)}">${label} ${num(s.lat, 2)} s${src(s.fl)}</span>`;
+  return `${rate}${latency}${s.aa ? '' : `<span class="m-sub" title="${esc(s.provider)}">${esc(s.short)}</span>`}`;
 }
 
 /* «Frente a otros modelos»: dónde queda el modelo en la carrera frente a tres referencias del catálogo. Describe su
@@ -84,7 +86,8 @@ const signed = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${num(Math.abs(
 function latOf(m) {
   const s = speed(m);
   if (!s || s.lat === null || s.lat === undefined) return null;
-  return { v: s.lat, aa: s.aa, how: s.aa ? (s.cfg ? ` ${t('con la configuración {cfg}', { cfg: s.cfg })}` : '') : ` ${t('(primer token, en {provider})', { provider: s.provider })}` };
+  const basis = s.aa ? s.fl.statistic || 'median' : 'openrouter';
+  return { v: s.lat, basis, how: s.aa ? (s.cfg ? ` ${t('con la configuración {cfg}', { cfg: s.cfg })}` : '') : ` ${t('(primer token, en {provider})', { provider: s.provider })}` };
 }
 function race(m) {
   const me = ii(m);
@@ -104,7 +107,7 @@ function race(m) {
   const priced = near.filter(x => price(x) !== null);
   const cheap = priced.sort((a, b) => price(a) - price(b))[0];
   if (cheap) refs.push(price(m) !== null && price(m) <= price(cheap) ? { k: kCheap, t: t('Es este: ninguno de los {length} con un índice parecido y precio cuesta menos.', { length: priced.length }) } : { k: kCheap, x: cheap });
-  const timed = myLat ? near.filter(x => latOf(x) && latOf(x).aa === myLat.aa) : [];
+  const timed = myLat ? near.filter(x => latOf(x)?.basis === myLat.basis) : [];
   const fast = timed.sort((a, b) => latOf(a).v - latOf(b).v)[0];
   if (fast) refs.push(myLat.v <= latOf(fast).v ? { k: kFast, t: t('Es este: ninguno de los {length} con un índice parecido y latencia de la misma fuente responde antes.', { length: timed.length }) } : { k: kFast, x: fast });
   const rel = (pa, pb) => pb === pa ? t('el mismo') : pb < pa ? t('un {num} % más barato', { num: num((1 - pb / pa) * 100, 0) }) : pb / pa < 2 ? t('un {num} % más caro', { num: num((pb / pa - 1) * 100, 0) }) : t('{num} veces su precio', { num: num(pb / pa, 1) });
@@ -113,7 +116,7 @@ function race(m) {
     const pa = price(m), pb = price(x);
     if (pb !== null) bits.push(t('precio combinado {usd} / M{rel}', { usd: usd(pb), rel: pa !== null ? ` (${rel(pa, pb)})` : '' }));
     const lx = latOf(x);
-    if (lx && myLat && lx.aa === myLat.aa) bits.push(t('hasta la respuesta {num} s{how} ({signed} s)', { num: num(lx.v, 2), how: esc(lx.how), signed: signed(lx.v - myLat.v, 2) }));
+    if (lx && myLat && lx.basis === myLat.basis) bits.push(t('hasta la respuesta {num} s{how} ({signed} s)', { num: num(lx.v, 2), how: esc(lx.how), signed: signed(lx.v - myLat.v, 2) }));
     return bits.join(' · ');
   };
   const cmp = [m, ...new Map(refs.filter(r => r.x).map(r => [r.x.id, r.x])).values()].slice(0, 3);
@@ -245,6 +248,10 @@ function renderCompare() {
   if (!ms.length) { el.hidden = true; if (bar) bar.hidden = true; return; }
   el.hidden = false;
   const sp = ms.map(speed);
+  const comparable = (key, value) => {
+    const bases = sp.filter(s => s?.[key]?.v != null).map(s => s.aa ? s[key].statistic || 'median' : 'openrouter');
+    return new Set(bases).size <= 1 ? (m, i) => value(sp[i]) : null;
+  };
   const hasCoding = D.catalog.models.some(x => coding(x) !== null) || ms.some(x => coding(x) !== null);
   const hasAgentic = D.catalog.models.some(x => agentic(x) !== null) || ms.some(x => agentic(x) !== null);
   const rowsDef = [
@@ -256,9 +263,9 @@ function renderCompare() {
     ...(hasAgentic ? [[t('Agentes (AA)'), m => m.aa?.agentic ? fact(m.aa.agentic, v => num(v)) : nd(), m => agentic(m), 'max']] : []),
     [t('Capacidad (ECI)'), m => m.epoch ? `${fact(m.epoch.eci, v => num(v))}${m.epoch.how && m.epoch.how !== 'nombre' ? `<span class="m-sub">${esc(tr(m.epoch.how))}</span>` : ''}` : nd(), m => eci(m), 'max'],
     [t('SWE-bench Verified'), m => m.epoch ? fact(m.epoch.swe, v => num(v) + ' %') : nd(), m => swe(m), 'max'],
-    [t('Velocidad (tok/s)'), (m, i) => sp[i] ? `${num(sp[i].tps, 0)}${src(sp[i].f)} <span class="m-sub">${esc(sp[i].provider)}</span>` : nd(), (m, i) => sp[i]?.tps ?? null, 'max'],
+    [t('Velocidad (tok/s)'), (m, i) => sp[i]?.tps != null ? `${num(sp[i].tps, 0)}${src(sp[i].f)} <span class="m-sub">${esc(sp[i].provider)}</span>` : nd(), comparable('f', s => s?.tps), 'max'],
     // Sólo compiten las latencias de AA (hasta la respuesta); la del proveedor mide otra cosa.
-    [t('Latencia (hasta la respuesta)'), (m, i) => sp[i] && sp[i].lat !== null && sp[i].lat !== undefined ? `${num(sp[i].lat, 2)} s${src(sp[i].fl)}${sp[i].aa ? '' : ` <span class="m-sub">${t('primer token, proveedor')}</span>`}` : nd(), (m, i) => sp[i]?.aa ? sp[i].lat ?? null : null, 'min'],
+    [t('Latencia (hasta la respuesta)'), (m, i) => sp[i]?.lat != null ? `${num(sp[i].lat, 2)} s${src(sp[i].fl)}${sp[i].aa ? '' : ` <span class="m-sub">${t('primer token, proveedor')}</span>`}` : nd(), comparable('fl', s => s?.aa ? s.lat : null), 'min'],
     [t('Entrada / M'), m => fact(m.price.in, usd), m => m.price.in.v, 'min', true],
     [t('Salida / M'), m => fact(m.price.out, usd), m => m.price.out.v, 'min', true],
     [t('Combinado 3:1'), m => blended(m) !== null ? usd(blended(m)) : nd(), m => blended(m), 'min'],

@@ -6,7 +6,21 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 03:53:53 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 20:20:50 GMT</lastBuildDate>
+  <item>
+    <title>GPT-6.3 Astra (OpenAI) arrives on OpenRouter: rank 2 on the AA index</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/openai/gpt-6.3-astra</link>
+    <guid isPermaLink="false">nuevo|openai/gpt-6.3-astra</guid>
+    <pubDate>Fri, 11 Dec 2026 20:20:50 GMT</pubDate>
+    <description>GPT-6.3 Astra (OpenAI) appears in the OpenRouter catalogue. AA index 64: 1 points behind the best closed model (Claude Fable 5.2). Rank 2 of 62. Blended price $16 per million tokens. Of the 3 models with a similar AA index (±2 points of its 64), 1 costs less; the cheapest is Gemini 4 Neon, at $6. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 2 of 62). Published on 2026-12-11; detected on 2026-12-11. Source: OpenRouter (https://openrouter.ai/openai/gpt-6.3-astra). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>The gap between the top two labs on the AA index falls from 3 to 1 points</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#carrera/coordinacion</link>
+    <guid isPermaLink="false">indicador|aaLabs|2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 20:20:50 GMT</pubDate>
+    <description>Gap between the top two labs on the AA index: from 3 to 1 points (Anthropic versus OpenAI). Claude Fable 5.2 (Anthropic, 65) versus GPT-6.3 Astra (OpenAI, 64). A few AA index points do not equate to months of lag. It is in the briefing because the gap between the top two labs on the AA index changes by at least 2 points. Detected on 2026-12-11. Source: Artificial Analysis (https://artificialanalysis.ai/leaderboards/models). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
   <item>
     <title>Claude Fable 5.2 (max) sets a new MirrorCode record: 98.9%</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera/agentes</link>
