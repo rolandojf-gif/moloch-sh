@@ -343,7 +343,7 @@ async function loadAA(permiso) {
     for (let page = 1; page <= AA_PAGES; page++) {
       const res = await getJSON(`${SOURCES.aa.api}?page=${page}`, { 'x-api-key': AA_KEY });
       if (version === null && res.intelligence_index_version != null) version = String(res.intelligence_index_version);
-      rows.push(...(res.data || []).map(r => ({ ...r, ...(r.performance || {}) })));
+      rows.push(...(res.data || []));
       if (!res.pagination?.has_more) break;
     }
     log(`Artificial Analysis: ${rows.length} modelos, índice de inteligencia v${version ?? '?'}`);
@@ -595,9 +595,9 @@ function buildModel(m, lab, endpoints, hf, aaMatch, prev, ep, epochOv, pesosOv) 
       intelligence: fact(ev.artificial_analysis_intelligence_index ?? null, 'aa', aaUrl, TODAY, { note: `Artificial Analysis Intelligence Index${aaMatch.version ? ` v${aaMatch.version}` : ''}, configuración «${r.name}»; ${nowNote}` }),
       ...(ev.artificial_analysis_coding_index != null ? { coding: fact(ev.artificial_analysis_coding_index, 'aa', aaUrl, TODAY, { note: `Artificial Analysis Coding Index; ${nowNote}` }) } : {}),
       ...(ev.artificial_analysis_agentic_index != null ? { agentic: fact(ev.artificial_analysis_agentic_index, 'aa', aaUrl, TODAY, { note: `Artificial Analysis Agentic Index; ${nowNote}` }) } : {}),
-      tps: fact(r.median_output_tokens_per_second || null, 'aa', aaUrl, TODAY, { note: 'mediana de AA para el proveedor de referencia del laboratorio' }),
-      ttft: fact(r.median_time_to_first_token_seconds || null, 'aa', aaUrl),
-      ttfa: fact(r.median_time_to_first_answer_token_seconds || r.median_time_to_first_answer_token || null, 'aa', aaUrl, TODAY, { note: 'incluye el razonamiento previo a la respuesta' }),
+      tps: fact(r.performance?.median_output_tokens_per_second ?? r.median_output_tokens_per_second, 'aa', aaUrl, TODAY, { note: 'mediana de AA para el proveedor de referencia del laboratorio' }),
+      ttft: fact(r.performance?.median_time_to_first_token_seconds ?? r.median_time_to_first_token_seconds, 'aa', aaUrl),
+      ttfa: fact(r.performance?.median_time_to_first_answer_token_seconds ?? r.median_time_to_first_answer_token_seconds ?? r.performance?.median_time_to_first_answer_token ?? r.median_time_to_first_answer_token, 'aa', aaUrl, TODAY, { note: 'incluye el razonamiento previo a la respuesta' }),
       release: fact(r.release_date || null, 'aa', aaUrl, r.release_date || TODAY, { note: 'fecha del modelo según AA' }),
       blended: fact(blendAA, 'aa', aaUrl, TODAY, { note: 'precio de AA, mezcla 3:1 entrada/salida' })
     };
@@ -929,7 +929,7 @@ async function main() {
   try { orModels = await loadOpenRouter(labs, excl); }
   catch (e) { console.error('[collect] OpenRouter falló; no se escribe nada:', e.message); process.exit(2); }
 
-  const aaPrevGot = prevCatalog?.status?.aa?.ok ? prevCatalog.status.aa.got : null;
+  const aaPrevGot = prevCatalog?.status?.aa?.ok && prevCatalog.models.some(m => m.aa?.ttfa?.v != null && m.aa?.tps?.v > 0) ? prevCatalog.status.aa.got : null;
   // AA_FRESH (entrada «aa_fresca» de la ejecución manual) obliga a consultar AA aunque haya una consulta reciente.
   const aaReuse = (!FIXTURES || process.env.AA_TEST_REUSE === '1') && !process.env.AA_FRESH && aaPrevGot && (NOW - new Date(aaPrevGot)) / 3600e3 < AA_REUSE_H && prevCatalog?.models?.some(m => m.aa);
   if (aaReuse) log(`Artificial Analysis: se reutiliza la consulta de ${aaPrevGot} (menos de ${AA_REUSE_H} h) para no gastar el cupo diario`);
@@ -1037,6 +1037,18 @@ async function main() {
   }
   if (aaOnly.length) log(`AA sin OpenRouter (${aaOnly.length}): ${aaOnly.map(m => `${m.id} «${m.aa?.name}» ${m.aa?.intelligence?.v ?? '—'}`).join(' | ')}`);
   models.push(...aaOnly);
+  if (aaRows && !models.some(m => m.aa?.ttfa?.v != null)) {
+    const keys = new Set();
+    for (const row of aaRows) {
+      for (const [k, v] of Object.entries(row)) {
+        if (v && typeof v === 'object') {
+          for (const field of Object.keys(v)) keys.add(k + '.' + field);
+        } else keys.add(k);
+      }
+    }
+    status.aa.performanceFields = [...keys].filter(k => /token|latency|speed|performance|throughput|ttft|ttfa/i.test(k)).sort();
+    log('AA sin latencia. Campos de rendimiento:', status.aa.performanceFields);
+  }
   if (status.hf.failed) status.hf.ok = status.hf.failed < models.length / 4;
   // Desde cuándo constan los pesos anunciados de cada modelo: se arrastra de la recogida anterior; la primera vez, de la
   // instantánea diaria más antigua que ya los registraba («a»). Sirve para ver si un anuncio no llega a publicarse.
