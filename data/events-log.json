@@ -218,6 +218,64 @@
  ],
  "events": [
   {
+   "kind": "retirada",
+   "key": "retirada|tencent/hy3|2026-12-11",
+   "published": null,
+   "detected": "2026-12-11",
+   "date": "2026-12-11",
+   "mag": null,
+   "model": "tencent/hy3",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-11T20:20:50Z"
+   },
+   "what": "Hy3 deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Hy3"
+   },
+   "i18n": {
+    "en": {
+     "what": "Hy3 is no longer listed in the OpenRouter catalogue.",
+     "titular": "Hy3 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Hy3 deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|openai/gpt-5-pro|2026-12-11",
+   "published": null,
+   "detected": "2026-12-11",
+   "date": "2026-12-11",
+   "mag": null,
+   "model": "openai/gpt-5-pro",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-11T20:20:50Z"
+   },
+   "what": "GPT-5 Pro deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "GPT-5 Pro"
+   },
+   "i18n": {
+    "en": {
+     "what": "GPT-5 Pro is no longer listed in the OpenRouter catalogue.",
+     "titular": "GPT-5 Pro is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "GPT-5 Pro deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
    "kind": "indicador",
    "key": "indicador|rate12m|2026-12-11",
    "published": null,
@@ -231,7 +289,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-11T03:53:53Z"
+    "got": "2026-12-11T20:20:50Z"
    },
    "what": "Avance de la frontera del ECI en 12 meses: de 19,9 a 15,5 puntos.",
    "data": {
@@ -252,6 +310,46 @@
    "consecuencia": null
   },
   {
+   "kind": "indicador",
+   "key": "indicador|aaLabs|2026-12-11",
+   "published": null,
+   "detected": "2026-12-11",
+   "date": "2026-12-11",
+   "mag": {
+    "v": -2,
+    "pct": -66.7,
+    "unit": "puntos AA"
+   },
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-11T20:20:50Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el índice de AA: de 3 a 1 puntos (Anthropic frente a OpenAI).",
+   "data": {
+    "ind": "aaLabs",
+    "path": "aa.gapLabs",
+    "from": 3,
+    "to": 1
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the AA index: from 3 to 1 points (Anthropic versus OpenAI).",
+     "titular": "The gap between the top two labs on the AA index falls from 3 to 1 points",
+     "porque": "the gap between the top two labs on the AA index changes by at least 2 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 65) versus GPT-6.3 Astra (OpenAI, 64). A few AA index points do not equate to months of lag."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el índice de AA baja de 3 a 1 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 42,
+    "porque": "la distancia entre los dos primeros laboratorios en el índice de AA cambia al menos 2 puntos"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 65) frente a GPT-6.3 Astra (OpenAI, 64). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
    "kind": "uso",
    "key": "uso|entra|meta/muse-ember-1.1-20261208:free|2026-12-11",
    "published": "2026-12-10",
@@ -265,7 +363,7 @@
    "src": {
     "name": "OpenRouter · uso",
     "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-11T03:53:53Z"
+    "got": "2026-12-11T20:20:50Z"
    },
    "what": "Muse Ember 1.1 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,9 % de los tokens.",
    "data": {
