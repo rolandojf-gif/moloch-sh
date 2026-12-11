@@ -63,6 +63,8 @@ export function src(f) {
   if (!f || !f.src) return '';
   const name = tr(SOURCES[f.src]?.name || f.src);
   const parts = [t('Fuente: {name}', { name })];
+  if (f.statistic === 'mean') parts.push(t('Media'));
+  if (f.statistic === 'median') parts.push(t('Mediana'));
   if (f.asOf) parts.push(t('dato: {asOf}', { asOf: f.asOf }));
   if (f.got) parts.push(t('consulta: {got} UTC', { got: f.got.slice(0, 16).replace('T', ' ') }));
   if (f.note) parts.push(f.noteTr ? f.note : tr(f.note));   // noteTr: la nota ya viene traducida
@@ -225,7 +227,7 @@ export function coverageText(cov) {
     + (cov.completeFrom ? ' ' + t('Completa desde el {fecha}.', { fecha: fmtDate(cov.completeFrom) }) : '') + ' ' + t('No se rellena ni se estima nada.');
 }
 
-/* Velocidad: mediana de AA si existe; si no, el proveedor de OpenRouter más rápido, nombrado. */
+/* Velocidad y tiempo hasta la respuesta de AA o, en su defecto, datos del proveedor de OpenRouter. */
 export function speed(m) {
   const a = m.aa;
   // AA mide con la misma configuración que puntúa (la de mayor índice). Latencia: hasta el primer token de la respuesta,

@@ -10,9 +10,27 @@ import { importancia, enrich, parte, rss, causa } from '../scripts/parte.mjs';
 import { unzip, raceOf, ediBlock, collectIndicators, chipsBlock, companiesBlock, checks } from '../scripts/indicadores.mjs';
 import { sameModelName, aaOnlyCandidates, matchCatalogAA } from '../scripts/emparejar.mjs';
 import { labPrices, vaiven, usoVaiven, detectChanges, mergeLog } from '../scripts/cambios.mjs';
-import { endpointTier, openWeightDesc } from '../scripts/collect.mjs';
+import { endpointTier, openWeightDesc, performanceAA, retainPerformance } from '../scripts/collect.mjs';
 
 const fixture = name => new URL(`./fixtures/${name}`, import.meta.url);
+
+test('AA prioriza las medias válidas de v3 por métrica y conserva el soporte de las medianas', () => {
+  const aa = performanceAA({
+    performance_v3: { mean_output_tokens_per_second: 38, mean_time_to_first_token_seconds: 0 },
+    performance: { median_output_tokens_per_second: 35, median_time_to_first_token_seconds: 0.4 },
+    median_time_to_first_answer_token: 7
+  }, 'https://artificialanalysis.ai');
+  assert.deepEqual([aa.tps.v, aa.ttft.v, aa.ttfa.v], [38, 0.4, 7]);
+  assert.deepEqual([aa.tps.statistic, aa.ttft.statistic, aa.ttfa.statistic], ['mean', 'median', 'median']);
+});
+
+test('AA no traslada mediciones anteriores a otra configuración', () => {
+  const prev = { slug: 'x', name: 'X (High)', ttfa: { v: 10 } };
+  const current = { ...prev, name: 'X (Low)', ttfa: { v: null } };
+  const status = retainPerformance([{ id: 'x', aa: current }], new Map([['x', { aa: prev }]]));
+  assert.deepEqual(status.missing, ['ttfa']);
+  assert.deepEqual(current.ttfa, { v: null });
+});
 
 test('Modelos muestra la espera aunque falte la velocidad y distingue la respuesta del primer token de razonamiento', () => {
   const aa = { tps: { v: null }, ttfa: { v: 4.5 }, ttft: { v: 0.3 } };

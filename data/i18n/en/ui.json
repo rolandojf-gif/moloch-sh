@@ -675,6 +675,8 @@
   "Retirados de OpenRouter en el periodo": "Withdrawn from OpenRouter in the period",
   "tok/s{src}": "tok/s{src}",
   "respuesta en": "response in",
+  "Media": "Mean",
+  "Mediana": "Median",
   "primer token en": "first token in",
   "con la configuración {cfg}": "with the {cfg} configuration",
   "(primer token, en {provider})": "(first token, on {provider})",
