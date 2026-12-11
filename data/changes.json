@@ -1,11 +1,11 @@
 {
  "schema": 2,
- "generated": "2026-12-10T03:53:47Z",
+ "generated": "2026-12-11T03:53:53Z",
  "window": 7,
- "since": "2026-12-04",
- "base": "2026-12-09",
+ "since": "2026-12-05",
+ "base": "2026-12-10",
  "parte": {
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-11",
   "noticias": [],
   "ultima": {
    "key": "indicador|mirror|2026-12-09",
@@ -55,7 +55,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
-    "got": "2026-12-10T03:53:47Z"
+    "got": "2026-12-11T03:53:53Z"
    },
    "what": "Muse Ember 1.1 (Meta) aparece en el catálogo de OpenRouter, de momento sólo como variante :free.",
    "data": {
@@ -81,40 +81,75 @@
    "consecuencia": "Índice de AA 41: a 24 puntos del mejor cerrado (Claude Fable 5.2). Puesto 21 de 61. Gratis en OpenRouter en el momento de la consulta."
   },
   {
-   "kind": "nuevo",
-   "key": "nuevo|qwen/qwen4-35b-a3b",
-   "model": "qwen/qwen4-35b-a3b",
-   "published": "2026-12-04",
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-    "got": "2026-12-10T03:53:47Z"
+   "kind": "indicador",
+   "key": "indicador|rate12m|2026-12-11",
+   "published": null,
+   "detected": "2026-12-11",
+   "date": "2026-12-11",
+   "mag": {
+    "v": -4.4,
+    "pct": -22.1,
+    "unit": "puntos ECI"
    },
-   "what": "Qwen4 35B A3B (Alibaba (Qwen)) aparece en el catálogo de OpenRouter.",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-11T03:53:53Z"
+   },
+   "what": "Avance de la frontera del ECI en 12 meses: de 19,9 a 15,5 puntos.",
    "data": {
-    "weights": "abiertos",
-    "in": 0.06,
-    "out": 0.36,
-    "ii": 25,
-    "eci": null,
-    "identity": "confirmada",
-    "rankAA": 43,
-    "of": 61
+    "ind": "rate12m",
+    "path": "eci.rate12m",
+    "from": 19.9,
+    "to": 15.5
    },
    "i18n": {
     "en": {
-     "what": "Qwen4 35B A3B (Alibaba (Qwen)) appears in the OpenRouter catalogue.",
-     "titular": "Qwen4 35B A3B (Alibaba (Qwen)) arrives on OpenRouter: rank 43 on the AA index",
-     "consecuencia": "AA index 25: 22 points behind the best open-weight model (MiniMax M4). Rank 43 of 61. Blended price $0.135 per million tokens. Of the 7 models with a similar AA index (±2 points of its 25), 1 costs less; the cheapest is Hy4 flash, at $0.123."
+     "what": "Frontier gain on the ECI over 12 months: from 19.9 to 15.5 points.",
+     "titular": "Frontier gain on the ECI over 12 months: from 19.9 to 15.5 points."
     }
    },
-   "titular": "Qwen4 35B A3B (Alibaba (Qwen)) llega a OpenRouter: puesto 43 del índice de AA",
+   "titular": "Avance de la frontera del ECI en 12 meses: de 19,9 a 15,5 puntos.",
    "importancia": null,
-   "ficha": "#modelos/qwen/qwen4-35b-a3b",
-   "consecuencia": "Índice de AA 25: a 22 puntos del mejor abierto (MiniMax M4). Puesto 43 de 61. Precio combinado 0,135 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 25), 1 cuesta menos; el más barato es Hy4 flash, a 0,123 $."
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|meta/muse-ember-1.1-20261208:free|2026-12-11",
+   "published": "2026-12-10",
+   "detected": "2026-12-11",
+   "date": "2026-12-10",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "meta/muse-ember-1.1",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-11T03:53:53Z"
+   },
+   "what": "Muse Ember 1.1 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,9 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "meta/muse-ember-1.1-20261208:free",
+    "rank": 10,
+    "share": 1.9,
+    "tokens": 4252407304885,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Muse Ember 1.1 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.9% of tokens.",
+     "titular": "Muse Ember 1.1 enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.9% of OpenRouter’s tokens from 2026-12-04 to 2026-12-10. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Muse Ember 1.1 entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/meta/muse-ember-1.1",
+   "consecuencia": "1,9 % de los tokens de OpenRouter del 2026-12-04 al 2026-12-10. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
    "kind": "retirada",
@@ -642,208 +677,6 @@
    "importancia": null,
    "ficha": "#modelos/minimax/minimax-m4",
    "consecuencia": "La distancia entre el mejor cerrado y el mejor abierto en el índice de AA queda en 18 puntos (18 el día anterior). No equivale a meses de retraso."
-  },
-  {
-   "kind": "evaluacion",
-   "key": "evaluacion|z-ai/glm-5.4|ii",
-   "published": null,
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": {
-    "v": 42,
-    "unit": "puntos AA"
-   },
-   "model": "z-ai/glm-5.4",
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/models/glm-5-4",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "GLM 5.4: primera puntuación en el índice de inteligencia de Artificial Analysis (42, v5).",
-   "data": {
-    "field": "ii",
-    "ii": 42,
-    "rankAA": 19,
-    "of": 58
-   },
-   "i18n": {
-    "en": {
-     "what": "GLM 5.4: first score on the Artificial Analysis Intelligence Index (42, v5).",
-     "titular": "GLM 5.4 enters the AA index at rank 19",
-     "porque": "it receives its first AA score and enters the top 20 of the AA index (rank 19 of 58)",
-     "consecuencia": "AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43."
-    }
-   },
-   "titular": "GLM 5.4 entra en el índice de AA en el puesto 19",
-   "importancia": {
-    "tier": 3,
-    "w": 2,
-    "porque": "recibe su primera puntuación de AA y entra en el top 20 del índice de AA (puesto 19 de 58)"
-   },
-   "ficha": "#modelos/z-ai/glm-5.4",
-   "consecuencia": "Índice de AA 42. Puesto 19 de 58. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
-  },
-  {
-   "kind": "evaluacion",
-   "key": "evaluacion|tencent/hy4-flash|ii",
-   "published": null,
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": {
-    "v": 24,
-    "unit": "puntos AA"
-   },
-   "model": "tencent/hy4-flash",
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "Hy4 flash: primera puntuación en el índice de inteligencia de Artificial Analysis (24, v5).",
-   "data": {
-    "field": "ii",
-    "ii": 24,
-    "rankAA": 42,
-    "of": 58
-   },
-   "i18n": {
-    "en": {
-     "what": "Hy4 flash: first score on the Artificial Analysis Intelligence Index (24, v5).",
-     "titular": "Hy4 flash enters the AA index at rank 42",
-     "consecuencia": "AA index 24: 23 points behind the best open-weight model (Kimi K3.1 Pro). Rank 42 of 58. Blended price $0.123 per million tokens. Of the 6 models with a similar AA index (±2 points of its 24), none costs less."
-    }
-   },
-   "titular": "Hy4 flash entra en el índice de AA en el puesto 42",
-   "importancia": null,
-   "ficha": "#modelos/tencent/hy4-flash",
-   "consecuencia": "Índice de AA 24: a 23 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 42 de 58. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 24), ninguno cuesta menos."
-  },
-  {
-   "kind": "precio",
-   "key": "precio|inclusionai/ling-3.1-flash|2026-12-04",
-   "published": null,
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": {
-    "v": 300,
-    "unit": "%"
-   },
-   "model": "inclusionai/ling-3.1-flash",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/inclusionai/ling-3.1-flash/providers",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "Ant Digital sube el precio de Ling 3.1 Flash en OpenRouter: entrada de 0,075 $ a 0,3 $ y salida de 0,225 $ a 0,9 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "Ant Digital",
-    "from": {
-     "in": 0.075,
-     "out": 0.225
-    },
-    "to": {
-     "in": 0.3,
-     "out": 0.9
-    },
-    "pct": 300,
-    "tiersFrom": [
-     [
-      0.075,
-      0.225
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.3,
-      0.9
-     ]
-    ],
-    "since": "2026-12-03"
-   },
-   "i18n": {
-    "en": {
-     "what": "Ant Digital raises the price of Ling 3.1 Flash on OpenRouter: input from $0.075 to $0.3 and output from $0.225 to $0.9 per million tokens.",
-     "titular": "Ant Digital raises the price of Ling 3.1 Flash by 300%",
-     "porque": "the lab itself raises its blended price by 300% (threshold: +50% or −33%)",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.112 to $0.45 per million tokens."
-    }
-   },
-   "titular": "Ant Digital sube un 300 % el precio de Ling 3.1 Flash",
-   "importancia": {
-    "tier": 5,
-    "w": 300,
-    "porque": "el propio laboratorio sube su precio combinado un 300 % (umbral: +50 % o −33 %)"
-   },
-   "ficha": "#modelos/inclusionai/ling-3.1-flash",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,112 $ a 0,45 $ por millón de tokens."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|stepfun/step-5-preview|2026-12-04",
-   "published": null,
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": null,
-   "model": "stepfun/step-5-preview",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "Step 5 Preview deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Step 5 Preview"
-   },
-   "i18n": {
-    "en": {
-     "what": "Step 5 Preview is no longer listed in the OpenRouter catalogue.",
-     "titular": "Step 5 Preview is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Step 5 Preview deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "uso",
-   "key": "uso|entra|nvidia/nemotron-3-ultra-550b-a55b-20260604:free|2026-12-04",
-   "published": "2026-12-03",
-   "detected": "2026-12-04",
-   "date": "2026-12-03",
-   "mag": {
-    "v": 10,
-    "unit": "puesto"
-   },
-   "model": "nvidia/nemotron-3-ultra-550b-a55b",
-   "src": {
-    "name": "OpenRouter · uso",
-    "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "Nemotron 3 Ultra entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,7 % de los tokens.",
-   "data": {
-    "sub": "entra",
-    "slug": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
-    "rank": 10,
-    "share": 1.7,
-    "tokens": 4428101540519,
-    "window": 7
-   },
-   "i18n": {
-    "en": {
-     "what": "Nemotron 3 Ultra enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.7% of tokens.",
-     "titular": "Nemotron 3 Ultra enters OpenRouter’s top 10 by usage",
-     "consecuencia": "1.7% of OpenRouter’s tokens from 2026-11-27 to 2026-12-03. This is usage on OpenRouter, not across the whole market."
-    }
-   },
-   "titular": "Nemotron 3 Ultra entra en el top 10 de uso de OpenRouter",
-   "importancia": null,
-   "ficha": "#modelos/nvidia/nemotron-3-ultra-550b-a55b",
-   "consecuencia": "1,7 % de los tokens de OpenRouter del 2026-11-27 al 2026-12-03. Es el uso en OpenRouter, no en todo el mercado."
   }
  ]
 }

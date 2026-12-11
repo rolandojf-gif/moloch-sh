@@ -218,6 +218,77 @@
  ],
  "events": [
   {
+   "kind": "indicador",
+   "key": "indicador|rate12m|2026-12-11",
+   "published": null,
+   "detected": "2026-12-11",
+   "date": "2026-12-11",
+   "mag": {
+    "v": -4.4,
+    "pct": -22.1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-11T03:53:53Z"
+   },
+   "what": "Avance de la frontera del ECI en 12 meses: de 19,9 a 15,5 puntos.",
+   "data": {
+    "ind": "rate12m",
+    "path": "eci.rate12m",
+    "from": 19.9,
+    "to": 15.5
+   },
+   "i18n": {
+    "en": {
+     "what": "Frontier gain on the ECI over 12 months: from 19.9 to 15.5 points.",
+     "titular": "Frontier gain on the ECI over 12 months: from 19.9 to 15.5 points."
+    }
+   },
+   "titular": "Avance de la frontera del ECI en 12 meses: de 19,9 a 15,5 puntos.",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|meta/muse-ember-1.1-20261208:free|2026-12-11",
+   "published": "2026-12-10",
+   "detected": "2026-12-11",
+   "date": "2026-12-10",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "meta/muse-ember-1.1",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-11T03:53:53Z"
+   },
+   "what": "Muse Ember 1.1 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,9 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "meta/muse-ember-1.1-20261208:free",
+    "rank": 10,
+    "share": 1.9,
+    "tokens": 4252407304885,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Muse Ember 1.1 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.9% of tokens.",
+     "titular": "Muse Ember 1.1 enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.9% of OpenRouter’s tokens from 2026-12-04 to 2026-12-10. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Muse Ember 1.1 entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/meta/muse-ember-1.1",
+   "consecuencia": "1,9 % de los tokens de OpenRouter del 2026-12-04 al 2026-12-10. Es el uso en OpenRouter, no en todo el mercado."
+  },
+  {
    "kind": "retirada",
    "key": "retirada|tencent/hy4-preview|2026-12-10",
    "published": null,

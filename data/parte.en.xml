@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 03:53:47 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 03:53:53 GMT</lastBuildDate>
   <item>
     <title>Claude Fable 5.2 (max) sets a new MirrorCode record: 98.9%</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera/agentes</link>
@@ -132,27 +132,6 @@
     <guid isPermaLink="false">indicador|eci|2026-11-12</guid>
     <pubDate>Thu, 12 Nov 2026 19:30:52 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 174.24 to 173.44 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 173.4 points. ECI gaps: between the top two labs, from 5.1 to 3.7 points. A few ECI points do not equate to months of lag. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-11-12. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>AI 2027: “Horizon of about three weeks of work” is ahead of the scenario</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#ai2027/horizonte3s</link>
-    <guid isPermaLink="false">valoracion|horizonte3s|observatorio|2026-11-10</guid>
-    <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
-    <description>“Horizon of about three weeks of work”: the observatory’s assessment goes from “not yet assessable” to “ahead”. The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours, and the last model it has measured was published on 7 Apr 2026. The observatory checks it against MirrorCode, from Epoch and METR: reimplementing whole programs from their behaviour, with tasks that would take an engineer weeks. The first model to reach 80% is Claude Opus 5 (max), with 87.8%, published on 24 Jul 2026. Rule (the observatory’s reading): “consistent” if, when the deadline expires, the best result reaches 80%. MirrorCode only covers programming and its score is not the success rate on three-week tasks. Before: “not yet assessable”. Scenario deadline: late 2026. It is in the briefing because the observatory’s assessment of an AI 2027 milestone changes. Detected on 2026-11-10. Source: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
-  </item>
-  <item>
-    <title>Claude Fable 5.2 becomes the best model on Epoch’s ECI</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-11-10</guid>
-    <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
-    <description>Best model on Epoch’s ECI: from 169.07 to 174.24 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 174.2 points. ECI gaps: US − China, from 9.8 to 12.2 points; closed − open, from 9.8 to 12.2; between the top two labs, from 0.7 to 5.1. A few ECI points do not equate to months of lag. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-11-10. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>Claude Fable 5.2 (max) sets a new MirrorCode record: 97.8%</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#carrera/agentes</link>
-    <guid isPermaLink="false">indicador|mirror|2026-11-10</guid>
-    <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
-    <description>Best MirrorCode result (Epoch runs): from 78.9 to 97.8% (Claude Sonnet 5.5 (max)). Before, 78.9%. Reimplementing whole programs from their behaviour, tasks that would take an engineer weeks; Epoch runs. In AI 2027 it is evidence for “Horizon of about three weeks of work” and “Superhuman coder”. It is in the briefing because a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR. Detected on 2026-11-10. Source: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
   </item>
 </channel>
 </rss>

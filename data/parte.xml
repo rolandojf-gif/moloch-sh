@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Thu, 10 Dec 2026 03:53:47 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 03:53:53 GMT</lastBuildDate>
   <item>
     <title>Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 98,9 %</title>
     <link>https://moloch-sh.netlify.app/#carrera/agentes</link>
@@ -132,27 +132,6 @@
     <guid isPermaLink="false">indicador|eci|2026-11-12</guid>
     <pubDate>Thu, 12 Nov 2026 19:30:52 GMT</pubDate>
     <description>Mejor modelo en el ECI de Epoch: de 174,24 a 173,44 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 173,4 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,1 a 3,7 puntos. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-11-12. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>AI 2027: «Horizonte de unas tres semanas de trabajo» va por delante del escenario</title>
-    <link>https://moloch-sh.netlify.app/#ai2027/horizonte3s</link>
-    <guid isPermaLink="false">valoracion|horizonte3s|observatorio|2026-11-10</guid>
-    <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
-    <description>«Horizonte de unas tres semanas de trabajo»: la valoración del observatorio pasa de «todavía no evaluable» a «adelantado». Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas, y el último modelo que ha medido se publicó el 7 abr 2026. El observatorio lo contrasta con MirrorCode, de Epoch y METR: reimplementar programas enteros a partir de su comportamiento, con tareas que a un ingeniero le llevarían semanas. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. Regla (lectura del observatorio): «compatible» si al vencer el plazo el mejor resultado llega al 80 %. MirrorCode sólo cubre programación y su puntuación no es el porcentaje de éxito en tareas de tres semanas. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026. Está en el parte porque cambia la valoración del observatorio de un hito de AI 2027. Detectado el 2026-11-10. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
-  </item>
-  <item>
-    <title>Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-11-10</guid>
-    <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 169,07 a 174,24 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 174,2 puntos. Distancias en el ECI: EE. UU. − China, de 9,8 a 12,2 puntos; cerrados − abiertos, de 9,8 a 12,2; entre los dos primeros laboratorios, de 0,7 a 5,1. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-11-10. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>Claude Fable 5.2 (max) marca un nuevo récord en MirrorCode: 97,8 %</title>
-    <link>https://moloch-sh.netlify.app/#carrera/agentes</link>
-    <guid isPermaLink="false">indicador|mirror|2026-11-10</guid>
-    <pubDate>Tue, 10 Nov 2026 21:48:45 GMT</pubDate>
-    <description>Mejor resultado en MirrorCode (ejecuciones de Epoch): de 78,9 a 97,8 % (Claude Sonnet 5.5 (max)). Antes, 78,9 %. Reimplementar programas enteros a partir de su comportamiento, tareas que a un ingeniero le llevarían semanas; ejecuciones de Epoch. En AI 2027 es evidencia de «Horizonte de unas tres semanas de trabajo» y «Programador sobrehumano». Está en el parte porque nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR. Detectado el 2026-11-10. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
   </item>
 </channel>
 </rss>
