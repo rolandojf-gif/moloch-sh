@@ -80,14 +80,67 @@ function stageLink(s, context = '') {
     : '';
 }
 
-function renderFeature(milestones, date) {
+const FEATURE_DAYS = 14;
+const FEATURE_FALLBACK_DAYS = 30;
+const WEIGHTS_BONUS = 4;
+const AGE_DECAY = 1.5;
+
+export function selectFeatured(milestones, date) {
+  const recent = milestones.filter(s => s.date <= date && s.date >= shift(date, 1 - FEATURE_FALLBACK_DAYS)
+    && s.model?.identity === 'confirmada' && TYPES[s.type]?.action && s.source?.url && !s.source.stale);
+  if (!recent.length) return null;
+  const fresh = recent.filter(s => s.date >= shift(date, 1 - FEATURE_DAYS));
+  const pool = fresh.length ? fresh : recent;
+  const hasAA = pool.some(s => ii(s.model) !== null);
+  const hasECI = !hasAA && pool.some(s => eci(s.model) !== null);
+  const score = s => {
+    const age = Math.max(0, (asDate(date) - asDate(s.date)) / DAY_MS);
+    const bonus = s.type === 'pesos' ? WEIGHTS_BONUS : 0;
+    if (hasAA) {
+      const v = ii(s.model);
+      return v !== null ? v + bonus - age * AGE_DECAY : -1e6 - age;
+    }
+    if (hasECI) {
+      const v = eci(s.model);
+      return v !== null ? v + bonus - age * AGE_DECAY : -1e6 - age;
+    }
+    return bonus - age * AGE_DECAY;
+  };
+  return [...pool].sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date)
+    || (b.type === 'pesos') - (a.type === 'pesos'))[0];
+}
+
+function aaRank(model, models) {
+  const score = ii(model);
+  if (score === null || !models?.length) return null;
+  return models.filter(m => m.identity === 'confirmada' && ii(m) !== null && ii(m) > score).length + 1;
+}
+
+function modelChips(model, { rank = null, showEci = false } = {}) {
+  if (!model) return [];
+  const chips = [];
+  if (ii(model) !== null) {
+    const label = rank ? `${num(ii(model))} AA · #${num(rank, 0)}` : `${num(ii(model))} AA`;
+    chips.push(`<span class="ln-chip is-aa">${label}</span>`);
+  } else if (showEci && eci(model) !== null) {
+    chips.push(`<span class="ln-chip is-aa">${num(eci(model))} ECI</span>`);
+  }
+  const ctx = ctxShort(model.ctx?.v);
+  if (ctx) chips.push(`<span class="ln-chip is-ctx" title="${t('Ventana de contexto')}">${ctx} ctx</span>`);
+  const pair = (model.price?.in?.v > 0 || model.price?.out?.v > 0) ? pricePair(model) : null;
+  if (pair) chips.push(`<span class="ln-chip" title="${t('Precio entrada / salida por millón de tokens')}">${pair}</span>`);
+  if (model.weights.v === 'abiertos') chips.push(`<span class="ln-chip is-open">${model.weights.announced ? t('abiertos · anunciados') : t('abiertos')}</span>`);
+  return chips;
+}
+
+function renderFeature(milestones, date, models) {
   const block = $('#ln-feature');
-  const recent = milestones.filter(s => s.date >= shift(date, -29) && s.model?.identity === 'confirmada' && TYPES[s.type].action && s.source.url && !s.source.stale);
-  const featured = recent.find(s => s.type === 'pesos' && s.date >= shift(date, -6)) || recent[0];
+  const featured = selectFeatured(milestones, date);
   block.hidden = !featured;
   if (!featured) { block.replaceChildren(); return; }
   const { model, stages, type } = featured;
   const access = stages.filter(s => TYPES[s.type].action && s.source.url && !s.source.stale);
+  const chips = modelChips(model, { rank: aaRank(model, models), showEci: true });
   const copy = type === 'pesos'
     ? access.some(s => TYPES[s.type].group === 'api')
       ? t('Puedes probarlo por API o ejecutarlo en tu propia infraestructura.')
@@ -99,6 +152,7 @@ function renderFeature(milestones, date) {
       <span class="ln-eyebrow">${t('Disponibilidad destacada')}</span>
       <div class="ln-feature-model">${logo(model, true)}<div><span class="ln-lab">${esc(model.lab.name)}</span>
         <h2 id="ln-feature-title">${esc(model.name)}</h2></div></div>
+      ${chips.length ? `<div class="ln-feature-chips">${chips.join('')}</div>` : ''}
       <p>${copy}</p>
       <a class="ln-model-link" href="#modelos/${esc(model.id)}">${t('Ver ficha del modelo')} →</a>
     </div>
@@ -174,13 +228,7 @@ function releaseRow(s, assessments) {
   const kind = TYPES[type];
   const weights = stages?.find(x => x.type === 'pesos');
   const licence = weights ? `<p>${t('Licencia de los pesos: {licencia}', { licencia: fact(model.license, v => esc(tr(v))) })}</p>` : '';
-  const chips = [];
-  if (model && ii(model) !== null) chips.push(`<span class="ln-chip is-aa">${num(ii(model))} AA</span>`);
-  const ctx = model ? ctxShort(model.ctx?.v) : null;
-  if (ctx) chips.push(`<span class="ln-chip is-ctx" title="${t('Ventana de contexto')}">${ctx} ctx</span>`);
-  const pair = model && (model.price?.in?.v > 0 || model.price?.out?.v > 0) ? pricePair(model) : null;
-  if (pair) chips.push(`<span class="ln-chip" title="${t('Precio entrada / salida por millón de tokens')}">${pair}</span>`);
-  if (model?.weights.v === 'abiertos') chips.push(`<span class="ln-chip is-open">${model.weights.announced ? t('abiertos · anunciados') : t('abiertos')}</span>`);
+  const chips = modelChips(model);
   return `<details class="ln-row" data-milestone="${esc(s.key)}" data-group="${kind.group}"${opened.has(s.key) ? ' open' : ''}>
     <summary>
       <span class="ln-date">${time(s.date, true)}</span>
@@ -253,7 +301,7 @@ export function renderLanzamientos(d) {
     milestones = collectMilestones(d.catalog, snapshot);
   }
   if (first) init();
-  renderFeature(milestones, snapshot);
+  renderFeature(milestones, snapshot, d.catalog.models);
   renderTimeline();
 }
 
