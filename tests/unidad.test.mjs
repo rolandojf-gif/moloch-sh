@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fmtDate, fmtDateTime, num, usd, aaRace, aaCoverage, speed } from '../js/fmt.js';
 import { selectCarryover } from '../js/hoy-hero.js';
+import { selectFeatured, selectSpotlight } from '../js/lanzamientos.js';
 import { resolve } from '../js/valoracion.js';
 import { importancia, enrich, parte, rss, causa } from '../scripts/parte.mjs';
 import { unzip, raceOf, ediBlock, collectIndicators, chipsBlock, companiesBlock, checks } from '../scripts/indicadores.mjs';
@@ -521,3 +522,77 @@ test('indicadores de evaluación: la fecha de lanzamiento del modelo no se publi
   assert.equal(cleaned.find(e => e.data.ind === 'mirror').date, '2026-11-10');
   assert.equal(cleaned.find(e => e.data.ind === 'revLeader').published, '2026-10-31');
 });
+
+test('selectFeatured: prioriza impacto AA y actualidad frente a pesos modestos', () => {
+  const mk = (name, type, date, { aa = null, eci = null, identity = 'confirmada', stale = false } = {}) => ({
+    date, type, source: { url: 'https://example.com', stale },
+    model: {
+      id: name.toLowerCase(), name, identity,
+      aa: aa != null ? { intelligence: { v: aa } } : null,
+      epoch: eci != null ? { eci: { v: eci } } : null
+    }
+  });
+  const today = '2026-12-12';
+
+  // Un modelo puntero por API supera a unos pesos recientes pero mucho más modestos.
+  const win = selectFeatured([
+    mk('GPT-6.3 Astra', 'openrouter', '2026-12-11', { aa: 64 }),
+    mk('Ling 3.2 Flash', 'pesos', '2026-12-07', { aa: 33 }),
+    mk('Sin evaluar', 'openrouter', '2026-12-12', { aa: null })
+  ], today);
+  assert.equal(win.model.name, 'GPT-6.3 Astra');
+
+  // A puntuación comparable, los pesos descargables reciben un impulso moderado (+4 AA).
+  const openWin = selectFeatured([
+    mk('Cerrado 46', 'openrouter', '2026-12-11', { aa: 46 }),
+    mk('Abierto 45', 'pesos', '2026-12-11', { aa: 45 })
+  ], today);
+  assert.equal(openWin.model.name, 'Abierto 45');
+
+  // La ventana activa de 14 días evita que un lanzamiento antiguo bloquee indefinidamente el destacado.
+  const freshWin = selectFeatured([
+    mk('Antiguo 65', 'openrouter', '2026-11-20', { aa: 65 }),
+    mk('Reciente 41', 'openrouter', '2026-12-08', { aa: 41 })
+  ], today);
+  assert.equal(freshWin.model.name, 'Reciente 41');
+
+  // Si no hay nada en 14 días, cae a la ventana de 30 días; si nada tiene AA, usa ECI o fecha.
+  const fallback30 = selectFeatured([
+    mk('Solo ECI', 'api', '2026-11-20', { eci: 162 }),
+    mk('Sin nota', 'openrouter', '2026-11-22')
+  ], today);
+  assert.equal(fallback30.model.name, 'Solo ECI');
+
+  // Ignora fuentes obsoletas, identidades sin confirmar y hitos sin acción.
+  assert.equal(selectFeatured([
+    mk('Obsoleto', 'openrouter', '2026-12-12', { aa: 70, stale: true }),
+    mk('Anónimo', 'openrouter', '2026-12-12', { aa: 70, identity: 'sin-confirmar' }),
+    mk('Solo anuncio', 'anuncio', '2026-12-12', { aa: 70 })
+  ], today), null);
+});
+
+test('selectSpotlight: elige protagonista y hasta dos secundarios por méritos distintos', () => {
+  const mk = (name, lab, type, date, { aa = null, weights = 'cerrados' } = {}) => ({
+    date, type, source: { url: 'https://example.com', stale: false },
+    model: {
+      id: name.toLowerCase(), name, identity: 'confirmada',
+      lab: { name: lab }, weights: { v: weights },
+      aa: aa != null ? { intelligence: { v: aa } } : null
+    }
+  });
+  const spot = selectSpotlight([
+    mk('GPT-6.3 Astra', 'OpenAI', 'openrouter', '2026-12-11', { aa: 64 }),
+    mk('MiniMax M4', 'MiniMax', 'openrouter', '2026-12-03', { aa: 47, weights: 'abiertos' }),
+    mk('Muse Ember 1.1', 'Meta', 'openrouter', '2026-12-08', { aa: 41 }),
+    mk('Ling 3.2 Flash', 'Ant Group', 'pesos', '2026-12-07', { aa: 33, weights: 'abiertos' })
+  ], '2026-12-12');
+  assert.equal(spot.main.model.name, 'GPT-6.3 Astra');
+  assert.deepEqual(spot.secondary.map(s => [s.reason, s.model.name]), [
+    ['open', 'MiniMax M4'],
+    ['weights', 'Ling 3.2 Flash']
+  ]);
+  assert.equal(spot.poolSize, 4);
+  assert.equal(spot.windowDays, 14);
+});
+
+
