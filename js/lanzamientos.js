@@ -85,7 +85,13 @@ const FEATURE_FALLBACK_DAYS = 30;
 const WEIGHTS_BONUS = 4;
 const AGE_DECAY = 1.5;
 
-export function selectFeatured(milestones, date) {
+const SECONDARY_LABELS = {
+  open: () => t('Mejor abierto reciente'),
+  weights: () => t('Últimos pesos descargables'),
+  next: () => t('Otro estreno destacado')
+};
+
+export function selectSpotlight(milestones, date) {
   const recent = milestones.filter(s => s.date <= date && s.date >= shift(date, 1 - FEATURE_FALLBACK_DAYS)
     && s.model?.identity === 'confirmada' && TYPES[s.type]?.action && s.source?.url && !s.source.stale);
   if (!recent.length) return null;
@@ -106,14 +112,56 @@ export function selectFeatured(milestones, date) {
     }
     return bonus - age * AGE_DECAY;
   };
-  return [...pool].sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date)
-    || (b.type === 'pesos') - (a.type === 'pesos'))[0];
+  const ordered = [...pool].sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date)
+    || (b.type === 'pesos') - (a.type === 'pesos'));
+  const main = ordered[0];
+  const seen = new Set([main.model.id]);
+  const secondary = [];
+  const take = (reason, list) => {
+    const pick = list.find(s => !seen.has(s.model.id));
+    if (!pick) return;
+    seen.add(pick.model.id);
+    secondary.push({ ...pick, reason });
+  };
+
+  // Secundario 1: mejor modelo reciente de pesos abiertos (si el protagonista no lo es ya o hay otro puntero).
+  const openBest = [...pool]
+    .filter(s => s.model.weights?.v === 'abiertos')
+    .sort((a, b) => (ii(b.model) ?? -1) - (ii(a.model) ?? -1) || (b.type === 'pesos') - (a.type === 'pesos') || b.date.localeCompare(a.date));
+  take('open', openBest);
+
+  // Secundario 2: últimos pesos descargables si aún no aparece ninguno con descarga directa.
+  if (main.type !== 'pesos' && !secondary.some(s => s.type === 'pesos')) {
+    const weightsLatest = [...pool].filter(s => s.type === 'pesos').sort((a, b) => b.date.localeCompare(a.date) || score(b) - score(a));
+    take('weights', weightsLatest);
+  }
+
+  // Relleno hasta 2 secundarios por relevancia, priorizando distinto laboratorio.
+  while (secondary.length < 2) {
+    const labs = new Set([main.model.lab?.name, ...secondary.map(s => s.model.lab?.name)]);
+    const before = secondary.length;
+    take('next', ordered.filter(s => !labs.has(s.model.lab?.name)));
+    if (secondary.length === before) take('next', ordered);
+    if (secondary.length === before) break;
+  }
+
+  return { main, secondary, poolSize: pool.length, windowDays: fresh.length ? FEATURE_DAYS : FEATURE_FALLBACK_DAYS };
 }
 
-function aaRank(model, models) {
+export function selectFeatured(milestones, date) {
+  return selectSpotlight(milestones, date)?.main || null;
+}
+
+function aaBoard(models, version) {
+  if (!models?.length) return [];
+  const confirmed = models.filter(m => m.identity === 'confirmada' && ii(m) !== null && (!version || m.aa?.version === version));
+  return confirmed.sort((a, b) => ii(b) - ii(a) || (b.orCreated?.v || '').localeCompare(a.orCreated?.v || ''));
+}
+
+function competitionRank(model, board) {
   const score = ii(model);
-  if (score === null || !models?.length) return null;
-  return models.filter(m => m.identity === 'confirmada' && ii(m) !== null && ii(m) > score).length + 1;
+  if (score === null || !board.length) return null;
+  return board.filter(m => ii(m) > score).length + 1;
 }
 
 function modelChips(model, { rank = null, showEci = false } = {}) {
@@ -133,33 +181,125 @@ function modelChips(model, { rank = null, showEci = false } = {}) {
   return chips;
 }
 
-function renderFeature(milestones, date, models) {
-  const block = $('#ln-feature');
-  const featured = selectFeatured(milestones, date);
-  block.hidden = !featured;
-  if (!featured) { block.replaceChildren(); return; }
-  const { model, stages, type } = featured;
-  const access = stages.filter(s => TYPES[s.type].action && s.source.url && !s.source.stale);
-  const chips = modelChips(model, { rank: aaRank(model, models), showEci: true });
-  const copy = type === 'pesos'
+function editorialPitch(featured, board, access) {
+  const { model, type } = featured;
+  const score = ii(model);
+  const rank = competitionRank(model, board);
+  const leader = board[0];
+  const second = board[1];
+  const openLeader = board.find(m => m.weights.v === 'abiertos');
+  const pts = d => tn(d, ['{n} punto', '{n} puntos'], { n: num(d, Number.isInteger(d) ? 0 : 1) });
+
+  if (rank === 1 && second) {
+    const gap = Math.round((score - ii(second)) * 10) / 10;
+    if (gap > 0) return t('Lidera el índice de Artificial Analysis con {gap} sobre {rival}.', { gap: pts(gap), rival: esc(second.name) });
+  }
+  if (rank === 2 && leader) {
+    const gap = Math.round((ii(leader) - score) * 10) / 10;
+    if (gap > 0) return t('A {gap} de {rival}, que lidera el catálogo en inteligencia.', { gap: pts(gap), rival: esc(leader.name) });
+  }
+  if (openLeader?.id === model.id && leader && leader.id !== model.id) {
+    const gap = Math.round((ii(leader) - score) * 10) / 10;
+    return t('Mejor modelo abierto del catálogo, a {gap} de {rival}.', { gap: pts(gap), rival: esc(leader.name) });
+  }
+  if (rank !== null && rank <= 10) {
+    return t('Entra en el puesto #{rank} de {total} modelos puntuados en Artificial Analysis.', { rank: num(rank, 0), total: num(board.length, 0) });
+  }
+  return type === 'pesos'
     ? access.some(s => TYPES[s.type].group === 'api')
       ? t('Puedes probarlo por API o ejecutarlo en tu propia infraestructura.')
       : t('Ya puedes descargar los pesos y ejecutar el modelo en tu propia infraestructura, según su licencia.')
     : type === 'api' ? t('El laboratorio documenta el acceso por su propia API.')
       : t('Ya puedes usar el modelo por API a través de OpenRouter.');
-  block.innerHTML = `<div class="ln-feature ln-feature-${TYPES[type].group}">
-    <div class="ln-intro">
-      <span class="ln-eyebrow">${t('Disponibilidad destacada')}</span>
-      <div class="ln-feature-model">${logo(model, true)}<div><span class="ln-lab">${esc(model.lab.name)}</span>
-        <h2 id="ln-feature-title">${esc(model.name)}</h2></div></div>
-      ${chips.length ? `<div class="ln-feature-chips">${chips.join('')}</div>` : ''}
-      <p>${copy}</p>
-      <a class="ln-model-link" href="#modelos/${esc(model.id)}">${t('Ver ficha del modelo')} →</a>
-    </div>
-    <ul class="ln-access">${access.map(s => {
+}
+
+function renderRankPanel(model, board, access) {
+  const idx = board.findIndex(m => m.id === model.id);
+  if (idx < 0 || board.length < 2) {
+    return `<ul class="ln-access">${access.map(s => {
       const source = s.source.name ? tr(s.source.name) : s.type === 'pesos' ? 'Hugging Face' : 'OpenRouter';
       return `<li>${stageLink(s, `<span class="ln-access-source">${time(s.date)} · ${esc(source)}</span>`)}</li>`;
-    }).join('')}</ul>
+    }).join('')}</ul>`;
+  }
+  const rows = idx <= 3
+    ? board.slice(0, 4)
+    : [board[0], null, ...board.slice(Math.max(1, idx - 1), Math.min(board.length, idx + 2))];
+  const topScore = ii(board[0]) || 1;
+  const rival = idx === 0 ? board[1] : board[0];
+  return `<div class="ln-rank">
+    <div class="ln-rank-head">
+      <span>${t('Inteligencia (AA) · {n} modelos puntuados', { n: num(board.length, 0) })}</span>${src(model.aa.intelligence)}
+    </div>
+    <ol class="ln-rank-list">${rows.map(m => {
+      if (!m) return `<li class="ln-rank-gap" aria-hidden="true">···</li>`;
+      const r = competitionRank(m, board);
+      const isSelf = m.id === model.id;
+      const pct = Math.max(8, Math.round((ii(m) / topScore) * 100));
+      const price = (m.price?.in?.v > 0 || m.price?.out?.v > 0) ? pricePair(m) : '';
+      return `<li><a class="ln-rank-row${isSelf ? ' is-self' : ''}" href="#modelos/${esc(m.id)}" style="--pct:${pct}%">
+        <span class="ln-rank-pos">#${num(r, 0)}</span>
+        <span class="ln-rank-name">${esc(m.name)}${price ? `<small>${price}</small>` : ''}</span>
+        <strong class="ln-rank-score">${num(ii(m))}</strong>
+      </a></li>`;
+    }).join('')}</ol>
+    ${rival ? `<a class="ln-model-link ln-compare-link" href="#modelos/comparar/${esc(model.id)},${esc(rival.id)}">${t('Comparar con {name}', { name: esc(rival.name) })} →</a>` : ''}
+  </div>`;
+}
+
+function renderFeature(milestones, date, models) {
+  const block = $('#ln-feature');
+  const spot = selectSpotlight(milestones, date);
+  block.hidden = !spot;
+  if (!spot) { block.replaceChildren(); return; }
+  const { main, secondary, poolSize, windowDays } = spot;
+  const { model, stages, type } = main;
+  const access = stages.filter(s => TYPES[s.type].action && s.source.url && !s.source.stale);
+  const primary = access.find(s => s.type === type) || access[0];
+  const extraAccess = access.filter(s => s !== primary);
+  const board = aaBoard(models, model.aa?.version);
+  const rank = competitionRank(model, board);
+  const chips = modelChips(model, { rank, showEci: true });
+  const pitch = editorialPitch(main, board, access);
+  const isTop = (rank !== null && rank <= 3) || type === 'pesos';
+
+  block.innerHTML = `<div class="ln-feature ln-feature-${TYPES[type].group}${isTop ? ' is-neon' : ''}">
+    <div class="ln-feature-main">
+      <div class="ln-intro">
+        <span class="ln-eyebrow">${TYPES[type].label()} · ${time(main.date)}</span>
+        <div class="ln-feature-model">${logo(model, true)}<div><span class="ln-lab">${esc(model.lab.name)}</span>
+          <h2 id="ln-feature-title">${esc(model.name)}</h2></div></div>
+        <p class="ln-pitch">${pitch}</p>
+        ${chips.length ? `<div class="ln-feature-chips">${chips.join('')}</div>` : ''}
+        <div class="ln-actions">
+          ${primary ? `<a class="ln-cta" href="${esc(primary.source.url)}" target="_blank" rel="noopener"><span>${TYPES[primary.type].action()} <span class="ln-external" aria-hidden="true"></span></span></a>` : ''}
+          ${extraAccess.map(s => `<a class="ln-cta ln-cta-alt" href="${esc(s.source.url)}" target="_blank" rel="noopener"><span>${TYPES[s.type].action()} <span class="ln-external" aria-hidden="true"></span></span></a>`).join('')}
+          <a class="ln-model-link" href="#modelos/${esc(model.id)}">${t('Ver ficha del modelo')} →</a>
+        </div>
+      </div>
+      ${renderRankPanel(model, board, access)}
+    </div>
+    ${secondary.length ? `<div class="ln-secondary">${secondary.map(s => {
+      const m = s.model;
+      const aa = ii(m);
+      return `<article class="ln-sec-item">
+        <span class="ln-sec-eyebrow">${SECONDARY_LABELS[s.reason]()} · ${time(s.date, true)}</span>
+        <div class="ln-sec-head">
+          ${logo(m)}
+          <div class="ln-sec-title">
+            <a class="ln-sec-name" href="#modelos/${esc(m.id)}">${esc(m.name)}</a>
+            <small>${esc(m.lab.name)}</small>
+          </div>
+          ${aa !== null ? `<span class="ln-chip is-aa">${num(aa)} AA</span>` : ''}
+        </div>
+        <div class="ln-sec-foot">${stageLink(s)}</div>
+      </article>`;
+    }).join('')}</div>` : ''}
+    <details class="ln-why">
+      <summary>${t('¿Por qué este modelo?')}</summary>
+      <p>${t('Elegido entre {n} hitos accionables de los últimos {d} días. Combina puntuación en Artificial Analysis, actualidad (−{decay} puntos por día) y un impulso moderado (+{bonus}) para pesos descargables, sin selección manual.', {
+        n: num(poolSize, 0), d: num(windowDays, 0), decay: num(AGE_DECAY, 1), bonus: num(WEIGHTS_BONUS, 0)
+      })}</p>
+    </details>
   </div>`;
 }
 

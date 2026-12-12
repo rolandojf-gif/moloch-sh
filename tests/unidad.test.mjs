@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fmtDate, fmtDateTime, num, usd, aaRace, aaCoverage, speed } from '../js/fmt.js';
 import { selectCarryover } from '../js/hoy-hero.js';
-import { selectFeatured } from '../js/lanzamientos.js';
+import { selectFeatured, selectSpotlight } from '../js/lanzamientos.js';
 import { resolve } from '../js/valoracion.js';
 import { importancia, enrich, parte, rss, causa } from '../scripts/parte.mjs';
 import { unzip, raceOf, ediBlock, collectIndicators, chipsBlock, companiesBlock, checks } from '../scripts/indicadores.mjs';
@@ -570,4 +570,29 @@ test('selectFeatured: prioriza impacto AA y actualidad frente a pesos modestos',
     mk('Solo anuncio', 'anuncio', '2026-12-12', { aa: 70 })
   ], today), null);
 });
+
+test('selectSpotlight: elige protagonista y hasta dos secundarios por méritos distintos', () => {
+  const mk = (name, lab, type, date, { aa = null, weights = 'cerrados' } = {}) => ({
+    date, type, source: { url: 'https://example.com', stale: false },
+    model: {
+      id: name.toLowerCase(), name, identity: 'confirmada',
+      lab: { name: lab }, weights: { v: weights },
+      aa: aa != null ? { intelligence: { v: aa } } : null
+    }
+  });
+  const spot = selectSpotlight([
+    mk('GPT-6.3 Astra', 'OpenAI', 'openrouter', '2026-12-11', { aa: 64 }),
+    mk('MiniMax M4', 'MiniMax', 'openrouter', '2026-12-03', { aa: 47, weights: 'abiertos' }),
+    mk('Muse Ember 1.1', 'Meta', 'openrouter', '2026-12-08', { aa: 41 }),
+    mk('Ling 3.2 Flash', 'Ant Group', 'pesos', '2026-12-07', { aa: 33, weights: 'abiertos' })
+  ], '2026-12-12');
+  assert.equal(spot.main.model.name, 'GPT-6.3 Astra');
+  assert.deepEqual(spot.secondary.map(s => [s.reason, s.model.name]), [
+    ['open', 'MiniMax M4'],
+    ['weights', 'Ling 3.2 Flash']
+  ]);
+  assert.equal(spot.poolSize, 4);
+  assert.equal(spot.windowDays, 14);
+});
+
 
