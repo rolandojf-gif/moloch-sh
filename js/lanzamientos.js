@@ -80,32 +80,87 @@ function stageLink(s, context = '') {
     : '';
 }
 
+const usable = s => TYPES[s.type].action && s.source.url && !s.source.stale;
+const rated = m => Number.isFinite(ii(m)) && !m.aa.intelligence.stale;
+
+// La fecha es la de la recogida. La prioridad editorial nunca modifica el índice mostrado.
+export function selectLaunches(events, models, date) {
+  const candidates = events.filter(s => s.date <= date && s.date >= shift(date, -13)
+    && s.model?.identity === 'confirmada' && usable(s)).sort(byDate);
+  if (!candidates.length) return null;
+  const ranking = models.filter(m => m.identity === 'confirmada' && rated(m))
+    .sort((a, b) => ii(b) - ii(a) || a.id.localeCompare(b.id));
+  const mid = Math.floor(ranking.length / 2);
+  const median = ranking.length ? (ii(ranking[mid]) + ii(ranking[ranking.length - 1 - mid])) / 2 : 0;
+  const priority = s => (rated(s.model) ? ii(s.model) : median) - 4 * (asDate(date) - asDate(s.date)) / DAY_MS;
+  const week = candidates.filter(s => s.date >= shift(date, -6));
+  const lead = (week.length ? week : candidates.slice()).sort((a, b) =>
+    priority(b) - priority(a) || byDate(a, b) || a.key.localeCompare(b.key))[0];
+  const used = new Set([lead.model.id]);
+  const others = [];
+  for (const group of ['weights', 'api']) {
+    const next = candidates.find(s => TYPES[s.type].group === group && !used.has(s.model.id));
+    if (next) { others.push(next); used.add(next.model.id); }
+  }
+  return { lead, others, ranking };
+}
+
+function launchContext(model, ranking) {
+  const index = ranking.indexOf(model);
+  if (index < 0) return '';
+  const start = Math.max(0, Math.min(index - 1, ranking.length - 4));
+  const rows = ranking.slice(start, start + 4).map(m => {
+    const rank = ranking.findIndex(x => ii(x) === ii(m)) + 1;
+    return `<li${m === model ? ' class="ln-current"' : ''}><span>#${rank}</span>
+      <a href="#modelos/${esc(m.id)}">${esc(m.name)}</a><b>${num(ii(m), 0)}</b></li>`;
+  });
+  const peer = ranking[index === 0 ? 1 : index - 1];
+  return `<div class="ln-context"><div class="ln-eyebrow">${t('Inteligencia (AA)')} · ${t('{n} modelos puntuados', { n: ranking.length })}${src(model.aa.intelligence)}</div>
+    <ol>${rows.join('')}</ol>
+    ${peer ? `<a class="ln-model-link" href="#modelos/comparar/${esc(model.id)},${esc(peer.id)}">${t('Comparar con {peer}', { peer: esc(peer.name) })} →</a>` : ''}
+  </div>`;
+}
+
+function launchCopy(lead, ranking) {
+  const { model, type } = lead;
+  if (!rated(model)) return t('Ya está disponible. Aún no tenemos una puntuación actual de Artificial Analysis para este modelo.');
+  const gap = ii(ranking[0]) - ii(model);
+  if (gap === 0) return t('Encabeza el catálogo con {score} puntos en el índice de inteligencia de Artificial Analysis.', { score: ii(model) });
+  if (gap <= 5) {
+    const leader = esc(ranking[0].name);
+    return gap === 1 ? t('A un solo punto de {leader}, que lidera el catálogo en inteligencia.', { leader })
+      : t('A {gap} puntos de {leader}, que lidera el catálogo en inteligencia.', { gap, leader });
+  }
+  if (type === 'pesos') return t('Ya puedes descargar los pesos y ejecutar el modelo en tu propia infraestructura, según su licencia.');
+  return priceText(model, null) || (type === 'api' ? t('El laboratorio documenta el acceso por su propia API.')
+    : t('Ya puedes usar el modelo por API a través de OpenRouter.'));
+}
+
 function renderFeature(milestones, date) {
   const block = $('#ln-feature');
-  const recent = milestones.filter(s => s.date >= shift(date, -29) && s.model?.identity === 'confirmada' && TYPES[s.type].action && s.source.url && !s.source.stale);
-  const featured = recent.find(s => s.type === 'pesos' && s.date >= shift(date, -6)) || recent[0];
-  block.hidden = !featured;
-  if (!featured) { block.replaceChildren(); return; }
-  const { model, stages, type } = featured;
-  const access = stages.filter(s => TYPES[s.type].action && s.source.url && !s.source.stale);
-  const copy = type === 'pesos'
-    ? access.some(s => TYPES[s.type].group === 'api')
-      ? t('Puedes probarlo por API o ejecutarlo en tu propia infraestructura.')
-      : t('Ya puedes descargar los pesos y ejecutar el modelo en tu propia infraestructura, según su licencia.')
-    : type === 'api' ? t('El laboratorio documenta el acceso por su propia API.')
-      : t('Ya puedes usar el modelo por API a través de OpenRouter.');
-  block.innerHTML = `<div class="ln-feature ln-feature-${TYPES[type].group}">
+  const selection = selectLaunches(milestones, D.catalog.models, date);
+  block.hidden = !selection;
+  if (!selection) { block.replaceChildren(); return; }
+  const { lead, others, ranking } = selection;
+  const { model, stages, type } = lead;
+  const links = [lead, ...stages.filter(s => s !== lead && usable(s) && s.type !== type)];
+  block.innerHTML = `<div class="ln-feature">
     <div class="ln-intro">
-      <span class="ln-eyebrow">${t('Disponibilidad destacada')}</span>
+      <span class="ln-eyebrow">${TYPES[type].label()} · ${time(lead.date)}</span>
       <div class="ln-feature-model">${logo(model, true)}<div><span class="ln-lab">${esc(model.lab.name)}</span>
         <h2 id="ln-feature-title">${esc(model.name)}</h2></div></div>
-      <p>${copy}</p>
-      <a class="ln-model-link" href="#modelos/${esc(model.id)}">${t('Ver ficha del modelo')} →</a>
+      <p>${launchCopy(lead, ranking)}</p>
+      <div class="ln-actions">${links.map(s => stageLink(s)).join('')}
+        <a class="ln-model-link" href="#modelos/${esc(model.id)}">${t('Ver ficha del modelo')} →</a></div>
     </div>
-    <ul class="ln-access">${access.map(s => {
-      const source = s.source.name ? tr(s.source.name) : s.type === 'pesos' ? 'Hugging Face' : 'OpenRouter';
-      return `<li>${stageLink(s, `<span class="ln-access-source">${time(s.date)} · ${esc(source)}</span>`)}</li>`;
-    }).join('')}</ul>
+    ${launchContext(model, ranking)}
+    ${others.length ? `<div class="ln-others">${others.map(s => `<div>
+      <span class="ln-eyebrow">${TYPES[s.type].label()} · ${time(s.date, true)}</span>
+      <a href="#modelos/${esc(s.model.id)}">${esc(s.model.name)}</a> ${stageLink(s)}
+    </div>`).join('')}</div>` : ''}
+    <details class="ln-why"><summary>${t('¿Por qué este modelo?')}</summary>
+      <p>${t('Elegimos entre accesos confirmados de los últimos 7 días. Si no hay ninguno, ampliamos a 14. Para elegir, restamos 4 puntos al índice AA por cada día transcurrido. Si falta el índice, usamos la mediana solo para ordenar. En caso de empate gana el hito más reciente.')}</p>
+    </details>
   </div>`;
 }
 
