@@ -179,6 +179,36 @@ for (const [w, h] of [[1300, 900], [390, 844]]) {
   check(releases.initial === '30' && releases.filtered && releases.reopened && releases.kept,
     `${where}: filtros o desplegables de Lanzamientos cambiados (${JSON.stringify(releases)})`);
 
+  // AI 2027: recorrer la guía, ver la fuente, cambiar de idioma durante el reto y volver a la lectura.
+  const guide = await run(`
+    location.hash = '#ai2027'; await waitFor(() => $('#a7-guide .ag-story a'));
+    const seen = new Set(), size = $$('.a7-entry').length;
+    for (let i = 0; i < size; i++) {
+      const link = $('.ag-story a');
+      if (!$(link.hash)) return { broken: link.hash };
+      seen.add(link.hash);
+      $('.ag-controls [data-step="1"]').click();
+    }
+    const option = $('.ag-score [data-result]:not(:disabled)');
+    option.click();
+    const filtered = option.getAttribute('aria-pressed') === 'true';
+    $('[data-clear]').click();
+    const source = $('.ag-story a');
+    source.click();
+    const opened = !!$(source.hash + ' .a7-entry[open]');
+    $('[data-quiz]').click();
+    const concealed = !$('.ag-story .ag-answer') && $$('.ag-quiz button').length === 4;
+    $('[data-choice="0"]').click();
+    const result = $('.ag-feedback b').textContent;
+    $('[data-lang-set=en]').click(); await waitFor(() => document.documentElement.lang === 'en');
+    const kept = $('.ag-feedback b')?.textContent.endsWith(result.split(' ').pop()) && !!$(source.hash + ' .a7-entry[open]');
+    $('[data-clear]').click();
+    $('[data-lang-set=es]').click(); await waitFor(() => document.documentElement.lang === 'es');
+    return { complete: seen.size === size, filtered, opened, concealed, kept, exit: !!$('.ag-story a') };
+  `);
+  check(guide.complete && guide.filtered && guide.opened && guide.concealed && guide.kept && guide.exit,
+    `${where}: la guía o el reto de AI 2027 fallaron (${JSON.stringify(guide)})`);
+
   // 6 · Recarga con el idioma recordado: inglés directo, sin parpadeo de la interfaz en español
   await send('Page.navigate', { url: `${base}?i18n=1&lang=en#ai2027` });
   await sleep(300);

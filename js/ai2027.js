@@ -1,5 +1,6 @@
 /* Vista «AI 2027»: qué predice el escenario, en qué punto está cada predicción hoy y quién lo valora.
    Cada hito conserva la predicción original; las revisiones de los autores aparecen fechadas a su lado. */
+import { renderGuide } from './ai2027-guide.js';
 import { t, tn, tr, L } from './i18n.js';
 import { esc, fmtDate, dateFmt, nd, quote, num } from './fmt.js';
 import { indicatorRow, indicatorBrief } from './indicadores.js';
@@ -45,10 +46,13 @@ const estLabel = est => est.sentido ? L(est, 'sentido') : plainOf(est.v) || est.
 
 const months = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / (30.44 * 86400e3));
 function when(h, today) {
+  const days = daysTo(today, h.plazo);
+  if (!days) return t('vence hoy');
+  if (days > 0 && days < 30) return tn(days, ['falta un día', 'faltan {n} días']);
+  if (days < 0 && days > -30) return tn(-days, ['venció hace un día', 'venció hace {n} días']);
   const m = months(today, h.plazo);
   if (m > 0) return tn(m, ['falta un mes', 'faltan {n} meses']);
-  if (m < 0) return t('venció hace {p1}', { p1: tn(-m, ['un mes', '{n} meses']) });
-  return h.plazo < today ? t('acaba de vencer') : t('vence este mes');
+  return t('venció hace {p1}', { p1: tn(-m, ['un mes', '{n} meses']) });
 }
 
 function evidence(e, ind) {
@@ -84,6 +88,10 @@ function hito(h, ind, checks, today, a7) {
   const rest = (h.evidencia || []).filter(e => !(e.tipo === 'medida' && e.indicador));
   const r = (h.revisiones || []).length;
   return `<article class="hito${due && o?.v === 'todavía no evaluable' ? ' overdue' : ''}" id="hito-${esc(h.id)}">
+    <details class="a7-entry">
+      <summary><span>${esc(fmtDate(h.plazo))}</span><b>${esc(tr(h.titulo))}</b>
+        <span class="val ${cls(o?.v)}">${esc(plain(o, due))}</span></summary>
+    <div class="hito-grid">
     <div class="verdict ${cls(o?.v)}"><span class="lbl">${t('Valoración del observatorio')}</span><b>${esc(plain(o, due))}</b>${o?.sentido ? `<span class="sentido">${esc(L(o, 'sentido'))}</span>` : ''}${o?.regla ? `<small>${t('Calculada con una regla explícita en cada recogida.')}</small>` : ''}${est ? `<span class="est-line"><i class="chip ${cls(est.v)}"></i><span><span class="lbl">${t('Estimación')}</span>${esc(estLabel(est))}</span></span>` : ''}</div>
     <div class="hito-main">
       <header class="hito-top">
@@ -92,7 +100,6 @@ function hito(h, ind, checks, today, a7) {
           <span class="due-date">${t('Para')} <b>${esc(tr(h.plazo_texto))}</b> <small>(${esc(fmtDate(h.plazo))})</small></span>
           <button type="button" class="copy-btn" data-copy-hash="#ai2027/${esc(h.id)}">${t('Copiar enlace')}</button>
         </div>
-        <h4>${esc(tr(h.titulo))}</h4>
       </header>
       <div class="hito-body">
         <div class="hito-cols">
@@ -116,6 +123,9 @@ function hito(h, ind, checks, today, a7) {
         </details>
       </div>
     </div>
+    </div>
+    <a class="ag-back" href="#a7-guide" data-jump>↑ ${t('Volver a la guía')}</a>
+    </details>
   </article>`;
 }
 
@@ -312,6 +322,13 @@ function renderNextChecks(all, checks, today, a7, ind) {
 let TL_FILTER = 'all';
 let lastA7 = null;
 
+export function openEntry(target) {
+  const entry = target?.querySelector('.a7-entry');
+  if (!entry) return;
+  entry.open = true;
+  entry.querySelector('summary').focus({ preventScroll: true });
+}
+
 function drawTimeline(d) {
   const a = d.ai2027;
   if (!a) return;
@@ -329,7 +346,14 @@ function drawTimeline(d) {
     return {
       lane: h.lane, date: h.plazo, pace, mode, dim: TL_FILTER !== 'all' && TL_FILTER !== mode,
       short: tr(h.corto || h.titulo),
-      go: () => { const el = document.getElementById(`hito-${h.id}`); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.classList.add('flash'); setTimeout(() => el?.classList.remove('flash'), 1600); },
+      go: () => {
+        const el = document.getElementById(`hito-${h.id}`);
+        if (!el) return;
+        openEntry(el);
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.add('flash');
+        setTimeout(() => el.classList.remove('flash'), 1600);
+      },
       tip: tip(tr(h.titulo), [[t('Plazo'), `${tr(h.plazo_texto)} (${when(h, today)})`], [t('Qué predecía'), tr(h.prediccion)], [t('Observatorio'), plain(o, due)], [t('Estimación'), est ? estLabel(est) : null], [t('Autores'), au ? escala(au.v) : t('sin valoración publicada')]], t('Pulsa para ir a su ficha.'))
     };
   }), { today, from: '2025-04-01', to });
@@ -355,6 +379,7 @@ export function renderAi2027(d) {
   const e = a.escenario;
   const all = a.lineas.flatMap(l => l.hitos.map(h => ({ ...h, lane: l.id })));
 
+  renderGuide($('#a7-guide'), all, checks, today, ind?.bench);
   $('#a7-status').innerHTML = renderHero(all, checks, today, a);
 
   $('#a7-scn').innerHTML = `<div class="a7-scn-head"><span class="lbl">${t('Qué es AI 2027')}</span><span class="hero-meta-pill">${esc(fmtDate(e.publicado))}</span></div>
@@ -400,6 +425,8 @@ export function renderAi2027(d) {
     ev.preventDefault();
     const target = document.querySelector(link.getAttribute('href'));
     if (target) {
+      if (target.classList.contains('hito')) openEntry(target);
+      else if (target.id === 'a7-guide') target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (target.classList.contains('hito')) { target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }
     }
