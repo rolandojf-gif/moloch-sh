@@ -218,6 +218,325 @@
  ],
  "events": [
   {
+   "kind": "evaluacion",
+   "key": "evaluacion|meta/muse-ember-1.1|eci",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": 160.3,
+    "unit": "puntos ECI"
+   },
+   "model": "meta/muse-ember-1.1",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "Muse Ember 1.1: primera puntuación en el índice ECI de Epoch AI (160.3).",
+   "data": {
+    "field": "eci",
+    "eci": 160.3,
+    "rankAA": 22,
+    "of": 62
+   },
+   "i18n": {
+    "en": {
+     "what": "Muse Ember 1.1: first score on Epoch AI’s ECI (160.3).",
+     "titular": "Epoch AI scores Muse Ember 1.1 on the ECI for the first time",
+     "consecuencia": "AA index 41: 24 points behind the best closed model (Claude Fable 5.2). Rank 22 of 62. Free on OpenRouter at the time of the check."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Muse Ember 1.1 en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/meta/muse-ember-1.1",
+   "consecuencia": "Índice de AA 41: a 24 puntos del mejor cerrado (Claude Fable 5.2). Puesto 22 de 62. Gratis en OpenRouter en el momento de la consulta."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|qwen/qwen4-35b-a3b|eci",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": 151.26,
+    "unit": "puntos ECI"
+   },
+   "model": "qwen/qwen4-35b-a3b",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "Qwen4 35B A3B: primera puntuación en el índice ECI de Epoch AI (151.26).",
+   "data": {
+    "field": "eci",
+    "eci": 151.26,
+    "rankAA": 44,
+    "of": 62
+   },
+   "i18n": {
+    "en": {
+     "what": "Qwen4 35B A3B: first score on Epoch AI’s ECI (151.26).",
+     "titular": "Epoch AI scores Qwen4 35B A3B on the ECI for the first time",
+     "consecuencia": "AA index 25: 22 points behind the best open-weight model (MiniMax M4). Rank 44 of 62. Blended price $0.135 per million tokens. Of the 7 models with a similar AA index (±2 points of its 25), 1 costs less; the cheapest is Hy4 flash, at $0.123."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Qwen4 35B A3B en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/qwen/qwen4-35b-a3b",
+   "consecuencia": "Índice de AA 25: a 22 puntos del mejor abierto (MiniMax M4). Puesto 44 de 62. Precio combinado 0,135 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 25), 1 cuesta menos; el más barato es Hy4 flash, a 0,123 $."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|z-ai/glm-5.4|eci",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": 156.77,
+    "unit": "puntos ECI"
+   },
+   "model": "z-ai/glm-5.4",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "GLM 5.4: primera puntuación en el índice ECI de Epoch AI (156.77).",
+   "data": {
+    "field": "eci",
+    "eci": 156.77,
+    "rankAA": 21,
+    "of": 62
+   },
+   "i18n": {
+    "en": {
+     "what": "GLM 5.4: first score on Epoch AI’s ECI (156.77).",
+     "titular": "Epoch AI scores GLM 5.4 on the ECI for the first time",
+     "consecuencia": "AA index 42. Rank 21 of 62. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez GLM 5.4 en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/z-ai/glm-5.4",
+   "consecuencia": "Índice de AA 42. Puesto 21 de 62. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|amazon/ergo-1.0|eci",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": 157.76,
+    "unit": "puntos ECI"
+   },
+   "model": "amazon/ergo-1.0",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "Amazon Ergo: primera puntuación en el índice ECI de Epoch AI (157.76).",
+   "data": {
+    "field": "eci",
+    "eci": 157.76,
+    "rankAA": 24,
+    "of": 62
+   },
+   "i18n": {
+    "en": {
+     "what": "Amazon Ergo: first score on Epoch AI’s ECI (157.76).",
+     "titular": "Epoch AI scores Amazon Ergo on the ECI for the first time",
+     "consecuencia": "AA index 38: 9 points behind the best open-weight model (MiniMax M4). Rank 24 of 62. Blended price $1.5 per million tokens. Of the 4 models with a similar AA index (±2 points of its 38), 3 cost less; the cheapest is Muse Ember, at $0.2."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Amazon Ergo en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/amazon/ergo-1.0",
+   "consecuencia": "Índice de AA 38: a 9 puntos del mejor abierto (MiniMax M4). Puesto 24 de 62. Precio combinado 1,5 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 38), 3 cuestan menos; el más barato es Muse Ember, a 0,2 $."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-12-12",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": -0.52,
+    "pct": -0.3,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 172,87 a 172,35 puntos (Claude Fable 5.2).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 172.87,
+    "to": 172.35
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 172.87 to 172.35 points (Claude Fable 5.2).",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.4 points."
+    }
+   },
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,4 puntos."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|usCn|2026-12-12",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": -0.53,
+    "pct": -4.4,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "Distancia EE. UU. − China en el ECI: de 11,95 a 11,42 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "usCn",
+    "path": "eci.gapUsCn",
+    "from": 11.95,
+    "to": 11.42
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the ECI: from 11.95 to 11.42 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
+     "titular": "The US − China gap on the ECI falls from 12 to 11.4 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 172.4) versus Kimi K3.1 Pro (Moonshot, 160.9). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “China, about six months behind with 12% of the compute”."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el ECI baja de 12 a 11,4 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 172,4) frente a Kimi K3.1 Pro (Moonshot, 160,9). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «China, unos seis meses por detrás con el 12 % del cómputo»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|closedOpen|2026-12-12",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": -0.53,
+    "pct": -4.4,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "Distancia cerrados − abiertos en el ECI: de 11,95 a 11,42 puntos (Claude Fable 5.2 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "closedOpen",
+    "path": "eci.gapClosedOpen",
+    "from": 11.95,
+    "to": 11.42
+   },
+   "i18n": {
+    "en": {
+     "what": "Closed − open gap on the ECI: from 11.95 to 11.42 points (Claude Fable 5.2 versus Kimi K3.1 Pro).",
+     "titular": "The closed − open gap on the ECI falls from 12 to 11.4 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 172.4) versus Kimi K3.1 Pro (Moonshot, 160.9). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”."
+    }
+   },
+   "titular": "La distancia cerrados − abiertos en el ECI baja de 12 a 11,4 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 172,4) frente a Kimi K3.1 Pro (Moonshot, 160,9). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|labs|2026-12-12",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": 0.29,
+    "pct": 22.5,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el ECI: de 1,29 a 1,58 puntos (Anthropic frente a OpenAI).",
+   "data": {
+    "ind": "labs",
+    "path": "eci.gapLabs",
+    "from": 1.29,
+    "to": 1.58
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the ECI: from 1.29 to 1.58 points (Anthropic versus OpenAI).",
+     "titular": "The gap between the top two labs on the ECI rises from 1.3 to 1.6 points",
+     "consecuencia": "Claude Fable 5.2 (Anthropic, 172.4) versus GPT-6.2 Astra (OpenAI, 170.8), with overlapping confidence intervals. In AI 2027 it is evidence for “Rivals 3 to 9 months behind”."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el ECI sube de 1,3 a 1,6 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Fable 5.2 (Anthropic, 172,4) frente a GPT-6.2 Astra (OpenAI, 170,8), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|rate12m|2026-12-12",
+   "published": null,
+   "detected": "2026-12-12",
+   "date": "2026-12-12",
+   "mag": {
+    "v": -0.5,
+    "pct": -3.2,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-12T03:55:18Z"
+   },
+   "what": "Avance de la frontera del ECI en 12 meses: de 15,5 a 15 puntos.",
+   "data": {
+    "ind": "rate12m",
+    "path": "eci.rate12m",
+    "from": 15.5,
+    "to": 15
+   },
+   "i18n": {
+    "en": {
+     "what": "Frontier gain on the ECI over 12 months: from 15.5 to 15 points.",
+     "titular": "Frontier gain on the ECI over 12 months: from 15.5 to 15 points."
+    }
+   },
+   "titular": "Avance de la frontera del ECI en 12 meses: de 15,5 a 15 puntos.",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
    "kind": "retirada",
    "key": "retirada|tencent/hy3|2026-12-11",
    "published": null,
