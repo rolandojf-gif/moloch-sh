@@ -5,7 +5,7 @@ import { renderHoy } from './hoy.js';
 import { renderModelos, showModelPath } from './modelos.js';
 import { renderLanzamientos } from './lanzamientos.js';
 import { renderCarrera } from './carrera.js';
-import { renderAi2027 } from './ai2027.js';
+import { renderAi2027, openEntry } from './ai2027.js';
 import { hideTip } from './charts.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -107,7 +107,11 @@ function jump(el) {
 function showPath({ view, sub }) {
   if (!sub) return false;
   if (view === 'modelos') { showModelPath(sub); return true; }
-  if (view === 'ai2027') return jump(document.getElementById(`hito-${sub}`));
+  if (view === 'ai2027') {
+    const target = document.getElementById(`hito-${sub}`);
+    openEntry(target);
+    return jump(target);
+  }
   if (view === 'carrera') return jump(document.getElementById(`frente-${sub}`));
   return false;
 }

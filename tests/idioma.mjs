@@ -179,6 +179,53 @@ for (const [w, h] of [[1300, 900], [390, 844]]) {
   check(releases.initial === '30' && releases.filtered && releases.reopened && releases.kept,
     `${where}: filtros o desplegables de Lanzamientos cambiados (${JSON.stringify(releases)})`);
 
+  // AI 2027: actos cronológicos, recorrer las 19 tarjetas, filtros de fichas, enlace bidireccional, reto con radiografía y ES⇄EN.
+  const guide = await run(`
+    location.hash = '#ai2027'; await waitFor(() => $('#a7-guide .ag-story a'));
+    const seen = new Set(), size = $$('.a7-entry').length;
+    const actsOk = $$('.ag-arc .ag-act-btn').length === 4;
+    for (let i = 0; i < size; i++) {
+      const link = $('.ag-story a');
+      if (!$(link.hash)) return { broken: link.hash };
+      seen.add(link.hash);
+      $('.ag-controls [data-step="1"]').click();
+    }
+    $('.ag-arc [data-act="act2"]').click();
+    const actFiltered = $('.ag-arc [data-act="act2"]').getAttribute('aria-pressed') === 'true' && $('.ag-page').textContent.endsWith('05');
+    const option = $('.ag-score-list [data-result]:not(:disabled)');
+    option.click();
+    const filtered = option.getAttribute('aria-pressed') === 'true';
+    $('[data-clear]').click();
+    const source = $('.ag-story a');
+    const targetHash = source.hash;
+    source.click();
+    const opened = !!$(targetHash + ' .a7-entry[open]');
+    $(targetHash + ' [data-guide-id]').click();
+    const backOk = $('.ag-story a')?.hash === targetHash;
+    $('#a7-list-tools [data-lf="3"]').click();
+    const listFiltered = $$('#a7-lines article.hito:not([hidden])').every(a => a.dataset.group === '3');
+    $('#a7-list-tools [data-lf="all"]').click();
+    $('[data-quiz]').click();
+    const totalQuiz = $$('.ag-qpip').length;
+    const concealed = !$('.ag-story .ag-answer') && $$('.ag-quiz button').length === 4 && totalQuiz > 0;
+    $('[data-choice="0"]').click();
+    const result = $('.ag-feedback b').textContent;
+    $('[data-lang-set=en]').click(); await waitFor(() => document.documentElement.lang === 'en');
+    const kept = $('.ag-feedback b')?.textContent.endsWith(result.split(' ').pop()) && !!$(targetHash + ' .a7-entry[open]');
+    for (let i = 1; i < totalQuiz; i++) {
+      $('[data-step="1"]').click();
+      $('[data-choice="1"]').click();
+    }
+    $('[data-step="1"]').click();
+    const summaryEn = $$('.ag-diag-list li').length === totalQuiz;
+    $('[data-lang-set=es]').click(); await waitFor(() => document.documentElement.lang === 'es');
+    const summaryEs = !!$('.ag-diag h2') && $$('.ag-diag-list li').length === totalQuiz;
+    $('[data-clear]').click();
+    return { complete: seen.size === size, actsOk, actFiltered, filtered, opened, backOk, listFiltered, concealed, kept, summaryEn, summaryEs, exit: !!$('.ag-story a') };
+  `);
+  check(guide.complete && guide.actsOk && guide.actFiltered && guide.filtered && guide.opened && guide.backOk && guide.listFiltered && guide.concealed && guide.kept && guide.summaryEn && guide.summaryEs && guide.exit,
+    `${where}: la guía o el reto de AI 2027 fallaron (${JSON.stringify(guide)})`);
+
   // 6 · Recarga con el idioma recordado: inglés directo, sin parpadeo de la interfaz en español
   await send('Page.navigate', { url: `${base}?i18n=1&lang=en#ai2027` });
   await sleep(300);
