@@ -218,6 +218,43 @@
  ],
  "events": [
   {
+   "kind": "uso",
+   "key": "uso|entra|amazon/ergo-1.0-20261201|2026-12-13",
+   "published": "2026-12-12",
+   "detected": "2026-12-13",
+   "date": "2026-12-12",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "amazon/ergo-1.0",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-13T03:54:12Z"
+   },
+   "what": "Amazon Ergo entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,6 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "amazon/ergo-1.0-20261201",
+    "rank": 10,
+    "share": 1.6,
+    "tokens": 3957769581399,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Amazon Ergo enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.6% of tokens.",
+     "titular": "Amazon Ergo enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.6% of OpenRouter’s tokens from 2026-12-06 to 2026-12-12. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Amazon Ergo entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/amazon/ergo-1.0",
+   "consecuencia": "1,6 % de los tokens de OpenRouter del 2026-12-06 al 2026-12-12. Es el uso en OpenRouter, no en todo el mercado."
+  },
+  {
    "kind": "evaluacion",
    "key": "evaluacion|meta/muse-ember-1.1|eci",
    "published": null,

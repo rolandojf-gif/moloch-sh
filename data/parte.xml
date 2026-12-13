@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Sat, 12 Dec 2026 03:55:18 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 03:54:12 GMT</lastBuildDate>
   <item>
     <title>Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch</title>
     <link>https://moloch-sh.netlify.app/#carrera</link>
@@ -139,20 +139,6 @@
     <guid isPermaLink="false">indicador|aaLabs|2026-11-17</guid>
     <pubDate>Tue, 17 Nov 2026 20:39:40 GMT</pubDate>
     <description>Distancia entre los dos primeros laboratorios en el índice de AA: de 4,6 a 2,5 puntos (Anthropic frente a OpenAI). Está en el parte porque la distancia entre los dos primeros laboratorios en el índice de AA cambia al menos 2 puntos. Detectado el 2026-11-17. Fuente: Artificial Analysis (https://artificialanalysis.ai/leaderboards/models). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
-  </item>
-  <item>
-    <title>Baidu deja gratis ERNIE-5.5-Flash-Preview en OpenRouter</title>
-    <link>https://moloch-sh.netlify.app/#modelos/baidu/ernie-5.5-flash-preview</link>
-    <guid isPermaLink="false">precio|baidu/ernie-5.5-flash-preview|2026-11-12</guid>
-    <pubDate>Thu, 12 Nov 2026 19:30:52 GMT</pubDate>
-    <description>Baidu ofrece ERNIE-5.5-Flash-Preview gratis en OpenRouter. Antes costaba 0,28 $ de entrada y 1,13 $ de salida por millón de tokens. Su precio combinado en OpenRouter pasa de 0,493 $ a gratis. Está en el parte porque el propio laboratorio lo deja gratis en OpenRouter. Detectado el 2026-11-12. Fuente: OpenRouter (https://openrouter.ai/baidu/ernie-5.5-flash-preview:free/providers).</description>
-  </item>
-  <item>
-    <title>Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-11-12</guid>
-    <pubDate>Thu, 12 Nov 2026 19:30:52 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 174,24 a 173,44 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 173,4 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,1 a 3,7 puntos. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-11-12. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
 </channel>
 </rss>

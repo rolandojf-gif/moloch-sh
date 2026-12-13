@@ -1,15 +1,23 @@
 {
  "schema": 2,
- "generated": "2026-12-12T03:55:18Z",
+ "generated": "2026-12-13T03:54:12Z",
  "window": 7,
- "since": "2026-12-06",
- "base": "2026-12-11",
+ "since": "2026-12-07",
+ "base": "2026-12-12",
  "parte": {
-  "fecha": "2026-12-12",
-  "noticias": [
-   "indicador|eci|2026-12-12"
-  ],
-  "ultima": null,
+  "fecha": "2026-12-13",
+  "noticias": [],
+  "ultima": {
+   "key": "indicador|eci|2026-12-12",
+   "fecha": "2026-12-12",
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
+   "ficha": "#carrera",
+   "i18n": {
+    "en": {
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI"
+    }
+   }
+  },
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -47,7 +55,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/openai/gpt-6.3-astra",
-    "got": "2026-12-12T03:55:18Z"
+    "got": "2026-12-13T03:54:12Z"
    },
    "what": "GPT-6.3 Astra (OpenAI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -88,7 +96,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
-    "got": "2026-12-12T03:55:18Z"
+    "got": "2026-12-13T03:54:12Z"
    },
    "what": "Muse Ember 1.1 (Meta) aparece en el catálogo de OpenRouter, de momento sólo como variante :free.",
    "data": {
@@ -112,6 +120,43 @@
    "importancia": null,
    "ficha": "#modelos/meta/muse-ember-1.1",
    "consecuencia": "Índice de AA 41: a 24 puntos del mejor cerrado (Claude Fable 5.2). Puesto 22 de 62. Gratis en OpenRouter en el momento de la consulta."
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|amazon/ergo-1.0-20261201|2026-12-13",
+   "published": "2026-12-12",
+   "detected": "2026-12-13",
+   "date": "2026-12-12",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "amazon/ergo-1.0",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-13T03:54:12Z"
+   },
+   "what": "Amazon Ergo entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,6 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "amazon/ergo-1.0-20261201",
+    "rank": 10,
+    "share": 1.6,
+    "tokens": 3957769581399,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Amazon Ergo enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.6% of tokens.",
+     "titular": "Amazon Ergo enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.6% of OpenRouter’s tokens from 2026-12-06 to 2026-12-12. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Amazon Ergo entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/amazon/ergo-1.0",
+   "consecuencia": "1,6 % de los tokens de OpenRouter del 2026-12-06 al 2026-12-12. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
    "kind": "evaluacion",
@@ -920,72 +965,6 @@
    },
    "ficha": "#modelos/baidu/ernie-5.5-flash-preview",
    "consecuencia": "Su precio combinado en OpenRouter pasa de gratis a 0,493 $ por millón de tokens. De los 7 modelos con un índice de AA parecido (±2 puntos de su 31), 1 cuesta menos; el más barato es MiniMax M3.1 Flash, a 0,262 $."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|mistralai/devstral-2512|2026-12-06",
-   "published": null,
-   "detected": "2026-12-06",
-   "date": "2026-12-06",
-   "mag": null,
-   "model": "mistralai/devstral-2512",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-06T03:53:56Z"
-   },
-   "what": "Devstral 2 2512 deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Devstral 2 2512"
-   },
-   "i18n": {
-    "en": {
-     "what": "Devstral 2 2512 is no longer listed in the OpenRouter catalogue.",
-     "titular": "Devstral 2 2512 is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Devstral 2 2512 deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "uso",
-   "key": "uso|entra|z-ai/glm-5.3-20260816|2026-12-06",
-   "published": "2026-12-05",
-   "detected": "2026-12-06",
-   "date": "2026-12-05",
-   "mag": {
-    "v": 10,
-    "unit": "puesto"
-   },
-   "model": "z-ai/glm-5.3",
-   "src": {
-    "name": "OpenRouter · uso",
-    "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-06T03:53:56Z"
-   },
-   "what": "GLM 5.3 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,6 % de los tokens.",
-   "data": {
-    "sub": "entra",
-    "slug": "z-ai/glm-5.3-20260816",
-    "rank": 10,
-    "share": 1.6,
-    "tokens": 4016484913774,
-    "window": 7
-   },
-   "i18n": {
-    "en": {
-     "what": "GLM 5.3 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.6% of tokens.",
-     "titular": "GLM 5.3 enters OpenRouter’s top 10 by usage",
-     "consecuencia": "1.6% of OpenRouter’s tokens from 2026-11-29 to 2026-12-05. This is usage on OpenRouter, not across the whole market."
-    }
-   },
-   "titular": "GLM 5.3 entra en el top 10 de uso de OpenRouter",
-   "importancia": null,
-   "ficha": "#modelos/z-ai/glm-5.3",
-   "consecuencia": "1,6 % de los tokens de OpenRouter del 2026-11-29 al 2026-12-05. Es el uso en OpenRouter, no en todo el mercado."
   }
  ]
 }
