@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 03:53:55 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 23:29:47 GMT</lastBuildDate>
   <item>
     <title>Claude Fable 5.2 becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
@@ -69,13 +69,6 @@
     <guid isPermaLink="false">indicador|eci|2026-12-03</guid>
     <pubDate>Thu, 03 Dec 2026 02:26:46 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 172.9 points. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-12-03. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>Google doubles the price of Gemini 4 Carbon</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/google/gemini-4-carbon</link>
-    <guid isPermaLink="false">precio|google/gemini-4-carbon|2026-12-02</guid>
-    <pubDate>Wed, 02 Dec 2026 00:24:50 GMT</pubDate>
-    <description>Google raises the price of Gemini 4 Carbon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens. Its blended price on OpenRouter goes from $4 to $8 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/google/gemini-4-carbon/providers).</description>
   </item>
   <item>
     <title>Google doubles the price of Gemini 4 Argon</title>

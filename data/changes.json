@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-12-14T03:53:55Z",
+ "generated": "2026-12-14T23:29:47Z",
  "window": 7,
  "since": "2026-12-08",
  "base": "2026-12-13",
@@ -46,6 +46,40 @@
  "items": [
   {
    "kind": "nuevo",
+   "key": "nuevo|deepseek/deepseek-v4.1-flash-1214",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "published": "2026-12-14",
+   "detected": "2026-12-14",
+   "date": "2026-12-14",
+   "mag": null,
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+    "got": "2026-12-14T23:29:47Z"
+   },
+   "what": "DeepSeek V4.1 Flash 1214 (DeepSeek) aparece en el catálogo de OpenRouter.",
+   "data": {
+    "weights": "abiertos",
+    "in": 0.15,
+    "out": 0.6,
+    "ii": null,
+    "eci": null,
+    "identity": "confirmada"
+   },
+   "i18n": {
+    "en": {
+     "what": "DeepSeek V4.1 Flash 1214 (DeepSeek) appears in the OpenRouter catalogue.",
+     "titular": "DeepSeek V4.1 Flash 1214 (DeepSeek) arrives on OpenRouter",
+     "consecuencia": "No independent score yet on Artificial Analysis or Epoch AI. Blended price $0.262 per million tokens."
+    }
+   },
+   "titular": "DeepSeek V4.1 Flash 1214 (DeepSeek) llega a OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/deepseek/deepseek-v4.1-flash-1214",
+   "consecuencia": "Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI. Precio combinado 0,262 $ por millón de tokens."
+  },
+  {
+   "kind": "nuevo",
    "key": "nuevo|openai/gpt-6.3-astra",
    "model": "openai/gpt-6.3-astra",
    "published": "2026-12-11",
@@ -55,7 +89,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/openai/gpt-6.3-astra",
-    "got": "2026-12-14T03:53:55Z"
+    "got": "2026-12-14T23:29:47Z"
    },
    "what": "GPT-6.3 Astra (OpenAI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -96,7 +130,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
-    "got": "2026-12-14T03:53:55Z"
+    "got": "2026-12-14T23:29:47Z"
    },
    "what": "Muse Ember 1.1 (Meta) aparece en el catálogo de OpenRouter, de momento sólo como variante :free.",
    "data": {
@@ -120,6 +154,144 @@
    "importancia": null,
    "ficha": "#modelos/meta/muse-ember-1.1",
    "consecuencia": "Índice de AA 41: a 24 puntos del mejor cerrado (Claude Fable 5.2). Puesto 22 de 62. Gratis en OpenRouter en el momento de la consulta."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2026-12-14",
+   "published": null,
+   "detected": "2026-12-14",
+   "date": "2026-12-14",
+   "mag": {
+    "v": 157,
+    "pct": 1,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-14T23:29:47Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.285 a 16.442 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 16285,
+    "to": 16442
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 16,285 to 16,442 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 16,442 MW",
+     "consecuencia": "101 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 16.442 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "101 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcPlan26|2026-12-14",
+   "published": null,
+   "detected": "2026-12-14",
+   "date": "2026-12-14",
+   "mag": {
+    "v": 205,
+    "pct": 0.9,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
+    "got": "2026-12-14T23:29:47Z"
+   },
+   "what": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 23.123 a 23.328 MW.",
+   "data": {
+    "ind": "dcPlan26",
+    "path": "dc.plan",
+    "from": 23123,
+    "to": 23328
+   },
+   "i18n": {
+    "en": {
+     "what": "Power planned for the end of 2026 in Epoch’s schedule: from 23,123 to 23,328 MW.",
+     "titular": "Power planned for the end of 2026 in Epoch’s schedule: from 23,123 to 23,328 MW.",
+     "consecuencia": "In AI 2027 it is evidence for “AI power in 2026”."
+    }
+   },
+   "titular": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 23.123 a 23.328 MW.",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "En AI 2027 es evidencia de «Potencia de la IA en 2026»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2026-12-14",
+   "published": null,
+   "detected": "2026-12-14",
+   "date": "2026-12-14",
+   "mag": {
+    "v": 6,
+    "pct": 1,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-14T23:29:47Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 617 a 623 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 616.9,
+    "to": 622.9
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 617 to 623 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 617 to 623 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 617 a 623 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|saturated|2026-12-14",
+   "published": null,
+   "detected": "2026-12-14",
+   "date": "2026-12-14",
+   "mag": {
+    "v": 1,
+    "pct": 8.3,
+    "unit": "evaluaciones"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks",
+    "got": "2026-12-14T23:29:47Z"
+   },
+   "what": "Evaluaciones de Epoch saturadas (mejor resultado de al menos un 90 %): de 12 a 13 evaluaciones (de 22).",
+   "data": {
+    "ind": "saturated",
+    "path": "bench.saturated",
+    "from": 12,
+    "to": 13
+   },
+   "i18n": {
+    "en": {
+     "what": "Epoch evaluations saturated (best result of at least 90%): from 12 to 13 evaluations (of 22).",
+     "titular": "Epoch evaluations saturated (best result of at least 90%): from 12 to 13 evaluations (of 22)."
+    }
+   },
+   "titular": "Evaluaciones de Epoch saturadas (mejor resultado de al menos un 90 %): de 12 a 13 evaluaciones (de 22).",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
   },
   {
    "kind": "uso",
@@ -711,62 +883,6 @@
    "importancia": null,
    "ficha": "#modelos/anthropic/claude-haiku-5.5",
    "consecuencia": "1,5 % de los tokens de OpenRouter del 2026-12-03 al 2026-12-09. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
-   "kind": "precio",
-   "key": "precio|qwen/qwen3.7-plus|2026-12-09",
-   "published": null,
-   "detected": "2026-12-09",
-   "date": "2026-12-09",
-   "mag": {
-    "v": -31.1,
-    "unit": "%"
-   },
-   "model": "qwen/qwen3.7-plus",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/qwen/qwen3.7-plus/providers",
-    "got": "2026-12-09T06:11:50Z"
-   },
-   "what": "Alibaba baja el precio de Qwen3.7 Plus en OpenRouter: entrada de 0,32 $ a 0,2208 $ y salida de 1,28 $ a 0,8808 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "Alibaba",
-    "from": {
-     "in": 0.32,
-     "out": 1.28
-    },
-    "to": {
-     "in": 0.2208,
-     "out": 0.8808
-    },
-    "pct": -31.1,
-    "tiersFrom": [
-     [
-      0.32,
-      1.28
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.2208,
-      0.8808
-     ]
-    ],
-    "since": "2026-12-08"
-   },
-   "i18n": {
-    "en": {
-     "what": "Alibaba cuts the price of Qwen3.7 Plus on OpenRouter: input from $0.32 to $0.2208 and output from $1.28 to $0.8808 per million tokens.",
-     "titular": "Alibaba cuts the price of Qwen3.7 Plus by 31%",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.56 to $0.386 per million tokens."
-    }
-   },
-   "titular": "Alibaba baja un 31 % el precio de Qwen3.7 Plus",
-   "importancia": null,
-   "ficha": "#modelos/qwen/qwen3.7-plus",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,56 $ a 0,386 $ por millón de tokens."
   },
   {
    "kind": "indicador",
