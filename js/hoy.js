@@ -3,7 +3,7 @@ import { t, tn, tr, L } from './i18n.js';
 import { esc, fact, src, usd, pricePair, num, fmtDate, rssUrl, ord, weightsWord, blended, ii, capFact, eci, aaConfig, aaConfigShort, aaIndexName, priceBasis, nd, AA_LINK, quote, sinApiTag } from './fmt.js';
 import { logo, logoFor } from './logos.js';
 import { scatter, daily, tip } from './charts.js';
-import { renderHero, pickHero, selectCarryover, eventModel, modelLogo } from './hoy-hero.js';
+import { renderHero, pickHero, selectCarryover, selectPendingReleases, eventModel, modelLogo } from './hoy-hero.js';
 
 const $ = s => document.querySelector(s);
 const kind = k => ({ nuevo: t('Nuevo modelo'), pesos: t('Pesos abiertos'), precio: t('Precio del laboratorio'), evaluacion: t('Evaluación independiente'), retirada: t('Retirada'),
@@ -89,6 +89,41 @@ function renderWeek(d, items, shown, days) {
   el.innerHTML = `<div class="week-head"><span>${t('También en los últimos {days} días', { days })}</span></div><div class="week-grid w-${recent.length}">${cards}</div>`;
 }
 
+function renderPending(d, items) {
+  const el = $('#hoy-pending');
+  if (!el) return;
+  const list = selectPendingReleases(d, items);
+  el.hidden = !list.length;
+  if (!list.length) { el.innerHTML = ''; return; }
+  const cards = list.map(({ model: m, date }) => {
+    const dt = fmtDate(date).replace(/ \d{4}$/, '');
+    const pair = (m.price?.in?.v > 0 || m.price?.out?.v > 0) ? pricePair(m) : null;
+    const ep = m.endpoints?.length || 0;
+    const chips = [
+      m.weights?.v ? `<span class="pending-chip is-w ${esc(m.weights.v)}">${esc(weightsWord(m.weights.v))}</span>` : '',
+      pair ? `<span class="pending-chip" title="${t('Precio entrada / salida por millón de tokens')}">${pair}</span>` : '',
+      ep >= 2 ? `<span class="pending-chip">${tn(ep, ['{n} proveedor', '{n} proveedores'])}</span>` : ''
+    ].filter(Boolean).join('');
+    return `<article class="pending-card">
+      <div class="pending-top">
+        <span class="tag k-nuevo">${esc(kind('nuevo'))}</span>
+        <span class="pending-badge">${t('Pendiente de AA / ECI')}</span>
+        <span class="pending-d">${esc(dt)}</span>
+      </div>
+      <div class="pending-main">
+        ${modelLogo(m)}
+        <div class="pending-title">
+          <h4><a href="#modelos/${esc(m.id)}">${esc(m.name)}</a></h4>
+          <span class="pending-lab">${esc(m.lab?.name || '')}</span>
+        </div>
+      </div>
+      ${chips ? `<div class="pending-chips">${chips}</div>` : ''}
+      <a class="pending-cta" href="#modelos/${esc(m.id)}">${t('Abrir ficha →')}</a>
+    </article>`;
+  }).join('');
+  el.innerHTML = `<div class="pending-head"><span>${t('Estrenos recientes · pendientes de evaluación independiente')}</span><span class="pending-sub">${t('Fuera del parte hasta tener nota en Artificial Analysis o Epoch AI')}</span></div><div class="pending-grid p-${list.length}">${cards}</div>`;
+}
+
 function renderNews(d) {
   const days = d.changes.window || 7;
   const p = d.changes.parte;
@@ -125,6 +160,7 @@ function renderNews(d) {
   box.innerHTML = (lead ? statusBanner + renderHero(d, lead, { kind, toFicha, foot, cap, fichaModel, vigente: isVigente }) + rest.map(card).join('')
     : p ? `<div class="empty"><b>${t('Sin cambios significativos en la recogida del {fmtDate}.', { fmtDate: esc(fmtDate(p.fecha)) })}</b> ${today ? tn(today, ['{n} cambio menor, en la lista de abajo.', '{n} cambios menores, en la lista de abajo.']) : t('Ningún cambio detectado.')}${p.ultima ? ` ${t('La última noticia fue del {fmtDate}: {toFicha}.', { fmtDate: esc(fmtDate(p.ultima.fecha)), toFicha: toFicha(p.ultima.ficha, L(p.ultima, 'titular')) })}` : ''}</div>`
     : '');
+  renderPending(d, items);
   renderWeek(d, items, shown, days);
   const rules = $('#hoy-reglas');
   rules.hidden = !p;
