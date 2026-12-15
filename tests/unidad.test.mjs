@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fmtDate, fmtDateTime, num, usd, aaRace, aaCoverage, speed } from '../js/fmt.js';
-import { selectCarryover } from '../js/hoy-hero.js';
+import { selectCarryover, selectPendingReleases } from '../js/hoy-hero.js';
 import { selectFeatured, selectSpotlight } from '../js/lanzamientos.js';
 import { resolve } from '../js/valoracion.js';
 import { importancia, enrich, parte, rss, causa } from '../scripts/parte.mjs';
@@ -650,3 +650,38 @@ test('evaluarFrescura: usa el día UTC para evitar el bloqueo cruzando la median
   assert.equal(res.stdout.trim(), 'falta=false');
   assert.match(res.stderr, /\[frescura\]/);
 });
+
+test('selectPendingReleases: muestra estrenos de ≤ 3 días sin AA ni ECI y excluye evaluados o antiguos', () => {
+  const mk = (id, name, { weights = 'cerrados', aa = null, eci = null, identity = 'confirmada', ep = 1 } = {}) => ({
+    id, name, identity,
+    weights: { v: weights },
+    aa: aa != null ? { intelligence: { v: aa } } : null,
+    epoch: eci != null ? { eci: { v: eci } } : null,
+    endpoints: Array.from({ length: ep }, (_, i) => ({ provider: `p${i}` }))
+  });
+  const models = [
+    mk('deepseek/v4.1-flash-1214', 'DeepSeek V4.1 Flash 1214', { weights: 'abiertos', ep: 32 }),
+    mk('lab/closed-fresh', 'Closed Fresh', { weights: 'cerrados', ep: 4 }),
+    mk('lab/scored-aa', 'Scored AA', { aa: 45 }),
+    mk('lab/scored-eci', 'Scored ECI', { eci: 155 }),
+    mk('lab/old-unrated', 'Old Unrated', { weights: 'abiertos', ep: 10 }),
+    mk('anon/mystery', 'Mystery', { identity: 'sin-confirmar' })
+  ];
+  const d = {
+    catalog: { generated: '2026-12-15T13:00:00Z', models },
+    changes: { parte: { fecha: '2026-12-15' } },
+    byId: new Map(models.map(m => [m.id, m]))
+  };
+  const items = [
+    { kind: 'nuevo', model: 'lab/closed-fresh', detected: '2026-12-14', importancia: null },
+    { kind: 'nuevo', model: 'deepseek/v4.1-flash-1214', detected: '2026-12-14', importancia: null },
+    { kind: 'nuevo', model: 'lab/scored-aa', detected: '2026-12-15', importancia: null },
+    { kind: 'nuevo', model: 'lab/scored-eci', detected: '2026-12-15', importancia: null },
+    { kind: 'nuevo', model: 'lab/old-unrated', detected: '2026-12-12', importancia: null },
+    { kind: 'nuevo', model: 'anon/mystery', detected: '2026-12-15', importancia: null },
+    { kind: 'precio', model: 'deepseek/v4.1-flash-1214', detected: '2026-12-15', importancia: null }
+  ];
+  const out = selectPendingReleases(d, items);
+  assert.deepEqual(out.map(x => x.model.id), ['deepseek/v4.1-flash-1214', 'lab/closed-fresh']);
+});
+

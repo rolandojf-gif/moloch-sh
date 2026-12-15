@@ -207,6 +207,38 @@ h3.sub-sec { font: 700 12px/1.2 var(--f-mono); text-transform: uppercase; letter
 .visit ul { list-style: none; margin: 6px 0 0; padding: 0; }
 .visit li { padding: 2px 0; }
 .visit li span { font: 600 12px var(--f-mono); color: var(--muted); margin-right: 8px; }
+.pending-strip { margin-top: 16px; }
+.pending-strip[hidden] { display: none; }
+.pending-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; font: 700 11px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+.pending-sub { font: 500 11.5px var(--f-body); text-transform: none; letter-spacing: 0; color: var(--muted); }
+.pending-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.pending-card { background: var(--card-2); border: 2px dashed var(--ink); padding: 11px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pending-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pending-top .tag { font-size: 9.5px; padding: 3px 5px; border-width: 1.5px; }
+.pending-badge { font: 700 10px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .04em; padding: 3px 6px; border: 1.5px dashed var(--ink); background: var(--paper); color: var(--muted); white-space: nowrap; }
+.pending-d { font: 600 11px var(--f-mono); color: var(--muted); margin-left: auto; white-space: nowrap; }
+.pending-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pending-main .logo { margin: 0; flex: none; }
+.pending-title { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pending-title h4 { margin: 0; font: 700 14.5px/1.25 var(--f-body); }
+.pending-title h4 a { text-decoration: none; }
+.pending-title h4 a:hover, .pending-title h4 a:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
+.pending-lab { font: 600 11px var(--f-mono); color: var(--muted); }
+.pending-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.pending-chip { font: 700 10.5px/1 var(--f-mono); padding: 4px 6px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pending-chip.is-w.abiertos { border-color: var(--open); color: var(--open); background: transparent; text-transform: uppercase; font-size: 10px; }
+.pending-chip.is-w.cerrados { border-color: var(--line); color: var(--muted); text-transform: uppercase; font-size: 10px; }
+.pending-cta { font: 700 11px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; align-self: flex-start; padding: 5px 8px; border: 1.5px solid var(--ink); background: var(--card); color: var(--text); box-shadow: var(--shadow-sm); }
+.pending-cta:hover, .pending-cta:focus-visible { background: var(--lime); color: #121211; }
+/* Cuando sólo hay un estreno pendiente, ocupa el ancho completo en una fila compacta. */
+.pending-grid.p-1 .pending-card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; }
+.pending-grid.p-1 .pending-top { display: contents; }
+.pending-grid.p-1 .pending-top .tag { order: 1; }
+.pending-grid.p-1 .pending-main { order: 2; flex: 1 1 220px; }
+.pending-grid.p-1 .pending-chips { order: 3; }
+.pending-grid.p-1 .pending-badge { order: 4; }
+.pending-grid.p-1 .pending-d { order: 5; margin-left: 0; }
+.pending-grid.p-1 .pending-cta { order: 6; align-self: center; }
 .week-strip { margin-top: 18px; }
 .week-strip[hidden] { display: none; }
 .week-head { font: 700 11px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
@@ -752,6 +784,7 @@ a.m-open { color: inherit; text-underline-offset: 3px; text-decoration-thickness
 .ln-chip.is-aa { border-color: var(--ink); background: var(--lime); color: #121211; }
 .ln-chip.is-ctx { border-color: var(--line); background: var(--card); color: var(--muted); }
 .ln-chip.is-open { border-color: var(--open); color: var(--open); background: transparent; text-transform: uppercase; font-size: 10px; }
+.ln-chip.is-pending { border-style: dashed; border-color: var(--ink); background: var(--paper); color: var(--muted); text-transform: uppercase; font-size: 9.5px; letter-spacing: .03em; }
 .ln-stage {
   justify-self: start; padding: 3px 6px; border-left: 3px solid var(--line); background: var(--card-2);
   font: 600 11px/1.3 var(--f-mono); overflow-wrap: anywhere;
@@ -1611,6 +1644,12 @@ h3.race-sub { margin-top: 34px; }
   .news, .news.n-2, .news.n-3 { grid-template-columns: 1fr; }
   .news-card { padding: 14px; box-shadow: var(--shadow); }
   .news.n-2 .news-card .news-body { display: flex; flex-direction: column; gap: 8px; }
+  .pending-grid { grid-template-columns: 1fr; gap: 8px; }
+  .pending-grid.p-1 .pending-card { flex-direction: column; align-items: stretch; gap: 8px; padding: 11px 12px; }
+  .pending-grid.p-1 .pending-top { display: flex; }
+  .pending-grid.p-1 .pending-main { flex: none; }
+  .pending-grid.p-1 .pending-d { margin-left: auto; }
+  .pending-grid.p-1 .pending-cta { align-self: flex-start; }
   .week-grid { grid-template-columns: 1fr; gap: 8px; }
   .week-grid.w-1 .week-card { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
   .week-grid.w-1 .week-top { display: flex; }

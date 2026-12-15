@@ -1,7 +1,7 @@
 /* La noticia principal del parte, a todo el ancho: titular grande, logo y cifras clave (ECI, puesto, índice AA, distancia, precio).
    Todas las cifras salen del catálogo, indicadores y del propio cambio (changes.json); el nivel de relevancia sigue una regla fija. */
 import { t, L } from './i18n.js';
-import { esc, num, usd, ii, priceBasis, weightsWord, fmtDate, AA_LINK } from './fmt.js';
+import { esc, num, usd, ii, eci, priceBasis, weightsWord, fmtDate, AA_LINK } from './fmt.js';
 import { logo, logoFor } from './logos.js';
 
 const scoredSorted = d => d.catalog.models.filter(m => ii(m) !== null && m.identity === 'confirmada').sort((a, b) => ii(b) - ii(a));
@@ -170,6 +170,41 @@ export function selectCarryover(items, limit = 3) {
     if (out.length >= limit) break;
   }
   return out;
+}
+
+const shiftUtc = (iso, delta) => {
+  const t = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(t.getTime())) return null;
+  t.setUTCDate(t.getUTCDate() + delta);
+  return t.toISOString().slice(0, 10);
+};
+
+/* Estrenos muy recientes (≤ 3 días) de laboratorios seguidos que aún no tienen puntuación independiente (ni AA ni ECI)
+   y, por tanto, no pasan la regla de noticia del parte diario. */
+export function selectPendingReleases(d, items, { days = 3, limit = 3 } = {}) {
+  const ref = d?.changes?.parte?.fecha || d?.catalog?.generated?.slice(0, 10);
+  const minDate = ref ? shiftUtc(ref, 1 - days) : null;
+  if (!ref || !minDate) return [];
+  const byId = d.byId || new Map((d.catalog?.models || []).map(m => [m.id, m]));
+  const seen = new Set();
+  const candidates = [];
+  for (const it of items || []) {
+    if (it.kind !== 'nuevo' || it.importancia) continue;
+    const dt = (it.detected || it.date || '').slice(0, 10);
+    if (!dt || dt < minDate || dt > ref) continue;
+    const m = it.model ? byId.get(it.model) : null;
+    if (!m || m.identity !== 'confirmada') continue;
+    if (ii(m) !== null || eci(m) !== null) continue;
+    if (seen.has(m.id)) continue;
+    seen.add(m.id);
+    candidates.push({ item: it, model: m, date: dt });
+  }
+  return candidates
+    .sort((a, b) => b.date.localeCompare(a.date)
+      || (b.model.weights?.v === 'abiertos' && !b.model.weights?.announced) - (a.model.weights?.v === 'abiertos' && !a.model.weights?.announced)
+      || (b.model.endpoints?.length || 0) - (a.model.endpoints?.length || 0)
+      || a.model.name.localeCompare(b.model.name))
+    .slice(0, limit);
 }
 
 const lvlWhy = (h, it) => h.eci

@@ -289,7 +289,7 @@ function renderFeature(milestones, date, models) {
             <a class="ln-sec-name" href="#modelos/${esc(m.id)}">${esc(m.name)}</a>
             <small>${esc(m.lab.name)}</small>
           </div>
-          ${aa !== null ? `<span class="ln-chip is-aa">${num(aa)} AA</span>` : ''}
+          ${aa !== null ? `<span class="ln-chip is-aa">${num(aa)} AA</span>` : eci(m) !== null ? `<span class="ln-chip is-aa">${num(eci(m))} ECI</span>` : `<span class="ln-chip is-pending">${t('Pendiente de AA')}</span>`}
         </div>
         <div class="ln-sec-foot">${stageLink(s)}</div>
       </article>`;

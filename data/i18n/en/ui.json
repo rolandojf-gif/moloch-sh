@@ -1247,6 +1247,14 @@
   "{n} predicción donde no coinciden autores y observatorio": [
    "{n} prediction where authors and observatory disagree",
    "{n} predictions where authors and observatory disagree"
+  ],
+  "Pendiente de AA / ECI": "Pending AA / ECI",
+  "Pendiente de AA": "Pending AA",
+  "Estrenos recientes · pendientes de evaluación independiente": "Recent releases · awaiting independent evaluation",
+  "Fuera del parte hasta tener nota en Artificial Analysis o Epoch AI": "Outside the Daily Briefing until scored by Artificial Analysis or Epoch AI",
+  "{n} proveedor": [
+   "{n} provider",
+   "{n} providers"
   ]
  }
 }
