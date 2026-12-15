@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2026-12-15T13:01:20Z",
+ "generated": "2026-12-15T13:04:11Z",
  "window": 7,
  "since": "2026-12-09",
  "base": "2026-12-14",
@@ -55,7 +55,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-    "got": "2026-12-15T13:01:20Z"
+    "got": "2026-12-15T13:04:11Z"
    },
    "what": "DeepSeek V4.1 Flash 1214 (DeepSeek) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -89,7 +89,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/openai/gpt-6.3-astra",
-    "got": "2026-12-15T13:01:20Z"
+    "got": "2026-12-15T13:04:11Z"
    },
    "what": "GPT-6.3 Astra (OpenAI) aparece en el catálogo de OpenRouter.",
    "data": {
