@@ -1,11 +1,11 @@
 {
  "schema": 2,
- "generated": "2026-12-14T23:29:47Z",
+ "generated": "2026-12-15T13:01:20Z",
  "window": 7,
- "since": "2026-12-08",
- "base": "2026-12-13",
+ "since": "2026-12-09",
+ "base": "2026-12-14",
  "parte": {
-  "fecha": "2026-12-14",
+  "fecha": "2026-12-15",
   "noticias": [],
   "ultima": {
    "key": "indicador|eci|2026-12-12",
@@ -55,7 +55,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-    "got": "2026-12-14T23:29:47Z"
+    "got": "2026-12-15T13:01:20Z"
    },
    "what": "DeepSeek V4.1 Flash 1214 (DeepSeek) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -89,7 +89,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/openai/gpt-6.3-astra",
-    "got": "2026-12-14T23:29:47Z"
+    "got": "2026-12-15T13:01:20Z"
    },
    "what": "GPT-6.3 Astra (OpenAI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -118,42 +118,6 @@
    },
    "ficha": "#modelos/openai/gpt-6.3-astra",
    "consecuencia": "Índice de AA 64: a 1 puntos del mejor cerrado (Claude Fable 5.2). Puesto 2 de 62. Precio combinado 16 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 64), 1 cuesta menos; el más barato es Gemini 4 Neon, a 6 $."
-  },
-  {
-   "kind": "nuevo",
-   "key": "nuevo|meta/muse-ember-1.1",
-   "model": "meta/muse-ember-1.1",
-   "published": "2026-12-08",
-   "detected": "2026-12-09",
-   "date": "2026-12-08",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
-    "got": "2026-12-14T23:29:47Z"
-   },
-   "what": "Muse Ember 1.1 (Meta) aparece en el catálogo de OpenRouter, de momento sólo como variante :free.",
-   "data": {
-    "weights": "cerrados",
-    "in": 0,
-    "out": 0,
-    "ii": 41,
-    "eci": 160.3,
-    "identity": "confirmada",
-    "rankAA": 22,
-    "of": 62
-   },
-   "i18n": {
-    "en": {
-     "what": "Muse Ember 1.1 (Meta) appears in the OpenRouter catalogue, for now only as the :free variant.",
-     "titular": "Muse Ember 1.1 (Meta) arrives on OpenRouter: rank 22 on the AA index",
-     "consecuencia": "AA index 41: 24 points behind the best closed model (Claude Fable 5.2). Rank 22 of 62. Free on OpenRouter at the time of the check."
-    }
-   },
-   "titular": "Muse Ember 1.1 (Meta) llega a OpenRouter: puesto 22 del índice de AA",
-   "importancia": null,
-   "ficha": "#modelos/meta/muse-ember-1.1",
-   "consecuencia": "Índice de AA 41: a 24 puntos del mejor cerrado (Claude Fable 5.2). Puesto 22 de 62. Gratis en OpenRouter en el momento de la consulta."
   },
   {
    "kind": "indicador",
@@ -960,67 +924,6 @@
    "importancia": null,
    "ficha": "#modelos/google/gemini-4-neon",
    "consecuencia": "1,6 % de los tokens de OpenRouter del 2026-12-02 al 2026-12-08. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|amazon/nova-premier-v1|2026-12-08",
-   "published": null,
-   "detected": "2026-12-08",
-   "date": "2026-12-08",
-   "mag": null,
-   "model": "amazon/nova-premier-v1",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-08T03:53:57Z"
-   },
-   "what": "Nova Premier 1.0 deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Nova Premier 1.0"
-   },
-   "i18n": {
-    "en": {
-     "what": "Nova Premier 1.0 is no longer listed in the OpenRouter catalogue.",
-     "titular": "Nova Premier 1.0 is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Nova Premier 1.0 deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "pesos",
-   "key": "pesos|inclusionai/ling-3.2-flash",
-   "published": "2026-12-07",
-   "detected": "2026-12-08",
-   "date": "2026-12-07",
-   "mag": null,
-   "model": "inclusionai/ling-3.2-flash",
-   "src": {
-    "name": "Hugging Face",
-    "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
-    "got": "2026-12-08T03:53:57Z"
-   },
-   "what": "Ling 3.2 Flash: pesos descargables en Hugging Face (licencia mit).",
-   "data": {
-    "license": "mit",
-    "weightsSrc": "hf",
-    "rankAA": 28,
-    "of": 60
-   },
-   "i18n": {
-    "en": {
-     "what": "Ling 3.2 Flash: downloadable weights on Hugging Face (licence mit).",
-     "titular": "Open weights for Ling 3.2 Flash, rank 28 on the AA index",
-     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: mit. AA index 33: 14 points behind the best open-weight model (MiniMax M4). Rank 28 of 60."
-    }
-   },
-   "titular": "Pesos abiertos de Ling 3.2 Flash, puesto 28 del índice de AA",
-   "importancia": null,
-   "ficha": "#modelos/inclusionai/ling-3.2-flash",
-   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: mit. Índice de AA 33: a 14 puntos del mejor abierto (MiniMax M4). Puesto 28 de 60."
   }
  ]
 }

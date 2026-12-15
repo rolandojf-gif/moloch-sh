@@ -1427,67 +1427,6 @@
    "consecuencia": "Índice de AA 24: a 23 puntos del mejor abierto (Kimi K3.1 Pro). Puesto 42 de 58. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 24), ninguno cuesta menos."
   },
   {
-   "kind": "precio",
-   "key": "precio|inclusionai/ling-3.1-flash|2026-12-04",
-   "published": null,
-   "detected": "2026-12-04",
-   "date": "2026-12-04",
-   "mag": {
-    "v": 300,
-    "unit": "%"
-   },
-   "model": "inclusionai/ling-3.1-flash",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/inclusionai/ling-3.1-flash/providers",
-    "got": "2026-12-04T18:02:54Z"
-   },
-   "what": "Ant Digital sube el precio de Ling 3.1 Flash en OpenRouter: entrada de 0,075 $ a 0,3 $ y salida de 0,225 $ a 0,9 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "Ant Digital",
-    "from": {
-     "in": 0.075,
-     "out": 0.225
-    },
-    "to": {
-     "in": 0.3,
-     "out": 0.9
-    },
-    "pct": 300,
-    "tiersFrom": [
-     [
-      0.075,
-      0.225
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.3,
-      0.9
-     ]
-    ],
-    "since": "2026-12-03"
-   },
-   "i18n": {
-    "en": {
-     "what": "Ant Digital raises the price of Ling 3.1 Flash on OpenRouter: input from $0.075 to $0.3 and output from $0.225 to $0.9 per million tokens.",
-     "titular": "Ant Digital raises the price of Ling 3.1 Flash by 300%",
-     "porque": "the lab itself raises its blended price by 300% (threshold: +50% or −33%)",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.112 to $0.45 per million tokens."
-    }
-   },
-   "titular": "Ant Digital sube un 300 % el precio de Ling 3.1 Flash",
-   "importancia": {
-    "tier": 5,
-    "w": 300,
-    "porque": "el propio laboratorio sube su precio combinado un 300 % (umbral: +50 % o −33 %)"
-   },
-   "ficha": "#modelos/inclusionai/ling-3.1-flash",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,112 $ a 0,45 $ por millón de tokens."
-  },
-  {
    "kind": "retirada",
    "key": "retirada|stepfun/step-5-preview|2026-12-04",
    "published": null,
