@@ -4,7 +4,7 @@ name: Recogida de datos
 # rama principal), manual, o al cambiar el recolector o los datos curados en una rama de trabajo
 # (para su vista previa). GitHub retrasa los programados, más en las horas en punto (el 22 oct la de
 # las 05:00 salió a las 10:22): por eso un minuto impar y un disparo de respaldo a las 06:47, que no
-# hace nada si ya hay una recogida completa del día (scripts/frescura.mjs).
+# hace nada si ya hay una recogida completa del día UTC (scripts/frescura.mjs).
 on:
   schedule:
     - cron: '17 4 * * *'

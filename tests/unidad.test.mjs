@@ -2,7 +2,10 @@
    Sin dependencias: node --test tests/ */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fmtDate, fmtDateTime, num, usd, aaRace, aaCoverage, speed } from '../js/fmt.js';
 import { selectCarryover } from '../js/hoy-hero.js';
 import { selectFeatured, selectSpotlight } from '../js/lanzamientos.js';
@@ -12,6 +15,7 @@ import { unzip, raceOf, ediBlock, collectIndicators, chipsBlock, companiesBlock,
 import { sameModelName, aaOnlyCandidates, matchCatalogAA } from '../scripts/emparejar.mjs';
 import { labPrices, vaiven, usoVaiven, detectChanges, mergeLog } from '../scripts/cambios.mjs';
 import { endpointTier, openWeightDesc, performanceAA, retainPerformance } from '../scripts/collect.mjs';
+import { evaluarFrescura } from '../scripts/frescura.mjs';
 
 const fixture = name => new URL(`./fixtures/${name}`, import.meta.url);
 
@@ -595,4 +599,54 @@ test('selectSpotlight: elige protagonista y hasta dos secundarios por méritos d
   assert.equal(spot.windowDays, 14);
 });
 
+test('evaluarFrescura: usa el día UTC para evitar el bloqueo cruzando la medianoche de Madrid', t => {
+  const okCat = generated => ({ generated, status: { openrouter: { ok: true }, uso: { ok: false, optional: true } } });
+  const okInd = { status: { epoch_eci: { ok: true }, metr: { ok: true } } };
 
+  // a) 23:29Z (00:29 en Madrid ya del día 15): en UTC sigue siendo 14 y la recogida de las 03:53Z está completa.
+  assert.equal(
+    evaluarFrescura(okCat('2026-12-14T03:53:55Z'), okInd, new Date('2026-12-14T23:29:47Z')).falta,
+    false
+  );
+
+  // b) Si una recogida cayó a las 23:29Z del día 14 (00:29 CET del 15), al entrar el día 15 UTC debe recoger.
+  const unblock = evaluarFrescura(okCat('2026-12-14T23:29:47Z'), okInd, new Date('2026-12-15T04:17:00Z'));
+  assert.equal(unblock.falta, true);
+  assert.match(unblock.why, /2026-12-14 \(UTC\)/);
+
+  // c) Mismo día UTC completo, aunque falle una fuente opcional.
+  assert.equal(
+    evaluarFrescura(okCat('2026-12-15T03:17:00Z'), okInd, new Date('2026-12-15T05:47:00Z')).falta,
+    false
+  );
+
+  // d) Falta recogida si falla una fuente obligatoria, si faltan indicadores o si no hay catálogo.
+  assert.equal(evaluarFrescura(null, okInd, new Date('2026-12-15T05:47:00Z')).falta, true);
+  assert.equal(evaluarFrescura(okCat('2026-12-15T03:17:00Z'), null, new Date('2026-12-15T05:47:00Z')).falta, true);
+  assert.equal(
+    evaluarFrescura(
+      { generated: '2026-12-15T03:17:00Z', status: { openrouter: { ok: true }, aa: { ok: false } } },
+      okInd,
+      new Date('2026-12-15T05:47:00Z')
+    ).falta,
+    true
+  );
+
+  // e) Ejecución CLI real en directorio temporal aislado (determinista en cualquier fecha).
+  const dir = mkdtempSync(path.join(tmpdir(), 'moloch-frescura-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(path.join(dir, 'scripts'), { recursive: true });
+  mkdirSync(path.join(dir, 'data'), { recursive: true });
+  copyFileSync(new URL('../scripts/frescura.mjs', import.meta.url), path.join(dir, 'scripts/frescura.mjs'));
+  writeFileSync(path.join(dir, 'data/catalog.json'), JSON.stringify({
+    generated: new Date().toISOString(),
+    status: { openrouter: { ok: true } }
+  }));
+  writeFileSync(path.join(dir, 'data/indicadores.json'), JSON.stringify({
+    status: { metr: { ok: true } }
+  }));
+  const res = spawnSync(process.execPath, [path.join(dir, 'scripts/frescura.mjs')], { encoding: 'utf8' });
+  assert.equal(res.status, 0, res.stderr);
+  assert.equal(res.stdout.trim(), 'falta=false');
+  assert.match(res.stderr, /\[frescura\]/);
+});
