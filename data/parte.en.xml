@@ -6,7 +6,21 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 01:34:46 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 03:53:58 GMT</lastBuildDate>
+  <item>
+    <title>Meta starts charging for Muse Ember 1.1 on OpenRouter</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/meta/muse-ember-1.1</link>
+    <guid isPermaLink="false">precio|meta/muse-ember-1.1|2026-12-17</guid>
+    <pubDate>Thu, 17 Dec 2026 03:53:58 GMT</pubDate>
+    <description>Meta starts charging for Muse Ember 1.1 on OpenRouter: $0.07 input and $0.35 output per million tokens. Until now it was free. Its blended price on OpenRouter goes from free to $0.14 per million tokens. Of the 4 models with a similar AA index (±2 points of its 41), none costs less. It is in the briefing because the lab itself starts charging for it on OpenRouter, where it was free. Detected on 2026-12-17. Source: OpenRouter (https://openrouter.ai/meta/muse-ember-1.1/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
+    <guid isPermaLink="false">indicador|eci|2026-12-17</guid>
+    <pubDate>Thu, 17 Dec 2026 03:53:58 GMT</pubDate>
+    <description>Best model on Epoch’s ECI: from 174.91 to 175.08 points (GPT-6.3 Astra). GPT-6.3 Astra, from OpenAI, with 175.1 points. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-12-17. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+  </item>
   <item>
     <title>DeepSeek doubles the price of DeepSeek V4.1 Flash 1214</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/deepseek/deepseek-v4.1-flash-1214</link>
