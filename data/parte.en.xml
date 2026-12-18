@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 17 Dec 2026 03:53:58 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 03:54:05 GMT</lastBuildDate>
   <item>
     <title>Meta starts charging for Muse Ember 1.1 on OpenRouter</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/meta/muse-ember-1.1</link>
@@ -41,13 +41,6 @@
     <guid isPermaLink="false">indicador|eci|2026-12-12</guid>
     <pubDate>Sat, 12 Dec 2026 03:55:18 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 172.87 to 172.35 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 172.4 points. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-12-12. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>GPT-6.3 Astra (OpenAI) arrives on OpenRouter: rank 2 on the AA index</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/openai/gpt-6.3-astra</link>
-    <guid isPermaLink="false">nuevo|openai/gpt-6.3-astra</guid>
-    <pubDate>Fri, 11 Dec 2026 05:00:00 GMT</pubDate>
-    <description>GPT-6.3 Astra (OpenAI) appears in the OpenRouter catalogue. AA index 64: 1 points behind the best closed model (Claude Fable 5.2). Rank 2 of 63. Blended price $16 per million tokens. Of the 3 models with a similar AA index (±2 points of its 64), 1 costs less; the cheapest is Gemini 4 Neon, at $6. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 2 of 63). Published on 2026-12-11; detected on 2026-12-11. Source: OpenRouter (https://openrouter.ai/openai/gpt-6.3-astra). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>The gap between the top two labs on the AA index falls from 3 to 1 points</title>
@@ -139,20 +132,6 @@
     <guid isPermaLink="false">indicador|chipsH100e|2026-11-20</guid>
     <pubDate>Fri, 20 Nov 2026 10:20:12 GMT</pubDate>
     <description>AI chips delivered, cumulative: from 33.5 to 39.2 million H100e. Chips delivered according to Epoch, not necessarily installed. In AI 2027 it is evidence for “40 million H100e available”. It is in the briefing because the figure changes by 17% (threshold: 10%). Detected on 2026-11-20. Source: Epoch AI (https://epoch.ai/data/ai-chip-sales).</description>
-  </item>
-  <item>
-    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-11-17</guid>
-    <pubDate>Tue, 17 Nov 2026 20:39:40 GMT</pubDate>
-    <description>Best model on Epoch’s ECI: from 173.44 to 174.17 points (GPT-6.2 Astra). GPT-6.2 Astra, from OpenAI, with 174.2 points. ECI gaps: between the top two labs, from 3.7 to 0.7 points. A few ECI points do not equate to months of lag. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-11-17. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>The gap between the top two labs on the AA index falls from 4.6 to 2.5 points</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#carrera/coordinacion</link>
-    <guid isPermaLink="false">indicador|aaLabs|2026-11-17</guid>
-    <pubDate>Tue, 17 Nov 2026 20:39:40 GMT</pubDate>
-    <description>Gap between the top two labs on the AA index: from 4.6 to 2.5 points (Anthropic versus OpenAI). It is in the briefing because the gap between the top two labs on the AA index changes by at least 2 points. Detected on 2026-11-17. Source: Artificial Analysis (https://artificialanalysis.ai/leaderboards/models). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
 </channel>
 </rss>
