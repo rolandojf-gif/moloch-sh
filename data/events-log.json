@@ -188,7 +188,6 @@
    "path": "aa.rate12m",
    "label": "Avance de la frontera del índice de AA en 12 meses",
    "desde": "2026-10-24",
-   "incompleto": true,
    "i18n": {
     "en": {
      "label": "Frontier gain on the AA index over 12 months"
@@ -217,6 +216,420 @@
   }
  ],
  "events": [
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|mistralai/mistral-5-flash|eci",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": {
+    "v": 160.37,
+    "unit": "puntos ECI"
+   },
+   "model": "mistralai/mistral-5-flash",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Mistral 5 Flash: primera puntuación en el índice ECI de Epoch AI (160.37).",
+   "data": {
+    "field": "eci",
+    "eci": 160.37,
+    "rankAA": 16,
+    "of": 36
+   },
+   "i18n": {
+    "en": {
+     "what": "Mistral 5 Flash: first score on Epoch AI’s ECI (160.37).",
+     "titular": "Epoch AI scores Mistral 5 Flash on the ECI for the first time",
+     "consecuencia": "AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 16 of 36. Blended price $0.123 per million tokens. Of the 6 models with a similar AA index (±2 points of its 37), 1 costs less; the cheapest is DeepSeek V4.1 Flash 1214, at $0.081."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Mistral 5 Flash en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/mistralai/mistral-5-flash",
+   "consecuencia": "Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 16 de 36. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 37), 1 cuesta menos; el más barato es DeepSeek V4.1 Flash 1214, a 0,081 $."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|z-ai/glm-5-turbo|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": null,
+   "model": "z-ai/glm-5-turbo",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "GLM 5 Turbo deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "GLM 5 Turbo"
+   },
+   "i18n": {
+    "en": {
+     "what": "GLM 5 Turbo is no longer listed in the OpenRouter catalogue.",
+     "titular": "GLM 5 Turbo is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "GLM 5 Turbo deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|z-ai/glm-4.5v|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": null,
+   "model": "z-ai/glm-4.5v",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "GLM 4.5V deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "GLM 4.5V"
+   },
+   "i18n": {
+    "en": {
+     "what": "GLM 4.5V is no longer listed in the OpenRouter catalogue.",
+     "titular": "GLM 4.5V is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "GLM 4.5V deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|z-ai/glm-4.5|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": null,
+   "model": "z-ai/glm-4.5",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "GLM 4.5 deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "GLM 4.5"
+   },
+   "i18n": {
+    "en": {
+     "what": "GLM 4.5 is no longer listed in the OpenRouter catalogue.",
+     "titular": "GLM 4.5 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "GLM 4.5 deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "version",
+   "key": "version|5.1",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": null,
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Artificial Analysis pasa su índice de inteligencia de la versión 5 a la 5.1: las puntuaciones de una y otra versión no se comparan.",
+   "data": {
+    "from": "5",
+    "to": "5.1"
+   },
+   "i18n": {
+    "en": {
+     "what": "Artificial Analysis moves its Intelligence Index from version 5 to 5.1: scores from the two versions are not comparable.",
+     "titular": "Artificial Analysis launches version 5.1 of its Intelligence Index",
+     "porque": "Artificial Analysis changes the version of its index",
+     "consecuencia": "Scores from one version and the other are not comparable: the daily evolution of the leaders starts over with this version."
+    }
+   },
+   "titular": "Artificial Analysis estrena la versión 5.1 de su índice de inteligencia",
+   "importancia": {
+    "tier": 1,
+    "w": 0,
+    "porque": "Artificial Analysis cambia la versión de su índice"
+   },
+   "ficha": null,
+   "consecuencia": "Las puntuaciones de una versión y otra no se comparan: la evolución diaria de los líderes empieza de nuevo con esta versión."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": {
+    "v": -0.38,
+    "pct": -0.2,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 175,08 a 174,7 puntos (GPT-6.3 Astra).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 175.08,
+    "to": 174.7
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 175.08 to 174.7 points (GPT-6.3 Astra).",
+     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "GPT-6.3 Astra, from OpenAI, with 174.7 points."
+    }
+   },
+   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "GPT-6.3 Astra, de OpenAI, con 174,7 puntos."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|usCn|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": {
+    "v": -0.58,
+    "pct": -4.1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Distancia EE. UU. − China en el ECI: de 14,18 a 13,6 puntos (GPT-6.3 Astra frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "usCn",
+    "path": "eci.gapUsCn",
+    "from": 14.18,
+    "to": 13.6
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the ECI: from 14.18 to 13.6 points (GPT-6.3 Astra versus Kimi K3.1 Pro).",
+     "titular": "The US − China gap on the ECI falls from 14.2 to 13.6 points",
+     "consecuencia": "GPT-6.3 Astra (OpenAI, 174.7) versus Kimi K3.1 Pro (Moonshot, 161.1). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “China, about six months behind with 12% of the compute”."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el ECI baja de 14,2 a 13,6 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-6.3 Astra (OpenAI, 174,7) frente a Kimi K3.1 Pro (Moonshot, 161,1). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «China, unos seis meses por detrás con el 12 % del cómputo»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|closedOpen|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": {
+    "v": -0.58,
+    "pct": -4.1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Distancia cerrados − abiertos en el ECI: de 14,18 a 13,6 puntos (GPT-6.3 Astra frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "closedOpen",
+    "path": "eci.gapClosedOpen",
+    "from": 14.18,
+    "to": 13.6
+   },
+   "i18n": {
+    "en": {
+     "what": "Closed − open gap on the ECI: from 14.18 to 13.6 points (GPT-6.3 Astra versus Kimi K3.1 Pro).",
+     "titular": "The closed − open gap on the ECI falls from 14.2 to 13.6 points",
+     "consecuencia": "GPT-6.3 Astra (OpenAI, 174.7) versus Kimi K3.1 Pro (Moonshot, 161.1). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”."
+    }
+   },
+   "titular": "La distancia cerrados − abiertos en el ECI baja de 14,2 a 13,6 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-6.3 Astra (OpenAI, 174,7) frente a Kimi K3.1 Pro (Moonshot, 161,1). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|labs|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": {
+    "v": -0.83,
+    "pct": -27.5,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el ECI: de 3,02 a 2,19 puntos (OpenAI frente a Anthropic).",
+   "data": {
+    "ind": "labs",
+    "path": "eci.gapLabs",
+    "from": 3.02,
+    "to": 2.19
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the ECI: from 3.02 to 2.19 points (OpenAI versus Anthropic).",
+     "titular": "The gap between the top two labs on the ECI falls from 3 to 2.2 points",
+     "consecuencia": "GPT-6.3 Astra (OpenAI, 174.7) versus Claude Fable 5.2 (Anthropic, 172.5), with overlapping confidence intervals. In AI 2027 it is evidence for “Rivals 3 to 9 months behind”."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el ECI baja de 3 a 2,2 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-6.3 Astra (OpenAI, 174,7) frente a Claude Fable 5.2 (Anthropic, 172,5), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|rate12m|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": {
+    "v": -0.5,
+    "pct": -2.8,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Avance de la frontera del ECI en 12 meses: de 17,8 a 17,3 puntos.",
+   "data": {
+    "ind": "rate12m",
+    "path": "eci.rate12m",
+    "from": 17.8,
+    "to": 17.3
+   },
+   "i18n": {
+    "en": {
+     "what": "Frontier gain on the ECI over 12 months: from 17.8 to 17.3 points.",
+     "titular": "Frontier gain on the ECI over 12 months: from 17.8 to 17.3 points."
+    }
+   },
+   "titular": "Avance de la frontera del ECI en 12 meses: de 17,8 a 17,3 puntos.",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|ediOpen|2026-12-19",
+   "published": null,
+   "detected": "2026-12-19",
+   "date": "2026-12-19",
+   "mag": {
+    "v": 1,
+    "pct": 25,
+    "unit": "evaluaciones"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Evaluaciones del ECI que el mejor modelo aún no resuelve a medias: de 4 a 5 evaluaciones (de 59).",
+   "data": {
+    "ind": "ediOpen",
+    "path": "edi.open",
+    "from": 4,
+    "to": 5
+   },
+   "i18n": {
+    "en": {
+     "what": "ECI evaluations the best model does not yet half-solve: from 4 to 5 evaluations (of 59).",
+     "titular": "ECI evaluations the best model does not yet half-solve: from 4 to 5 evaluations (of 59)."
+    }
+   },
+   "titular": "Evaluaciones del ECI que el mejor modelo aún no resuelve a medias: de 4 a 5 evaluaciones (de 59).",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
+   "kind": "uso",
+   "key": "uso|primero|deepseek/deepseek-v4.1-flash-20261214|2026-12-19",
+   "published": "2026-12-18",
+   "detected": "2026-12-19",
+   "date": "2026-12-18",
+   "mag": {
+    "v": 1,
+    "unit": "puesto"
+   },
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "DeepSeek V4.1 Flash 1214 pasa a ser el modelo más usado en OpenRouter en los últimos 7 días (27,4 % de los tokens), por delante de DeepSeek V4.1 Flash 1017.",
+   "data": {
+    "sub": "primero",
+    "slug": "deepseek/deepseek-v4.1-flash-20261214",
+    "rank": 1,
+    "prevRank": 2,
+    "share": 27.4,
+    "tokens": 85125885479570,
+    "prev": "deepseek/deepseek-v4.1-flash-20261017",
+    "prevName": "DeepSeek V4.1 Flash 1017",
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "DeepSeek V4.1 Flash 1214 becomes the most used model on OpenRouter over the last 7 days (27.4% of tokens), ahead of DeepSeek V4.1 Flash 1017.",
+     "titular": "DeepSeek V4.1 Flash 1214 becomes the most used model on OpenRouter",
+     "porque": "the most used model on OpenRouter over the last 7 days changes",
+     "consecuencia": "27.4% of OpenRouter’s tokens from 2026-12-12 to 2026-12-18; before, the first was DeepSeek V4.1 Flash 1017. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "DeepSeek V4.1 Flash 1214 pasa a ser el modelo más usado en OpenRouter",
+   "importancia": {
+    "tier": 7,
+    "w": 0,
+    "porque": "cambia el modelo más usado en OpenRouter en los últimos 7 días"
+   },
+   "ficha": "#modelos/deepseek/deepseek-v4.1-flash-1214",
+   "consecuencia": "27,4 % de los tokens de OpenRouter del 2026-12-12 al 2026-12-18; antes el primero era DeepSeek V4.1 Flash 1017. Es el uso en OpenRouter, no en todo el mercado."
+  },
   {
    "kind": "evaluacion",
    "key": "evaluacion|qwen/qwen3.8-flash|ii",
@@ -611,6 +1024,75 @@
    "importancia": null,
    "ficha": "#carrera/evaluacion",
    "consecuencia": null
+  },
+  {
+   "kind": "pesos",
+   "key": "pesos|mistralai/mistral-5-flash",
+   "published": "2026-12-16",
+   "detected": "2026-12-19",
+   "date": "2026-12-16",
+   "mag": null,
+   "model": "mistralai/mistral-5-flash",
+   "src": {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Mistral 5 Flash: pesos descargables en Hugging Face (licencia mistral-5-ecosystem-open-weight-license).",
+   "data": {
+    "license": "mistral-5-ecosystem-open-weight-license",
+    "weightsSrc": "hf",
+    "rankAA": 16,
+    "of": 36
+   },
+   "i18n": {
+    "en": {
+     "what": "Mistral 5 Flash: downloadable weights on Hugging Face (licence mistral-5-ecosystem-open-weight-license).",
+     "titular": "Open weights for Mistral 5 Flash, rank 16 on the AA index",
+     "porque": "a top-20 model on the AA index publishes open weights (rank 16)",
+     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: mistral-5-ecosystem-open-weight-license. AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 16 of 36."
+    }
+   },
+   "titular": "Pesos abiertos de Mistral 5 Flash, puesto 16 del índice de AA",
+   "importancia": {
+    "tier": 4,
+    "w": 5,
+    "porque": "publica pesos abiertos un modelo del top 20 del índice de AA (puesto 16)"
+   },
+   "ficha": "#modelos/mistralai/mistral-5-flash",
+   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: mistral-5-ecosystem-open-weight-license. Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 16 de 36."
+  },
+  {
+   "kind": "pesos",
+   "key": "pesos|mistralai/mistral-5-nano",
+   "published": "2026-12-16",
+   "detected": "2026-12-19",
+   "date": "2026-12-16",
+   "mag": null,
+   "model": "mistralai/mistral-5-nano",
+   "src": {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "got": "2026-12-19T03:54:12Z"
+   },
+   "what": "Mistral 5 Nano: pesos descargables en Hugging Face (licencia mistral-5-ecosystem-open-weight-license).",
+   "data": {
+    "license": "mistral-5-ecosystem-open-weight-license",
+    "weightsSrc": "hf",
+    "rankAA": 23,
+    "of": 36
+   },
+   "i18n": {
+    "en": {
+     "what": "Mistral 5 Nano: downloadable weights on Hugging Face (licence mistral-5-ecosystem-open-weight-license).",
+     "titular": "Open weights for Mistral 5 Nano, rank 23 on the AA index",
+     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: mistral-5-ecosystem-open-weight-license. AA index 33: 10 points behind the best open-weight model (MiniMax M4). Rank 23 of 36."
+    }
+   },
+   "titular": "Pesos abiertos de Mistral 5 Nano, puesto 23 del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/mistralai/mistral-5-nano",
+   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: mistral-5-ecosystem-open-weight-license. Índice de AA 33: a 10 puntos del mejor abierto (MiniMax M4). Puesto 23 de 36."
   },
   {
    "kind": "uso",
