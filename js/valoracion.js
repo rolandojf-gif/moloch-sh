@@ -11,11 +11,14 @@ export function resolve(val, checks, today) {
   if (!val?.regla) return val;
   const c = checks?.[val.regla];
   if (c) {
-    // Protección frente a data/indicadores.json heredado con mirror80 marcado como adelantado/cumplido.
-    if (val.regla === 'mirror80' && !OPEN.includes(c.v)) {
-      const v = today && today > MIRROR80_PLAZO ? 'sin evidencia suficiente' : 'todavía no evaluable';
-      const i18n = c.i18n?.en ? { en: { ...(c.i18n.en.texto ? { texto: c.i18n.en.texto } : {}) } } : c.i18n;
-      return { ...val, v, texto: c.texto, fecha: c.fecha, sentido: null, i18n };
+    // Protección para mirror80: nunca clasifica como adelantado/cumplido y, al vencer el plazo, pasa a «sin evidencia suficiente».
+    if (val.regla === 'mirror80') {
+      const over = !!(today && today > MIRROR80_PLAZO);
+      if (!OPEN.includes(c.v) || (over && c.v === 'todavía no evaluable')) {
+        const v = over ? 'sin evidencia suficiente' : 'todavía no evaluable';
+        const i18n = c.i18n?.en ? { en: { ...(c.i18n.en.texto ? { texto: c.i18n.en.texto } : {}) } } : c.i18n;
+        return { ...val, v, texto: c.texto, fecha: c.fecha, sentido: null, i18n };
+      }
     }
     return { ...val, v: c.v, texto: c.texto, fecha: c.fecha, sentido: c.sentido || null, i18n: c.i18n };
   }
