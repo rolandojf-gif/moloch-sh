@@ -120,6 +120,9 @@ test('valoración: la regla manda y, si no se calcula, se dice', () => {
   const after = resolve(m, legacy, '2027-01-01');
   assert.equal(after.v, 'sin evidencia suficiente');
   assert.equal(after.sentido, null);
+  const open = { mirror80: { v: 'todavía no evaluable', sentido: null, texto: 'saturada', fecha: '2026-12-20', i18n: { en: { texto: 'saturated' } } } };
+  assert.equal(resolve(m, open, '2026-12-20').v, 'todavía no evaluable');
+  assert.equal(resolve(m, open, '2027-01-01').v, 'sin evidencia suficiente');
 });
 
 test('lector de zip: entradas guardadas y comprimidas', () => {
