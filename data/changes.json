@@ -1,17 +1,23 @@
 {
  "schema": 2,
- "generated": "2026-12-19T03:54:12Z",
+ "generated": "2026-12-20T03:54:04Z",
  "window": 7,
- "since": "2026-12-13",
- "base": "2026-12-18",
+ "since": "2026-12-14",
+ "base": "2026-12-19",
  "parte": {
-  "fecha": "2026-12-19",
-  "noticias": [
-   "version|5.1",
-   "nuevo|google/gemini-helium",
-   "pesos|mistralai/mistral-5-flash"
-  ],
-  "ultima": null,
+  "fecha": "2026-12-20",
+  "noticias": [],
+  "ultima": {
+   "key": "version|5.1",
+   "fecha": "2026-12-19",
+   "titular": "Artificial Analysis estrena la versión 5.1 de su índice de inteligencia",
+   "ficha": null,
+   "i18n": {
+    "en": {
+     "titular": "Artificial Analysis launches version 5.1 of its Intelligence Index"
+    }
+   }
+  },
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -40,6 +46,42 @@
  "items": [
   {
    "kind": "nuevo",
+   "key": "nuevo|meta/muse-glimmer-1.5",
+   "model": "meta/muse-glimmer-1.5",
+   "published": "2026-12-18",
+   "detected": "2026-12-19",
+   "date": "2026-12-18",
+   "mag": null,
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
+    "got": "2026-12-20T03:54:04Z"
+   },
+   "what": "Muse Glimmer 1.5 (Meta) aparece en el catálogo de OpenRouter.",
+   "data": {
+    "weights": "abiertos",
+    "in": 0.3,
+    "out": 1.2,
+    "ii": 31,
+    "eci": null,
+    "identity": "confirmada",
+    "rankAA": 25,
+    "of": 36
+   },
+   "i18n": {
+    "en": {
+     "what": "Muse Glimmer 1.5 (Meta) appears in the OpenRouter catalogue.",
+     "titular": "Muse Glimmer 1.5 (Meta) arrives on OpenRouter: rank 25 on the AA index",
+     "consecuencia": "AA index 31: 12 points behind the best open-weight model (MiniMax M4). Rank 25 of 36. Blended price $0.525 per million tokens. Of the 5 models with a similar AA index (±2 points of its 31), 4 cost less; the cheapest is Mistral 5 Nano, at $0.062."
+    }
+   },
+   "titular": "Muse Glimmer 1.5 (Meta) llega a OpenRouter: puesto 25 del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/meta/muse-glimmer-1.5",
+   "consecuencia": "Índice de AA 31: a 12 puntos del mejor abierto (MiniMax M4). Puesto 25 de 36. Precio combinado 0,525 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 31), 4 cuestan menos; el más barato es Mistral 5 Nano, a 0,062 $."
+  },
+  {
+   "kind": "nuevo",
    "key": "nuevo|google/gemini-helium",
    "model": "google/gemini-helium",
    "published": "2026-12-18",
@@ -49,7 +91,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-helium",
-    "got": "2026-12-19T03:54:12Z"
+    "got": "2026-12-20T03:54:04Z"
    },
    "what": "Gemini Helium (Google) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -90,7 +132,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/mistralai/mistral-5-flash",
-    "got": "2026-12-19T03:54:12Z"
+    "got": "2026-12-20T03:54:04Z"
    },
    "what": "Mistral 5 Flash (Mistral AI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -108,7 +150,7 @@
      "what": "Mistral 5 Flash (Mistral AI) appears in the OpenRouter catalogue.",
      "titular": "Mistral 5 Flash (Mistral AI) arrives on OpenRouter: rank 16 on the AA index",
      "porque": "it is a new model and enters the top 20 of the AA index (rank 16 of 36)",
-     "consecuencia": "AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 16 of 36. Blended price $0.123 per million tokens. Of the 6 models with a similar AA index (±2 points of its 37), 1 costs less; the cheapest is DeepSeek V4.1 Flash 1214, at $0.081."
+     "consecuencia": "AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 16 of 36. Blended price $0.123 per million tokens. Of the 6 models with a similar AA index (±2 points of its 37), none costs less."
     }
    },
    "titular": "Mistral 5 Flash (Mistral AI) llega a OpenRouter: puesto 16 del índice de AA",
@@ -118,7 +160,7 @@
     "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 16 de 36)"
    },
    "ficha": "#modelos/mistralai/mistral-5-flash",
-   "consecuencia": "Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 16 de 36. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 37), 1 cuesta menos; el más barato es DeepSeek V4.1 Flash 1214, a 0,081 $."
+   "consecuencia": "Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 16 de 36. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 37), ninguno cuesta menos."
   },
   {
    "kind": "nuevo",
@@ -131,7 +173,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/mistralai/mistral-5-nano",
-    "got": "2026-12-19T03:54:12Z"
+    "got": "2026-12-20T03:54:04Z"
    },
    "what": "Mistral 5 Nano (Mistral AI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -148,13 +190,13 @@
     "en": {
      "what": "Mistral 5 Nano (Mistral AI) appears in the OpenRouter catalogue.",
      "titular": "Mistral 5 Nano (Mistral AI) arrives on OpenRouter: rank 23 on the AA index",
-     "consecuencia": "AA index 33: 10 points behind the best open-weight model (MiniMax M4). Rank 23 of 36. Blended price $0.062 per million tokens. Of the 5 models with a similar AA index (±2 points of its 33), none costs less."
+     "consecuencia": "AA index 33: 10 points behind the best open-weight model (MiniMax M4). Rank 23 of 36. Blended price $0.062 per million tokens. Of the 6 models with a similar AA index (±2 points of its 33), none costs less."
     }
    },
    "titular": "Mistral 5 Nano (Mistral AI) llega a OpenRouter: puesto 23 del índice de AA",
    "importancia": null,
    "ficha": "#modelos/mistralai/mistral-5-nano",
-   "consecuencia": "Índice de AA 33: a 10 puntos del mejor abierto (MiniMax M4). Puesto 23 de 36. Precio combinado 0,062 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 33), ninguno cuesta menos."
+   "consecuencia": "Índice de AA 33: a 10 puntos del mejor abierto (MiniMax M4). Puesto 23 de 36. Precio combinado 0,062 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 33), ninguno cuesta menos."
   },
   {
    "kind": "nuevo",
@@ -167,13 +209,13 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-    "got": "2026-12-19T03:54:12Z"
+    "got": "2026-12-20T03:54:04Z"
    },
    "what": "DeepSeek V4.1 Flash 1214 (DeepSeek) aparece en el catálogo de OpenRouter.",
    "data": {
     "weights": "abiertos",
-    "in": 0.035,
-    "out": 0.22,
+    "in": 0.15,
+    "out": 0.6,
     "ii": 38,
     "eci": null,
     "identity": "confirmada",
@@ -185,7 +227,7 @@
      "what": "DeepSeek V4.1 Flash 1214 (DeepSeek) appears in the OpenRouter catalogue.",
      "titular": "DeepSeek V4.1 Flash 1214 (DeepSeek) arrives on OpenRouter: rank 15 on the AA index",
      "porque": "it is a new model and enters the top 20 of the AA index (rank 15 of 36)",
-     "consecuencia": "AA index 38: 5 points behind the best open-weight model (MiniMax M4). Rank 15 of 36. Blended price $0.081 per million tokens. Of the 6 models with a similar AA index (±2 points of its 38), none costs less."
+     "consecuencia": "AA index 38: 5 points behind the best open-weight model (MiniMax M4). Rank 15 of 36. Blended price $0.262 per million tokens. Of the 6 models with a similar AA index (±2 points of its 38), 2 cost less; the cheapest is Mistral 5 Flash, at $0.123."
     }
    },
    "titular": "DeepSeek V4.1 Flash 1214 (DeepSeek) llega a OpenRouter: puesto 15 del índice de AA",
@@ -195,44 +237,7 @@
     "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 15 de 36)"
    },
    "ficha": "#modelos/deepseek/deepseek-v4.1-flash-1214",
-   "consecuencia": "Índice de AA 38: a 5 puntos del mejor abierto (MiniMax M4). Puesto 15 de 36. Precio combinado 0,081 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 38), ninguno cuesta menos."
-  },
-  {
-   "kind": "nuevo",
-   "key": "sinapi|meta/muse-glimmer-1.5",
-   "model": "meta/muse-glimmer-1.5",
-   "published": "2026-12-18",
-   "detected": "2026-12-19",
-   "date": "2026-12-18",
-   "mag": null,
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
-    "got": "2026-12-19T03:54:12Z"
-   },
-   "what": "Muse Glimmer 1.5 (Meta) aparece puntuado en Artificial Analysis con 31 puntos, aún sin API pública: no está en OpenRouter.",
-   "data": {
-    "sub": "sin-api",
-    "weights": "cerrados",
-    "in": null,
-    "out": null,
-    "ii": 31,
-    "eci": null,
-    "identity": "confirmada",
-    "rankAA": 25,
-    "of": 36
-   },
-   "i18n": {
-    "en": {
-     "what": "Muse Glimmer 1.5 (Meta) appears scored on Artificial Analysis with 31 points, still without a public API: it is not on OpenRouter.",
-     "titular": "Muse Glimmer 1.5 (Meta) enters the AA index at rank 25, still without a public API",
-     "consecuencia": "AA index 31: 31 points behind the best closed model (Claude Fable 5.2). Rank 25 of 36. It is not on OpenRouter yet: no public API and no price."
-    }
-   },
-   "titular": "Muse Glimmer 1.5 (Meta) entra en el índice de AA en el puesto 25, aún sin API pública",
-   "importancia": null,
-   "ficha": "#modelos/meta/muse-glimmer-1.5",
-   "consecuencia": "Índice de AA 31: a 31 puntos del mejor cerrado (Claude Fable 5.2). Puesto 25 de 36. Aún no está en OpenRouter: sin API pública ni precio."
+   "consecuencia": "Índice de AA 38: a 5 puntos del mejor abierto (MiniMax M4). Puesto 15 de 36. Precio combinado 0,262 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 38), 2 cuestan menos; el más barato es Mistral 5 Flash, a 0,123 $."
   },
   {
    "kind": "evaluacion",
@@ -1149,69 +1154,6 @@
    "consecuencia": "1,5 % de los tokens de OpenRouter del 2026-12-10 al 2026-12-16. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
-   "kind": "precio",
-   "key": "precio|deepseek/deepseek-v4.1-flash-1214|2026-12-16",
-   "published": null,
-   "detected": "2026-12-16",
-   "date": "2026-12-16",
-   "mag": {
-    "v": 100,
-    "unit": "%"
-   },
-   "model": "deepseek/deepseek-v4.1-flash-1214",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214/providers",
-    "got": "2026-12-16T01:34:46Z"
-   },
-   "what": "DeepSeek sube el precio de DeepSeek V4.1 Flash 1214 en OpenRouter: entrada de 0,15 $ a 0,3 $ y salida de 0,6 $ a 1,2 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "DeepSeek",
-    "from": {
-     "in": 0.15,
-     "out": 0.6
-    },
-    "to": {
-     "in": 0.3,
-     "out": 1.2
-    },
-    "pct": 100,
-    "tiersFrom": [
-     [
-      0.15,
-      0.6
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.3,
-      1.2
-     ]
-    ],
-    "since": "2026-12-15",
-    "rankAA": 22,
-    "of": 63
-   },
-   "i18n": {
-    "en": {
-     "what": "DeepSeek raises the price of DeepSeek V4.1 Flash 1214 on OpenRouter: input from $0.15 to $0.3 and output from $0.6 to $1.2 per million tokens.",
-     "titular": "DeepSeek doubles the price of DeepSeek V4.1 Flash 1214",
-     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.262 to $0.525 per million tokens. Of the 3 models with a similar AA index (±2 points of its 41), none costs less."
-    }
-   },
-   "titular": "DeepSeek duplica el precio de DeepSeek V4.1 Flash 1214",
-   "importancia": {
-    "tier": 5,
-    "w": 100,
-    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
-   },
-   "ficha": "#modelos/deepseek/deepseek-v4.1-flash-1214",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,262 $ a 0,525 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 41), ninguno cuesta menos."
-  },
-  {
    "kind": "evaluacion",
    "key": "evaluacion|deepseek/deepseek-v4.1-flash-1214|ii",
    "published": null,
@@ -1714,41 +1656,36 @@
    "consecuencia": null
   },
   {
-   "kind": "uso",
-   "key": "uso|entra|amazon/ergo-1.0-20261201|2026-12-13",
-   "published": "2026-12-12",
-   "detected": "2026-12-13",
-   "date": "2026-12-12",
-   "mag": {
-    "v": 10,
-    "unit": "puesto"
-   },
-   "model": "amazon/ergo-1.0",
+   "kind": "pesos",
+   "key": "pesos|meta/muse-glimmer-1.5",
+   "published": "2026-12-10",
+   "detected": "2026-12-20",
+   "date": "2026-12-10",
+   "mag": null,
+   "model": "meta/muse-glimmer-1.5",
    "src": {
-    "name": "OpenRouter · uso",
-    "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-13T03:54:12Z"
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+    "got": "2026-12-20T03:54:04Z"
    },
-   "what": "Amazon Ergo entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,6 % de los tokens.",
+   "what": "Muse Glimmer 1.5: pesos descargables en Hugging Face (licencia apache-2.0).",
    "data": {
-    "sub": "entra",
-    "slug": "amazon/ergo-1.0-20261201",
-    "rank": 10,
-    "share": 1.6,
-    "tokens": 3957769581399,
-    "window": 7
+    "license": "apache-2.0",
+    "weightsSrc": "hf",
+    "rankAA": 25,
+    "of": 36
    },
    "i18n": {
     "en": {
-     "what": "Amazon Ergo enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.6% of tokens.",
-     "titular": "Amazon Ergo enters OpenRouter’s top 10 by usage",
-     "consecuencia": "1.6% of OpenRouter’s tokens from 2026-12-06 to 2026-12-12. This is usage on OpenRouter, not across the whole market."
+     "what": "Muse Glimmer 1.5: downloadable weights on Hugging Face (licence apache-2.0).",
+     "titular": "Open weights for Muse Glimmer 1.5, rank 25 on the AA index",
+     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: apache-2.0. AA index 31: 12 points behind the best open-weight model (MiniMax M4). Rank 25 of 36."
     }
    },
-   "titular": "Amazon Ergo entra en el top 10 de uso de OpenRouter",
+   "titular": "Pesos abiertos de Muse Glimmer 1.5, puesto 25 del índice de AA",
    "importancia": null,
-   "ficha": "#modelos/amazon/ergo-1.0",
-   "consecuencia": "1,6 % de los tokens de OpenRouter del 2026-12-06 al 2026-12-12. Es el uso en OpenRouter, no en todo el mercado."
+   "ficha": "#modelos/meta/muse-glimmer-1.5",
+   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: apache-2.0. Índice de AA 31: a 12 puntos del mejor abierto (MiniMax M4). Puesto 25 de 36."
   }
  ]
 }

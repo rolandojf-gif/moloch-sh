@@ -1131,69 +1131,6 @@
    "consecuencia": "1,5 % de los tokens de OpenRouter del 2026-12-10 al 2026-12-16. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
-   "kind": "precio",
-   "key": "precio|deepseek/deepseek-v4.1-flash-1214|2026-12-16",
-   "published": null,
-   "detected": "2026-12-16",
-   "date": "2026-12-16",
-   "mag": {
-    "v": 100,
-    "unit": "%"
-   },
-   "model": "deepseek/deepseek-v4.1-flash-1214",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214/providers",
-    "got": "2026-12-16T01:34:46Z"
-   },
-   "what": "DeepSeek sube el precio de DeepSeek V4.1 Flash 1214 en OpenRouter: entrada de 0,15 $ a 0,3 $ y salida de 0,6 $ a 1,2 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "DeepSeek",
-    "from": {
-     "in": 0.15,
-     "out": 0.6
-    },
-    "to": {
-     "in": 0.3,
-     "out": 1.2
-    },
-    "pct": 100,
-    "tiersFrom": [
-     [
-      0.15,
-      0.6
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.3,
-      1.2
-     ]
-    ],
-    "since": "2026-12-15",
-    "rankAA": 22,
-    "of": 63
-   },
-   "i18n": {
-    "en": {
-     "what": "DeepSeek raises the price of DeepSeek V4.1 Flash 1214 on OpenRouter: input from $0.15 to $0.3 and output from $0.6 to $1.2 per million tokens.",
-     "titular": "DeepSeek doubles the price of DeepSeek V4.1 Flash 1214",
-     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.262 to $0.525 per million tokens. Of the 3 models with a similar AA index (±2 points of its 41), none costs less."
-    }
-   },
-   "titular": "DeepSeek duplica el precio de DeepSeek V4.1 Flash 1214",
-   "importancia": {
-    "tier": 5,
-    "w": 100,
-    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
-   },
-   "ficha": "#modelos/deepseek/deepseek-v4.1-flash-1214",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,262 $ a 0,525 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 41), ninguno cuesta menos."
-  },
-  {
    "kind": "evaluacion",
    "key": "evaluacion|deepseek/deepseek-v4.1-flash-1214|ii",
    "published": null,
@@ -2182,6 +2119,38 @@
    },
    "ficha": "#carrera/coordinacion",
    "consecuencia": "Claude Fable 5.2 (Anthropic, 65) frente a GPT-6.3 Astra (OpenAI, 64). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
+   "kind": "pesos",
+   "key": "pesos|meta/muse-glimmer-1.5",
+   "published": "2026-12-10",
+   "detected": "2026-12-20",
+   "date": "2026-12-10",
+   "mag": null,
+   "model": "meta/muse-glimmer-1.5",
+   "src": {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+    "got": "2026-12-20T03:54:04Z"
+   },
+   "what": "Muse Glimmer 1.5: pesos descargables en Hugging Face (licencia apache-2.0).",
+   "data": {
+    "license": "apache-2.0",
+    "weightsSrc": "hf",
+    "rankAA": 25,
+    "of": 36
+   },
+   "i18n": {
+    "en": {
+     "what": "Muse Glimmer 1.5: downloadable weights on Hugging Face (licence apache-2.0).",
+     "titular": "Open weights for Muse Glimmer 1.5, rank 25 on the AA index",
+     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: apache-2.0. AA index 31: 12 points behind the best open-weight model (MiniMax M4). Rank 25 of 36."
+    }
+   },
+   "titular": "Pesos abiertos de Muse Glimmer 1.5, puesto 25 del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/meta/muse-glimmer-1.5",
+   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: apache-2.0. Índice de AA 31: a 12 puntos del mejor abierto (MiniMax M4). Puesto 25 de 36."
   },
   {
    "kind": "uso",

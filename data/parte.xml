@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Sat, 19 Dec 2026 03:54:12 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 03:54:04 GMT</lastBuildDate>
   <item>
     <title>Artificial Analysis estrena la versión 5.1 de su índice de inteligencia</title>
     <link>https://moloch-sh.netlify.app/#hoy</link>
@@ -18,7 +18,7 @@
     <title>Gemini Helium (Google) llega a OpenRouter: puesto 4 del índice de AA</title>
     <link>https://moloch-sh.netlify.app/#modelos/google/gemini-helium</link>
     <guid isPermaLink="false">nuevo|google/gemini-helium</guid>
-    <pubDate>Sat, 19 Dec 2026 03:54:12 GMT</pubDate>
+    <pubDate>Sat, 19 Dec 2026 05:00:00 GMT</pubDate>
     <description>Gemini Helium (Google) aparece en el catálogo de OpenRouter. Índice de AA 55: a 7 puntos del mejor cerrado (Claude Fable 5.2). Puesto 4 de 36. Precio combinado 3 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 55), ninguno cuesta menos. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 4 de 36). Publicado el 2026-12-18; detectado el 2026-12-19. Fuente: OpenRouter (https://openrouter.ai/google/gemini-helium). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
@@ -47,7 +47,7 @@
     <link>https://moloch-sh.netlify.app/#modelos/mistralai/mistral-5-flash</link>
     <guid isPermaLink="false">nuevo|mistralai/mistral-5-flash</guid>
     <pubDate>Fri, 18 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Mistral 5 Flash (Mistral AI) aparece en el catálogo de OpenRouter. Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 16 de 36. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 37), 1 cuesta menos; el más barato es DeepSeek V4.1 Flash 1214, a 0,081 $. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 16 de 36). Publicado el 2026-12-17; detectado el 2026-12-18. Fuente: OpenRouter (https://openrouter.ai/mistralai/mistral-5-flash). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
+    <description>Mistral 5 Flash (Mistral AI) aparece en el catálogo de OpenRouter. Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 16 de 36. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 37), ninguno cuesta menos. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 16 de 36). Publicado el 2026-12-17; detectado el 2026-12-18. Fuente: OpenRouter (https://openrouter.ai/mistralai/mistral-5-flash). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
     <title>Meta empieza a cobrar Muse Ember 1.1 en OpenRouter</title>
@@ -64,13 +64,6 @@
     <description>Mejor modelo en el ECI de Epoch: de 174,91 a 175,08 puntos (GPT-6.3 Astra). GPT-6.3 Astra, de OpenAI, con 175,1 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-17. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
-    <title>DeepSeek duplica el precio de DeepSeek V4.1 Flash 1214</title>
-    <link>https://moloch-sh.netlify.app/#modelos/deepseek/deepseek-v4.1-flash-1214</link>
-    <guid isPermaLink="false">precio|deepseek/deepseek-v4.1-flash-1214|2026-12-16</guid>
-    <pubDate>Wed, 16 Dec 2026 01:34:46 GMT</pubDate>
-    <description>DeepSeek sube el precio de DeepSeek V4.1 Flash 1214 en OpenRouter: entrada de 0,15 $ a 0,3 $ y salida de 0,6 $ a 1,2 $ por millón de tokens. Su precio combinado en OpenRouter pasa de 0,262 $ a 0,525 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 41), ninguno cuesta menos. Está en el parte porque el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %). Detectado el 2026-12-16. Fuente: OpenRouter (https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214/providers). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
-  </item>
-  <item>
     <title>GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch</title>
     <link>https://moloch-sh.netlify.app/#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-16</guid>
@@ -82,7 +75,7 @@
     <link>https://moloch-sh.netlify.app/#modelos/deepseek/deepseek-v4.1-flash-1214</link>
     <guid isPermaLink="false">nuevo|deepseek/deepseek-v4.1-flash-1214</guid>
     <pubDate>Mon, 14 Dec 2026 05:00:00 GMT</pubDate>
-    <description>DeepSeek V4.1 Flash 1214 (DeepSeek) aparece en el catálogo de OpenRouter. Índice de AA 38: a 5 puntos del mejor abierto (MiniMax M4). Puesto 15 de 36. Precio combinado 0,081 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 38), ninguno cuesta menos. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 15 de 36). Publicado el 2026-12-14; detectado el 2026-12-14. Fuente: OpenRouter (https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
+    <description>DeepSeek V4.1 Flash 1214 (DeepSeek) aparece en el catálogo de OpenRouter. Índice de AA 38: a 5 puntos del mejor abierto (MiniMax M4). Puesto 15 de 36. Precio combinado 0,262 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 38), 2 cuestan menos; el más barato es Mistral 5 Flash, a 0,123 $. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 15 de 36). Publicado el 2026-12-14; detectado el 2026-12-14. Fuente: OpenRouter (https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
     <title>GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch</title>
