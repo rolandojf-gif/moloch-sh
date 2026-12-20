@@ -1,23 +1,15 @@
 {
  "schema": 2,
- "generated": "2026-12-20T03:54:04Z",
+ "generated": "2026-12-20T20:20:36Z",
  "window": 7,
  "since": "2026-12-14",
  "base": "2026-12-19",
  "parte": {
   "fecha": "2026-12-20",
-  "noticias": [],
-  "ultima": {
-   "key": "version|5.1",
-   "fecha": "2026-12-19",
-   "titular": "Artificial Analysis estrena la versión 5.1 de su índice de inteligencia",
-   "ficha": null,
-   "i18n": {
-    "en": {
-     "titular": "Artificial Analysis launches version 5.1 of its Intelligence Index"
-    }
-   }
-  },
+  "noticias": [
+   "valoracion|horizonte3s|observatorio|2026-12-20"
+  ],
+  "ultima": null,
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -55,7 +47,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
-    "got": "2026-12-20T03:54:04Z"
+    "got": "2026-12-20T20:20:36Z"
    },
    "what": "Muse Glimmer 1.5 (Meta) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -91,7 +83,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-helium",
-    "got": "2026-12-20T03:54:04Z"
+    "got": "2026-12-20T20:20:36Z"
    },
    "what": "Gemini Helium (Google) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -132,7 +124,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/mistralai/mistral-5-flash",
-    "got": "2026-12-20T03:54:04Z"
+    "got": "2026-12-20T20:20:36Z"
    },
    "what": "Mistral 5 Flash (Mistral AI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -173,7 +165,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/mistralai/mistral-5-nano",
-    "got": "2026-12-20T03:54:04Z"
+    "got": "2026-12-20T20:20:36Z"
    },
    "what": "Mistral 5 Nano (Mistral AI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -209,7 +201,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-    "got": "2026-12-20T03:54:04Z"
+    "got": "2026-12-20T20:20:36Z"
    },
    "what": "DeepSeek V4.1 Flash 1214 (DeepSeek) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -238,6 +230,77 @@
    },
    "ficha": "#modelos/deepseek/deepseek-v4.1-flash-1214",
    "consecuencia": "Índice de AA 38: a 5 puntos del mejor abierto (MiniMax M4). Puesto 15 de 36. Precio combinado 0,262 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 38), 2 cuestan menos; el más barato es Mistral 5 Flash, a 0,123 $."
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|horizonte3s|observatorio|2026-12-20",
+   "published": null,
+   "detected": "2026-12-20",
+   "date": "2026-12-20",
+   "mag": null,
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "got": "2026-12-20T20:20:36Z"
+   },
+   "what": "«Horizonte de unas tres semanas de trabajo»: la valoración del observatorio pasa de «adelantado» a «todavía no evaluable».",
+   "data": {
+    "hito": "horizonte3s",
+    "which": "observatorio",
+    "from": "adelantado",
+    "to": "todavía no evaluable",
+    "plazo": "2026-12-31",
+    "ficha": "#ai2027/horizonte3s"
+   },
+   "i18n": {
+    "en": {
+     "what": "“Horizon of about three weeks of work”: the observatory’s assessment goes from “ahead” to “not yet assessable”.",
+     "titular": "AI 2027: “Horizon of about three weeks of work” cannot be assessed yet",
+     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
+     "consecuencia": "The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours, and the last model it has measured was published on 7 Apr 2026. MirrorCode, from Epoch and METR, reimplements whole programs from their behaviour, but it only covers bounded programming and its score is not equivalent to success on general three-week tasks. The first model to reach 80% is Claude Opus 5 (max), with 87.8%, published on 24 Jul 2026. For that reason the milestone cannot be marked ahead or met: MirrorCode remains only a partial signal limited to programming. The benchmark is now saturated (current best: 98.9%): its ceiling limits what it can say about general multi-week tasks. Before: “ahead”. Scenario deadline: late 2026."
+    }
+   },
+   "titular": "AI 2027: «Horizonte de unas tres semanas de trabajo» aún no se puede evaluar",
+   "importancia": {
+    "tier": 2,
+    "w": 0,
+    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
+   },
+   "ficha": "#ai2027/horizonte3s",
+   "consecuencia": "Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas, y el último modelo que ha medido se publicó el 7 abr 2026. MirrorCode, de Epoch y METR, reimplementa programas enteros a partir de su comportamiento, pero sólo cubre programación acotada y su puntuación no equivale al éxito en tareas generales de tres semanas. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. Por eso no puede darse el hito por adelantado ni por cumplido: MirrorCode queda sólo como pista parcial acotada en programación. La prueba está ya saturada (mejor resultado actual: 98,9 %): su techo limita lo que puede decir sobre tareas generales de varias semanas. Antes: «adelantado». Plazo del escenario: finales de 2026."
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|mult19|estimacion|2026-12-20",
+   "published": null,
+   "detected": "2026-12-20",
+   "date": "2026-12-20",
+   "mag": null,
+   "src": {
+    "name": "AI 2027",
+    "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+    "got": "2026-12-20T20:20:36Z"
+   },
+   "what": "«Aceleración de 1,9× en la I+D de IA»: la estimación pasa de «retrasado» a «compatible».",
+   "data": {
+    "hito": "mult19",
+    "which": "estimacion",
+    "from": "retrasado",
+    "to": "compatible",
+    "plazo": "2026-12-31",
+    "ficha": "#ai2027/mult19"
+   },
+   "i18n": {
+    "en": {
+     "what": "“1.9× acceleration in AI R&D”: the estimate goes from “behind” to “consistent with the scenario”.",
+     "titular": "AI 2027: the estimate for “1.9× acceleration in AI R&D” changes",
+     "consecuencia": "In November 2026, METR estimated with internal access at Anthropic that its internal AECI index is growing at 1.9× its prior rate (95% CI: 1.5–2.8×) and that perhaps ≈80% of the roughly twofold speedup (1.3–3×) is due to AI; the authors translate this into about 5 months ahead on this metric. However, Anthropic redacted much of the key evidence and on the public frontier (MCI and ECI) METR does not yet see clear acceleration. Before: “behind”. Scenario deadline: late 2026."
+    }
+   },
+   "titular": "AI 2027: cambia la estimación de «Aceleración de 1,9× en la I+D de IA»",
+   "importancia": null,
+   "ficha": "#ai2027/mult19",
+   "consecuencia": "En noviembre de 2026, METR estimó con acceso interno a Anthropic que su índice interno AECI crece a 1,9× su ritmo previo (IC del 95 %: 1,5–2,8×) y que quizá ≈80 % del impulso cercano al doble (1,3–3×) se deba a la IA; los autores lo traducen en unos 5 meses de adelanto en esta métrica. Sin embargo, Anthropic censuró buena parte de las pruebas clave y en la frontera pública (MCI y ECI) METR no ve aún una aceleración clara. Antes: «retrasado». Plazo del escenario: finales de 2026."
   },
   {
    "kind": "evaluacion",
@@ -1666,7 +1729,7 @@
    "src": {
     "name": "Hugging Face",
     "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-    "got": "2026-12-20T03:54:04Z"
+    "got": "2026-12-20T20:20:36Z"
    },
    "what": "Muse Glimmer 1.5: pesos descargables en Hugging Face (licencia apache-2.0).",
    "data": {
