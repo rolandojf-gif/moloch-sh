@@ -125,18 +125,6 @@
       "tipo": "valoracion",
       "texto": "Actualización de plazos Q3.5: a partir del informe de METR sobre Anthropic, los seis coautores sitúan ahora la mediana del investigador sobrehumano (SAR) en 2027 (de mayo en Kokotajlo a noviembre en Finnveden y Larsen) y dan un 35–65 % de probabilidad a una IA dominante sobre expertos (TED-AI) antes de 2028. Estiman que una aceleración de 1,7× atribuible a la IA iría unos 5 meses por delante de AI 2027 en esa métrica, sin frenos deliberados.",
       "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
-    },
-    {
-      "fecha": "2026-11-18",
-      "tipo": "texto",
-      "texto": "Thomas Larsen y Romeo Dean proponen ralentizar la frontera mediante declaraciones verificadas de asignación de cómputo (VCAD) y la reasignación de cómputo fuera de la I+D de capacidades. Con el código de noviembre de 2026 del AI Futures Model y parámetros actualizados, estiman que empezar en enero de 2027 con un límite del 15 % retrasaría la explosión de inteligencia en 1 año.",
-      "url": "https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation"
-    },
-    {
-      "fecha": "2026-12-08",
-      "tipo": "texto",
-      "texto": "El equipo de AI Futures Project respalda el proyecto de ley SB 27 de California (presentado el 7 de diciembre), que plantea desde el 1 de abril de 2027 un límite al cómputo de I+D y un retraso de despliegue interno para desarrolladores que hayan gastado más de 1.000 millones de dólares en los últimos 12 meses y entrenado modelos de más de 10^25 FLOP, aunque advierte de que el progreso algorítmico permitiría eludir ambos controles con modelos por debajo de ese umbral.",
-      "url": "https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control"
     }
   ],
   "vigencia": [
@@ -181,30 +169,6 @@
       "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
       "fecha": "2026-11-10",
       "texto": "El 70–90 % (16 ago 2026) es la última estimación global de velocidad publicada por los autores, no la probabilidad de que el escenario se cumpla. En noviembre de 2026 (Q3.5) no publicaron un nuevo porcentaje global: hablaron de unos 5 meses de adelanto sólo en aceleración de la I+D, y añadieron en el AI Futures Model un aviso indicando que ahora esperan un investigador sobrehumano probablemente en 2027."
-    },
-    {
-      "fuente": "Epoch AI",
-      "url": "https://epoch.ai/data-insights/agentic-inference-capacity-growth",
-      "fecha": "2026-11-18",
-      "texto": "A partir del Inference Performance Index y de los datos de ventas de chips, Epoch AI estima que la capacidad mundial de inferencia agéntica creció un 4,6× en un año, frente a un 2,6× de la capacidad de cómputo de 8 bits."
-    },
-    {
-      "fuente": "Epoch AI",
-      "url": "https://epoch.ai/data-insights/context-cache-efficiency-open-models",
-      "fecha": "2026-12-10",
-      "texto": "En un análisis de 79 grandes modelos de pesos abiertos lanzados desde julio de 2023, Epoch AI calcula que la cantidad de tokens de contexto almacenados por GB de memoria GPU y por capa ha aumentado 2,3× al año."
-    },
-    {
-      "fuente": "METR",
-      "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
-      "fecha": "2026-12-11",
-      "texto": "En tres estudios de caso preliminares en entornos adversarios, METR observa que un modelo público de frontera superó a un profesional de ciberseguridad en un entorno simplificado de control de servicios —ejecutando 4× más comandos, aunque con poca discreción— y que los agentes recientes empiezan a igualar a jugadores humanos novatos en juegos de engaño social."
-    },
-    {
-      "fuente": "METR",
-      "url": "https://metr.org/blog/2026-12-15-monitorability/",
-      "fecha": "2026-12-15",
-      "texto": "METR evalúa 13 modelos como agentes y 27 como monitores en 491 pares de tareas de SHUSHCAST y LinuxArena (1,64 millones de observaciones). Entre agosto de 2024 y julio de 2026, tanto la capacidad de ocultación de tareas secundarias como la detección mejoraron; cuando el razonamiento del agente permanece oculto, la tendencia de frontera de los monitores mejoró al menos tan rápido como la capacidad de acción encubierta."
     }
   ],
   "lineas": [
