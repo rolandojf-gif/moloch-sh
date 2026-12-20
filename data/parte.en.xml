@@ -6,7 +6,14 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 20 Dec 2026 03:54:04 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 20:20:36 GMT</lastBuildDate>
+  <item>
+    <title>AI 2027: “Horizon of about three weeks of work” cannot be assessed yet</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#ai2027/horizonte3s</link>
+    <guid isPermaLink="false">valoracion|horizonte3s|observatorio|2026-12-20</guid>
+    <pubDate>Sun, 20 Dec 2026 20:20:36 GMT</pubDate>
+    <description>“Horizon of about three weeks of work”: the observatory’s assessment goes from “ahead” to “not yet assessable”. The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours, and the last model it has measured was published on 7 Apr 2026. MirrorCode, from Epoch and METR, reimplements whole programs from their behaviour, but it only covers bounded programming and its score is not equivalent to success on general three-week tasks. The first model to reach 80% is Claude Opus 5 (max), with 87.8%, published on 24 Jul 2026. For that reason the milestone cannot be marked ahead or met: MirrorCode remains only a partial signal limited to programming. The benchmark is now saturated (current best: 98.9%): its ceiling limits what it can say about general multi-week tasks. Before: “ahead”. Scenario deadline: late 2026. It is in the briefing because the observatory’s assessment of an AI 2027 milestone changes. Detected on 2026-12-20. Source: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
+  </item>
   <item>
     <title>Artificial Analysis launches version 5.1 of its Intelligence Index</title>
     <link>https://moloch-sh.netlify.app/?lang=en#hoy</link>

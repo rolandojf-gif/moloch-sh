@@ -99,8 +99,8 @@ const STORIES = {
     question: t('¿Puede una IA hacer tareas de tres semanas de un experto humano?'),
     prediction: t('Para finales de 2026, el mejor agente resolvería con un 80 % de éxito tareas que a una persona experta le llevarían unas tres semanas.'),
     jargon: t('El horizonte temporal mide cuánto tardaría un experto humano en hacer esa tarea, no las horas seguidas que el agente trabaja sin supervisión.'),
-    result: 'adelantado',
-    why: t('En programación ya superó el umbral del 80 % en MirrorCode antes del plazo, aunque es una prueba acotada y no demuestra que valga para cualquier oficio.')
+    result: OPEN[1],
+    why: t('METR no mide con fiabilidad por encima de 16 horas y dejó de actualizar su serie en septiembre de 2026. MirrorCode solo sirve como pista parcial acotada en programación y ya está saturada al 98,9 %.')
   }),
   mult19: () => ({
     question: t('¿Puede la IA casi duplicar el ritmo de los descubrimientos en 2026?'),
@@ -165,15 +165,17 @@ const actOf = d => ACTS.find(a => a.match(d)) || ACTS[ACTS.length - 1];
 export function guideData(all, checks, today, a7 = null) {
   const next = all.map(h => h.plazo).filter(d => d >= today).sort()[0];
   const items = all.map((h, idx) => {
-    const verdict = valOf(h, 'observatorio', checks);
-    const authors = valOf(h, 'autores', checks);
+    const verdict = valOf(h, 'observatorio', checks, today);
+    const authors = valOf(h, 'autores', checks, today);
     const est = OPEN.includes(verdict?.v) && a7 ? estimateCore(h, checks, a7) : null;
     const g = GROUPS.findIndex(([v]) => v === verdict?.v);
     const group = g < 0 ? 4 : g;
     const act = actOf(h.plazo);
-    return { h, verdict, authors, est, group, act, idx };
+    const overdue = h.plazo < today && group === 4;
+    return { h, verdict, authors, est, group, act, idx, overdue };
   }).sort((a, b) => a.h.plazo.localeCompare(b.h.plazo) || a.idx - b.idx);
   const counts = GROUPS.map((_, i) => items.filter(x => x.group === i).length);
+  const overdueCount = items.filter(x => x.overdue).length;
   const acts = ACTS.map(a => {
     const list = items.filter(x => x.act.id === a.id);
     return { ...a, count: list.length, active: list.some(x => x.h.plazo >= today) };
@@ -181,7 +183,7 @@ export function guideData(all, checks, today, a7 = null) {
   const activeAct = acts.find(a => a.active)?.id || null;
   const quiz = items.filter(({ h, group }) => h.plazo < today && group !== 4);
   const nextCount = next ? items.filter(x => x.h.plazo === next).length : 0;
-  return { items, counts, acts, activeAct, next, nextCount, today, checks, quiz };
+  return { items, counts, overdueCount, acts, activeAct, next, nextCount, today, checks, quiz };
 }
 
 /* Diagnóstico determinista del reto de intuición: separa ritmo medido de predicciones sin datos públicos. */
@@ -214,9 +216,19 @@ export function quizDiagnosis(quiz, answers) {
 function explanation({ h, verdict, group }, story, { checks, ind, today }) {
   if (group === 4 && h.plazo < today) return t('El plazo ya ha pasado. Falta revisar los datos vigentes.');
   const bench = ind?.bench, companies = ind?.companies;
-  if (h.id === 'horizonte3s' && story?.result === verdict?.v && !bench?.mirrorSeries?.stale) {
+  if (h.id === 'horizonte3s' && !bench?.mirrorSeries?.stale) {
     const first = bench?.mirrorSeries?.v?.find(x => x.v >= 80 && x.d <= h.plazo);
-    if (first) return t('{name} alcanzó el {score} % en MirrorCode antes del plazo. Es una pista sólida en programación, pero no demuestra que sirva para cualquier trabajo de tres semanas.', { name: first.n, score: num(first.v) });
+    const best = Number.isFinite(bench?.mirror?.v) && !bench?.mirror?.stale ? bench.mirror.v : null;
+    if (first && h.plazo >= today) {
+      return best != null && best >= 90
+        ? t('Aún no ha vencido el plazo. {name} alcanzó el {score} % en MirrorCode antes de la fecha, pero es solo una pista parcial acotada en programación (y la prueba ya está saturada al {best} %), no equivale a tareas generales de tres semanas.', { name: first.n, score: num(first.v, 1), best: num(best, 1) })
+        : t('Aún no ha vencido el plazo. {name} alcanzó el {score} % en MirrorCode antes de la fecha, pero es solo una pista parcial acotada en programación, no equivale a tareas generales de tres semanas.', { name: first.n, score: num(first.v, 1) });
+    }
+    if (first && verdict?.v === OPEN[1]) {
+      return best != null && best >= 90
+        ? t('METR no mide con fiabilidad por encima de 16 horas y se detuvo en septiembre de 2026. {name} llegó al {score} % en MirrorCode, pero es solo una pista parcial acotada en programación (prueba ya saturada al {best} %), insuficiente para evaluar tareas generales de tres semanas.', { name: first.n, score: num(first.v, 1), best: num(best, 1) })
+        : t('METR no mide con fiabilidad por encima de 16 horas y se detuvo en septiembre de 2026. {name} llegó al {score} % en MirrorCode, pero es solo una pista parcial acotada en programación, insuficiente para evaluar tareas generales de tres semanas.', { name: first.n, score: num(first.v, 1) });
+    }
   }
   if (h.id === 'swe85' && story?.result === verdict?.v && Number.isFinite(bench?.sweMid2025?.v) && !bench.sweMid2025.stale) {
     return t('El mejor resultado al vencer el plazo fue el {score} % de {name}. Ningún modelo alcanzó el 85 % en las pruebas de Epoch antes de julio de 2025.', { score: num(bench.sweMid2025.v), name: bench.sweMid2025.model });
@@ -248,7 +260,7 @@ function renderBarViz({ label, valText, nowPct, projPct = null, goalPct, goalTex
   </div>`;
 }
 
-function renderStoryViz({ h }, { checks, ind }) {
+function renderStoryViz({ h }, { checks, ind, today }) {
   const parts = [];
   const meta = h.estimacion?.regla ? checks[h.estimacion.regla]?.meta : null;
   if (meta?.objetivo && meta.ahora != null) {
@@ -293,14 +305,20 @@ function renderStoryViz({ h }, { checks, ind }) {
 
   if (h.id === 'horizonte3s' && !ind?.bench?.mirrorSeries?.stale) {
     const first = ind?.bench?.mirrorSeries?.v?.find(x => x.v >= 80 && x.d <= h.plazo);
+    const best = ind?.bench?.mirror && !ind.bench.mirror.stale && Number.isFinite(ind.bench.mirror.v) ? ind.bench.mirror : null;
     if (first) {
-      parts.push(renderBarViz({
-        label: t('{name} en MirrorCode', { name: esc(first.n) }),
-        valText: t('{n} %', { n: num(first.v, 1) }),
-        nowPct: first.v, goalPct: 80,
-        goalText: t('meta {x}', { x: t('{n} %', { n: num(80, 0) }) }),
-        maxText: t('{n} %', { n: num(100, 0) })
-      }));
+      const satNote = best && best.v >= 90
+        ? t('Pista parcial solo en programación · prueba saturada (récord actual: {n} %, {model})', { n: num(best.v, 1), model: esc(best.model) })
+        : t('Pista parcial solo en programación · no mide tareas generales de tres semanas');
+      parts.push(`<div class="ag-viz ag-viz-partial">
+        <div class="ag-viz-head"><span>${t('{name} en MirrorCode (referencia parcial)', { name: esc(first.n) })}</span><b>${t('{n} %', { n: num(first.v, 1) })}</b></div>
+        <div class="ag-vbar">
+          <div class="ag-vbar-fill is-partial" style="width:${clamp(first.v, 0, 100).toFixed(1)}%"></div>
+          <div class="ag-vbar-goal" style="left:80%"><span>${t('ref. {x}', { x: t('{n} %', { n: num(80, 0) }) })}</span></div>
+        </div>
+        <div class="ag-vbar-scale"><span>0</span><span>${t('{n} %', { n: num(100, 0) })}</span></div>
+        <p class="ag-viz-note">${satNote}</p>
+      </div>`);
     }
   }
 
@@ -340,7 +358,7 @@ function renderStoryViz({ h }, { checks, ind }) {
 
   if (h.partes?.length) {
     parts.push(`<div class="ag-parts"><span class="ag-parts-k">${t('Desglose de la predicción')}</span><ul>${h.partes.map(pt => {
-      const pv = resolve(pt.valoracion, checks);
+      const pv = resolve(pt.valoracion, checks, today);
       const pg = GROUPS.findIndex(([v]) => v === pv?.v);
       const gIdx = pg < 0 ? 4 : pg;
       return `<li><span class="ag-pchip ag-g${gIdx}">${GROUPS[gIdx][1]}</span><span>${esc(tr(pt.texto))}</span></li>`;
@@ -358,6 +376,8 @@ function filterItems(data) {
   const { items, next } = data;
   if (filter === 'all') return items;
   if (filter === 'next') return items.filter(x => x.h.plazo === next);
+  if (filter === 'overdue') return items.filter(x => x.overdue);
+  if (filter === '4') return items.filter(x => x.group === 4 && !x.overdue);
   if (filter.startsWith('act')) return items.filter(x => x.act.id === filter);
   return items.filter(x => String(x.group) === filter);
 }
@@ -481,7 +501,9 @@ function renderStory(root, data) {
 
   const answer = `${feedback}<div class="ag-answer">
       <div class="ag-answer-head">
-        <span class="ag-tag ag-g${group}">${symbol} ${label()}</span>
+        ${due && group === 4
+          ? `<span class="ag-tag ag-g-over">! ${t('Plazo vencido · revisión editorial pendiente')}</span>`
+          : `<span class="ag-tag ag-g${group}">${symbol} ${label()}</span>`}
         <span class="ag-date">${t('Plazo del relato')} · ${esc(fmtDate(h.plazo))}</span>
       </div>
       <p>${esc(explanation(item, story, data))}</p>
@@ -521,7 +543,7 @@ export function renderGuide(root, all, checks, today, ind, a7, helpers = null) {
   if (!all.length) { root.replaceChildren(); return; }
   const data = { ...guideData(all, checks, today, a7), ind, a7, helpers };
   lastData = data;
-  const { items, counts, acts, activeAct, next, nextCount } = data;
+  const { items, counts, overdueCount, acts, activeAct, next, nextCount } = data;
   const verifiedN = counts[0] + counts[1] + counts[2];
   const nowIdx = items.findIndex(x => x.h.plazo >= today);
   const ends = (a7?.escenario?.desenlaces || []).map(x => `<a class="ag-end" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(tr(x.nombre))} ↗</a>`).join('');
@@ -541,11 +563,15 @@ export function renderGuide(root, all, checks, today, ind, a7, helpers = null) {
         <div class="ag-label"><span>${t('Explorar por resultado')}</span><time datetime="${today}">${esc(fmtDate(today))}</time></div>
         <div class="ag-count"><b>${verifiedN}</b> / ${all.length} <span>${t('comprobadas con datos públicos')}</span></div>
         <div class="ag-meter" role="group" aria-label="${t('Regla cronológica de las {n} predicciones', { n: all.length })}">
-          ${items.map((it, i) => `${i === nowIdx ? `<span class="ag-now-mark" title="${t('Hoy')}"><b>${t('HOY')}</b></span>` : ''}<button type="button" class="ag-pip ag-g${it.group}" data-pip="${it.idx}" title="${esc(`${fmtDate(it.h.plazo)} · ${tr(it.h.titulo)}`)}" aria-label="${esc(`${pad(i + 1)}: ${tr(it.h.titulo)}`)}"></button>`).join('')}
+          ${items.map((it, i) => `${i === nowIdx ? `<span class="ag-now-mark" title="${t('Hoy')}"><b>${t('HOY')}</b></span>` : ''}<button type="button" class="ag-pip ${it.overdue ? 'ag-g-over' : `ag-g${it.group}`}" data-pip="${it.idx}" title="${esc(`${fmtDate(it.h.plazo)} · ${tr(it.h.titulo)}`)}" aria-label="${esc(`${pad(i + 1)}: ${tr(it.h.titulo)}`)}"></button>`).join('')}
         </div>
         <div class="ag-score-list">
-          ${GROUPS.map(([, symbol, label], i) => `<button type="button" data-result="${i}" ${counts[i] ? '' : 'disabled'}>
-            <span class="ag-g${i}">${symbol}</span><span class="ag-s-lbl">${label()}</span><b>${counts[i]}</b></button>`).join('')}
+          ${GROUPS.map(([, symbol, label], i) => {
+            const n = i === 4 ? counts[4] - overdueCount : counts[i];
+            return `<button type="button" data-result="${i}" ${n ? '' : 'disabled'}>
+            <span class="ag-g${i}">${symbol}</span><span class="ag-s-lbl">${label()}</span><b>${n}</b></button>`;
+          }).join('')}
+          ${overdueCount ? `<button type="button" data-result="overdue"><span class="ag-g-over">!</span><span class="ag-s-lbl">${t('Plazo vencido')}</span><b>${overdueCount}</b></button>` : ''}
         </div>
         <p class="ag-score-note">${t('Las predicciones describen un futuro posible. El recuento indica cuánto hemos podido medir, no la probabilidad de que ocurra.')}</p>
       </div>

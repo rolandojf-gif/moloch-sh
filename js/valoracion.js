@@ -3,26 +3,35 @@
    para que los dos lean siempre la misma valoración. Sin dependencias del navegador. */
 
 export const OPEN = ['todavía no evaluable', 'sin evidencia suficiente'];
+const MIRROR80_PLAZO = '2026-12-31';
 const addDays = (d, k) => new Date(Date.parse(d) + k * 86400e3).toISOString().slice(0, 10);
 
 /* Valoración del observatorio: fija, o calculada por una regla del recolector (data/indicadores.json → checks). */
-export function resolve(val, checks) {
+export function resolve(val, checks, today) {
   if (!val?.regla) return val;
   const c = checks?.[val.regla];
-  if (c) return { ...val, v: c.v, texto: c.texto, fecha: c.fecha, sentido: c.sentido || null, i18n: c.i18n };
+  if (c) {
+    // Protección frente a data/indicadores.json heredado con mirror80 marcado como adelantado/cumplido.
+    if (val.regla === 'mirror80' && !OPEN.includes(c.v)) {
+      const v = today && today > MIRROR80_PLAZO ? 'sin evidencia suficiente' : 'todavía no evaluable';
+      const i18n = c.i18n?.en ? { en: { ...(c.i18n.en.texto ? { texto: c.i18n.en.texto } : {}) } } : c.i18n;
+      return { ...val, v, texto: c.texto, fecha: c.fecha, sentido: null, i18n };
+    }
+    return { ...val, v: c.v, texto: c.texto, fecha: c.fecha, sentido: c.sentido || null, i18n: c.i18n };
+  }
   if (val.v) return val;
   return { ...val, v: 'sin evidencia suficiente', texto: 'La regla no ha podido calcularse en la última recogida.' };
 }
-export const valOf = (h, quien, checks) => resolve((h.valoraciones || []).find(v => v.quien === quien), checks) || null;
+export const valOf = (h, quien, checks, today) => resolve((h.valoraciones || []).find(v => v.quien === quien), checks, today) || null;
 
 /* Estimación: sólo para hitos sin valoración posible todavía (plazo no vencido o sin medida directa).
    Devuelve el veredicto; la vista añade el texto de los métodos «autores» y «ritmo». */
-export function estimateCore(h, checks, a) {
+export function estimateCore(h, checks, a, today) {
   const e = h.estimacion;
   if (!e) return null;
   if (e.metodo === 'regla') { const c = checks?.[e.regla]; return c ? { ...e, v: c.v, sentido: c.sentido, texto: c.texto, fecha: c.fecha, i18n: c.i18n } : null; }
   if (e.metodo === 'autores') {
-    const au = valOf(h, 'autores', checks);
+    const au = valOf(h, 'autores', checks, today);
     return au && !OPEN.includes(au.v) ? { ...e, v: au.v, sentido: e.sentido || null, fecha: au.fecha } : null;
   }
   if (e.metodo === 'ritmo') {
@@ -38,11 +47,11 @@ export function estimateCore(h, checks, a) {
 }
 
 /* Veredictos vigentes de todos los hitos, para la instantánea diaria: { id: [observatorio, estimación] }. */
-export function valoraciones(a, checks) {
+export function valoraciones(a, checks, today) {
   const out = {};
   for (const l of a?.lineas || []) for (const h of l.hitos || []) {
-    const o = valOf(h, 'observatorio', checks)?.v ?? null;
-    out[h.id] = [o, OPEN.includes(o) ? estimateCore(h, checks, a)?.v ?? null : null];
+    const o = valOf(h, 'observatorio', checks, today)?.v ?? null;
+    out[h.id] = [o, OPEN.includes(o) ? estimateCore(h, checks, a, today)?.v ?? null : null];
   }
   return out;
 }

@@ -6,7 +6,14 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Sun, 20 Dec 2026 03:54:04 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 20:20:36 GMT</lastBuildDate>
+  <item>
+    <title>AI 2027: «Horizonte de unas tres semanas de trabajo» aún no se puede evaluar</title>
+    <link>https://moloch-sh.netlify.app/#ai2027/horizonte3s</link>
+    <guid isPermaLink="false">valoracion|horizonte3s|observatorio|2026-12-20</guid>
+    <pubDate>Sun, 20 Dec 2026 20:20:36 GMT</pubDate>
+    <description>«Horizonte de unas tres semanas de trabajo»: la valoración del observatorio pasa de «adelantado» a «todavía no evaluable». Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas, y el último modelo que ha medido se publicó el 7 abr 2026. MirrorCode, de Epoch y METR, reimplementa programas enteros a partir de su comportamiento, pero sólo cubre programación acotada y su puntuación no equivale al éxito en tareas generales de tres semanas. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. Por eso no puede darse el hito por adelantado ni por cumplido: MirrorCode queda sólo como pista parcial acotada en programación. La prueba está ya saturada (mejor resultado actual: 98,9 %): su techo limita lo que puede decir sobre tareas generales de varias semanas. Antes: «adelantado». Plazo del escenario: finales de 2026. Está en el parte porque cambia la valoración del observatorio de un hito de AI 2027. Detectado el 2026-12-20. Fuente: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
+  </item>
   <item>
     <title>Artificial Analysis estrena la versión 5.1 de su índice de inteligencia</title>
     <link>https://moloch-sh.netlify.app/#hoy</link>

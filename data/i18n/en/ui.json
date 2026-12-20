@@ -1045,37 +1045,16 @@
   "Iba por detrás": "Running behind",
   "Sin comprobar": "Unchecked",
   "no hay datos públicos": "no public data",
-  "Calendario de las {n} predicciones, con la fecha de hoy": "Calendar of the {n} predictions, with today’s date",
-  "Último plazo · {d}": "Last deadline · {d}",
-  "Próximo · {d}": "Next · {d}",
   "HOY": "TODAY",
-  "Desfase al vencer el plazo": "Gap at the deadline",
   "≈ {n} meses": "≈ {n} months",
-  "Desfase de {n} meses; se da por cumplido entre {lo} y {hi}": "Gap of {n} months; taken as met between {lo} and {hi}",
-  "se cumple entre {lo} y {hi} meses": "met between {lo} and {hi} months",
   "{n} M": "{n} M",
-  "Hoy {a}; meta {o}; proyección a la fecha del plazo {p}": "Today {a}; target {o}; projection to the deadline {p}",
   "meta {x}": "target {x}",
-  "hoy {x}": "today {x}",
-  "al plazo ≈ {x}": "at the deadline ≈ {x}",
-  "Último veredicto": "Latest verdict",
   "Próximo plazo": "Next deadline",
-  "ya cumplida antes de fecha": "already met ahead of time",
-  "para que venza": "until it expires",
-  "Qué predice": "What it predicts",
   "<b>{n}</b> de {total} ya vencidas": "<b>{n}</b> of {total} already expired",
   "Ritmo según los autores:": "Pace according to the authors:",
-  "Ese día vencía {n} más:": [
-   "{n} more expired that day:",
-   "{n} more expired that day:"
-  ],
   "día": [
    "day",
    "days"
-  ],
-  "Vence el mismo día · {n} más": [
-   "{n} more expire the same day",
-   "{n} more expire the same day"
   ],
   "¿Se está cumpliendo AI 2027?": "Is AI 2027 coming true?",
   "AI 2027 imagina, paso a paso, cómo la IA podría superar al mejor programador humano en 2027. Seguimos cada una de sus predicciones fechadas y las contrastamos con datos públicos, sin asignar probabilidades.": "AI 2027 imagines, step by step, how AI could surpass the best human programmer in 2027. We track each of its dated predictions and test them against public data, without assigning probabilities.",
@@ -1138,7 +1117,7 @@
   "¿Puede una IA hacer tareas de tres semanas de un experto humano?": "Can an AI complete three weeks of a human expert’s work?",
   "Para finales de 2026, el mejor agente resolvería con un 80 % de éxito tareas que a una persona experta le llevarían unas tres semanas.": "By late 2026, the best agent would complete with 80% success tasks that would take a human expert about three weeks.",
   "El horizonte temporal mide cuánto tardaría un experto humano en hacer esa tarea, no las horas seguidas que el agente trabaja sin supervisión.": "The time horizon measures how long a human expert would take to do the task, not the hours the agent works continuously unsupervised.",
-  "En programación ya superó el umbral del 80 % en MirrorCode antes del plazo, aunque es una prueba acotada y no demuestra que valga para cualquier oficio.": "In programming it has already passed the 80% threshold on MirrorCode ahead of the deadline, though it is a narrow test and does not prove it holds for every profession.",
+  "METR no mide con fiabilidad por encima de 16 horas y dejó de actualizar su serie en septiembre de 2026. MirrorCode solo sirve como pista parcial acotada en programación y ya está saturada al 98,9 %.": "METR does not measure reliably above 16 hours and stopped updating its series in September 2026. MirrorCode only serves as a narrow partial clue in programming and is now saturated at 98.9%.",
   "¿Puede la IA casi duplicar el ritmo de los descubrimientos en 2026?": "Can AI nearly double the pace of discovery in 2026?",
   "Al cierre de 2026, la propia IA multiplicaría por 1,9 la velocidad de la I+D en IA del laboratorio líder.": "By the end of 2026, AI itself would multiply the speed of the leading lab’s AI R&D by 1.9.",
   "Si una IA acelera el diseño de la siguiente generación de IA, el progreso deja de ser constante y puede entrar en una espiral acumulativa.": "If an AI speeds up the design of the next generation of AI, progress stops being steady and can enter a compounding loop.",
@@ -1172,7 +1151,10 @@
   "Un tratado verificable exige medios técnicos para comprobar cuántos chips o qué entrenamientos hace otro país sin fiarse solo de su palabra.": "A verifiable treaty requires technical means to check how many chips or what training runs another country carries out without taking its word for it.",
   "La fecha está en 2027. La clave no es si hay conversaciones, sino si llegan a firmar un acuerdo con mecanismos reales de verificación.": "The date is in 2027. The key question is not whether talks happen, but whether they sign an agreement with real verification mechanisms.",
   "El plazo ya ha pasado. Falta revisar los datos vigentes.": "The deadline has passed. Current data still needs to be reviewed.",
-  "{name} alcanzó el {score} % en MirrorCode antes del plazo. Es una pista sólida en programación, pero no demuestra que sirva para cualquier trabajo de tres semanas.": "{name} reached {score}% on MirrorCode before the deadline. That is a solid clue in coding, yet it does not prove it works for any three-week job.",
+  "Aún no ha vencido el plazo. {name} alcanzó el {score} % en MirrorCode antes de la fecha, pero es solo una pista parcial acotada en programación (y la prueba ya está saturada al {best} %), no equivale a tareas generales de tres semanas.": "The deadline has not yet passed. {name} reached {score}% on MirrorCode ahead of the date, yet it is only a narrow partial clue in programming (and the benchmark is now saturated at {best}%); it does not equate to general three-week tasks.",
+  "Aún no ha vencido el plazo. {name} alcanzó el {score} % en MirrorCode antes de la fecha, pero es solo una pista parcial acotada en programación, no equivale a tareas generales de tres semanas.": "The deadline has not yet passed. {name} reached {score}% on MirrorCode ahead of the date, yet it is only a narrow partial clue in programming; it does not equate to general three-week tasks.",
+  "METR no mide con fiabilidad por encima de 16 horas y se detuvo en septiembre de 2026. {name} llegó al {score} % en MirrorCode, pero es solo una pista parcial acotada en programación (prueba ya saturada al {best} %), insuficiente para evaluar tareas generales de tres semanas.": "METR does not measure reliably above 16 hours and stopped in September 2026. {name} reached {score}% on MirrorCode, yet it is only a narrow partial clue in programming (benchmark now saturated at {best}%), insufficient to assess general three-week tasks.",
+  "METR no mide con fiabilidad por encima de 16 horas y se detuvo en septiembre de 2026. {name} llegó al {score} % en MirrorCode, pero es solo una pista parcial acotada en programación, insuficiente para evaluar tareas generales de tres semanas.": "METR does not measure reliably above 16 hours and stopped in September 2026. {name} reached {score}% on MirrorCode, yet it is only a narrow partial clue in programming, insufficient to assess general three-week tasks.",
   "El mejor resultado al vencer el plazo fue el {score} % de {name}. Ningún modelo alcanzó el 85 % en las pruebas de Epoch antes de julio de 2025.": "The best score when the deadline expired was {name}’s {score}%. No model reached 85% in Epoch’s tests before July 2025.",
   "Epoch recoge {n} mil millones de dólares anualizados para {company} al cierre de 2025, por encima de los 18.000 millones del guion.": "Epoch records ${n} billion annualised for {company} at the end of 2025, above the script’s $18 billion.",
   "Aún no ha vencido 2026: hoy contamos {n} millones de equivalentes H100 entregados y el último trimestre todavía se está registrando.": "2026 has not ended yet: we count {n} million H100 equivalents shipped so far and the final quarter is still being logged.",
@@ -1183,7 +1165,11 @@
   "previsto {lo}–{hi} m": "expected {lo}–{hi} m",
   "{n} m": "{n} m",
   "{n} %": "{n}%",
-  "{name} en MirrorCode": "{name} on MirrorCode",
+  "Pista parcial solo en programación · prueba saturada (récord actual: {n} %, {model})": "Partial clue in programming only · benchmark saturated (current record: {n}%, {model})",
+  "Pista parcial solo en programación · no mide tareas generales de tres semanas": "Partial clue in programming only · does not measure general three-week tasks",
+  "{name} en MirrorCode (referencia parcial)": "{name} on MirrorCode (partial reference)",
+  "ref. {x}": "ref. {x}",
+  "Plazo vencido · revisión editorial pendiente": "Deadline passed · editorial review pending",
   "{company} (anualizado)": "{company} (annualised)",
   "+{n} pts": "+{n} pts",
   "−{n} pts": "−{n} pts",
@@ -1255,6 +1241,9 @@
   "{n} proveedor": [
    "{n} provider",
    "{n} providers"
-  ]
+  ],
+  "revisión editorial pendiente": "editorial review pending",
+  "Último corte": "Latest cut-off",
+  "Próximo corte": "Next cut-off"
  }
 }
