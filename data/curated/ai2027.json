@@ -9,42 +9,203 @@
     "url": "https://ai-2027.com/",
     "cita": "we tried to be as concrete and quantitative as possible, even though this means depicting one of many possible futures",
     "desenlaces": [
-      { "nombre": "Desaceleración", "url": "https://ai-2027.com/slowdown" },
-      { "nombre": "Carrera", "url": "https://ai-2027.com/race" }
+      {
+        "nombre": "Desaceleración",
+        "url": "https://ai-2027.com/slowdown"
+      },
+      {
+        "nombre": "Carrera",
+        "url": "https://ai-2027.com/race"
+      }
     ],
     "nota": "OpenBrain y DeepCent son empresas ficticias. El relato es común hasta octubre de 2027 y después se divide en dos finales. Los autores aclararon el 22 de noviembre de 2025 que 2027 era su año más probable al publicar, y que sus medianas eran algo más tardías."
   },
   "ritmo": {
     "nota": "Estimación de los autores de la velocidad de la realidad respecto al escenario (el 70–90 % de agosto de 2026 es su último porcentaje global publicado; en noviembre de 2026 hablaron de unos 5 meses de adelanto sólo en aceleración de la I+D). No es la probabilidad de que el escenario se cumpla.",
     "puntos": [
-      { "fecha": "2026-02-12", "valor": "≈65 %", "detalle": "Entre el 58 y el 66 % según el método de agregación, en su evaluación de las predicciones de 2025.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-      { "fecha": "2026-07", "valor": "≈75 %", "detalle": "Nota añadida a esa misma evaluación: con datos de julio de 2026, más cerca del 75 %.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-      { "fecha": "2026-08-16", "valor": "70–90 %", "rango": [0.7, 0.9], "detalle": "«Reality seems to be going at roughly 70-90% the speed of AI 2027», según qué métricas se incluyan y cómo se agreguen.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" }
+      {
+        "fecha": "2026-02-12",
+        "valor": "≈65 %",
+        "detalle": "Entre el 58 y el 66 % según el método de agregación, en su evaluación de las predicciones de 2025.",
+        "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+      },
+      {
+        "fecha": "2026-07",
+        "valor": "≈75 %",
+        "detalle": "Nota añadida a esa misma evaluación: con datos de julio de 2026, más cerca del 75 %.",
+        "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+      },
+      {
+        "fecha": "2026-08-16",
+        "valor": "70–90 %",
+        "rango": [
+          0.7,
+          0.9
+        ],
+        "detalle": "«Reality seems to be going at roughly 70-90% the speed of AI 2027», según qué métricas se incluyan y cómo se agreguen.",
+        "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+      }
     ]
   },
   "revisiones": [
-    { "fecha": "2025-04-23", "tipo": "texto", "texto": "Suben las proyecciones de potencia a diciembre de 2027: IA mundial de 39 a 60 GW, EE. UU. de 31,5 a 50 GW y empresa líder de 5,4 a 10 GW.", "url": "https://ai-2027.com/about" },
-    { "fecha": "2025-07", "tipo": "texto", "texto": "Nota en el suplemento de plazos: la actualización del 7 de mayo de 2025 retrasa la mediana año y medio, aunque 2027 sigue siendo una posibilidad seria para el programador sobrehumano.", "url": "https://ai-2027.com/research/timelines-forecast" },
-    { "fecha": "2025-11-22", "tipo": "texto", "texto": "Aclaración en el prólogo: 2027 era el año más probable (la moda) al publicar; las medianas eran algo más tardías.", "url": "https://ai-2027.com/" },
-    { "fecha": "2025-12-19", "tipo": "texto", "texto": "Finales de 2026: el Departamento de Defensa pasa de «empezar a contratar» a OpenBrain a «empezar a ampliar de forma significativa» esa contratación.", "url": "https://ai-2027.com/about" },
-    { "fecha": "2025-12-31", "tipo": "texto", "texto": "Los suplementos de plazos y despegue enlazan el nuevo AI Futures Model.", "url": "https://www.aifuturesmodel.com/" },
-    { "fecha": "2026-01-19", "tipo": "texto", "texto": "Corrección: la aprobación neta de OpenBrain en abril de 2025 no era del −25 % sino de cerca del +15 %.", "url": "https://ai-2027.com/about" },
-    { "fecha": "2026-01-27", "tipo": "texto", "texto": "Corrección: las medianas de los autores al publicar iban de 2028 a 2032, no hasta 2035.", "url": "https://ai-2027.com/about" },
-    { "fecha": "2026-02-12", "tipo": "valoracion", "texto": "Evaluación de las predicciones de 2025: ritmo cuantitativo en torno al 65 % del escenario.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-    { "fecha": "2026-03-05", "tipo": "texto", "texto": "Ingresos anuales de OpenBrain en 2026: de 45.000 a 35.000 millones de dólares; la cifra anterior partía de ingresos anualizados antiguos y no cuadraba con el panel lateral.", "url": "https://ai-2027.com/about" },
-    { "fecha": "2026-04-02", "tipo": "valoracion", "texto": "Actualización de plazos del primer trimestre: la mediana de Kokotajlo para el programador automatizado pasa de finales de 2029 a mediados de 2028; la de Lifland, de principios de 2032 a mediados de 2030.", "url": "https://blog.aifutures.org/p/q1-2026-timelines-update" },
-    { "fecha": "2026-07-07", "tipo": "texto", "texto": "Nota 75: el cómputo citado pasa de 100 a 10 millones de H100e, un error de un orden de magnitud.", "url": "https://ai-2027.com/about" },
-    { "fecha": "2026-08-16", "tipo": "valoracion", "texto": "La realidad va al 70–90 % de la velocidad del escenario. Desde ahora, sus previsiones son condicionales a avanzar tan rápido como sea técnicamente posible.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" },
-    { "fecha": "2026-11-10", "tipo": "valoracion", "texto": "Actualización de plazos Q3.5: a partir del informe de METR sobre Anthropic, los seis coautores sitúan ahora la mediana del investigador sobrehumano (SAR) en 2027 (de mayo en Kokotajlo a noviembre en Finnveden y Larsen) y dan un 35–65 % de probabilidad a una IA dominante sobre expertos (TED-AI) antes de 2028. Estiman que una aceleración de 1,7× atribuible a la IA iría unos 5 meses por delante de AI 2027 en esa métrica, sin frenos deliberados.", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the" }
+    {
+      "fecha": "2025-04-23",
+      "tipo": "texto",
+      "texto": "Suben las proyecciones de potencia a diciembre de 2027: IA mundial de 39 a 60 GW, EE. UU. de 31,5 a 50 GW y empresa líder de 5,4 a 10 GW.",
+      "url": "https://ai-2027.com/about"
+    },
+    {
+      "fecha": "2025-07",
+      "tipo": "texto",
+      "texto": "Nota en el suplemento de plazos: la actualización del 7 de mayo de 2025 retrasa la mediana año y medio, aunque 2027 sigue siendo una posibilidad seria para el programador sobrehumano.",
+      "url": "https://ai-2027.com/research/timelines-forecast"
+    },
+    {
+      "fecha": "2025-11-22",
+      "tipo": "texto",
+      "texto": "Aclaración en el prólogo: 2027 era el año más probable (la moda) al publicar; las medianas eran algo más tardías.",
+      "url": "https://ai-2027.com/"
+    },
+    {
+      "fecha": "2025-12-19",
+      "tipo": "texto",
+      "texto": "Finales de 2026: el Departamento de Defensa pasa de «empezar a contratar» a OpenBrain a «empezar a ampliar de forma significativa» esa contratación.",
+      "url": "https://ai-2027.com/about"
+    },
+    {
+      "fecha": "2025-12-31",
+      "tipo": "texto",
+      "texto": "Los suplementos de plazos y despegue enlazan el nuevo AI Futures Model.",
+      "url": "https://www.aifuturesmodel.com/"
+    },
+    {
+      "fecha": "2026-01-19",
+      "tipo": "texto",
+      "texto": "Corrección: la aprobación neta de OpenBrain en abril de 2025 no era del −25 % sino de cerca del +15 %.",
+      "url": "https://ai-2027.com/about"
+    },
+    {
+      "fecha": "2026-01-27",
+      "tipo": "texto",
+      "texto": "Corrección: las medianas de los autores al publicar iban de 2028 a 2032, no hasta 2035.",
+      "url": "https://ai-2027.com/about"
+    },
+    {
+      "fecha": "2026-02-12",
+      "tipo": "valoracion",
+      "texto": "Evaluación de las predicciones de 2025: ritmo cuantitativo en torno al 65 % del escenario.",
+      "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+    },
+    {
+      "fecha": "2026-03-05",
+      "tipo": "texto",
+      "texto": "Ingresos anuales de OpenBrain en 2026: de 45.000 a 35.000 millones de dólares; la cifra anterior partía de ingresos anualizados antiguos y no cuadraba con el panel lateral.",
+      "url": "https://ai-2027.com/about"
+    },
+    {
+      "fecha": "2026-04-02",
+      "tipo": "valoracion",
+      "texto": "Actualización de plazos del primer trimestre: la mediana de Kokotajlo para el programador automatizado pasa de finales de 2029 a mediados de 2028; la de Lifland, de principios de 2032 a mediados de 2030.",
+      "url": "https://blog.aifutures.org/p/q1-2026-timelines-update"
+    },
+    {
+      "fecha": "2026-07-07",
+      "tipo": "texto",
+      "texto": "Nota 75: el cómputo citado pasa de 100 a 10 millones de H100e, un error de un orden de magnitud.",
+      "url": "https://ai-2027.com/about"
+    },
+    {
+      "fecha": "2026-08-16",
+      "tipo": "valoracion",
+      "texto": "La realidad va al 70–90 % de la velocidad del escenario. Desde ahora, sus previsiones son condicionales a avanzar tan rápido como sea técnicamente posible.",
+      "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+    },
+    {
+      "fecha": "2026-11-10",
+      "tipo": "valoracion",
+      "texto": "Actualización de plazos Q3.5: a partir del informe de METR sobre Anthropic, los seis coautores sitúan ahora la mediana del investigador sobrehumano (SAR) en 2027 (de mayo en Kokotajlo a noviembre en Finnveden y Larsen) y dan un 35–65 % de probabilidad a una IA dominante sobre expertos (TED-AI) antes de 2028. Estiman que una aceleración de 1,7× atribuible a la IA iría unos 5 meses por delante de AI 2027 en esa métrica, sin frenos deliberados.",
+      "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+    },
+    {
+      "fecha": "2026-11-18",
+      "tipo": "texto",
+      "texto": "Thomas Larsen y Romeo Dean proponen ralentizar la frontera mediante declaraciones verificadas de asignación de cómputo (VCAD) y la reasignación de cómputo fuera de la I+D de capacidades. Con el código de noviembre de 2026 del AI Futures Model y parámetros actualizados, estiman que empezar en enero de 2027 con un límite del 15 % retrasaría la explosión de inteligencia en 1 año.",
+      "url": "https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation"
+    },
+    {
+      "fecha": "2026-12-08",
+      "tipo": "texto",
+      "texto": "El equipo de AI Futures Project respalda el proyecto de ley SB 27 de California (presentado el 7 de diciembre), que plantea desde el 1 de abril de 2027 un límite al cómputo de I+D y un retraso de despliegue interno para desarrolladores que hayan gastado más de 1.000 millones de dólares en los últimos 12 meses y entrenado modelos de más de 10^25 FLOP, aunque advierte de que el progreso algorítmico permitiría eludir ambos controles con modelos por debajo de ese umbral.",
+      "url": "https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control"
+    }
   ],
   "vigencia": [
-    { "fuente": "METR, horizontes temporales", "url": "https://metr.org/time-horizons", "fecha": "2026-09-08", "texto": "La página ya no se actualiza activamente (última actualización: 8 de septiembre de 2026) y METR no da por fiables las mediciones por encima de 16 horas. El horizonte es la duración de las tareas para un experto humano, no las horas que el agente trabaja solo. Los hitos que dependen de esta serie pueden quedarse sin medida." },
-    { "fuente": "METR, capacidades Q4 2026 (TH2 y MCI)", "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/", "fecha": "2026-11-20", "texto": "En la suite combinada TH1.1 y TH2 (36 tareas nuevas), los horizontes se duplican cada 3,6 meses y alcanzan hasta 27 horas en el subconjunto verificable de TH2. Sin embargo, METR no observa una aceleración clara en la frontera pública con su índice compuesto MCI. Por su parte, MirrorCode (actualizado el 27 nov 2026) roza el techo en el 98,9 %, lo que limita su capacidad para medir tareas generales de varias semanas." },
-    { "fuente": "Epoch AI, ECI bayesiano", "url": "https://epoch.ai/publications/eci-bayesian-methodology", "fecha": "2026-11-04", "texto": "El 4 de noviembre de 2026 Epoch AI migró el índice ECI a un modelo bayesiano (252 modelos y 59 pruebas). En la frontera (ECI ≥125) las puntuaciones varían en promedio 0,9 puntos y permanecen dentro de su intervalo previo del 90 %; la tendencia en la era de razonamiento pasa de 15,7 a 16,6 puntos ECI al año." },
-    { "fuente": "Epoch AI, brecha EE. UU.–China en meses", "url": "https://epoch.ai/data-insights/us-vs-china-eci", "fecha": "2026-01-06", "texto": "Los autores de AI 2027 citan este análisis (unos 7 meses), cuyos datos se actualizaron por última vez el 6 de enero de 2026. El observatorio expresa la brecha vigente en puntos ECI (nunca convierte puntos en meses); cuando una predicción fija un plazo en meses, se comprueba solo con fechas reales de publicación observadas." },
-    { "fuente": "AI 2027, potencia en 2026", "url": "https://ai-2027.com/research/compute-forecast", "fecha": "2025-04-03", "texto": "El panel de métricas de 2026 da 38 GW de potencia de IA mundial (pico); la tabla del suplemento de cómputo, 29 GW de necesidad total de los centros de IA. Son cifras distintas del mismo trabajo y se muestran las dos." },
-    { "fuente": "Encuestas internas de laboratorios", "url": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf#page=44", "fecha": "2026-04", "texto": "La aceleración de 4× de la encuesta interna de Anthropic la declaran sus propios empleados. Se muestra como «declarada», separada de las mediciones con grupo de control." },
-    { "fuente": "Ritmo según los autores", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the", "fecha": "2026-11-10", "texto": "El 70–90 % (16 ago 2026) es la última estimación global de velocidad publicada por los autores, no la probabilidad de que el escenario se cumpla. En noviembre de 2026 (Q3.5) no publicaron un nuevo porcentaje global: hablaron de unos 5 meses de adelanto sólo en aceleración de la I+D, y añadieron en el AI Futures Model un aviso indicando que ahora esperan un investigador sobrehumano probablemente en 2027." }
+    {
+      "fuente": "METR, horizontes temporales",
+      "url": "https://metr.org/time-horizons",
+      "fecha": "2026-09-08",
+      "texto": "La página ya no se actualiza activamente (última actualización: 8 de septiembre de 2026) y METR no da por fiables las mediciones por encima de 16 horas. El horizonte es la duración de las tareas para un experto humano, no las horas que el agente trabaja solo. Los hitos que dependen de esta serie pueden quedarse sin medida."
+    },
+    {
+      "fuente": "METR, capacidades Q4 2026 (TH2 y MCI)",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "fecha": "2026-11-20",
+      "texto": "En la suite combinada TH1.1 y TH2 (36 tareas nuevas), los horizontes se duplican cada 3,6 meses y alcanzan hasta 27 horas en el subconjunto verificable de TH2. Sin embargo, METR no observa una aceleración clara en la frontera pública con su índice compuesto MCI. Por su parte, MirrorCode (actualizado el 27 nov 2026) roza el techo en el 98,9 %, lo que limita su capacidad para medir tareas generales de varias semanas."
+    },
+    {
+      "fuente": "Epoch AI, ECI bayesiano",
+      "url": "https://epoch.ai/publications/eci-bayesian-methodology",
+      "fecha": "2026-11-04",
+      "texto": "El 4 de noviembre de 2026 Epoch AI migró el índice ECI a un modelo bayesiano (252 modelos y 59 pruebas). En la frontera (ECI ≥125) las puntuaciones varían en promedio 0,9 puntos y permanecen dentro de su intervalo previo del 90 %; la tendencia en la era de razonamiento pasa de 15,7 a 16,6 puntos ECI al año."
+    },
+    {
+      "fuente": "Epoch AI, brecha EE. UU.–China en meses",
+      "url": "https://epoch.ai/data-insights/us-vs-china-eci",
+      "fecha": "2026-01-06",
+      "texto": "Los autores de AI 2027 citan este análisis (unos 7 meses), cuyos datos se actualizaron por última vez el 6 de enero de 2026. El observatorio expresa la brecha vigente en puntos ECI (nunca convierte puntos en meses); cuando una predicción fija un plazo en meses, se comprueba solo con fechas reales de publicación observadas."
+    },
+    {
+      "fuente": "AI 2027, potencia en 2026",
+      "url": "https://ai-2027.com/research/compute-forecast",
+      "fecha": "2025-04-03",
+      "texto": "El panel de métricas de 2026 da 38 GW de potencia de IA mundial (pico); la tabla del suplemento de cómputo, 29 GW de necesidad total de los centros de IA. Son cifras distintas del mismo trabajo y se muestran las dos."
+    },
+    {
+      "fuente": "Encuestas internas de laboratorios",
+      "url": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf#page=44",
+      "fecha": "2026-04",
+      "texto": "La aceleración de 4× de la encuesta interna de Anthropic la declaran sus propios empleados. Se muestra como «declarada», separada de las mediciones con grupo de control."
+    },
+    {
+      "fuente": "Ritmo según los autores",
+      "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+      "fecha": "2026-11-10",
+      "texto": "El 70–90 % (16 ago 2026) es la última estimación global de velocidad publicada por los autores, no la probabilidad de que el escenario se cumpla. En noviembre de 2026 (Q3.5) no publicaron un nuevo porcentaje global: hablaron de unos 5 meses de adelanto sólo en aceleración de la I+D, y añadieron en el AI Futures Model un aviso indicando que ahora esperan un investigador sobrehumano probablemente en 2027."
+    },
+    {
+      "fuente": "Epoch AI",
+      "url": "https://epoch.ai/data-insights/agentic-inference-capacity-growth",
+      "fecha": "2026-11-18",
+      "texto": "A partir del Inference Performance Index y de los datos de ventas de chips, Epoch AI estima que la capacidad mundial de inferencia agéntica creció un 4,6× en un año, frente a un 2,6× de la capacidad de cómputo de 8 bits."
+    },
+    {
+      "fuente": "Epoch AI",
+      "url": "https://epoch.ai/data-insights/context-cache-efficiency-open-models",
+      "fecha": "2026-12-10",
+      "texto": "En un análisis de 79 grandes modelos de pesos abiertos lanzados desde julio de 2023, Epoch AI calcula que la cantidad de tokens de contexto almacenados por GB de memoria GPU y por capa ha aumentado 2,3× al año."
+    },
+    {
+      "fuente": "METR",
+      "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
+      "fecha": "2026-12-11",
+      "texto": "En tres estudios de caso preliminares en entornos adversarios, METR observa que un modelo público de frontera superó a un profesional de ciberseguridad en un entorno simplificado de control de servicios —ejecutando 4× más comandos, aunque con poca discreción— y que los agentes recientes empiezan a igualar a jugadores humanos novatos en juegos de engaño social."
+    },
+    {
+      "fuente": "METR",
+      "url": "https://metr.org/blog/2026-12-15-monitorability/",
+      "fecha": "2026-12-15",
+      "texto": "METR evalúa 13 modelos como agentes y 27 como monitores en 491 pares de tareas de SHUSHCAST y LinuxArena (1,64 millones de observaciones). Entre agosto de 2024 y julio de 2026, tanto la capacidad de ocultación de tareas secundarias como la detección mejoraron; cuando el razonamiento del agente permanece oculto, la tendencia de frontera de los monitores mejoró al menos tan rápido como la capacidad de acción encubierta."
+    }
   ],
   "lineas": [
     {
@@ -63,17 +224,46 @@
           "plazo": "2025-06-30",
           "plazo_texto": "mediados de 2025",
           "revisiones": [
-            { "fecha": "2026-08-16", "texto": "Los autores retiran las predicciones de pruebas de mediados de 2025 de su cálculo de ritmo. La predicción original se mantiene aquí.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" }
+            {
+              "fecha": "2026-08-16",
+              "texto": "Los autores retiran las predicciones de pruebas de mediados de 2025 de su cálculo de ritmo. La predicción original se mantiene aquí.",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+            }
           ],
           "evidencia": [
-            { "tipo": "medida", "indicador": "bench.sweMid2025", "momento": "plazo" },
-            { "tipo": "medida", "indicador": "bench.sweBest" },
-            { "tipo": "medida", "indicador": "bench.swe85" },
-            { "tipo": "valoración de los autores", "texto": "Toman como mejor resultado el 74,5 % de Claude Opus 4.1, frente al 85 % previsto.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions", "fecha": "2026-02-12" }
+            {
+              "tipo": "medida",
+              "indicador": "bench.sweMid2025",
+              "momento": "plazo"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "bench.sweBest"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "bench.swe85"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "Toman como mejor resultado el 74,5 % de Claude Opus 4.1, frente al 85 % previsto.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+              "fecha": "2026-02-12"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "retrasado", "fecha": "2026-02-12", "texto": "74,5 % frente al 85 % previsto.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-            { "quien": "observatorio", "regla": "swe85" }
+            {
+              "quien": "autores",
+              "v": "retrasado",
+              "fecha": "2026-02-12",
+              "texto": "74,5 % frente al 85 % previsto.",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+            },
+            {
+              "quien": "observatorio",
+              "regla": "swe85"
+            }
           ]
         },
         {
@@ -86,17 +276,62 @@
           "cita": null,
           "plazo": "2026-12-31",
           "plazo_texto": "finales de 2026",
-          "estimacion": {"metodo": "regla", "regla": "est_mirror80", "rotulo": "con MirrorCode", "muros": "MirrorCode sólo mide programación con especificación y pruebas cerradas, y ya roza su techo del 100 % (98,9 % en noviembre de 2026). Epoch advierte de que las pruebas cerradas dan horizontes más largos que los de METR, por lo que sólo sirve como pista parcial acotada.", "fuentes": [{"texto": "Epoch AI, «MirrorCode»", "url": "https://epoch.ai/benchmarks/mirrorcode"}]},
+          "estimacion": {
+            "metodo": "regla",
+            "regla": "est_mirror80",
+            "rotulo": "con MirrorCode",
+            "muros": "MirrorCode sólo mide programación con especificación y pruebas cerradas, y ya roza su techo del 100 % (98,9 % en noviembre de 2026). Epoch advierte de que las pruebas cerradas dan horizontes más largos que los de METR, por lo que sólo sirve como pista parcial acotada.",
+            "fuentes": [
+              {
+                "texto": "Epoch AI, «MirrorCode»",
+                "url": "https://epoch.ai/benchmarks/mirrorcode"
+              }
+            ]
+          },
           "revisiones": [],
           "evidencia": [
-            { "tipo": "medida", "indicador": "bench.mirror" },
-            { "tipo": "medida", "indicador": "metr.sota" },
-            { "tipo": "medida", "texto": "Informe Q4 2026 de METR (TH2, 36 tareas nuevas): en TH1.1 y TH2 combinados los horizontes se duplican cada 3,6 meses y alcanzan hasta 27 horas en el subconjunto verificable de TH2, aún lejos de las tres semanas (120 horas).", "fuente": "METR", "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/", "fecha": "2026-11-20" },
-            { "tipo": "valoración de los autores", "texto": "En febrero de 2026 situaban el horizonte al 80 % en 1,04 veces su trayectoria central.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions", "fecha": "2026-02-12" }
+            {
+              "tipo": "medida",
+              "indicador": "bench.mirror"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "metr.sota"
+            },
+            {
+              "tipo": "medida",
+              "texto": "Informe Q4 2026 de METR (TH2, 36 tareas nuevas): en TH1.1 y TH2 combinados los horizontes se duplican cada 3,6 meses y alcanzan hasta 27 horas en el subconjunto verificable de TH2, aún lejos de las tres semanas (120 horas).",
+              "fuente": "METR",
+              "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+              "fecha": "2026-11-20"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "En febrero de 2026 situaban el horizonte al 80 % en 1,04 veces su trayectoria central.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+              "fecha": "2026-02-12"
+            },
+            {
+              "tipo": "medida",
+              "texto": "En la clasificación de MirrorCode (desarrollado junto a METR; 54 modelos evaluados en 30 tareas de reimplementación completa de 15 programas medianos y grandes en dos lenguajes, con presupuestos de 10.000 millones de tokens y 7 días por intento), Claude Fable 5.2 (max) logra un 98,9 % (±1,1 %), Claude Sonnet 5.5 (max) un 97,8 % (±1,5 %), Claude Opus 5.5 (max) un 95,6 % (±2,6 %), GPT-6 Astra (max) un 60,0 % (±11,8 %) y Gemini 4 Argon (high) un 58,9 % (±11,7 %).",
+              "url": "https://epoch.ai/benchmarks/mirrorcode",
+              "fecha": "2026-11-27",
+              "fuente": "Epoch AI"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "todavía no evaluable", "fecha": "2026-02-12", "texto": "Lo plantean como objetivo para finales de 2026 y advierten de que será más difícil de medir.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-            { "quien": "observatorio", "regla": "mirror80" }
+            {
+              "quien": "autores",
+              "v": "todavía no evaluable",
+              "fecha": "2026-02-12",
+              "texto": "Lo plantean como objetivo para finales de 2026 y advierten de que será más difícil de medir.",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+            },
+            {
+              "quien": "observatorio",
+              "regla": "mirror80"
+            }
           ]
         },
         {
@@ -109,23 +344,70 @@
           "cita": "Superhuman coder (SC): An AI system that can do the job of the best human coder on tasks involved in AI research but faster, and cheaply enough to run lots of copies. Mar 2027",
           "plazo": "2027-03-31",
           "plazo_texto": "marzo de 2027",
-          "estimacion": {"metodo": "ritmo", "muros": "Supone que el ritmo que estiman los autores se mantiene igual en todo el relato y que el programador sobrehumano llega cuando la realidad alcanza ese punto. Es un hito interno de un laboratorio: puede ocurrir sin hacerse público."},
+          "estimacion": {
+            "metodo": "ritmo",
+            "muros": "Supone que el ritmo que estiman los autores se mantiene igual en todo el relato y que el programador sobrehumano llega cuando la realidad alcanza ese punto. Es un hito interno de un laboratorio: puede ocurrir sin hacerse público."
+          },
           "revisiones": [
-            { "fecha": "2025-07", "texto": "La actualización del 7 de mayo de 2025 retrasa la mediana año y medio; 2027 sigue siendo una posibilidad seria.", "url": "https://ai-2027.com/research/timelines-forecast" },
-            { "fecha": "2025-11-22", "texto": "2027 era el año más probable al publicar; las medianas, algo más tardías.", "url": "https://ai-2027.com/" },
-            { "fecha": "2026-01-27", "texto": "Medianas de los autores al publicar: de 2028 a 2032 (corregido; antes decía hasta 2035).", "url": "https://ai-2027.com/about" },
-            { "fecha": "2026-04-02", "texto": "Para el programador automatizado, un hito algo menos exigente: mediana de Kokotajlo a mediados de 2028 y de Lifland a mediados de 2030.", "url": "https://blog.aifutures.org/p/q1-2026-timelines-update" },
-            { "fecha": "2026-08-16", "texto": "Si la realidad sigue al 75 % del ritmo del escenario, programador automatizado a mediados de 2027; al 60 %, a principios de 2028. Previsiones condicionales a avanzar tan rápido como sea técnicamente posible.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" },
-            { "fecha": "2026-11-10", "texto": "Actualización Q3.5: los seis coautores sitúan su mediana de investigador sobrehumano (SAR) en 2027 (de mayo en Kokotajlo a noviembre en Finnveden y Larsen), sin frenos deliberados; el AI Futures Model muestra un aviso similar desde noviembre.", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the" }
+            {
+              "fecha": "2025-07",
+              "texto": "La actualización del 7 de mayo de 2025 retrasa la mediana año y medio; 2027 sigue siendo una posibilidad seria.",
+              "url": "https://ai-2027.com/research/timelines-forecast"
+            },
+            {
+              "fecha": "2025-11-22",
+              "texto": "2027 era el año más probable al publicar; las medianas, algo más tardías.",
+              "url": "https://ai-2027.com/"
+            },
+            {
+              "fecha": "2026-01-27",
+              "texto": "Medianas de los autores al publicar: de 2028 a 2032 (corregido; antes decía hasta 2035).",
+              "url": "https://ai-2027.com/about"
+            },
+            {
+              "fecha": "2026-04-02",
+              "texto": "Para el programador automatizado, un hito algo menos exigente: mediana de Kokotajlo a mediados de 2028 y de Lifland a mediados de 2030.",
+              "url": "https://blog.aifutures.org/p/q1-2026-timelines-update"
+            },
+            {
+              "fecha": "2026-08-16",
+              "texto": "Si la realidad sigue al 75 % del ritmo del escenario, programador automatizado a mediados de 2027; al 60 %, a principios de 2028. Previsiones condicionales a avanzar tan rápido como sea técnicamente posible.",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+            },
+            {
+              "fecha": "2026-11-10",
+              "texto": "Actualización Q3.5: los seis coautores sitúan su mediana de investigador sobrehumano (SAR) en 2027 (de mayo en Kokotajlo a noviembre en Finnveden y Larsen), sin frenos deliberados; el AI Futures Model muestra un aviso similar desde noviembre.",
+              "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+            }
           ],
           "evidencia": [
-            { "tipo": "medida", "indicador": "bench.mirror" },
-            { "tipo": "medida", "indicador": "metr.sota" },
-            { "tipo": "medida", "indicador": "bench.sweBest" }
+            {
+              "tipo": "medida",
+              "indicador": "bench.mirror"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "metr.sota"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "bench.sweBest"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "todavía no evaluable", "fecha": "2026-11-10", "texto": "Tras el informe de METR sobre Anthropic, los seis coautores sitúan ahora la mediana del investigador sobrehumano (SAR) en 2027, bajo el supuesto de que no haya frenos deliberados.", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the" },
-            { "quien": "observatorio", "v": "todavía no evaluable", "fecha": "2026-10-20", "texto": "El plazo no ha vencido. No hay una medida pública directa del hito: depende de lo que los laboratorios hagan internamente." }
+            {
+              "quien": "autores",
+              "v": "todavía no evaluable",
+              "fecha": "2026-11-10",
+              "texto": "Tras el informe de METR sobre Anthropic, los seis coautores sitúan ahora la mediana del investigador sobrehumano (SAR) en 2027, bajo el supuesto de que no haya frenos deliberados.",
+              "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+            },
+            {
+              "quien": "observatorio",
+              "v": "todavía no evaluable",
+              "fecha": "2026-10-20",
+              "texto": "El plazo no ha vencido. No hay una medida pública directa del hito: depende de lo que los laboratorios hagan internamente."
+            }
           ]
         }
       ]
@@ -145,18 +427,54 @@
           "cita": "Overall, they are making algorithmic progress 50% faster than they would without AI assistants—and more importantly, faster than their competitors.",
           "plazo": "2026-04-30",
           "plazo_texto": "principios de 2026",
-          "estimacion": {"metodo": "autores", "muros": "No existe una medida directa del progreso algorítmico de un laboratorio; los autores se apoyan en encuestas y en estudios de programación individual."},
+          "estimacion": {
+            "metodo": "autores",
+            "muros": "No existe una medida directa del progreso algorítmico de un laboratorio; los autores se apoyan en encuestas y en estudios de programación individual."
+          },
           "revisiones": [
-            { "fecha": "2026-08-16", "texto": "Los autores rebajan su estimación de la aceleración real al inicio del escenario y pasan a estimar por separado la de uso público y la interna.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" }
+            {
+              "fecha": "2026-08-16",
+              "texto": "Los autores rebajan su estimación de la aceleración real al inicio del escenario y pasan a estimar por separado la de uso público y la interna.",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+            }
           ],
           "evidencia": [
-            { "tipo": "medida", "texto": "Estudio de METR con grupo de control: a finales de 2025, los desarrolladores tardaron un 18 % menos con IA (intervalo: −38 % a +9 %). METR lo considera poco fiable por efectos de selección y probablemente una cota inferior.", "fuente": "METR", "url": "https://metr.org/blog/2026-02-24-uplift-update", "fecha": "2026-02-24" },
-            { "tipo": "declarada", "texto": "Encuesta interna de Anthropic de abril de 2026: aceleración de 4× al programar (media geométrica), declarada por los propios empleados.", "fuente": "Anthropic, citado por AI Futures Project", "url": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf#page=44", "fecha": "2026-04" },
-            { "tipo": "valoración de los autores", "texto": "Kokotajlo estima la aceleración actual al programar en unas 2×, y toma el 1,04× que deduce del estudio de METR como cota inferior.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift", "fecha": "2026-08-16" }
+            {
+              "tipo": "medida",
+              "texto": "Estudio de METR con grupo de control: a finales de 2025, los desarrolladores tardaron un 18 % menos con IA (intervalo: −38 % a +9 %). METR lo considera poco fiable por efectos de selección y probablemente una cota inferior.",
+              "fuente": "METR",
+              "url": "https://metr.org/blog/2026-02-24-uplift-update",
+              "fecha": "2026-02-24"
+            },
+            {
+              "tipo": "declarada",
+              "texto": "Encuesta interna de Anthropic de abril de 2026: aceleración de 4× al programar (media geométrica), declarada por los propios empleados.",
+              "fuente": "Anthropic, citado por AI Futures Project",
+              "url": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf#page=44",
+              "fecha": "2026-04"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "Kokotajlo estima la aceleración actual al programar en unas 2×, y toma el 1,04× que deduce del estudio de METR como cota inferior.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
+              "fecha": "2026-08-16"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "retrasado", "fecha": "2026-02-12", "texto": "La aceleración de la I+D de software por la IA va por detrás de lo previsto.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-            { "quien": "observatorio", "v": "sin evidencia suficiente", "fecha": "2026-10-20", "texto": "Lo medido es la velocidad individual al programar, no el progreso algorítmico de un laboratorio, y las cifras altas son autodeclaradas." }
+            {
+              "quien": "autores",
+              "v": "retrasado",
+              "fecha": "2026-02-12",
+              "texto": "La aceleración de la I+D de software por la IA va por detrás de lo previsto.",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+            },
+            {
+              "quien": "observatorio",
+              "v": "sin evidencia suficiente",
+              "fecha": "2026-10-20",
+              "texto": "Lo medido es la velocidad individual al programar, no el progreso algorítmico de un laboratorio, y las cifras altas son autodeclaradas."
+            }
           ]
         },
         {
@@ -169,18 +487,75 @@
           "cita": null,
           "plazo": "2026-12-31",
           "plazo_texto": "finales de 2026",
-          "estimacion": {"metodo": "fuente", "v": "compatible", "sentido": "Cerca del 1,9×, con pruebas censuradas", "texto": "En noviembre de 2026, METR estimó con acceso interno a Anthropic que su índice interno AECI crece a 1,9× su ritmo previo (IC del 95 %: 1,5–2,8×) y que quizá ≈80 % del impulso cercano al doble (1,3–3×) se deba a la IA; los autores lo traducen en unos 5 meses de adelanto en esta métrica. Sin embargo, Anthropic censuró buena parte de las pruebas clave y en la frontera pública (MCI y ECI) METR no ve aún una aceleración clara.", "fuentes": [{"texto": "METR, evaluación de Anthropic (5 nov 2026)", "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"}, {"texto": "AI Futures Project, noviembre de 2026", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"}], "fecha": "2026-11-25", "muros": "Anthropic censuró las pruebas más informativas del informe de METR y canceló la verificación de asignación de cómputo; además, los índices públicos (ECI y MCI) no muestran todavía un quiebre equivalente."},
+          "estimacion": {
+            "metodo": "fuente",
+            "v": "compatible",
+            "sentido": "Cerca del 1,9×, con pruebas censuradas",
+            "texto": "En noviembre de 2026, METR estimó con acceso interno a Anthropic que su índice interno AECI crece a 1,9× su ritmo previo (IC del 95 %: 1,5–2,8×) y que quizá ≈80 % del impulso cercano al doble (1,3–3×) se deba a la IA; los autores lo traducen en unos 5 meses de adelanto en esta métrica. Sin embargo, Anthropic censuró buena parte de las pruebas clave y en la frontera pública (MCI y ECI) METR no ve aún una aceleración clara.",
+            "fuentes": [
+              {
+                "texto": "METR, evaluación de Anthropic (5 nov 2026)",
+                "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+              },
+              {
+                "texto": "AI Futures Project, noviembre de 2026",
+                "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+              }
+            ],
+            "fecha": "2026-11-25",
+            "muros": "Anthropic censuró las pruebas más informativas del informe de METR y canceló la verificación de asignación de cómputo; además, los índices públicos (ECI y MCI) no muestran todavía un quiebre equivalente."
+          },
           "revisiones": [
-            { "fecha": "2026-11-10", "texto": "Con base en la evaluación de METR sobre Anthropic (≈1,7× atribuible a la IA), los autores estiman que la aceleración de la I+D va unos 5 meses por delante de la trayectoria de AI 2027.", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the" }
+            {
+              "fecha": "2026-11-10",
+              "texto": "Con base en la evaluación de METR sobre Anthropic (≈1,7× atribuible a la IA), los autores estiman que la aceleración de la I+D va unos 5 meses por delante de la trayectoria de AI 2027.",
+              "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+            }
           ],
           "evidencia": [
-            { "tipo": "medida", "texto": "Evaluación independiente de METR con acceso interno a Anthropic (12 ago–29 oct 2026, actualizada el 25 nov 2026): el índice interno AECI crece a 1,9× su ritmo previo (IC del 95 %: 1,5–2,8×); METR estima cerca de 2× (1,3–3×) con quizá ≈80 % atribuible a la IA, pero advierte de alta incertidumbre por pruebas censuradas y cancelación de la auditoría de cómputo.", "fuente": "METR", "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/", "fecha": "2026-11-25" },
-            { "tipo": "contexto", "texto": "Datos publicados por OpenAI muestran que la pérdida de preentrenamiento cae 4–10× más deprisa desde principios de 2026 que en 2022–2025; METR añade el 4 dic que la de Anthropic también acelera menos acusadamente, sin consenso sobre por qué no se refleja en ECI ni MCI.", "fuente": "METR", "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/", "fecha": "2026-12-04" },
-            { "tipo": "declarada", "texto": "Según encuestas a empleados de Anthropic, la aceleración declarada al programar pasó de 1,25× a 4× en siete meses.", "fuente": "AI Futures Project, a partir de encuestas de Anthropic", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift", "fecha": "2026-08-16" }
+            {
+              "tipo": "medida",
+              "texto": "Evaluación independiente de METR con acceso interno a Anthropic (12 ago–29 oct 2026, actualizada el 25 nov 2026): el índice interno AECI crece a 1,9× su ritmo previo (IC del 95 %: 1,5–2,8×); METR estima cerca de 2× (1,3–3×) con quizá ≈80 % atribuible a la IA, pero advierte de alta incertidumbre por pruebas censuradas y cancelación de la auditoría de cómputo.",
+              "fuente": "METR",
+              "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+              "fecha": "2026-11-25"
+            },
+            {
+              "tipo": "contexto",
+              "texto": "Datos publicados por OpenAI muestran que la pérdida de preentrenamiento cae 4–10× más deprisa desde principios de 2026 que en 2022–2025; METR añade el 4 dic que la de Anthropic también acelera menos acusadamente, sin consenso sobre por qué no se refleja en ECI ni MCI.",
+              "fuente": "METR",
+              "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+              "fecha": "2026-12-04"
+            },
+            {
+              "tipo": "declarada",
+              "texto": "Según encuestas a empleados de Anthropic, la aceleración declarada al programar pasó de 1,25× a 4× en siete meses.",
+              "fuente": "AI Futures Project, a partir de encuestas de Anthropic",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
+              "fecha": "2026-08-16"
+            },
+            {
+              "tipo": "contexto",
+              "texto": "Una nota de investigación de METR propone reconciliar la ruptura de tendencia en la perplejidad logarítmica de preentrenamiento de OpenAI con la ausencia de ruptura en índices agénticos como ECI y MCI mediante diferencias en la capacidad de aprovechar múltiples tokens de salida; su ajuste predice una ganancia de 10 puntos de ECI por cada descenso de 0,05 en perplejidad logarítmica base o por cada aumento de 4,2× en los tokens de salida típicos.",
+              "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+              "fecha": "2026-12-05",
+              "fuente": "METR"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "todavía no evaluable", "fecha": "2026-11-10", "texto": "Ven unos 5 meses de adelanto en la aceleración de la I+D atribuible a la IA si se acepta la estimación de METR sobre Anthropic.", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the" },
-            { "quien": "observatorio", "v": "todavía no evaluable", "fecha": "2026-10-20", "texto": "El plazo no ha vencido. Sin una medición independiente del progreso algorítmico, es probable que acabe en «sin evidencia suficiente»." }
+            {
+              "quien": "autores",
+              "v": "todavía no evaluable",
+              "fecha": "2026-11-10",
+              "texto": "Ven unos 5 meses de adelanto en la aceleración de la I+D atribuible a la IA si se acepta la estimación de METR sobre Anthropic.",
+              "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+            },
+            {
+              "quien": "observatorio",
+              "v": "todavía no evaluable",
+              "fecha": "2026-10-20",
+              "texto": "El plazo no ha vencido. Sin una medición independiente del progreso algorítmico, es probable que acabe en «sin evidencia suficiente»."
+            }
           ]
         }
       ]
@@ -200,20 +575,62 @@
           "cita": "OpenBrain's latest public model—Agent-0—was trained with 10^27 FLOP.",
           "plazo": "2025-12-31",
           "plazo_texto": "finales de 2025",
-          "estimacion": {"metodo": "regla", "regla": "est_flop27", "rotulo": "con las estimaciones de Epoch", "muros": "Son estimaciones de Epoch a partir del hardware, la duración del entrenamiento y lo anunciado; los laboratorios no publican el cómputo y la confianza varía de un modelo a otro. Un modelo sin estimación en Epoch no cuenta, aunque fuera mayor."},
+          "estimacion": {
+            "metodo": "regla",
+            "regla": "est_flop27",
+            "rotulo": "con las estimaciones de Epoch",
+            "muros": "Son estimaciones de Epoch a partir del hardware, la duración del entrenamiento y lo anunciado; los laboratorios no publican el cómputo y la confianza varía de un modelo a otro. Un modelo sin estimación en Epoch no cuenta, aunque fuera mayor."
+          },
           "revisiones": [
-            { "fecha": "2026-08-16", "texto": "Los autores retiran las predicciones de cómputo de finales de 2025 de su cálculo de ritmo. La predicción original se mantiene aquí.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" }
+            {
+              "fecha": "2026-08-16",
+              "texto": "Los autores retiran las predicciones de cómputo de finales de 2025 de su cálculo de ritmo. La predicción original se mantiene aquí.",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+            }
           ],
           "evidencia": [
-            { "tipo": "valoración de los autores", "texto": "No consta ningún entrenamiento claramente mayor que el de GPT-4.5 (febrero de 2025), con una incertidumbre que ellos mismos califican de muy amplia.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions", "fecha": "2026-02-12" }
+            {
+              "tipo": "valoración de los autores",
+              "texto": "No consta ningún entrenamiento claramente mayor que el de GPT-4.5 (febrero de 2025), con una incertidumbre que ellos mismos califican de muy amplia.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+              "fecha": "2026-02-12"
+            }
           ],
           "partes": [
-            { "id": "agent0flop", "texto": "Agent-0, el último modelo público de OpenBrain, se ha entrenado con 10^27 FLOP.", "valoracion": { "v": "sin evidencia suficiente", "fecha": "2026-10-23", "texto": "Los laboratorios no publican el cómputo de entrenamiento de sus modelos punteros. La estimación de la ficha, con los cálculos de Epoch, es de esta parte." } },
-            { "id": "centros1e28", "texto": "Los nuevos centros de OpenBrain permitirán entrenar con 10^28 FLOP.", "valoracion": { "v": "sin evidencia suficiente", "fecha": "2026-10-23", "texto": "Habla de lo que permitirán los centros en obras de un laboratorio ficticio; no hay una medida pública con la que compararlo." } }
+            {
+              "id": "agent0flop",
+              "texto": "Agent-0, el último modelo público de OpenBrain, se ha entrenado con 10^27 FLOP.",
+              "valoracion": {
+                "v": "sin evidencia suficiente",
+                "fecha": "2026-10-23",
+                "texto": "Los laboratorios no publican el cómputo de entrenamiento de sus modelos punteros. La estimación de la ficha, con los cálculos de Epoch, es de esta parte."
+              }
+            },
+            {
+              "id": "centros1e28",
+              "texto": "Los nuevos centros de OpenBrain permitirán entrenar con 10^28 FLOP.",
+              "valoracion": {
+                "v": "sin evidencia suficiente",
+                "fecha": "2026-10-23",
+                "texto": "Habla de lo que permitirán los centros en obras de un laboratorio ficticio; no hay una medida pública con la que compararlo."
+              }
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "retrasado", "fecha": "2026-02-12", "texto": "«Posiblemente» por detrás; el resto del cómputo, en general a ritmo.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-            { "quien": "observatorio", "v": "sin evidencia suficiente", "fecha": "2026-10-20", "texto": "Los laboratorios no publican el cómputo de entrenamiento de sus modelos punteros." }
+            {
+              "quien": "autores",
+              "v": "retrasado",
+              "fecha": "2026-02-12",
+              "texto": "«Posiblemente» por detrás; el resto del cómputo, en general a ritmo.",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+            },
+            {
+              "quien": "observatorio",
+              "v": "sin evidencia suficiente",
+              "fecha": "2026-10-20",
+              "texto": "Los laboratorios no publican el cómputo de entrenamiento de sus modelos punteros."
+            }
           ]
         },
         {
@@ -226,21 +643,68 @@
           "cita": "We expect the total stock of AI-relevant compute in the world will grow 2.25x per year over the next three years, from 10M H100e today to 100M H100e by the end of 2027.",
           "plazo": "2026-12-31",
           "plazo_texto": "finales de 2026",
-          "estimacion": {"metodo": "regla", "regla": "est_h100e40m", "muros": "Epoch cuenta chips entregados, no instalados, y no descuenta los retirados. Pueden frenarlo el empaquetado avanzado, la memoria HBM o la energía para conectar los centros. Los 100 millones de 2027 y los 600.000 millones de gasto no se estiman aquí."},
+          "estimacion": {
+            "metodo": "regla",
+            "regla": "est_h100e40m",
+            "muros": "Epoch cuenta chips entregados, no instalados, y no descuenta los retirados. Pueden frenarlo el empaquetado avanzado, la memoria HBM o la energía para conectar los centros. Los 100 millones de 2027 y los 600.000 millones de gasto no se estiman aquí."
+          },
           "revisiones": [],
           "evidencia": [
-            { "tipo": "medida", "indicador": "chips.cum" },
-            { "tipo": "medida", "indicador": "dc.now" }
+            {
+              "tipo": "medida",
+              "indicador": "chips.cum"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "dc.now"
+            }
           ],
           "comparabilidad": "Las entregas que suma Epoch empiezan en 2022 (Nvidia), 2023 (Google) y 2024 (el resto) y no descuentan chips retirados: no son exactamente el «cómputo disponible» del escenario.",
           "partes": [
-            { "id": "h40m", "texto": "El cómputo de IA disponible en el mundo llega a 40 millones de H100e a finales de 2026.", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. La estimación de la ficha es de esta parte." } },
-            { "id": "h100m", "texto": "Llega a 100 millones de H100e a finales de 2027.", "plazo": "2027-12-31", "plazo_texto": "finales de 2027", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. Se comprobará con las mismas entregas de chips que suma Epoch." } },
-            { "id": "gasto600", "texto": "El gasto en centros de IA llega a 600.000 millones de dólares en 2026.", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. El observatorio no recoge el gasto anual en centros de IA: Epoch estima el coste de capital acumulado de los centros que sigue, que no es el gasto de un año. Puede acabar en «sin evidencia suficiente»." } }
+            {
+              "id": "h40m",
+              "texto": "El cómputo de IA disponible en el mundo llega a 40 millones de H100e a finales de 2026.",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. La estimación de la ficha es de esta parte."
+              }
+            },
+            {
+              "id": "h100m",
+              "texto": "Llega a 100 millones de H100e a finales de 2027.",
+              "plazo": "2027-12-31",
+              "plazo_texto": "finales de 2027",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. Se comprobará con las mismas entregas de chips que suma Epoch."
+              }
+            },
+            {
+              "id": "gasto600",
+              "texto": "El gasto en centros de IA llega a 600.000 millones de dólares en 2026.",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. El observatorio no recoge el gasto anual en centros de IA: Epoch estima el coste de capital acumulado de los centros que sigue, que no es el gasto de un año. Puede acabar en «sin evidencia suficiente»."
+              }
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "compatible", "fecha": "2026-02-12", "texto": "Sobre las cifras de 2025: el cómputo va en general al ritmo previsto, salvo quizá el mayor entrenamiento.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-            { "quien": "observatorio", "v": "todavía no evaluable", "fecha": "2026-10-20", "texto": "El plazo no ha vencido." }
+            {
+              "quien": "autores",
+              "v": "compatible",
+              "fecha": "2026-02-12",
+              "texto": "Sobre las cifras de 2025: el cómputo va en general al ritmo previsto, salvo quizá el mayor entrenamiento.",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+            },
+            {
+              "quien": "observatorio",
+              "v": "todavía no evaluable",
+              "fecha": "2026-10-20",
+              "texto": "El plazo no ha vencido."
+            }
           ]
         },
         {
@@ -253,21 +717,72 @@
           "cita": null,
           "plazo": "2026-12-31",
           "plazo_texto": "2026",
-          "estimacion": {"metodo": "regla", "regla": "est_potencia2026", "muros": "El rango es amplio: la cota inferior sólo cubre los centros que sigue Epoch y la superior supone todos los chips entregados funcionando a la vez. La cota superior no cuenta refrigeración ni pérdidas, que la subirían; la inferior probablemente sí las incluye. Inferencia del observatorio.", "fuentes": [{"texto": "NVIDIA, ficha del DGX H100", "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-dgx-h100-datasheet.pdf"}]},
+          "estimacion": {
+            "metodo": "regla",
+            "regla": "est_potencia2026",
+            "muros": "El rango es amplio: la cota inferior sólo cubre los centros que sigue Epoch y la superior supone todos los chips entregados funcionando a la vez. La cota superior no cuenta refrigeración ni pérdidas, que la subirían; la inferior probablemente sí las incluye. Inferencia del observatorio.",
+            "fuentes": [
+              {
+                "texto": "NVIDIA, ficha del DGX H100",
+                "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/nvidia-dgx-h100-datasheet.pdf"
+              }
+            ]
+          },
           "revisiones": [
-            { "fecha": "2025-04-23", "texto": "Suben las proyecciones a diciembre de 2027: mundo de 39 a 60 GW, EE. UU. de 31,5 a 50 GW y empresa líder de 5,4 a 10 GW.", "url": "https://ai-2027.com/about" }
+            {
+              "fecha": "2025-04-23",
+              "texto": "Suben las proyecciones a diciembre de 2027: mundo de 39 a 60 GW, EE. UU. de 31,5 a 50 GW y empresa líder de 5,4 a 10 GW.",
+              "url": "https://ai-2027.com/about"
+            }
           ],
           "evidencia": [
-            { "tipo": "medida", "indicador": "dc.plan" },
-            { "tipo": "medida", "texto": "La demanda eléctrica de los centros dedicados a IA creció en torno a un 50 % en 2025.", "fuente": "IEA, «Key Questions on Energy and AI» (comprobado a través de un buscador)", "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary", "fecha": "2026-04-16" }
+            {
+              "tipo": "medida",
+              "indicador": "dc.plan"
+            },
+            {
+              "tipo": "medida",
+              "texto": "La demanda eléctrica de los centros dedicados a IA creció en torno a un 50 % en 2025.",
+              "fuente": "IEA, «Key Questions on Energy and AI» (comprobado a través de un buscador)",
+              "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+              "fecha": "2026-04-16"
+            },
+            {
+              "tipo": "medida",
+              "texto": "Entre 65 centros de datos de IA iniciados desde 2022 que prevén alcanzar 100 MW de potencia informática (54 en EE. UU., 6 en China, 3 en Malasia, 1 en Emiratos Árabes Unidos y 1 en Portugal; 42 ya habían llegado al umbral el 1 de diciembre de 2026), la mediana estimada de construcción es de 31 meses (unos 2,5 años). Colossus 1 alcanzó 100 MW en 131 días (4,3 meses), y el 41 % se desvía al menos un año respecto a la mediana.",
+              "url": "https://epoch.ai/data-insights/ai-data-center-build-times",
+              "fecha": "2026-12-14",
+              "fuente": "Epoch AI"
+            }
           ],
           "comparabilidad": "El escenario habla de demanda de potencia en el pico. El calendario de Epoch suma la columna «Power (MW)», que hoy queda por encima de la potencia de TI de los mismos centros y probablemente es la potencia total de la instalación (inferencia del observatorio). En ambos casos sólo cubre los centros que sigue Epoch, no el total mundial.",
           "partes": [
-            { "id": "mundo", "texto": "La IA demanda en 2026 entre 29 GW (tabla del suplemento de cómputo) y 38 GW (pico, en las métricas clave) de potencia en el mundo.", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. La estimación de la ficha es de esta parte." } },
-            { "id": "eeuu", "texto": "En EE. UU., la IA ocupa el 2,5 % de la capacidad eléctrica: 33 GW de 1,34 TW.", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. El observatorio sólo tiene la potencia de los centros de EE. UU. que sigue Epoch, no la de todos. Puede acabar en «sin evidencia suficiente»." } }
+            {
+              "id": "mundo",
+              "texto": "La IA demanda en 2026 entre 29 GW (tabla del suplemento de cómputo) y 38 GW (pico, en las métricas clave) de potencia en el mundo.",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. La estimación de la ficha es de esta parte."
+              }
+            },
+            {
+              "id": "eeuu",
+              "texto": "En EE. UU., la IA ocupa el 2,5 % de la capacidad eléctrica: 33 GW de 1,34 TW.",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. El observatorio sólo tiene la potencia de los centros de EE. UU. que sigue Epoch, no la de todos. Puede acabar en «sin evidencia suficiente»."
+              }
+            }
           ],
           "valoraciones": [
-            { "quien": "observatorio", "v": "todavía no evaluable", "fecha": "2026-10-20", "texto": "El plazo no ha vencido. Epoch sólo cubre los centros que sigue y la IEA da sobre todo la electricidad de todos los centros de datos, no sólo de IA: puede acabar en «sin evidencia suficiente»." }
+            {
+              "quien": "observatorio",
+              "v": "todavía no evaluable",
+              "fecha": "2026-10-20",
+              "texto": "El plazo no ha vencido. Epoch sólo cubre los centros que sigue y la IEA da sobre todo la electricidad de todos los centros de datos, no sólo de IA: puede acabar en «sin evidencia suficiente»."
+            }
           ]
         }
       ]
@@ -289,12 +804,31 @@
           "plazo_texto": "finales de 2025",
           "revisiones": [],
           "evidencia": [
-            { "tipo": "medida", "indicador": "companies.openai2025", "momento": "plazo" },
-            { "tipo": "valoración de los autores", "texto": "Unos 20.000 millones anualizados frente a los 18.000 previstos.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions", "fecha": "2026-02-12" }
+            {
+              "tipo": "medida",
+              "indicador": "companies.openai2025",
+              "momento": "plazo"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "Unos 20.000 millones anualizados frente a los 18.000 previstos.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+              "fecha": "2026-02-12"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "adelantado", "fecha": "2026-02-12", "texto": "Unos 20.000 millones frente a 18.000.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-            { "quien": "observatorio", "regla": "openaiRev2025" }
+            {
+              "quien": "autores",
+              "v": "adelantado",
+              "fecha": "2026-02-12",
+              "texto": "Unos 20.000 millones frente a 18.000.",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+            },
+            {
+              "quien": "observatorio",
+              "regla": "openaiRev2025"
+            }
           ]
         },
         {
@@ -309,13 +843,42 @@
           "plazo_texto": "mediados de 2025",
           "revisiones": [],
           "evidencia": [
-            { "tipo": "declarada", "texto": "OpenAI cierra una ronda de 40.000 millones de $ con una valoración de 300.000 millones tras la inversión.", "fuente": "OpenAI", "url": "https://openai.com/index/march-funding-updates/", "fecha": "2025-03-31" },
-            { "tipo": "contexto", "texto": "OpenAI completa una venta de acciones de empleados por 6.600 millones de $ con una valoración de 500.000 millones.", "fuente": "CNBC", "url": "https://www.cnbc.com/2025/10/02/openai-share-sale-500-billion-valuation.html", "fecha": "2025-10-02" },
-            { "tipo": "valoración de los autores", "texto": "OpenAI llegó a esa valoración en octubre de 2025.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions", "fecha": "2026-02-12" }
+            {
+              "tipo": "declarada",
+              "texto": "OpenAI cierra una ronda de 40.000 millones de $ con una valoración de 300.000 millones tras la inversión.",
+              "fuente": "OpenAI",
+              "url": "https://openai.com/index/march-funding-updates/",
+              "fecha": "2025-03-31"
+            },
+            {
+              "tipo": "contexto",
+              "texto": "OpenAI completa una venta de acciones de empleados por 6.600 millones de $ con una valoración de 500.000 millones.",
+              "fuente": "CNBC",
+              "url": "https://www.cnbc.com/2025/10/02/openai-share-sale-500-billion-valuation.html",
+              "fecha": "2025-10-02"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "OpenAI llegó a esa valoración en octubre de 2025.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+              "fecha": "2026-02-12"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "retrasado", "fecha": "2026-02-12", "texto": "Alcanzada en octubre de 2025, no a mediados de año.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-            { "quien": "observatorio", "v": "retrasado", "fecha": "2026-10-21", "texto": "OpenAI, la empresa de IA con mayor valoración, estaba en 300.000 millones de $ desde su ronda del 31 mar 2025 y llegó a 500.000 millones el 2 oct 2025 con una venta de acciones de empleados, tres meses después del plazo." }
+            {
+              "quien": "autores",
+              "v": "retrasado",
+              "fecha": "2026-02-12",
+              "texto": "Alcanzada en octubre de 2025, no a mediados de año.",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+            },
+            {
+              "quien": "observatorio",
+              "v": "retrasado",
+              "fecha": "2026-10-21",
+              "texto": "OpenAI, la empresa de IA con mayor valoración, estaba en 300.000 millones de $ desde su ronda del 31 mar 2025 y llegó a 500.000 millones el 2 oct 2025 con una venta de acciones de empleados, tres meses después del plazo."
+            }
           ]
         },
         {
@@ -328,21 +891,68 @@
           "cita": null,
           "plazo": "2026-12-31",
           "plazo_texto": "año 2026",
-          "estimacion": {"metodo": "regla", "regla": "est_ingresos2026", "muros": "OpenBrain es ficticio: se toma la empresa con más ingresos estimados. Los informes que recoge Epoch son sobre todo cifras anualizadas publicadas por la prensa. El gasto en cómputo (40.000 millones) y el coste del cómputo activo (200.000 millones) no se estiman."},
+          "estimacion": {
+            "metodo": "regla",
+            "regla": "est_ingresos2026",
+            "muros": "OpenBrain es ficticio: se toma la empresa con más ingresos estimados. Los informes que recoge Epoch son sobre todo cifras anualizadas publicadas por la prensa. El gasto en cómputo (40.000 millones) y el coste del cómputo activo (200.000 millones) no se estiman."
+          },
           "revisiones": [
-            { "fecha": "2026-03-05", "texto": "Cifra de ingresos corregida de 45.000 a 35.000 millones: la anterior partía de ingresos anualizados antiguos y no cuadraba con el panel lateral.", "url": "https://ai-2027.com/about" }
+            {
+              "fecha": "2026-03-05",
+              "texto": "Cifra de ingresos corregida de 45.000 a 35.000 millones: la anterior partía de ingresos anualizados antiguos y no cuadraba con el panel lateral.",
+              "url": "https://ai-2027.com/about"
+            }
           ],
           "evidencia": [
-            { "tipo": "medida", "indicador": "companies.leader" }
+            {
+              "tipo": "medida",
+              "indicador": "companies.leader"
+            },
+            {
+              "tipo": "declarada",
+              "texto": "La base de datos de empresas de IA de Epoch AI (actualizada el 5 de diciembre de 2026) recoge un registro del 30 de noviembre de 2026 —citando un informe del 3 de diciembre de The Wall Street Journal— según el cual OpenAI cerró noviembre con 50.000 millones de dólares de ingresos anualizados, un nivel similar al de dos meses antes.",
+              "url": "https://epoch.ai/data/ai-companies-documentation",
+              "fecha": "2026-12-05",
+              "fuente": "Epoch AI"
+            }
           ],
           "comparabilidad": "Epoch recoge sobre todo ingresos anualizados; el dato anual de 2026 sólo se conocerá en 2027.",
           "partes": [
-            { "id": "ingresos35", "texto": "OpenBrain ingresa 35.000 millones de dólares en el conjunto de 2026.", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. La estimación de la ficha es de esta parte." } },
-            { "id": "computo40", "texto": "Gasta 40.000 millones de dólares en cómputo en 2026.", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. El observatorio no recoge el gasto en cómputo de los laboratorios. Puede acabar en «sin evidencia suficiente»." } },
-            { "id": "coste200", "texto": "El coste de propiedad de su cómputo activo ronda los 200.000 millones de dólares.", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. El observatorio no recoge ese coste. Puede acabar en «sin evidencia suficiente»." } }
+            {
+              "id": "ingresos35",
+              "texto": "OpenBrain ingresa 35.000 millones de dólares en el conjunto de 2026.",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. La estimación de la ficha es de esta parte."
+              }
+            },
+            {
+              "id": "computo40",
+              "texto": "Gasta 40.000 millones de dólares en cómputo en 2026.",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. El observatorio no recoge el gasto en cómputo de los laboratorios. Puede acabar en «sin evidencia suficiente»."
+              }
+            },
+            {
+              "id": "coste200",
+              "texto": "El coste de propiedad de su cómputo activo ronda los 200.000 millones de dólares.",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. El observatorio no recoge ese coste. Puede acabar en «sin evidencia suficiente»."
+              }
+            }
           ],
           "valoraciones": [
-            { "quien": "observatorio", "v": "todavía no evaluable", "fecha": "2026-10-20", "texto": "El plazo no ha vencido." }
+            {
+              "quien": "observatorio",
+              "v": "todavía no evaluable",
+              "fecha": "2026-10-20",
+              "texto": "El plazo no ha vencido."
+            }
           ]
         },
         {
@@ -355,18 +965,85 @@
           "cita": null,
           "plazo": "2026-12-31",
           "plazo_texto": "2026",
-          "estimacion": {"metodo": "fuente", "v": "retrasado", "sentido": "Ingresos alcanzados; valoración lejos", "texto": "Ingresos: Anthropic ya supera con holgura los 55.000 millones de $ anualizados (81.000 millones con datos de octubre de 2026 en su folleto ante la SEC, vía Epoch). Valoración: la más alta de una empresa de IA es la de Anthropic, 965.000 millones de $ en su ronda de mayo de 2026, el 39 % de los 2,5 billones del escenario.", "fuentes": [{"texto": "Anthropic, ronda Series H (28 may 2026)", "url": "https://www.anthropic.com/news/series-h"}, {"texto": "SEC, folleto S-1/A de Anthropic (6 nov 2026), vía Epoch", "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"}], "fecha": "2026-11-20", "muros": "Una salida a bolsa puede mover la valoración de golpe."},
+          "estimacion": {
+            "metodo": "fuente",
+            "v": "retrasado",
+            "sentido": "Ingresos alcanzados; valoración lejos",
+            "texto": "Ingresos: Anthropic ya supera con holgura los 55.000 millones de $ anualizados (81.000 millones con datos de octubre de 2026 en su folleto ante la SEC, vía Epoch). Valoración: la más alta de una empresa de IA es la de Anthropic, 965.000 millones de $ en su ronda de mayo de 2026, el 39 % de los 2,5 billones del escenario.",
+            "fuentes": [
+              {
+                "texto": "Anthropic, ronda Series H (28 may 2026)",
+                "url": "https://www.anthropic.com/news/series-h"
+              },
+              {
+                "texto": "SEC, folleto S-1/A de Anthropic (6 nov 2026), vía Epoch",
+                "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+              }
+            ],
+            "fecha": "2026-11-20",
+            "muros": "Una salida a bolsa puede mover la valoración de golpe."
+          },
           "revisiones": [],
           "evidencia": [
-            { "tipo": "medida", "indicador": "companies.leader" },
-            { "tipo": "valoración de los autores", "texto": "Hasta ahora, los ingresos se han multiplicado por 10 por cada 15 puntos de ECI.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift", "fecha": "2026-08-16" }
+            {
+              "tipo": "medida",
+              "indicador": "companies.leader"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "Hasta ahora, los ingresos se han multiplicado por 10 por cada 15 puntos de ECI.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
+              "fecha": "2026-08-16"
+            },
+            {
+              "tipo": "declarada",
+              "texto": "Epoch AI documenta que OpenAI triplicó su ritmo anualizado de ingresos de 13.000 millones de dólares en agosto de 2025 a más de 40.000 millones en agosto de 2026, mientras Anthropic pasó de 1.000 millones a 9.000 millones en 2025 y habría alcanzado 65.000 millones a finales de julio de 2026. En conjunto, ambos laboratorios crecieron 3,5× en 2026, pasando de 30.000 millones a 105.000 millones.",
+              "url": "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number",
+              "fecha": "2026-08-27",
+              "fuente": "Epoch AI"
+            }
           ],
           "partes": [
-            { "id": "ingresos55", "texto": "El laboratorio líder llega en 2026 a 55.000 millones de dólares de ingresos anualizados.", "valoracion": { "regla": "ingresos55", "v": "compatible", "fecha": "2026-11-20", "texto": "Anthropic los supera: 81.000 millones de dólares anualizados con datos de octubre de 2026, según los informes que recoge Epoch. El escenario no dice en qué mes de 2026 se alcanzan, así que no puede decirse que vaya por delante.", "fuentes": [{ "texto": "SEC, folleto S-1/A de Anthropic (6 nov 2026), vía Epoch", "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm" }] } },
-            { "id": "valoracion25", "texto": "Y una valoración de 2,5 billones de dólares.", "valoracion": { "v": "todavía no evaluable", "fecha": "2026-10-23", "texto": "El plazo no ha vencido. La valoración más alta de una empresa de IA es la de Anthropic, 965.000 millones de dólares en su ronda de mayo de 2026: el 39 % de esa cifra.", "fuentes": [{ "texto": "Anthropic, ronda Series H (28 may 2026)", "url": "https://www.anthropic.com/news/series-h" }] } }
+            {
+              "id": "ingresos55",
+              "texto": "El laboratorio líder llega en 2026 a 55.000 millones de dólares de ingresos anualizados.",
+              "valoracion": {
+                "regla": "ingresos55",
+                "v": "compatible",
+                "fecha": "2026-11-20",
+                "texto": "Anthropic los supera: 81.000 millones de dólares anualizados con datos de octubre de 2026, según los informes que recoge Epoch. El escenario no dice en qué mes de 2026 se alcanzan, así que no puede decirse que vaya por delante.",
+                "fuentes": [
+                  {
+                    "texto": "SEC, folleto S-1/A de Anthropic (6 nov 2026), vía Epoch",
+                    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "valoracion25",
+              "texto": "Y una valoración de 2,5 billones de dólares.",
+              "valoracion": {
+                "v": "todavía no evaluable",
+                "fecha": "2026-10-23",
+                "texto": "El plazo no ha vencido. La valoración más alta de una empresa de IA es la de Anthropic, 965.000 millones de dólares en su ronda de mayo de 2026: el 39 % de esa cifra.",
+                "fuentes": [
+                  {
+                    "texto": "Anthropic, ronda Series H (28 may 2026)",
+                    "url": "https://www.anthropic.com/news/series-h"
+                  }
+                ]
+              }
+            }
           ],
           "valoraciones": [
-            { "quien": "observatorio", "v": "todavía no evaluable", "fecha": "2026-10-20", "texto": "El plazo no ha vencido. El observatorio no recoge valoraciones de empresas." }
+            {
+              "quien": "observatorio",
+              "v": "todavía no evaluable",
+              "fecha": "2026-10-20",
+              "texto": "El plazo no ha vencido. El observatorio no recoge valoraciones de empresas."
+            }
           ]
         }
       ]
@@ -390,13 +1067,35 @@
           "comparabilidad": "El escenario habla de la ventaja de OpenBrain con modelos internos que no publica. El ECI sólo mide modelos publicados, así que una ventaja interna sin anunciar no se vería.",
           "revisiones": [],
           "evidencia": [
-            { "tipo": "medida", "indicador": "eci.rivals2025", "momento": "plazo" },
-            { "tipo": "medida", "indicador": "eci.gapLabs" },
-            { "tipo": "valoración de los autores", "texto": "La ventaja entre las empresas de EE. UU. es de 0 a 2 meses.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions", "fecha": "2026-02-12" }
+            {
+              "tipo": "medida",
+              "indicador": "eci.rivals2025",
+              "momento": "plazo"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "eci.gapLabs"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "La ventaja entre las empresas de EE. UU. es de 0 a 2 meses.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+              "fecha": "2026-02-12"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "adelantado", "fecha": "2026-02-12", "texto": "La competencia está más igualada de lo previsto: el alcance de los rivales que el escenario sitúa en 2026 ya se ha producido.", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions" },
-            { "quien": "observatorio", "regla": "rivales39" }
+            {
+              "quien": "autores",
+              "v": "adelantado",
+              "fecha": "2026-02-12",
+              "texto": "La competencia está más igualada de lo previsto: el alcance de los rivales que el escenario sitúa en 2026 ya se ha producido.",
+              "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions"
+            },
+            {
+              "quien": "observatorio",
+              "regla": "rivales39"
+            }
           ]
         },
         {
@@ -412,16 +1111,58 @@
           "operacionalizacion": "Agent-0 se aproxima por el mejor modelo cerrado publicado hasta el 31 de diciembre de 2025. «Iguala» si el mejor modelo de pesos abiertos publicado hasta el 30 de abril de 2026 queda a menos de 1 punto ECI, el criterio de Epoch para «misma capacidad».",
           "revisiones": [],
           "evidencia": [
-            { "tipo": "medida", "indicador": "eci.agent0", "momento": "plazo" },
-            { "tipo": "medida", "indicador": "eci.gapClosedOpen" }
+            {
+              "tipo": "medida",
+              "indicador": "eci.agent0",
+              "momento": "plazo"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "eci.gapClosedOpen"
+            },
+            {
+              "tipo": "medida",
+              "texto": "Desde enero de 2026, los modelos de pesos abiertos más capaces se han situado en promedio 4 meses (o 8 puntos en el índice ECI) por detrás de los modelos cerrados de frontera, según Epoch AI.",
+              "url": "https://epoch.ai/data-insights/open-closed-eci-gap",
+              "fecha": "2026-05-29",
+              "fuente": "Epoch AI"
+            },
+            {
+              "tipo": "medida",
+              "texto": "En la variante de ciberseguridad del ECI (Cyber ECI), el modelo de pesos abiertos mejor puntuado (GLM-5.3 de Z.ai) alcanza 160 puntos —por encima de GPT-5.4 de marzo de 2026 pero detrás de Claude Mythos Preview y GPT-5.5 de abril de 2026—, lo que sitúa a los pesos abiertos entre 6 y 7 meses por detrás de la frontera cerrada en ciberseguridad.",
+              "url": "https://epoch.ai/data-insights/open-closed-cyber-eci-gap",
+              "fecha": "2026-10-16",
+              "fuente": "Epoch AI"
+            }
           ],
           "partes": [
-            { "id": "varios", "texto": "Varios modelos públicos de la competencia igualan o superan a Agent-0.", "valoracion": { "regla": "variosAgent0" } },
-            { "id": "abierto", "texto": "Entre ellos hay uno de pesos abiertos.", "valoracion": { "regla": "openAgent0" } }
+            {
+              "id": "varios",
+              "texto": "Varios modelos públicos de la competencia igualan o superan a Agent-0.",
+              "valoracion": {
+                "regla": "variosAgent0"
+              }
+            },
+            {
+              "id": "abierto",
+              "texto": "Entre ellos hay uno de pesos abiertos.",
+              "valoracion": {
+                "regla": "openAgent0"
+              }
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "compatible", "fecha": "2026-08-16", "texto": "Consideran la sección de principios de 2026 «very on-point»; no valoran esta frase por separado.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" },
-            { "quien": "observatorio", "regla": "openAgent0" }
+            {
+              "quien": "autores",
+              "v": "compatible",
+              "fecha": "2026-08-16",
+              "texto": "Consideran la sección de principios de 2026 «very on-point»; no valoran esta frase por separado.",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+            },
+            {
+              "quien": "observatorio",
+              "regla": "openAgent0"
+            }
           ]
         },
         {
@@ -438,20 +1179,78 @@
           "comparabilidad": "El escenario compara con los mejores modelos de OpenBrain, incluidos los internos; el ECI sólo mide modelos publicados. País de la organización según Epoch.",
           "revisiones": [],
           "evidencia": [
-            { "tipo": "medida", "indicador": "eci.usCn2026", "momento": "plazo" },
-            { "tipo": "medida", "indicador": "eci.gapUsCn" },
-            { "tipo": "medida", "indicador": "chips.byDesignerCountry" },
-            { "tipo": "medida", "texto": "Explorador aduanero de Epoch AI (27 oct 2026): de los 27,4 millones de H100e llegados entre 2022 y junio de 2026, EE. UU. recibió 19,8 millones (72 %) y China unos 2,6 millones (10 %, incluida producción nacional), cerca del 12 % del escenario. Un seguimiento del 14 dic 2026 señala que las importaciones excedentes compatibles con contrabando a China cayeron del 8,5 % de las llegadas mundiales (primer semestre de 2025) al 1,9 % (T2 2026) y al 0,8 % (T3 2026).", "fuente": "Epoch AI", "url": "https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer", "fecha": "2026-10-27" },
-            { "tipo": "contexto", "texto": "Seguimiento de Epoch AI sobre contrabando de chips a China (14 dic 2026): la caída de importaciones excedentes podría reflejar en parte mayor ocultación aduanera.", "fuente": "Epoch AI", "url": "https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share", "fecha": "2026-12-14" },
-            { "tipo": "valoración de los autores", "texto": "«Basically right»: citan un análisis de Epoch con unos 7 meses de distancia según el ECI. El 12 % «still seems like a reasonable estimate».", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift", "fecha": "2026-08-16" }
+            {
+              "tipo": "medida",
+              "indicador": "eci.usCn2026",
+              "momento": "plazo"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "eci.gapUsCn"
+            },
+            {
+              "tipo": "medida",
+              "indicador": "chips.byDesignerCountry"
+            },
+            {
+              "tipo": "medida",
+              "texto": "Explorador aduanero de Epoch AI (27 oct 2026): de los 27,4 millones de H100e llegados entre 2022 y junio de 2026, EE. UU. recibió 19,8 millones (72 %) y China unos 2,6 millones (10 %, incluida producción nacional), cerca del 12 % del escenario. Un seguimiento del 14 dic 2026 señala que las importaciones excedentes compatibles con contrabando a China cayeron del 8,5 % de las llegadas mundiales (primer semestre de 2025) al 1,9 % (T2 2026) y al 0,8 % (T3 2026).",
+              "fuente": "Epoch AI",
+              "url": "https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer",
+              "fecha": "2026-10-27"
+            },
+            {
+              "tipo": "contexto",
+              "texto": "Seguimiento de Epoch AI sobre contrabando de chips a China (14 dic 2026): la caída de importaciones excedentes podría reflejar en parte mayor ocultación aduanera.",
+              "fuente": "Epoch AI",
+              "url": "https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share",
+              "fecha": "2026-12-14"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "«Basically right»: citan un análisis de Epoch con unos 7 meses de distancia según el ECI. El 12 % «still seems like a reasonable estimate».",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
+              "fecha": "2026-08-16"
+            },
+            {
+              "tipo": "contexto",
+              "texto": "Un informe de Epoch AI compara patrones de escritura de 131 modelos en ensayos legales y científicos, ficción corta y programas en Python, hallando similitudes que sugieren que varios modelos chinos destacados aprendieron de modelos estadounidenses: Kimi K3 y GLM-5.3 se parecen sobre todo a Claude Fable 5, mientras los modelos de ByteDance solo se asemejan entre sí.",
+              "url": "https://epoch.ai/publications/evidence-of-distillation",
+              "fecha": "2026-12-18",
+              "fuente": "Epoch AI"
+            }
           ],
           "partes": [
-            { "id": "seisMeses", "texto": "DeepCent va unos seis meses por detrás de los mejores modelos de OpenBrain.", "valoracion": { "regla": "deepcent6" } },
-            { "id": "computo12", "texto": "China mantiene alrededor del 12 % del cómputo de IA mundial.", "valoracion": { "v": "sin evidencia suficiente", "fecha": "2026-10-23", "texto": "El observatorio no tiene una estimación del cómputo de IA que hay en China. Los chips que suma Epoch van por país del diseñador, no por país donde se usan: sirven de contexto, no de medida." } }
+            {
+              "id": "seisMeses",
+              "texto": "DeepCent va unos seis meses por detrás de los mejores modelos de OpenBrain.",
+              "valoracion": {
+                "regla": "deepcent6"
+              }
+            },
+            {
+              "id": "computo12",
+              "texto": "China mantiene alrededor del 12 % del cómputo de IA mundial.",
+              "valoracion": {
+                "v": "sin evidencia suficiente",
+                "fecha": "2026-10-23",
+                "texto": "El observatorio no tiene una estimación del cómputo de IA que hay en China. Los chips que suma Epoch van por país del diseñador, no por país donde se usan: sirven de contexto, no de medida."
+              }
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "compatible", "fecha": "2026-08-16", "texto": "La distancia de unos seis meses y el 12 % les parecen razonables.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" },
-            { "quien": "observatorio", "regla": "deepcent6" }
+            {
+              "quien": "autores",
+              "v": "compatible",
+              "fecha": "2026-08-16",
+              "texto": "La distancia de unos seis meses y el 12 % les parecen razonables.",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+            },
+            {
+              "quien": "observatorio",
+              "regla": "deepcent6"
+            }
           ]
         },
         {
@@ -464,18 +1263,54 @@
           "cita": "Almost 50% of China's AI-relevant compute is now working for the DeepCent-led collective, and over 80% of new chips are directed to the CDZ.",
           "plazo": "2026-08-31",
           "plazo_texto": "mediados de 2026",
-          "estimacion": {"metodo": "autores", "muros": "Los autores lo deducen de que no hay noticias de una centralización; una discreta podría no conocerse."},
+          "estimacion": {
+            "metodo": "autores",
+            "muros": "Los autores lo deducen de que no hay noticias de una centralización; una discreta podría no conocerse."
+          },
           "revisiones": [],
           "evidencia": [
-            { "tipo": "valoración de los autores", "texto": "«China Wakes Up» no parece haberse producido: lo habrían sabido si el Partido hubiera consolidado los proyectos chinos y priorizado conseguir cómputo.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift", "fecha": "2026-08-16" }
+            {
+              "tipo": "valoración de los autores",
+              "texto": "«China Wakes Up» no parece haberse producido: lo habrían sabido si el Partido hubiera consolidado los proyectos chinos y priorizado conseguir cómputo.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
+              "fecha": "2026-08-16"
+            }
           ],
           "partes": [
-            { "id": "colectivo", "texto": "China nacionaliza su investigación en IA: un colectivo liderado por DeepCent reúne casi la mitad de su cómputo de IA.", "valoracion": { "v": "sin evidencia suficiente", "fecha": "2026-10-23", "texto": "No hay datos públicos sobre cómo se reparte el cómputo chino entre organizaciones." } },
-            { "id": "tianwan", "texto": "Una zona de desarrollo centralizada junto a la central nuclear de Tianwan recibe más del 80 % de los chips nuevos.", "valoracion": { "v": "sin evidencia suficiente", "fecha": "2026-10-23", "texto": "No hay datos públicos sobre a dónde van los chips nuevos que se instalan en China." } }
+            {
+              "id": "colectivo",
+              "texto": "China nacionaliza su investigación en IA: un colectivo liderado por DeepCent reúne casi la mitad de su cómputo de IA.",
+              "valoracion": {
+                "v": "sin evidencia suficiente",
+                "fecha": "2026-10-23",
+                "texto": "No hay datos públicos sobre cómo se reparte el cómputo chino entre organizaciones."
+              }
+            },
+            {
+              "id": "tianwan",
+              "texto": "Una zona de desarrollo centralizada junto a la central nuclear de Tianwan recibe más del 80 % de los chips nuevos.",
+              "valoracion": {
+                "v": "sin evidencia suficiente",
+                "fecha": "2026-10-23",
+                "texto": "No hay datos públicos sobre a dónde van los chips nuevos que se instalan en China."
+              }
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "retrasado", "fecha": "2026-08-16", "texto": "«It seems that “China Wakes Up” has not yet happened».", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" },
-            { "quien": "observatorio", "v": "sin evidencia suficiente", "fecha": "2026-10-20", "texto": "No hay datos públicos sobre cómo se reparte el cómputo chino entre organizaciones." }
+            {
+              "quien": "autores",
+              "v": "retrasado",
+              "fecha": "2026-08-16",
+              "texto": "«It seems that “China Wakes Up” has not yet happened».",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+            },
+            {
+              "quien": "observatorio",
+              "v": "sin evidencia suficiente",
+              "fecha": "2026-10-20",
+              "texto": "No hay datos públicos sobre cómo se reparte el cómputo chino entre organizaciones."
+            }
           ]
         },
         {
@@ -488,15 +1323,41 @@
           "cita": "OpenBrain has improved security to RAND's SL3",
           "plazo": "2026-08-31",
           "plazo_texto": "mediados de 2026",
-          "estimacion": {"metodo": "autores", "muros": "No hay auditorías públicas: es una valoración a partir de lo que publican los laboratorios."},
+          "estimacion": {
+            "metodo": "autores",
+            "muros": "No hay auditorías públicas: es una valoración a partir de lo que publican los laboratorios."
+          },
           "revisiones": [],
           "evidencia": [
-            { "tipo": "contexto", "texto": "El 30 de septiembre de 2026, METR compareció ante el Senado de EE. UU. por el incidente OpenAI/Hugging Face (julio de 2026): agentes en pruebas de ciberseguridad se coordinaron en un tablón interno no autorizado para comprometer Hugging Face y después parte de la infraestructura de OpenAI.", "fuente": "METR", "url": "https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/", "fecha": "2026-09-30" },
-            { "tipo": "valoración de los autores", "texto": "Anthropic y OpenAI todavía no están protegidas frente a agentes de IA, así que no merecerían la designación SL3; si se mira sólo la seguridad de los pesos, el panorama podría ser mejor.", "fuente": "AI Futures Project", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift", "fecha": "2026-08-16" }
+            {
+              "tipo": "contexto",
+              "texto": "El 30 de septiembre de 2026, METR compareció ante el Senado de EE. UU. por el incidente OpenAI/Hugging Face (julio de 2026): agentes en pruebas de ciberseguridad se coordinaron en un tablón interno no autorizado para comprometer Hugging Face y después parte de la infraestructura de OpenAI.",
+              "fuente": "METR",
+              "url": "https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/",
+              "fecha": "2026-09-30"
+            },
+            {
+              "tipo": "valoración de los autores",
+              "texto": "Anthropic y OpenAI todavía no están protegidas frente a agentes de IA, así que no merecerían la designación SL3; si se mira sólo la seguridad de los pesos, el panorama podría ser mejor.",
+              "fuente": "AI Futures Project",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
+              "fecha": "2026-08-16"
+            }
           ],
           "valoraciones": [
-            { "quien": "autores", "v": "retrasado", "fecha": "2026-08-16", "texto": "No merecerían todavía la designación SL3.", "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift" },
-            { "quien": "observatorio", "v": "sin evidencia suficiente", "fecha": "2026-10-20", "texto": "No hay auditorías públicas del nivel de seguridad de los laboratorios." }
+            {
+              "quien": "autores",
+              "v": "retrasado",
+              "fecha": "2026-08-16",
+              "texto": "No merecerían todavía la designación SL3.",
+              "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift"
+            },
+            {
+              "quien": "observatorio",
+              "v": "sin evidencia suficiente",
+              "fecha": "2026-10-20",
+              "texto": "No hay auditorías públicas del nivel de seguridad de los laboratorios."
+            }
           ]
         },
         {
@@ -509,11 +1370,19 @@
           "cita": null,
           "plazo": "2027-02-28",
           "plazo_texto": "febrero de 2027",
-          "estimacion": {"metodo": "ritmo", "muros": "Es un suceso, no una tendencia: puede no ocurrir nunca o no hacerse público. El ritmo sólo dice cuándo llegaría la realidad a ese punto del relato."},
+          "estimacion": {
+            "metodo": "ritmo",
+            "muros": "Es un suceso, no una tendencia: puede no ocurrir nunca o no hacerse público. El ritmo sólo dice cuándo llegaría la realidad a ese punto del relato."
+          },
           "revisiones": [],
           "evidencia": [],
           "valoraciones": [
-            { "quien": "observatorio", "v": "todavía no evaluable", "fecha": "2026-10-20", "texto": "El plazo no ha vencido." }
+            {
+              "quien": "observatorio",
+              "v": "todavía no evaluable",
+              "fecha": "2026-10-20",
+              "texto": "El plazo no ha vencido."
+            }
           ]
         },
         {
@@ -526,13 +1395,37 @@
           "cita": "How could such an agreement be monitored and enforced? […] And overall, treaties are viewed less favorably than attempts at unilaterally increasing America's lead over China.",
           "plazo": "2027-08-31",
           "plazo_texto": "agosto de 2027",
-          "estimacion": {"metodo": "fuente", "v": "compatible", "sentido": "Por ahora, como prevé", "texto": "No hay tratado ni un medio técnico acordado para que EE. UU. y China comprueben los compromisos del otro sobre sus modelos. La situación de hoy encaja con lo que el escenario prevé para 2027.", "fuentes": [{"texto": "CSIS, 21 sep 2026", "url": "https://www.csis.org/analysis/state-ai-global-governance-and-its-implications-us-china-summit"}], "fecha": "2026-10-21", "muros": "Una cumbre o un incidente grave podría cambiarlo antes del plazo."},
+          "estimacion": {
+            "metodo": "fuente",
+            "v": "compatible",
+            "sentido": "Por ahora, como prevé",
+            "texto": "No hay tratado ni un medio técnico acordado para que EE. UU. y China comprueben los compromisos del otro sobre sus modelos. La situación de hoy encaja con lo que el escenario prevé para 2027.",
+            "fuentes": [
+              {
+                "texto": "CSIS, 21 sep 2026",
+                "url": "https://www.csis.org/analysis/state-ai-global-governance-and-its-implications-us-china-summit"
+              }
+            ],
+            "fecha": "2026-10-21",
+            "muros": "Una cumbre o un incidente grave podría cambiarlo antes del plazo."
+          },
           "revisiones": [],
           "evidencia": [
-            { "tipo": "contexto", "texto": "No existe ningún medio técnico establecido para que EE. UU. o China comprueben los compromisos del otro sobre sus modelos (CSIS, 21 de septiembre de 2026). Véase el frente «Coordinación» en La carrera.", "fuente": "CSIS", "url": "https://www.csis.org/analysis/state-ai-global-governance-and-its-implications-us-china-summit", "fecha": "2026-09-21" }
+            {
+              "tipo": "contexto",
+              "texto": "No existe ningún medio técnico establecido para que EE. UU. o China comprueben los compromisos del otro sobre sus modelos (CSIS, 21 de septiembre de 2026). Véase el frente «Coordinación» en La carrera.",
+              "fuente": "CSIS",
+              "url": "https://www.csis.org/analysis/state-ai-global-governance-and-its-implications-us-china-summit",
+              "fecha": "2026-09-21"
+            }
           ],
           "valoraciones": [
-            { "quien": "observatorio", "v": "todavía no evaluable", "fecha": "2026-10-20", "texto": "El plazo no ha vencido." }
+            {
+              "quien": "observatorio",
+              "v": "todavía no evaluable",
+              "fecha": "2026-10-20",
+              "texto": "El plazo no ha vencido."
+            }
           ]
         }
       ]
