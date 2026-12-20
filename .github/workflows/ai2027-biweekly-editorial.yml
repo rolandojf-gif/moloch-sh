@@ -1,0 +1,86 @@
+name: Revisión editorial quincenal de AI 2027
+
+# Auditoría quincenal de fuentes primarias de AI 2027 (días 1 y 15 a las 07:00 UTC) o manual.
+# Usa la API directa de Gemini (modelo Helium con Search Grounding) sin dependencias extra,
+# valida HTTP 200 y paridad ES/EN antes de escribir y abre una PR sólo si hay cambios
+# verificados y pasan todas las pruebas del observatorio.
+on:
+  schedule:
+    - cron: '0 7 1,15 * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Simular sin modificar archivos ni abrir PR'
+        type: boolean
+        default: false
+      gemini_model:
+        description: 'Modelo Gemini (vacío = gemini-helium)'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ai2027-biweekly-editorial
+  cancel-in-progress: false
+
+jobs:
+  editorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Comprobar novedades verificadas en fuentes primarias
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.gemini_model || vars.GEMINI_AI2027_MODEL || 'gemini-helium' }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/check_ai2027_editorial.mjs --dry-run
+          else
+            node scripts/check_ai2027_editorial.mjs
+          fi
+      - name: Detectar cambios verificados
+        id: cambios
+        if: inputs.dry_run != true
+        run: |
+          if git diff --quiet -- data/curated/ai2027.json data/i18n/en/ai2027.json; then
+            echo "hay_cambios=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay_cambios=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Pruebas unitarias, i18n y recogida con fixtures
+        if: steps.cambios.outputs.hay_cambios == 'true'
+        run: node --test tests/*.test.mjs
+      - name: Validar datos curados y traducciones
+        if: steps.cambios.outputs.hay_cambios == 'true'
+        run: |
+          node scripts/validate.mjs
+          node scripts/i18n.mjs --faltan
+      - name: Pruebas de navegador (humo, idioma y paridad ES/EN)
+        if: steps.cambios.outputs.hay_cambios == 'true'
+        env:
+          CHROME: google-chrome
+        run: |
+          node tests/humo.mjs
+          node tests/idioma.mjs
+          node tests/paridad.mjs
+      - name: Abrir PR con cambios verificados
+        if: steps.cambios.outputs.hay_cambios == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: editorial/ai2027-biweekly
+          delete-branch: true
+          commit-message: 'editorial(ai2027): novedades verificadas de fuentes primarias'
+          title: 'editorial(ai2027): revisión quincenal verificada'
+          body-path: .ai2027-pr-summary.md
+          add-paths: |
+            data/curated/ai2027.json
+            data/i18n/en/ai2027.json
+          author: moloch-editorial <41898282+github-actions[bot]@users.noreply.github.com>
+          committer: moloch-editorial <41898282+github-actions[bot]@users.noreply.github.com>

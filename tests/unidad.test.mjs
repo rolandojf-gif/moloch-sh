@@ -108,6 +108,18 @@ test('valoración: la regla manda y, si no se calcula, se dice', () => {
   assert.equal(resolve(v, {}).v, 'sin evidencia suficiente');
   const fija = { quien: 'observatorio', v: 'compatible' };
   assert.equal(resolve(fija, {}), fija);
+
+  const m = { quien: 'observatorio', regla: 'mirror80' };
+  const legacy = { mirror80: { v: 'adelantado', sentido: 'Llegó al 80 % mucho antes del plazo', texto: 'saturada', fecha: '2026-12-20', i18n: { en: { texto: 'saturated', sentido: 'Reached 80%' } } } };
+  const before = resolve(m, legacy, '2026-12-20');
+  assert.equal(before.v, 'todavía no evaluable');
+  assert.equal(before.sentido, null);
+  assert.equal(before.i18n.en.sentido, undefined);
+  assert.equal(before.i18n.en.texto, 'saturated');
+  assert.equal(resolve(m, legacy).v, 'todavía no evaluable', 'compatibilidad hacia atrás sin today');
+  const after = resolve(m, legacy, '2027-01-01');
+  assert.equal(after.v, 'sin evidencia suficiente');
+  assert.equal(after.sentido, null);
 });
 
 test('lector de zip: entradas guardadas y comprimidas', () => {
@@ -434,22 +446,37 @@ test('chipsBlock y companiesBlock: asOf acotado a TODAY, trimestres completos y 
 });
 
 test('checks: ingresos55, concordancia singular en variosAgent0 y saturación en mirror80', () => {
-  const c1 = checks({
+  const baseInd = {
     companies: { leader: { v: 81e9, company: 'OpenAI', asOf: '2026-10-01' } },
     eci: { series: { points: [] }, agent0: { closed: { model: 'M1', org: 'OpenAI', eci: 165 }, rivals: [{ model: 'M2', org: 'Anthropic', eci: 165.5, date: '2026-04-10' }] } },
     bench: { mirrorSeries: { v: [{ d: '2026-09-01', n: 'M1', v: 93.4, rec: true }] } }
-  }, '2026-11-20');
+  };
+  const c1 = checks(baseInd, '2026-11-20');
   assert.equal(c1.ingresos55.v, 'compatible');
   assert.match(c1.ingresos55.texto, /81 mil millones/);
   assert.match(c1.ingresos55.i18n.en.texto, /\$81 billion/);
   assert.match(c1.variosAgent0.texto, /1 laboratorio distinto de OpenAI publicó/, 'concordancia singular en español');
+  assert.equal(c1.mirror80.v, 'todavía no evaluable');
+  assert.equal(c1.mirror80.sentido, null);
   assert.match(c1.mirror80.texto, /ya saturada \(mejor resultado actual: 93,4 %\)/);
   assert.match(c1.mirror80.i18n.en.texto, /now saturated \(current best: 93\.4%\)/);
+  assert.match(c1.mirror80.texto, /pista parcial acotada en programación/);
+  assert.match(c1.mirror80.i18n.en.texto, /partial signal limited to programming/);
+  assert.equal(c1.est_mirror80.v, 'adelantado', 'est_mirror80 se emite como pista parcial aunque ya se superase el 80 %');
+  assert.match(c1.est_mirror80.texto, /Pista parcial acotada en MirrorCode/);
+  assert.match(c1.est_mirror80.texto, /ya saturada \(mejor resultado actual: 93,4 %\)/);
+  assert.match(c1.est_mirror80.i18n.en.texto, /Partial signal limited to MirrorCode/);
 
   const c2 = checks({ companies: { leader: { v: 40e9, company: 'OpenAI', asOf: '2026-10-01' } } }, '2026-11-20');
   assert.equal(c2.ingresos55.v, 'todavía no evaluable');
-  const c3 = checks({ companies: { leader: { v: 40e9, company: 'OpenAI', asOf: '2026-12-31' } } }, '2027-01-05');
+  const c3 = checks({
+    companies: { leader: { v: 40e9, company: 'OpenAI', asOf: '2026-12-31' } },
+    bench: { mirrorSeries: { v: [{ d: '2026-09-01', n: 'M1', v: 93.4, rec: true }] } }
+  }, '2027-01-05');
   assert.equal(c3.ingresos55.v, 'retrasado');
+  assert.equal(c3.mirror80.v, 'sin evidencia suficiente');
+  assert.equal(c3.mirror80.sentido, null);
+  assert.match(c3.mirror80.texto, /ya saturada \(mejor resultado actual: 93,4 %\)/);
 });
 
 test('usoVaiven y distancias AA en el parte: filtro de vaivén y deduplicación causal', () => {

@@ -717,24 +717,44 @@ function checksIn(ind, TODAY, F) {
     };
   }
   // «Horizonte de tres semanas» (fin de 2026): los autores lo plantean con el horizonte al 80 % de METR, que ya no mide
-  // por encima de 16 horas. Se contrasta con MirrorCode: «compatible» si el mejor resultado llega al MIRROR_UMBRAL.
+  // por encima de 16 horas. MirrorCode sólo cubre programación acotada y está saturado, así que no permite dar el hito
+  // por adelantado ni por cumplido de forma definitiva: queda como pista parcial en c.est_mirror80.
   const ms = ind.bench?.mirrorSeries, mt = ind.metr?.sota, PLAZO3S = '2026-12-31';
   if (ms?.v?.length) {
     const upto = ms.v.filter(p => p.d <= PLAZO3S), best = upto.slice().sort((a, b) => b.v - a.v)[0];
     const reach = upto.find(p => p.v >= MIRROR_UMBRAL) || null, over = TODAY > PLAZO3S;
-    const v = reach ? byDate(reach.d, PLAZO3S) : over ? 'retrasado' : 'todavía no evaluable';
+    const v = over ? 'sin evidencia suficiente' : 'todavía no evaluable';
     const metr = mt?.v != null ? `${mt.detenida ? T(`, y el último modelo que ha medido se publicó el ${dia(mt.ultimo)}`, `, and the last model it has measured was published on ${dia(mt.ultimo)}`) : ''}` : '';
     const sat = best && best.v >= 90 ? T(` La prueba está ya saturada (mejor resultado actual: ${es(best.v)} %): su techo limita lo que puede decir sobre tareas generales de varias semanas.`,
       ` The benchmark is now saturated (current best: ${es(best.v)}%): its ceiling limits what it can say about general multi-week tasks.`) : '';
+    const mcFinding = reach
+      ? T(`El primer modelo que llega al ${MIRROR_UMBRAL} % es ${reach.n}, con un ${es(reach.v)} %, publicado el ${dia(reach.d)}.`,
+        `The first model to reach ${MIRROR_UMBRAL}% is ${reach.n}, with ${es(reach.v)}%, published on ${dia(reach.d)}.`)
+      : best
+        ? T(`Mejor resultado ${over ? 'hasta el plazo' : 'hasta hoy'}: ${es(best.v)} %, de ${best.n}, publicado el ${dia(best.d)}.`,
+          `Best result ${over ? 'up to the deadline' : 'to date'}: ${es(best.v)}%, from ${best.n}, published on ${dia(best.d)}.`)
+        : '';
     c.mirror80 = {
-      v, sentido: { adelantado: T('Llegó al 80 % mucho antes del plazo', 'Reached 80% well before the deadline'), compatible: T('Llegó al 80 % a tiempo', 'Reached 80% on time'), retrasado: T('No llegó al 80 % a tiempo', 'Did not reach 80% on time') }[v] || null,
-      texto: T(`Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas${metr}. El observatorio lo contrasta con MirrorCode, de Epoch y METR: reimplementar programas enteros a partir de su comportamiento, con tareas que a un ingeniero le llevarían semanas. ${reach ? `El primer modelo que llega al ${MIRROR_UMBRAL} % es ${reach.n}, con un ${es(reach.v)} %, publicado el ${dia(reach.d)}.` : `Mejor resultado ${over ? 'hasta el plazo' : 'hasta hoy'}: ${es(best.v)} %, de ${best.n}, publicado el ${dia(best.d)}.`} Regla (lectura del observatorio): «compatible» si al vencer el plazo el mejor resultado llega al ${MIRROR_UMBRAL} %. MirrorCode sólo cubre programación y su puntuación no es el porcentaje de éxito en tareas de tres semanas.${sat}`,
-        `The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours${metr}. The observatory checks it against MirrorCode, from Epoch and METR: reimplementing whole programs from their behaviour, with tasks that would take an engineer weeks. ${reach ? `The first model to reach ${MIRROR_UMBRAL}% is ${reach.n}, with ${es(reach.v)}%, published on ${dia(reach.d)}.` : `Best result ${over ? 'up to the deadline' : 'to date'}: ${es(best.v)}%, from ${best.n}, published on ${dia(best.d)}.`} Rule (the observatory’s reading): “consistent” if, when the deadline expires, the best result reaches ${MIRROR_UMBRAL}%. MirrorCode only covers programming and its score is not the success rate on three-week tasks.${sat}`)
+      v, sentido: null,
+      texto: T(`Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas${metr}. MirrorCode, de Epoch y METR, reimplementa programas enteros a partir de su comportamiento, pero sólo cubre programación acotada y su puntuación no equivale al éxito en tareas generales de tres semanas. ${mcFinding} Por eso no puede darse el hito por adelantado ni por cumplido: MirrorCode queda sólo como pista parcial acotada en programación.${sat}`,
+        `The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours${metr}. MirrorCode, from Epoch and METR, reimplements whole programs from their behaviour, but it only covers bounded programming and its score is not equivalent to success on general three-week tasks. ${mcFinding} For that reason the milestone cannot be marked ahead or met: MirrorCode remains only a partial signal limited to programming.${sat}`)
     };
-    // Estimación: desde el récord actual, al ritmo de la recta que mejor se ajusta a los récords de los últimos 12 meses
-    // (o a todos, si hay menos de dos).
+    // Estimación / pista parcial: si ya se superó el 80 % se emite como pista provisional acotada en programación
+    // sin alterar la valoración oficial; si aún no se alcanza, se proyecta por regresión lineal sobre los récords.
     const recs = ms.v.filter(p => p.rec), yr = recs.filter(p => daysBetween(p.d, TODAY) <= 365), pts = yr.length >= 2 ? yr : recs;
-    if (!reach && pts.length >= 2) {
+    if (reach) {
+      const ev = byDate(reach.d, PLAZO3S);
+      c.est_mirror80 = {
+        v: ev,
+        sentido: {
+          adelantado: T('Pista parcial por delante en programación', 'Partial signal ahead in programming'),
+          compatible: T('Pista parcial en plazo en programación', 'Partial signal on track in programming'),
+          retrasado: T('Pista parcial tardía en programación', 'Partial signal late in programming')
+        }[ev],
+        texto: T(`Pista parcial acotada en MirrorCode (sólo programación): ${reach.n} alcanzó el ${es(reach.v)} % el ${dia(reach.d)}, por encima del umbral del ${MIRROR_UMBRAL} %.${sat} No cambia la valoración oficial del observatorio porque MirrorCode sólo cubre programación con especificación cerrada y no mide tareas generales de tres semanas.`,
+          `Partial signal limited to MirrorCode (programming only): ${reach.n} reached ${es(reach.v)}% on ${dia(reach.d)}, above the ${MIRROR_UMBRAL}% threshold.${sat} It does not change the observatory’s official assessment because MirrorCode only covers programming with a closed specification and does not measure general three-week tasks.`)
+      };
+    } else if (pts.length >= 2) {
       const t = pts.map(p => daysBetween(pts[0].d, p.d)), y = pts.map(p => p.v), k = pts.length;
       const mt_ = t.reduce((a, b) => a + b, 0) / k, my = y.reduce((a, b) => a + b, 0) / k;
       const slope = t.reduce((a, ti, i) => a + (ti - mt_) * (y[i] - my), 0) / t.reduce((a, ti) => a + (ti - mt_) ** 2, 0);
