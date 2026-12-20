@@ -5,7 +5,7 @@ import { guideData, quizDiagnosis } from '../js/ai2027-guide.js';
 import { valOf, resolve } from '../js/valoracion.js';
 import { statusDate, isOverdue, verdictText, timelineMode, groupIdx, renderHero } from '../js/ai2027.js';
 import { checks as buildChecks } from '../scripts/indicadores.mjs';
-import { checkParity, isAllowedPrimaryUrl, registerTranslation, verifyAndApplyProposals, formatPrSummary } from '../scripts/check_ai2027_editorial.mjs';
+import { checkParity, isAllowedPrimaryUrl, registerTranslation, validateRevisionScope, validateVigenciaScope, validateEvidenciaRelevance, buildPrompt, verifyAndApplyProposals, formatPrSummary } from '../scripts/check_ai2027_editorial.mjs';
 import { setDictionary, find } from '../js/i18n.js';
 
 const hito = (id, plazo, v) => ({
@@ -180,13 +180,13 @@ test('check_ai2027_editorial: valida dominio primario, HTTP 200, paridad ES/EN y
   const proposals = {
     revisiones: [
       { fecha: '2026-12-28', tipo: 'valoracion', url: 'https://blog.aifutures.org/p/new-ok', texto_es: 'Balance de fin de 2026: 2 hitos adelantados.', texto_en: 'End of 2026 review: 2 milestones ahead.' },
-      { fecha: '2026-12-28', tipo: 'valoracion', url: 'https://blog.aifutures.org/p/not-found', texto_es: 'URL rota 404.', texto_en: 'Broken 404 URL.' },
-      { fecha: '2026-12-28', tipo: 'valoracion', url: 'https://blog.aifutures.org/p/new-ok', texto_es: 'Cifra 3 en ES.', texto_en: 'Figure 4 in EN.' },
+      { fecha: '2026-12-28', tipo: 'valoracion', url: 'https://blog.aifutures.org/p/not-found', texto_es: 'Actualización de ritmo con URL rota 404.', texto_en: 'Pace update with broken 404 URL.' },
+      { fecha: '2026-12-28', tipo: 'valoracion', url: 'https://blog.aifutures.org/p/new-ok', texto_es: 'Actualización de ritmo: cifra 3 en ES.', texto_en: 'Pace update: figure 4 in EN.' },
       { fecha: '2026-11-10', tipo: 'valoracion', url: 'https://blog.aifutures.org/p/existing', texto_es: 'Ya existe.', texto_en: 'Already exists.' }
     ],
     hito_updates: [
-      { hito_id: 'sc2027', destino: 'revision', fecha: '2026-12-28', url: 'https://metr.org/blog/ok-200', texto_es: 'Actualización de diciembre de 2026.', texto_en: 'December 2026 update.' },
-      { hito_id: 'desconocido', destino: 'revision', fecha: '2026-12-28', url: 'https://metr.org/blog/ok-200', texto_es: 'No existe.', texto_en: 'Does not exist.' }
+      { hito_id: 'sc2027', destino: 'revision', fecha: '2026-12-28', url: 'https://blog.aifutures.org/p/q4-timelines-update', texto_es: 'Actualización de medianas de diciembre de 2026.', texto_en: 'December 2026 medians update.' },
+      { hito_id: 'desconocido', destino: 'revision', fecha: '2026-12-28', url: 'https://blog.aifutures.org/p/q4-timelines-update', texto_es: 'No existe.', texto_en: 'Does not exist.' }
     ]
   };
   const verifyUrl = async url => url.includes('not-found') ? { ok: false, status: 404, reason: 'HTTP 404' } : { ok: true, status: 200 };
@@ -215,11 +215,11 @@ test('check_ai2027_editorial: registra en same (sin duplicados) fuentes idéntic
     vigencia: [
       {
         fecha: '2026-12-22',
-        url: 'https://epoch.ai/data-insights/dc-update',
+        url: 'https://epoch.ai/publications/dc-methodology-2026',
         fuente_es: 'Epoch AI (AI data centers)',
         fuente_en: 'Epoch AI (AI data centers)',
-        texto_es: 'Epoch actualiza los datos de centros de IA a diciembre de 2026.',
-        texto_en: 'Epoch updates AI data centre figures as of December 2026.'
+        texto_es: 'Epoch cambia la metodología de estimación de potencia de centros de IA en diciembre de 2026.',
+        texto_en: 'Epoch updates its AI data centre power estimation methodology in December 2026.'
       }
     ],
     hito_updates: [
@@ -231,6 +231,7 @@ test('check_ai2027_editorial: registra en same (sin duplicados) fuentes idéntic
         url: 'https://epoch.ai/data-insights/chips-update',
         fuente_es: 'Epoch AI (Data Insight)',
         fuente_en: 'Epoch AI (Data Insight)',
+        justificacion: 'Contrasta directamente el umbral de 40 millones de H100e del hito h100e40m.',
         texto_es: 'Las entregas acumuladas alcanzan 40 millones de H100e.',
         texto_en: 'Cumulative deliveries reach 40 million H100e.'
       },
@@ -242,6 +243,7 @@ test('check_ai2027_editorial: registra en same (sin duplicados) fuentes idéntic
         url: 'https://epoch.ai/gradient-updates/2026-12',
         fuente_es: 'Epoch AI (Gradient Updates)',
         fuente_en: 'Epoch AI (Gradient Updates)',
+        justificacion: 'Documenta el balance anual de entregas de cómputo acumulado para h100e40m.',
         texto_es: 'Resumen de fin de año en 2026.',
         texto_en: 'Year-end summary in 2026.'
       },
@@ -253,6 +255,7 @@ test('check_ai2027_editorial: registra en same (sin duplicados) fuentes idéntic
         url: 'https://epoch.ai/data-insights/note',
         fuente_es: 'Epoch AI, nota técnica',
         fuente_en: 'Epoch AI, technical note',
+        justificacion: 'Aclara cómo se contabilizan los chips entregados frente a instalados en h100e40m.',
         texto_es: 'Nota metodológica de diciembre de 2026.',
         texto_en: 'Methodological note from December 2026.'
       }
@@ -291,6 +294,163 @@ test('check_ai2027_editorial: registra en same (sin duplicados) fuentes idéntic
     assert.notEqual(find(s), null, `sin cobertura i18n para «${s}»`);
   }
 });
+
+test('check_ai2027_editorial: descarta revision, vigencia y evidencia fuera de criterio estricto', async () => {
+  const prompt = buildPrompt({ actualizado: '2026-12-20', revisiones: [], vigencia: [], lineas: [] }, '2026-12-20');
+  assert.match(prompt, /RECHAZA propuestas de ley/);
+  assert.match(prompt, /RECHAZA papers o data insights temáticos/);
+  assert.match(prompt, /justificacion/);
+
+  const baseA7 = {
+    actualizado: '2026-12-20',
+    revisiones: [],
+    vigencia: [],
+    lineas: [{ id: 'programacion', hitos: [{ id: 'horizonte3s', revisiones: [], evidencia: [] }] }]
+  };
+  const proposals = {
+    revisiones: [
+      // Fuera de criterio: propuesta de reasignación de cómputo / VCAD
+      {
+        fecha: '2026-11-18',
+        tipo: 'texto',
+        url: 'https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation',
+        texto_es: 'Thomas Larsen y Romeo Dean proponen ralentizar la frontera mediante declaraciones verificadas (VCAD) y reasignación de cómputo.',
+        texto_en: 'Thomas Larsen and Romeo Dean propose slowing the frontier via verified compute reallocation declarations (VCAD).'
+      },
+      // Fuera de criterio: respaldo legislativo SB 27
+      {
+        fecha: '2026-12-08',
+        tipo: 'texto',
+        url: 'https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control',
+        texto_es: 'El equipo de AI Futures Project respalda el proyecto de ley SB 27 de California.',
+        texto_en: 'The AI Futures Project team endorses California bill SB 27.'
+      },
+      // Fuera de criterio: análisis externo de METR en revisiones
+      {
+        fecha: '2026-12-15',
+        tipo: 'valoracion',
+        url: 'https://metr.org/blog/2026-12-15-monitorability/',
+        texto_es: 'METR evalúa 13 modelos como agentes y 27 como monitores.',
+        texto_en: 'METR evaluates 13 models as agents and 27 as monitors.'
+      },
+      // En criterio: cambio real de medianas/ritmo del escenario
+      {
+        fecha: '2026-12-29',
+        tipo: 'valoracion',
+        url: 'https://blog.aifutures.org/p/q4-2026-timelines-update',
+        texto_es: 'Actualización de plazos Q4 2026: las medianas de los autores se mantienen en 2027.',
+        texto_en: 'Q4 2026 timelines update: the authors medians remain in 2027.'
+      }
+    ],
+    vigencia: [
+      // Fuera de criterio: data insight temático (inferencia agéntica 4,6x)
+      {
+        fecha: '2026-11-18',
+        url: 'https://epoch.ai/data-insights/agentic-inference-capacity-growth',
+        fuente_es: 'Epoch AI',
+        fuente_en: 'Epoch AI',
+        texto_es: 'Epoch AI estima que la capacidad de inferencia agéntica creció 4,6× en el último año.',
+        texto_en: 'Epoch AI estimates that agentic inference capacity grew 4.6× over the past year.'
+      },
+      // Fuera de criterio: data insight temático (caché de contexto)
+      {
+        fecha: '2026-12-10',
+        url: 'https://epoch.ai/data-insights/context-cache-efficiency-open-models',
+        fuente_es: 'Epoch AI',
+        fuente_en: 'Epoch AI',
+        texto_es: 'En 79 modelos de pesos abiertos, los tokens de contexto por GB de memoria GPU crecieron 2,3× al año.',
+        texto_en: 'Across 79 open-weight models, context tokens per GB of GPU memory increased 2.3× per year.'
+      },
+      // Fuera de criterio: estudios preliminares METR agentes vs adversarios
+      {
+        fecha: '2026-12-11',
+        url: 'https://metr.org/notes/2026-12-11-agents-vs-adversaries/',
+        fuente_es: 'METR',
+        fuente_en: 'METR',
+        texto_es: 'En tres estudios de caso preliminares en entornos adversarios, un modelo ejecutó 4× más comandos.',
+        texto_en: 'In three preliminary case studies in adversarial settings, a model ran 4× as many commands.'
+      },
+      // Fuera de criterio: paper METR monitorizabilidad
+      {
+        fecha: '2026-12-15',
+        url: 'https://metr.org/blog/2026-12-15-monitorability/',
+        fuente_es: 'METR',
+        fuente_en: 'METR',
+        texto_es: 'METR evalúa 13 modelos como agentes y 27 como monitores en ocultación de tareas secundarias.',
+        texto_en: 'METR evaluates 13 models as agents and 27 as monitors on side-task concealment.'
+      },
+      // En criterio: aviso real de saturación / cambio metodológico de una fuente del observatorio
+      {
+        fecha: '2026-12-29',
+        url: 'https://epoch.ai/benchmarks/mirrorcode',
+        fuente_es: 'Epoch AI, saturación de MirrorCode',
+        fuente_en: 'Epoch AI, MirrorCode saturation',
+        texto_es: 'MirrorCode alcanza su techo del 99 % y Epoch anuncia una corrección metodológica de la escala.',
+        texto_en: 'MirrorCode hits its 99% ceiling and Epoch announces a methodological correction to the scale.'
+      }
+    ],
+    hito_updates: [
+      // Fuera de criterio: evidencia sin justificación
+      {
+        hito_id: 'horizonte3s',
+        destino: 'evidencia',
+        tipo: 'contexto',
+        fecha: '2026-12-29',
+        url: 'https://metr.org/blog/2026-12-29-note',
+        fuente_es: 'METR',
+        fuente_en: 'METR',
+        texto_es: 'Nota general de fin de año 2026.',
+        texto_en: 'General year-end 2026 note.'
+      },
+      // Fuera de criterio: evidencia con justificación vaga por afinidad temática
+      {
+        hito_id: 'horizonte3s',
+        destino: 'evidencia',
+        tipo: 'contexto',
+        fecha: '2026-12-29',
+        url: 'https://metr.org/blog/2026-12-29-vague',
+        fuente_es: 'METR',
+        fuente_en: 'METR',
+        justificacion: 'Tiene afinidad temática con la IA y aporta contexto general.',
+        texto_es: 'Otro estudio general de 2026.',
+        texto_en: 'Another general 2026 study.'
+      },
+      // En criterio: evidencia con justificación concreta ligada a horizonte3s
+      {
+        hito_id: 'horizonte3s',
+        destino: 'evidencia',
+        tipo: 'medida',
+        fecha: '2026-12-29',
+        url: 'https://metr.org/blog/2026-12-29-th2-update',
+        fuente_es: 'METR',
+        fuente_en: 'METR',
+        justificacion: 'Mide el nuevo techo de horas de tareas de programación en TH2 frente a las 120 h de horizonte3s.',
+        texto_es: 'METR actualiza TH2 a 34 horas verificables al cierre de 2026.',
+        texto_en: 'METR updates TH2 to 34 verifiable hours at the end of 2026.'
+      }
+    ]
+  };
+
+  assert.equal(validateRevisionScope(proposals.revisiones[0]).ok, false);
+  assert.equal(validateRevisionScope(proposals.revisiones[1]).ok, false);
+  assert.equal(validateRevisionScope(proposals.revisiones[2]).ok, false);
+  assert.equal(validateRevisionScope(proposals.revisiones[3]).ok, true);
+  for (let i = 0; i < 4; i++) assert.equal(validateVigenciaScope(proposals.vigencia[i]).ok, false);
+  assert.equal(validateVigenciaScope(proposals.vigencia[4]).ok, true);
+  assert.equal(validateEvidenciaRelevance(proposals.hito_updates[0]).ok, false);
+  assert.equal(validateEvidenciaRelevance(proposals.hito_updates[1]).ok, false);
+  assert.equal(validateEvidenciaRelevance(proposals.hito_updates[2]).ok, true);
+
+  const res = await verifyAndApplyProposals(baseA7, { exact: {}, same: [] }, proposals, {
+    today: '2026-12-29',
+    verifyUrl: async () => ({ ok: true, status: 200 })
+  });
+  assert.deepEqual(res.accepted.map(a => a.kind), ['revision', 'vigencia', 'evidencia:horizonte3s']);
+  assert.equal(res.rejected.length, 9);
+  // La justificación no se escribe en el JSON curado (para respetar el esquema de validate.mjs).
+  assert.equal(res.nextA7.lineas[0].hitos[0].evidencia[0].justificacion, undefined);
+});
+
 
 
 

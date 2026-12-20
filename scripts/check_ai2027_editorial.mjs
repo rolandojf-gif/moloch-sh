@@ -36,10 +36,71 @@ export const PRIMARY_HOSTS = new Set([
   'www.epoch.ai'
 ]);
 
+export const SCENARIO_HOSTS = new Set([
+  'ai-2027.com',
+  'www.ai-2027.com',
+  'blog.aifutures.org',
+  'aifutures.org',
+  'www.aifutures.org',
+  'aifuturesmodel.com',
+  'www.aifuturesmodel.com'
+]);
+
 const DAYMONTH = /^\d{4}-\d{2}(-\d{2})?$/;
 const EVID_TYPES = new Set(['medida', 'declarada', 'valoración de los autores', 'contexto']);
 const REV_TYPES = new Set(['texto', 'valoracion']);
 const USER_AGENT = 'moloch-sh-editorial/1.0 (+https://github.com/rolandojf-gif/moloch-sh)';
+
+const REVISION_OUT_OF_SCOPE = /\b(sb\s*\d+|proyecto de ley|legislation|legislaci[oó]n|bill\b|ensayo de pol[ií]tica|policy\s+(?:proposal|essay|brief)|propuesta de pol[ií]tica|propuesta regulatoria|regulatory proposal|gobernanza|governance|vcad|compute[- ]reallocation|reasignaci[oó]n de c[oó]mputo|pacing[- ]ai|deployment[- ]lag|safety-case-based pacing|respalda el proyecto|endors(?:e|es|ing)\b)\b/i;
+const REVISION_IN_SCOPE = /\b(mediana|median|ritmo|pace|velocidad|speed|probabilidad|probability|plazos?|timelines?|escenario|scenario|correcci[oó]n|corregid[oa]|actualizaci[oó]n|update|grading|evaluaci[oó]n de (?:las )?predicciones|balance|suplemento|pr[oó]logo|changelog|hitos?|milestones?|sar\b|ted-ai|programador sobrehumano|superhuman|despegue|takeoff|aifuturesmodel)\b/i;
+const VIGENCIA_SIGNAL = /\b(metodolog[ií]a|methodology|methodological|bayesian[oa]?|bayesiano|saturad[oa]|saturated|saturaci[oó]n|saturation|techo|ceiling|ya no se actualiza|no longer.*updated|dej[oó] de actualizar|discontinued|descontinuad[oa]|deprecad[oa]|deprecated|error(?:es)?|correcci[oó]n|correction|corrected|errata|disponibilidad|availability|acceso|access|retirad[oa]|removed|recalibr|nueva versi[oó]n|new version|cambio de escala|scale change|fiabilidad|fiable|reliable|redacted|censurad[oa]|congelad[oa]|frozen|aviso editorial|editorial notice|cobertura de la fuente|source coverage|p[aá]gina archivada|archived)\b/i;
+const VIGENCIA_THEMATIC_URL = /\/(?:data-insights|notes|gradient-updates)\//i;
+const VAGUE_JUSTIFICACION = /\b(afinidad tem[aá]tica|thematic affinity|tema similar|similar topic|contexto general|general context|relacionado con (?:la )?ia|related to ai|relevante en general|generally relevant|inter[eé]s general|general interest)\b/i;
+
+const hostOf = raw => { try { return new URL(raw).hostname.toLowerCase(); } catch { return ''; } };
+
+/* revision: SOLO cambios reales en texto, fechas, medianas o estimaciones de ritmo/probabilidad de AI 2027 / AI Futures Project. */
+export function validateRevisionScope(item) {
+  const host = hostOf(item?.url || '');
+  if (!SCENARIO_HOSTS.has(host)) {
+    return { ok: false, reason: 'revision solo admite cambios del escenario AI 2027 / AI Futures Project, no análisis externos' };
+  }
+  const combined = `${item?.url || ''} ${item?.texto_es || ''} ${item?.texto_en || ''}`;
+  const isDirectScenarioSite = host === 'ai-2027.com' || host === 'www.ai-2027.com';
+  if (!isDirectScenarioSite && REVISION_OUT_OF_SCOPE.test(combined)) {
+    return { ok: false, reason: 'fuera de alcance para revision: propuesta legislativa, gobernanza o ensayo de política' };
+  }
+  if (!isDirectScenarioSite && !REVISION_IN_SCOPE.test(combined)) {
+    return { ok: false, reason: 'fuera de alcance para revision: no modifica texto, fechas, medianas ni ritmo/probabilidad del escenario' };
+  }
+  return { ok: true };
+}
+
+/* vigencia: SOLO cambios metodológicos, corrección de errores, saturación de benchmarks o cambios de acceso/disponibilidad. */
+export function validateVigenciaScope(item) {
+  const combined = `${item?.fuente_es || ''} ${item?.fuente_en || ''} ${item?.texto_es || ''} ${item?.texto_en || ''}`;
+  const hasValiditySignal = VIGENCIA_SIGNAL.test(combined);
+  if (!hasValiditySignal) {
+    return { ok: false, reason: 'fuera de alcance para vigencia: paper o data insight temático sin cambio metodológico, corrección, saturación ni disponibilidad de fuente' };
+  }
+  if (VIGENCIA_THEMATIC_URL.test(item?.url || '') && !/\b(metodolog[ií]a|methodology|error(?:es)?|correcci[oó]n|correction|errata|saturad[oa]|saturated|saturaci[oó]n|techo|ceiling|ya no se actualiza|no longer.*updated|discontinued|descontinuad[oa]|disponibilidad|availability|acceso|access|cambio de escala|recalibr)\b/i.test(combined)) {
+    return { ok: false, reason: 'fuera de alcance para vigencia: data insight o nota temática debe ir a evidencia:<hito> o descartarse' };
+  }
+  return { ok: true };
+}
+
+/* evidencia:<hito>: exige justificación breve concreta ligada al hito; descarta encajes vagos por afinidad temática. */
+export function validateEvidenciaRelevance(item) {
+  const just = String(item?.justificacion || '').trim();
+  if (!just) return { ok: false, reason: 'evidencia sin justificación ligada al hito concreto' };
+  if (just.length < 15 || just.split(/\s+/).length < 3) {
+    return { ok: false, reason: 'justificación demasiado escueta para vincular la evidencia al hito' };
+  }
+  if (VAGUE_JUSTIFICACION.test(just)) {
+    return { ok: false, reason: 'justificación vaga por afinidad temática; descartada' };
+  }
+  return { ok: true };
+}
 
 /* Paridad numérica idéntica a tests/i18n.test.mjs: distingue signo, potencias de diez y unidades equivalentes. */
 export function extractNums(s, lang) {
@@ -141,12 +202,15 @@ Estado actual del repositorio (actualizado: ${ai2027.actualizado}; última revis
 Hitos registrados: ${JSON.stringify(hitos)}
 URLs ya registradas (NO repitas entradas que ya estén cubiertas): ${JSON.stringify(existingUrls)}
 
-Reglas estrictas:
-1. Devuelve SOLO novedades publicadas DESPUÉS de lo ya registrado y verificadas directamente en una de las fuentes primarias anteriores mediante Google Search. Si no hay novedades verificadas, devuelve listas vacías.
-2. NUNCA inventes cifras, fechas ni URLs. Toda URL debe pertenecer a ai-2027.com, blog.aifutures.org, aifuturesmodel.com, metr.org o epoch.ai y responder HTTP 200.
-3. Redacta en español (es-ES, decimales con coma, estilo periodístico neutro) e inglés británico (en-GB, decimales con punto, sin tildes ni caracteres españoles).
-4. Las cifras numéricas y unidades equivalentes deben coincidir EXACTAMENTE entre ES y EN (por ejemplo: «1,9×» ↔ «1.9×», «5 meses» ↔ «5 months», «27,4 millones» ↔ «27.4 million»).
-5. Nunca propongas modificar predicciones originales ni citas literales.
+Reglas estrictas de clasificación y relevancia:
+1. Devuelve SOLO novedades publicadas DESPUÉS de lo ya registrado y verificadas directamente en una de las fuentes primarias anteriores mediante Google Search. Si no hay novedades verificadas que cumplan el criterio de destino, devuelve listas vacías.
+2. \`revisiones\` (y \`hito_updates\` con \`destino: "revision"\`): SOLO cambios reales en el texto, fechas, medianas o estimaciones de ritmo/probabilidad del escenario AI 2027 / AI Futures Project (dominios ai-2027.com, blog.aifutures.org, aifuturesmodel.com). RECHAZA propuestas de ley (p. ej. SB 27), ensayos de política, propuestas de gobernanza o reasignación de cómputo (VCAD/pacing) y análisis externos.
+3. \`vigencia\`: SOLO avisos de cambio metodológico, corrección de errores, saturación de benchmarks o cambios de acceso/disponibilidad/mantenimiento en las fuentes que usa el observatorio. RECHAZA papers o data insights temáticos (deben ir a \`hito_updates\` con \`destino: "evidencia"\` si contrastan un hito concreto, o descartarse).
+4. \`hito_updates\` con \`destino: "evidencia"\`: exige un campo \`justificacion\` breve (1 frase concreta) explicando qué dato específico contrasta el hito \`hito_id\`; DESCARTA encajes vagos por mera afinidad temática.
+5. NUNCA inventes cifras, fechas ni URLs. Toda URL debe pertenecer a ai-2027.com, blog.aifutures.org, aifuturesmodel.com, metr.org o epoch.ai y responder HTTP 200.
+6. Redacta en español (es-ES, decimales con coma, estilo periodístico neutro) e inglés británico (en-GB, decimales con punto, sin tildes ni caracteres españoles).
+7. Las cifras numéricas y unidades equivalentes deben coincidir EXACTAMENTE entre ES y EN (por ejemplo: «1,9×» ↔ «1.9×», «5 meses» ↔ «5 months», «27,4 millones» ↔ «27.4 million»).
+8. Nunca propongas modificar predicciones originales ni citas literales.
 
 Responde EXCLUSIVAMENTE con un objeto JSON con este esquema:
 {
@@ -157,7 +221,7 @@ Responde EXCLUSIVAMENTE con un objeto JSON con este esquema:
     { "fecha": "YYYY-MM-DD", "url": "https://...", "fuente_es": "...", "fuente_en": "...", "texto_es": "...", "texto_en": "..." }
   ],
   "hito_updates": [
-    { "hito_id": "id_existente", "destino": "revision|evidencia", "tipo": "medida|declarada|valoración de los autores|contexto", "fecha": "YYYY-MM-DD", "url": "https://...", "fuente_es": "...", "fuente_en": "...", "texto_es": "...", "texto_en": "..." }
+    { "hito_id": "id_existente", "destino": "revision|evidencia", "tipo": "medida|declarada|valoración de los autores|contexto", "fecha": "YYYY-MM-DD", "url": "https://...", "fuente_es": "...", "fuente_en": "...", "justificacion": "1 frase concreta ligada al hito (obligatoria si destino=evidencia)", "texto_es": "...", "texto_en": "..." }
   ]
 }`;
 }
@@ -230,6 +294,8 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
     if (!par.ok) { rejected.push({ kind: 'revision', url: r.url, reason: `paridad ES/EN: ${par.reason}` }); continue; }
     const dup = (nextA7.revisiones || []).some(x => (x.url === r.url && x.fecha === r.fecha) || x.texto === r.texto_es);
     if (dup) { rejected.push({ kind: 'revision', url: r.url, reason: 'ya registrada' }); continue; }
+    const scope = validateRevisionScope(r);
+    if (!scope.ok) { rejected.push({ kind: 'revision', url: r.url, reason: scope.reason }); continue; }
     const u = await checkUrl(r.url);
     if (!u.ok) { rejected.push({ kind: 'revision', url: r.url, reason: `verificación URL: ${u.reason}` }); continue; }
 
@@ -252,6 +318,8 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
     }
     const dup = (nextA7.vigencia || []).some(x => (x.url === v.url && x.fecha === v.fecha) || x.texto === v.texto_es);
     if (dup) { rejected.push({ kind: 'vigencia', url: v.url, reason: 'ya registrada' }); continue; }
+    const scope = validateVigenciaScope(v);
+    if (!scope.ok) { rejected.push({ kind: 'vigencia', url: v.url, reason: scope.reason }); continue; }
     const u = await checkUrl(v.url);
     if (!u.ok) { rejected.push({ kind: 'vigencia', url: v.url, reason: `verificación URL: ${u.reason}` }); continue; }
 
@@ -282,6 +350,8 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
     const list = uItem.destino === 'revision' ? (h.revisiones = h.revisiones || []) : (h.evidencia = h.evidencia || []);
     const dup = list.some(x => (x.url === uItem.url && x.fecha === uItem.fecha) || x.texto === uItem.texto_es);
     if (dup) { rejected.push({ kind: 'hito_update', hito: h.id, url: uItem.url, reason: 'ya registrada en el hito' }); continue; }
+    const scope = uItem.destino === 'revision' ? validateRevisionScope(uItem) : validateEvidenciaRelevance(uItem);
+    if (!scope.ok) { rejected.push({ kind: `${uItem.destino}:${h.id}`, hito: h.id, url: uItem.url, reason: scope.reason }); continue; }
     const u = await checkUrl(uItem.url);
     if (!u.ok) { rejected.push({ kind: 'hito_update', hito: h.id, url: uItem.url, reason: `verificación URL: ${u.reason}` }); continue; }
 
@@ -296,7 +366,13 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
       list.push(entry);
     }
     registerTranslation(nextEn, uItem.texto_es, uItem.texto_en);
-    accepted.push({ kind: `${uItem.destino}:${h.id}`, fecha: uItem.fecha, url: uItem.url, texto: uItem.texto_es.trim() });
+    accepted.push({
+      kind: `${uItem.destino}:${h.id}`,
+      fecha: uItem.fecha,
+      url: uItem.url,
+      texto: uItem.texto_es.trim(),
+      ...(uItem.justificacion ? { justificacion: uItem.justificacion.trim() } : {})
+    });
   }
 
   if (accepted.length && today) nextA7.actualizado = today;
@@ -315,7 +391,8 @@ export function formatPrSummary({ today, model, accepted, rejected }) {
   if (accepted.length) {
     lines.push('### Novedades verificadas', '', '| Destino | Fecha | Resumen (ES) | Fuente (HTTP 200) |', '| --- | --- | --- | --- |');
     for (const a of accepted) {
-      lines.push(`| \`${a.kind}\` | ${a.fecha} | ${a.texto.replace(/\|/g, '\\|')} | ${a.url} |`);
+      const desc = a.justificacion ? `${a.texto} *(Relevancia: ${a.justificacion})*` : a.texto;
+      lines.push(`| \`${a.kind}\` | ${a.fecha} | ${desc.replace(/\|/g, '\\|')} | ${a.url} |`);
     }
     lines.push('');
   }
