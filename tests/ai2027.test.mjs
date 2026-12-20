@@ -5,7 +5,8 @@ import { guideData, quizDiagnosis } from '../js/ai2027-guide.js';
 import { valOf, resolve } from '../js/valoracion.js';
 import { statusDate, isOverdue, verdictText, timelineMode, groupIdx, renderHero } from '../js/ai2027.js';
 import { checks as buildChecks } from '../scripts/indicadores.mjs';
-import { checkParity, isAllowedPrimaryUrl, verifyAndApplyProposals, formatPrSummary } from '../scripts/check_ai2027_editorial.mjs';
+import { checkParity, isAllowedPrimaryUrl, registerTranslation, verifyAndApplyProposals, formatPrSummary } from '../scripts/check_ai2027_editorial.mjs';
+import { setDictionary, find } from '../js/i18n.js';
 
 const hito = (id, plazo, v) => ({
   id, plazo, valoraciones: [{ quien: 'observatorio', v }],
@@ -201,5 +202,95 @@ test('check_ai2027_editorial: valida dominio primario, HTTP 200, paridad ES/EN y
   assert.match(md, /https:\/\/blog\.aifutures\.org\/p\/new-ok/);
   assert.match(md, /HTTP 404/);
 });
+
+test('check_ai2027_editorial: registra en same (sin duplicados) fuentes idénticas ES/EN y supera cobertura i18n', async () => {
+  const baseA7 = {
+    actualizado: '2026-12-20',
+    revisiones: [],
+    vigencia: [],
+    lineas: [{ id: 'infraestructura', hitos: [{ id: 'h100e40m', revisiones: [], evidencia: [] }] }]
+  };
+  const baseEn = { exact: {}, same: ['Epoch AI (Data Insight)'] };
+  const proposals = {
+    vigencia: [
+      {
+        fecha: '2026-12-22',
+        url: 'https://epoch.ai/data-insights/dc-update',
+        fuente_es: 'Epoch AI (AI data centers)',
+        fuente_en: 'Epoch AI (AI data centers)',
+        texto_es: 'Epoch actualiza los datos de centros de IA a diciembre de 2026.',
+        texto_en: 'Epoch updates AI data centre figures as of December 2026.'
+      }
+    ],
+    hito_updates: [
+      {
+        hito_id: 'h100e40m',
+        destino: 'evidencia',
+        tipo: 'medida',
+        fecha: '2026-12-22',
+        url: 'https://epoch.ai/data-insights/chips-update',
+        fuente_es: 'Epoch AI (Data Insight)',
+        fuente_en: 'Epoch AI (Data Insight)',
+        texto_es: 'Las entregas acumuladas alcanzan 40 millones de H100e.',
+        texto_en: 'Cumulative deliveries reach 40 million H100e.'
+      },
+      {
+        hito_id: 'h100e40m',
+        destino: 'evidencia',
+        tipo: 'contexto',
+        fecha: '2026-12-23',
+        url: 'https://epoch.ai/gradient-updates/2026-12',
+        fuente_es: 'Epoch AI (Gradient Updates)',
+        fuente_en: 'Epoch AI (Gradient Updates)',
+        texto_es: 'Resumen de fin de año en 2026.',
+        texto_en: 'Year-end summary in 2026.'
+      },
+      {
+        hito_id: 'h100e40m',
+        destino: 'evidencia',
+        tipo: 'contexto',
+        fecha: '2026-12-24',
+        url: 'https://epoch.ai/data-insights/note',
+        fuente_es: 'Epoch AI, nota técnica',
+        fuente_en: 'Epoch AI, technical note',
+        texto_es: 'Nota metodológica de diciembre de 2026.',
+        texto_en: 'Methodological note from December 2026.'
+      }
+    ]
+  };
+  const res = await verifyAndApplyProposals(baseA7, baseEn, proposals, {
+    today: '2026-12-24',
+    verifyUrl: async () => ({ ok: true, status: 200 })
+  });
+  assert.equal(res.accepted.length, 4);
+  assert.equal(res.rejected.length, 0);
+
+  // Fuentes idénticas ES/EN entran en `same` sin duplicados y no en `exact`.
+  assert.deepEqual(res.nextEn.same, [
+    'Epoch AI (AI data centers)',
+    'Epoch AI (Data Insight)',
+    'Epoch AI (Gradient Updates)'
+  ]);
+  assert.equal(res.nextEn.exact['Epoch AI (Data Insight)'], undefined);
+  assert.equal(res.nextEn.exact['Epoch AI (AI data centers)'], undefined);
+  assert.equal(res.nextEn.exact['Epoch AI (Gradient Updates)'], undefined);
+  // Fuentes distintas ES/EN entran en `exact`.
+  assert.equal(res.nextEn.exact['Epoch AI, nota técnica'], 'Epoch AI, technical note');
+
+  // registerTranslation también evita duplicados al llamarse dos veces.
+  registerTranslation(res.nextEn, 'Epoch AI (Data Insight)', 'Epoch AI (Data Insight)');
+  assert.equal(res.nextEn.same.filter(x => x === 'Epoch AI (Data Insight)').length, 1);
+
+  // Cobertura i18n: todos los campos traducibles escritos resuelven en find().
+  setDictionary({ ai2027: res.nextEn });
+  const camposEscritos = [
+    ...res.nextA7.vigencia.flatMap(v => [v.fuente, v.texto]),
+    ...res.nextA7.lineas[0].hitos[0].evidencia.flatMap(e => [e.fuente, e.texto])
+  ].filter(Boolean);
+  for (const s of camposEscritos) {
+    assert.notEqual(find(s), null, `sin cobertura i18n para «${s}»`);
+  }
+});
+
 
 

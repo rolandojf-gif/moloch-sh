@@ -185,11 +185,31 @@ async function queryGemini({ apiKey, model, prompt, fetchImpl = fetch }) {
   return extractJsonPayload(text);
 }
 
+/* Registra un campo traducible en la memoria EN: en `same` (sin duplicados) si es idéntico en ES y EN, o en `exact`. */
+export function registerTranslation(enDict, esRaw, enRaw) {
+  const es = String(esRaw || '').trim();
+  const en = String(enRaw ?? esRaw ?? '').trim();
+  if (!es) return;
+  enDict.exact = enDict.exact || {};
+  enDict.same = Array.isArray(enDict.same) ? enDict.same : [];
+  if (es === en) {
+    if (!enDict.same.includes(es) && !Object.prototype.hasOwnProperty.call(enDict.exact, es)) {
+      enDict.same.push(es);
+      enDict.same.sort((a, b) => a.localeCompare(b, 'en'));
+    }
+  } else {
+    enDict.exact[es] = en;
+    const idx = enDict.same.indexOf(es);
+    if (idx >= 0) enDict.same.splice(idx, 1);
+  }
+}
+
 /* Aplica únicamente los candidatos que pasan esquema, deduplicación, HTTP 200 y paridad ES/EN. */
 export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today, verifyUrl = verifyUrlHttp200 } = {}) {
   const nextA7 = structuredClone(ai2027);
   const nextEn = structuredClone(enDict);
   nextEn.exact = nextEn.exact || {};
+  nextEn.same = Array.isArray(nextEn.same) ? nextEn.same : [];
   const accepted = [], rejected = [];
 
   const hitoMap = new Map();
@@ -214,7 +234,7 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
     if (!u.ok) { rejected.push({ kind: 'revision', url: r.url, reason: `verificación URL: ${u.reason}` }); continue; }
 
     nextA7.revisiones.push({ fecha: r.fecha, tipo: r.tipo, texto: r.texto_es.trim(), url: r.url });
-    nextEn.exact[r.texto_es.trim()] = r.texto_en.trim();
+    registerTranslation(nextEn, r.texto_es, r.texto_en);
     accepted.push({ kind: 'revision', fecha: r.fecha, url: r.url, texto: r.texto_es.trim() });
   }
 
@@ -223,7 +243,8 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
       rejected.push({ kind: 'vigencia', url: v?.url, reason: 'fecha no válida' });
       continue;
     }
-    const parF = checkParity(v.fuente_es, v.fuente_en);
+    const fuenteEn = v.fuente_en || v.fuente_es;
+    const parF = checkParity(v.fuente_es, fuenteEn);
     const parT = checkParity(v.texto_es, v.texto_en);
     if (!parF.ok || !parT.ok) {
       rejected.push({ kind: 'vigencia', url: v.url, reason: `paridad ES/EN: ${(!parF.ok ? parF.reason : parT.reason)}` });
@@ -235,8 +256,8 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
     if (!u.ok) { rejected.push({ kind: 'vigencia', url: v.url, reason: `verificación URL: ${u.reason}` }); continue; }
 
     nextA7.vigencia.push({ fuente: v.fuente_es.trim(), url: v.url, fecha: v.fecha, texto: v.texto_es.trim() });
-    nextEn.exact[v.fuente_es.trim()] = v.fuente_en.trim();
-    nextEn.exact[v.texto_es.trim()] = v.texto_en.trim();
+    registerTranslation(nextEn, v.fuente_es, fuenteEn);
+    registerTranslation(nextEn, v.texto_es, v.texto_en);
     accepted.push({ kind: 'vigencia', fecha: v.fecha, url: v.url, texto: `${v.fuente_es.trim()}: ${v.texto_es.trim()}` });
   }
 
@@ -253,8 +274,9 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
     }
     const parT = checkParity(uItem.texto_es, uItem.texto_en);
     if (!parT.ok) { rejected.push({ kind: 'hito_update', hito: h.id, url: uItem.url, reason: `paridad ES/EN: ${parT.reason}` }); continue; }
+    const fuenteEn = uItem.fuente_en || uItem.fuente_es;
     if (uItem.destino === 'evidencia' && uItem.fuente_es) {
-      const parF = checkParity(uItem.fuente_es, uItem.fuente_en || uItem.fuente_es);
+      const parF = checkParity(uItem.fuente_es, fuenteEn);
       if (!parF.ok) { rejected.push({ kind: 'hito_update', hito: h.id, url: uItem.url, reason: `paridad fuente: ${parF.reason}` }); continue; }
     }
     const list = uItem.destino === 'revision' ? (h.revisiones = h.revisiones || []) : (h.evidencia = h.evidencia || []);
@@ -269,13 +291,11 @@ export async function verifyAndApplyProposals(ai2027, enDict, proposals, { today
       const entry = { tipo: uItem.tipo, texto: uItem.texto_es.trim(), url: uItem.url, fecha: uItem.fecha };
       if (uItem.fuente_es) {
         entry.fuente = uItem.fuente_es.trim();
-        if (uItem.fuente_en && uItem.fuente_en.trim() !== uItem.fuente_es.trim()) {
-          nextEn.exact[uItem.fuente_es.trim()] = uItem.fuente_en.trim();
-        }
+        registerTranslation(nextEn, uItem.fuente_es, fuenteEn);
       }
       list.push(entry);
     }
-    nextEn.exact[uItem.texto_es.trim()] = uItem.texto_en.trim();
+    registerTranslation(nextEn, uItem.texto_es, uItem.texto_en);
     accepted.push({ kind: `${uItem.destino}:${h.id}`, fecha: uItem.fecha, url: uItem.url, texto: uItem.texto_es.trim() });
   }
 
