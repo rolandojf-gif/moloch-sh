@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 20 Dec 2026 20:20:36 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 03:54:05 GMT</lastBuildDate>
   <item>
     <title>AI 2027: “Horizon of about three weeks of work” cannot be assessed yet</title>
     <link>https://moloch-sh.netlify.app/?lang=en#ai2027/horizonte3s</link>
@@ -76,13 +76,6 @@
     <guid isPermaLink="false">indicador|eci|2026-12-16</guid>
     <pubDate>Wed, 16 Dec 2026 01:34:46 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 172.35 to 174.91 points (GPT-6.3 Astra). GPT-6.3 Astra, from OpenAI, with 174.9 points. ECI gaps: US − China, from 11.4 to 14.1 points; closed − open, from 11.4 to 14.1; between the top two labs, from 1.6 to 2.7. A few ECI points do not equate to months of lag. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-12-16. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>DeepSeek V4.1 Flash 1214 (DeepSeek) arrives on OpenRouter: rank 15 on the AA index</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/deepseek/deepseek-v4.1-flash-1214</link>
-    <guid isPermaLink="false">nuevo|deepseek/deepseek-v4.1-flash-1214</guid>
-    <pubDate>Mon, 14 Dec 2026 05:00:00 GMT</pubDate>
-    <description>DeepSeek V4.1 Flash 1214 (DeepSeek) appears in the OpenRouter catalogue. AA index 38: 5 points behind the best open-weight model (MiniMax M4). Rank 15 of 36. Blended price $0.262 per million tokens. Of the 6 models with a similar AA index (±2 points of its 38), 2 cost less; the cheapest is Mistral 5 Flash, at $0.123. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 15 of 36). Published on 2026-12-14; detected on 2026-12-14. Source: OpenRouter (https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
@@ -174,13 +167,6 @@
     <guid isPermaLink="false">indicador|eci|2026-11-21</guid>
     <pubDate>Sat, 21 Nov 2026 03:54:14 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 174.17 to 173.4 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 173.4 points. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-11-21. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>Epoch raises AI chips delivered to 39.2 million H100e</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#carrera/computo</link>
-    <guid isPermaLink="false">indicador|chipsH100e|2026-11-20</guid>
-    <pubDate>Fri, 20 Nov 2026 10:20:12 GMT</pubDate>
-    <description>AI chips delivered, cumulative: from 33.5 to 39.2 million H100e. Chips delivered according to Epoch, not necessarily installed. In AI 2027 it is evidence for “40 million H100e available”. It is in the briefing because the figure changes by 17% (threshold: 10%). Detected on 2026-11-20. Source: Epoch AI (https://epoch.ai/data/ai-chip-sales).</description>
   </item>
 </channel>
 </rss>

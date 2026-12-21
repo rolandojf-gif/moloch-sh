@@ -217,6 +217,43 @@
  ],
  "events": [
   {
+   "kind": "uso",
+   "key": "uso|entra|upstage/solar-mini-4-5-20261125|2026-12-21",
+   "published": "2026-12-20",
+   "detected": "2026-12-21",
+   "date": "2026-12-20",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "upstage/solar-mini-4-5",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-21T03:54:05Z"
+   },
+   "what": "Solar Mini 4.5 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,4 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "upstage/solar-mini-4-5-20261125",
+    "rank": 10,
+    "share": 1.4,
+    "tokens": 4472173112387,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Solar Mini 4.5 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.4% of tokens.",
+     "titular": "upstage/solar-mini-4-5 enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.4% of OpenRouter’s tokens from 2026-12-14 to 2026-12-20. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "upstage/solar-mini-4-5 entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "1,4 % de los tokens de OpenRouter del 2026-12-14 al 2026-12-20. Es el uso en OpenRouter, no en todo el mercado."
+  },
+  {
    "kind": "valoracion",
    "key": "valoracion|horizonte3s|observatorio|2026-12-20",
    "published": null,
