@@ -217,6 +217,569 @@
  ],
  "events": [
   {
+   "kind": "evaluacion",
+   "key": "evaluacion|meta/muse-glimmer-1.5|eci",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 156.34,
+    "unit": "puntos ECI"
+   },
+   "model": "meta/muse-glimmer-1.5",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Muse Glimmer 1.5: primera puntuación en el índice ECI de Epoch AI (156.34).",
+   "data": {
+    "field": "eci",
+    "eci": 156.34,
+    "rankAA": 28,
+    "of": 39
+   },
+   "i18n": {
+    "en": {
+     "what": "Muse Glimmer 1.5: first score on Epoch AI’s ECI (156.34).",
+     "titular": "Epoch AI scores Muse Glimmer 1.5 on the ECI for the first time",
+     "consecuencia": "AA index 31: 12 points behind the best open-weight model (MiniMax M4). Rank 28 of 39. Blended price $0.525 per million tokens. Of the 5 models with a similar AA index (±2 points of its 31), 4 cost less; the cheapest is Mistral 5 Nano, at $0.062."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Muse Glimmer 1.5 en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/meta/muse-glimmer-1.5",
+   "consecuencia": "Índice de AA 31: a 12 puntos del mejor abierto (MiniMax M4). Puesto 28 de 39. Precio combinado 0,525 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 31), 4 cuestan menos; el más barato es Mistral 5 Nano, a 0,062 $."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|mistralai/mistral-5-nano|eci",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 157.19,
+    "unit": "puntos ECI"
+   },
+   "model": "mistralai/mistral-5-nano",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Mistral 5 Nano: primera puntuación en el índice ECI de Epoch AI (157.19).",
+   "data": {
+    "field": "eci",
+    "eci": 157.19,
+    "rankAA": 26,
+    "of": 39
+   },
+   "i18n": {
+    "en": {
+     "what": "Mistral 5 Nano: first score on Epoch AI’s ECI (157.19).",
+     "titular": "Epoch AI scores Mistral 5 Nano on the ECI for the first time",
+     "consecuencia": "AA index 33: 10 points behind the best open-weight model (MiniMax M4). Rank 26 of 39. Blended price $0.062 per million tokens. Of the 6 models with a similar AA index (±2 points of its 33), none costs less."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Mistral 5 Nano en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/mistralai/mistral-5-nano",
+   "consecuencia": "Índice de AA 33: a 10 puntos del mejor abierto (MiniMax M4). Puesto 26 de 39. Precio combinado 0,062 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 33), ninguno cuesta menos."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|qwen/qwen3.7-flash|eci",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 144.45,
+    "unit": "puntos ECI"
+   },
+   "model": "qwen/qwen3.7-flash",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Qwen3.7 Flash: primera puntuación en el índice ECI de Epoch AI (144.45).",
+   "data": {
+    "field": "eci",
+    "eci": 144.45
+   },
+   "i18n": {
+    "en": {
+     "what": "Qwen3.7 Flash: first score on Epoch AI’s ECI (144.45).",
+     "titular": "Epoch AI scores Qwen3.7 Flash on the ECI for the first time",
+     "consecuencia": "No score yet on Artificial Analysis; ECI 144.5 on Epoch AI. Blended price $0.055 per million tokens."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Qwen3.7 Flash en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/qwen/qwen3.7-flash",
+   "consecuencia": "Sin puntuación todavía en Artificial Analysis; ECI 144,5 en Epoch AI. Precio combinado 0,055 $ por millón de tokens."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|minimax/minimax-m2.5|eci",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 145.67,
+    "unit": "puntos ECI"
+   },
+   "model": "minimax/minimax-m2.5",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "MiniMax M2.5: primera puntuación en el índice ECI de Epoch AI (145.67).",
+   "data": {
+    "field": "eci",
+    "eci": 145.67
+   },
+   "i18n": {
+    "en": {
+     "what": "MiniMax M2.5: first score on Epoch AI’s ECI (145.67).",
+     "titular": "Epoch AI scores MiniMax M2.5 on the ECI for the first time",
+     "consecuencia": "No score yet on Artificial Analysis; ECI 145.7 on Epoch AI. Blended price $0.525 per million tokens."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez MiniMax M2.5 en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/minimax/minimax-m2.5",
+   "consecuencia": "Sin puntuación todavía en Artificial Analysis; ECI 145,7 en Epoch AI. Precio combinado 0,525 $ por millón de tokens."
+  },
+  {
+   "kind": "lider",
+   "key": "lider|closed|anthropic/claude-opus-5.6|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 3,
+    "unit": "puntos AA"
+   },
+   "model": "anthropic/claude-opus-5.6",
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Claude Opus 5.6 pasa a ser el mejor modelo cerrado del catálogo en el índice de inteligencia de Artificial Analysis v5.1: 65 puntos, 3 más que Claude Fable 5.2 (62).",
+   "data": {
+    "block": "cerrados",
+    "version": "5.1",
+    "from": {
+     "id": "anthropic/claude-fable-5.2",
+     "n": "Claude Fable 5.2",
+     "ii": 62,
+     "iiNow": 62
+    },
+    "to": {
+     "id": "anthropic/claude-opus-5.6",
+     "n": "Claude Opus 5.6",
+     "ii": 65
+    },
+    "margin": 3
+   },
+   "i18n": {
+    "en": {
+     "what": "Claude Opus 5.6 becomes the best closed model in the catalogue on the Artificial Analysis Intelligence Index v5.1: 65 points, 3 more than Claude Fable 5.2 (62).",
+     "titular": "Claude Opus 5.6 becomes the best closed model on the AA index",
+     "porque": "the best closed model changes with the same AA index version and a margin of 3 points (minimum 1)",
+     "consecuencia": "The gap between the best closed and the best open-weight model on the AA index stands at 22 points (19 the day before). It does not equate to months of lag."
+    }
+   },
+   "titular": "Claude Opus 5.6 pasa a ser el mejor modelo cerrado del índice de AA",
+   "importancia": {
+    "tier": 0,
+    "w": 3,
+    "porque": "cambia el mejor modelo cerrado con la misma versión del índice de AA y 3 puntos de margen (mínimo 1)"
+   },
+   "ficha": "#modelos/anthropic/claude-opus-5.6",
+   "consecuencia": "La distancia entre el mejor cerrado y el mejor abierto en el índice de AA queda en 22 puntos (19 el día anterior). No equivale a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 2.69,
+    "pct": 1.5,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 174,7 a 177,39 puntos (GPT-Ada).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 174.7,
+    "to": 177.39
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 174.7 to 177.39 points (GPT-Ada).",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "GPT-Ada, from OpenAI, with 177.4 points. ECI gaps: US − China, from 13.6 to 16.3 points; between the top two labs, from 2.2 to 5.3. A few ECI points do not equate to months of lag."
+    }
+   },
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "GPT-Ada, de OpenAI, con 177,4 puntos. Distancias en el ECI: EE. UU. − China, de 13,6 a 16,3 puntos; entre los dos primeros laboratorios, de 2,2 a 5,3. Unos puntos ECI no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|usCn|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 2.72,
+    "pct": 20,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Distancia EE. UU. − China en el ECI: de 13,6 a 16,32 puntos (GPT-Ada frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "usCn",
+    "path": "eci.gapUsCn",
+    "from": 13.6,
+    "to": 16.32
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the ECI: from 13.6 to 16.32 points (GPT-Ada versus Kimi K3.1 Pro).",
+     "titular": "The US − China gap on the ECI rises from 13.6 to 16.3 points",
+     "porque": "the US − China gap changes by at least 1 ECI point, the threshold at which Epoch no longer treats them as having the same capability",
+     "consecuencia": "GPT-Ada (OpenAI, 177.4) versus Kimi K3.1 Pro (Moonshot, 161.1). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “China, about six months behind with 12% of the compute”."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el ECI sube de 13,6 a 16,3 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 52.72,
+    "porque": "la distancia EE. UU. − China cambia al menos 1 punto ECI, el margen con el que Epoch deja de hablar de la misma capacidad"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-Ada (OpenAI, 177,4) frente a Kimi K3.1 Pro (Moonshot, 161,1). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «China, unos seis meses por detrás con el 12 % del cómputo»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|closedOpen|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 0.08,
+    "pct": 0.6,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Distancia cerrados − abiertos en el ECI: de 13,6 a 13,68 puntos (GPT-6.3 Astra frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "closedOpen",
+    "path": "eci.gapClosedOpen",
+    "from": 13.6,
+    "to": 13.68
+   },
+   "i18n": {
+    "en": {
+     "what": "Closed − open gap on the ECI: from 13.6 to 13.68 points (GPT-6.3 Astra versus Kimi K3.1 Pro).",
+     "titular": "The closed − open gap on the ECI rises from 13.6 to 13.7 points",
+     "consecuencia": "GPT-6.3 Astra (OpenAI, 174.8) versus Kimi K3.1 Pro (Moonshot, 161.1). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”."
+    }
+   },
+   "titular": "La distancia cerrados − abiertos en el ECI sube de 13,6 a 13,7 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-6.3 Astra (OpenAI, 174,8) frente a Kimi K3.1 Pro (Moonshot, 161,1). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|labs|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 3.09,
+    "pct": 141.1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el ECI: de 2,19 a 5,28 puntos (OpenAI frente a Anthropic).",
+   "data": {
+    "ind": "labs",
+    "path": "eci.gapLabs",
+    "from": 2.19,
+    "to": 5.28
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the ECI: from 2.19 to 5.28 points (OpenAI versus Anthropic).",
+     "titular": "The gap between the top two labs on the ECI rises from 2.2 to 5.3 points",
+     "porque": "the gap between the top two labs changes by at least 1 ECI point, the threshold at which Epoch no longer treats them as having the same capability",
+     "consecuencia": "GPT-Ada (OpenAI, 177.4) versus Claude Fable 5.2 (Anthropic, 172.1), with overlapping confidence intervals. In AI 2027 it is evidence for “Rivals 3 to 9 months behind”."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el ECI sube de 2,2 a 5,3 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 53.09,
+    "porque": "la distancia entre los dos primeros laboratorios cambia al menos 1 punto ECI, el margen con el que Epoch deja de hablar de la misma capacidad"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-Ada (OpenAI, 177,4) frente a Claude Fable 5.2 (Anthropic, 172,1), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|rate12m|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 2.9,
+    "pct": 16.8,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Avance de la frontera del ECI en 12 meses: de 17,3 a 20,2 puntos.",
+   "data": {
+    "ind": "rate12m",
+    "path": "eci.rate12m",
+    "from": 17.3,
+    "to": 20.2
+   },
+   "i18n": {
+    "en": {
+     "what": "Frontier gain on the ECI over 12 months: from 17.3 to 20.2 points.",
+     "titular": "Frontier gain on the ECI over 12 months: from 17.3 to 20.2 points."
+    }
+   },
+   "titular": "Avance de la frontera del ECI en 12 meses: de 17,3 a 20,2 puntos.",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|aaUsCn|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 3,
+    "pct": 15.8,
+    "unit": "puntos AA"
+   },
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Distancia EE. UU. − China en el índice de AA: de 19 a 22 puntos (Claude Opus 5.6 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "aaUsCn",
+    "path": "aa.gapUsCn",
+    "from": 19,
+    "to": 22
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the AA index: from 19 to 22 points (Claude Opus 5.6 versus Kimi K3.1 Pro).",
+     "titular": "The US − China gap on the AA index rises from 19 to 22 points",
+     "porque": "the US − China gap on the AA index changes by at least 2 points",
+     "consecuencia": "Claude Opus 5.6 (Anthropic, 65) versus Kimi K3.1 Pro (Moonshot AI, 43). A few AA index points do not equate to months of lag."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el índice de AA sube de 19 a 22 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 43,
+    "porque": "la distancia EE. UU. − China en el índice de AA cambia al menos 2 puntos"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Opus 5.6 (Anthropic, 65) frente a Kimi K3.1 Pro (Moonshot AI, 43). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|aaClosedOpen|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 3,
+    "pct": 15.8,
+    "unit": "puntos AA"
+   },
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Distancia cerrados − abiertos en el índice de AA: de 19 a 22 puntos (Claude Opus 5.6 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "aaClosedOpen",
+    "path": "aa.gapClosedOpen",
+    "from": 19,
+    "to": 22
+   },
+   "i18n": {
+    "en": {
+     "what": "Closed − open gap on the AA index: from 19 to 22 points (Claude Opus 5.6 versus Kimi K3.1 Pro).",
+     "titular": "The closed − open gap on the AA index rises from 19 to 22 points",
+     "porque": "the closed − open gap on the AA index changes by at least 2 points",
+     "consecuencia": "Claude Opus 5.6 (Anthropic, 65) versus Kimi K3.1 Pro (Moonshot AI, 43). A few AA index points do not equate to months of lag."
+    }
+   },
+   "titular": "La distancia cerrados − abiertos en el índice de AA sube de 19 a 22 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 43,
+    "porque": "la distancia cerrados − abiertos en el índice de AA cambia al menos 2 puntos"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Opus 5.6 (Anthropic, 65) frente a Kimi K3.1 Pro (Moonshot AI, 43). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|aaLabs|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 3,
+    "pct": 300,
+    "unit": "puntos AA"
+   },
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el índice de AA: de 1 a 4 puntos (Anthropic frente a OpenAI).",
+   "data": {
+    "ind": "aaLabs",
+    "path": "aa.gapLabs",
+    "from": 1,
+    "to": 4
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the AA index: from 1 to 4 points (Anthropic versus OpenAI).",
+     "titular": "The gap between the top two labs on the AA index rises from 1 to 4 points",
+     "porque": "the gap between the top two labs on the AA index changes by at least 2 points",
+     "consecuencia": "Claude Opus 5.6 (Anthropic, 65) versus GPT-6.3 Astra (OpenAI, 61). A few AA index points do not equate to months of lag."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el índice de AA sube de 1 a 4 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 43,
+    "porque": "la distancia entre los dos primeros laboratorios en el índice de AA cambia al menos 2 puntos"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Opus 5.6 (Anthropic, 65) frente a GPT-6.3 Astra (OpenAI, 61). Unos puntos del índice de AA no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|saturated|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 1,
+    "pct": 7.7,
+    "unit": "evaluaciones"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Evaluaciones de Epoch saturadas (mejor resultado de al menos un 90 %): de 13 a 14 evaluaciones (de 23).",
+   "data": {
+    "ind": "saturated",
+    "path": "bench.saturated",
+    "from": 13,
+    "to": 14
+   },
+   "i18n": {
+    "en": {
+     "what": "Epoch evaluations saturated (best result of at least 90%): from 13 to 14 evaluations (of 23).",
+     "titular": "Epoch evaluations saturated (best result of at least 90%): from 13 to 14 evaluations (of 23)."
+    }
+   },
+   "titular": "Evaluaciones de Epoch saturadas (mejor resultado de al menos un 90 %): de 13 a 14 evaluaciones (de 23).",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|ediOpen|2026-12-22",
+   "published": null,
+   "detected": "2026-12-22",
+   "date": "2026-12-22",
+   "mag": {
+    "v": -5,
+    "pct": -100,
+    "unit": "evaluaciones"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-22T03:53:50Z"
+   },
+   "what": "Evaluaciones del ECI que el mejor modelo aún no resuelve a medias: de 5 a 0 evaluaciones (de 59).",
+   "data": {
+    "ind": "ediOpen",
+    "path": "edi.open",
+    "from": 5,
+    "to": 0
+   },
+   "i18n": {
+    "en": {
+     "what": "ECI evaluations the best model does not yet half-solve: from 5 to 0 evaluations (of 59).",
+     "titular": "ECI evaluations the best model does not yet half-solve: from 5 to 0 evaluations (of 59)."
+    }
+   },
+   "titular": "Evaluaciones del ECI que el mejor modelo aún no resuelve a medias: de 5 a 0 evaluaciones (de 59).",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
    "kind": "uso",
    "key": "uso|entra|upstage/solar-mini-4-5-20261125|2026-12-21",
    "published": "2026-12-20",
@@ -506,12 +1069,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 175.08 to 174.7 points (GPT-6.3 Astra).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6.3 Astra, from OpenAI, with 174.7 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -946,12 +1509,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 174.91 to 175.08 points (GPT-6.3 Astra).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6.3 Astra, from OpenAI, with 175.1 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -1363,12 +1926,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 172.35 to 174.91 points (GPT-6.3 Astra).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6.3 Astra, from OpenAI, with 174.9 points. ECI gaps: US − China, from 11.4 to 14.1 points; closed − open, from 11.4 to 14.1; between the top two labs, from 1.6 to 2.7. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -1943,12 +2506,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 172.87 to 172.35 points (Claude Fable 5.2).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.4 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -3312,12 +3875,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.9 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -4384,12 +4947,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 173.4 to 173.16 points (Claude Fable 5.2).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.2 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -5168,12 +5731,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 174.17 to 173.4 points (Claude Fable 5.2).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.4 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -5478,12 +6041,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 173.44 to 174.17 points (GPT-6.2 Astra).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6.2 Astra, from OpenAI, with 174.2 points. ECI gaps: between the top two labs, from 3.7 to 0.7 points. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -6318,12 +6881,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 174.24 to 173.44 points (Claude Fable 5.2).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.4 points. ECI gaps: between the top two labs, from 5.1 to 3.7 points. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -6760,12 +7323,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 169.07 to 174.24 points (Claude Fable 5.2).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 174.2 points. ECI gaps: US − China, from 9.8 to 12.2 points; closed − open, from 9.8 to 12.2; between the top two labs, from 0.7 to 5.1. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -7835,12 +8398,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 169.06 to 169.07 points (GPT-6 Astra).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6 Astra, from OpenAI, with 169.1 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -8558,12 +9121,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 168.92 to 169.06 points (GPT-6 Astra).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6 Astra, from OpenAI, with 169.1 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -9130,12 +9693,12 @@
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 168.83 to 168.92 points (GPT-6 Astra).",
-     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6 Astra, from OpenAI, with 168.9 points."
     }
    },
-   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,

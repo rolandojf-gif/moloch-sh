@@ -6,7 +6,42 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 21 Dec 2026 03:54:05 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 03:53:50 GMT</lastBuildDate>
+  <item>
+    <title>Claude Opus 5.6 becomes the best closed model on the AA index</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/anthropic/claude-opus-5.6</link>
+    <guid isPermaLink="false">lider|closed|anthropic/claude-opus-5.6|2026-12-22</guid>
+    <pubDate>Tue, 22 Dec 2026 03:53:50 GMT</pubDate>
+    <description>Claude Opus 5.6 becomes the best closed model in the catalogue on the Artificial Analysis Intelligence Index v5.1: 65 points, 3 more than Claude Fable 5.2 (62). The gap between the best closed and the best open-weight model on the AA index stands at 22 points (19 the day before). It does not equate to months of lag. It is in the briefing because the best closed model changes with the same AA index version and a margin of 3 points (minimum 1). Detected on 2026-12-22. Source: Artificial Analysis (https://artificialanalysis.ai/models/claude-opus-5-6). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>Claude Sonnet 5.6 (Anthropic) arrives on OpenRouter: rank 4 on the AA index</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/anthropic/claude-sonnet-5.6</link>
+    <guid isPermaLink="false">nuevo|anthropic/claude-sonnet-5.6</guid>
+    <pubDate>Tue, 22 Dec 2026 03:53:50 GMT</pubDate>
+    <description>Claude Sonnet 5.6 (Anthropic) appears in the OpenRouter catalogue. AA index 59: 6 points behind the best closed model (Claude Opus 5.6). Rank 4 of 39. Blended price $4 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 39). Published on 2026-12-21; detected on 2026-12-22. Source: OpenRouter (https://openrouter.ai/anthropic/claude-sonnet-5.6). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>Kimi K3.2 Flash (Moonshot AI) enters the AA index at rank 13, still without a public API</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/moonshotai/kimi-k3.2-flash</link>
+    <guid isPermaLink="false">sinapi|moonshotai/kimi-k3.2-flash</guid>
+    <pubDate>Tue, 22 Dec 2026 03:53:50 GMT</pubDate>
+    <description>Kimi K3.2 Flash (Moonshot AI) appears scored on Artificial Analysis with 43 points, still without a public API: it is not on OpenRouter. AA index 43: 22 points behind the best closed model (Claude Opus 5.6). Rank 13 of 39. It is not on OpenRouter yet: no public API and no price. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 13 of 39). Published on 2026-12-21; detected on 2026-12-22. Source: Artificial Analysis (https://artificialanalysis.ai/models/kimi-k3-2-flash). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
+    <guid isPermaLink="false">indicador|eci|2026-12-22</guid>
+    <pubDate>Tue, 22 Dec 2026 03:53:50 GMT</pubDate>
+    <description>Best model on Epoch’s ECI: from 174.7 to 177.39 points (GPT-Ada). GPT-Ada, from OpenAI, with 177.4 points. ECI gaps: US − China, from 13.6 to 16.3 points; between the top two labs, from 2.2 to 5.3. A few ECI points do not equate to months of lag. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-12-22. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+  </item>
+  <item>
+    <title>The US − China gap on the AA index rises from 19 to 22 points</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#carrera/coordinacion</link>
+    <guid isPermaLink="false">indicador|aaUsCn|2026-12-22</guid>
+    <pubDate>Tue, 22 Dec 2026 03:53:50 GMT</pubDate>
+    <description>US − China gap on the AA index: from 19 to 22 points (Claude Opus 5.6 versus Kimi K3.1 Pro). Claude Opus 5.6 (Anthropic, 65) versus Kimi K3.1 Pro (Moonshot AI, 43). A few AA index points do not equate to months of lag. It is in the briefing because the US − China gap on the AA index changes by at least 2 points. Detected on 2026-12-22. Source: Artificial Analysis (https://artificialanalysis.ai/leaderboards/models). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
   <item>
     <title>AI 2027: “Horizon of about three weeks of work” cannot be assessed yet</title>
     <link>https://moloch-sh.netlify.app/?lang=en#ai2027/horizonte3s</link>
@@ -22,11 +57,11 @@
     <description>Artificial Analysis moves its Intelligence Index from version 5 to 5.1: scores from the two versions are not comparable. Scores from one version and the other are not comparable: the daily evolution of the leaders starts over with this version. It is in the briefing because Artificial Analysis changes the version of its index. Detected on 2026-12-19. Source: Artificial Analysis (https://artificialanalysis.ai/leaderboards/models). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
-    <title>Gemini Helium (Google) arrives on OpenRouter: rank 4 on the AA index</title>
+    <title>Gemini Helium (Google) arrives on OpenRouter: rank 6 on the AA index</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/google/gemini-helium</link>
     <guid isPermaLink="false">nuevo|google/gemini-helium</guid>
     <pubDate>Sat, 19 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Gemini Helium (Google) appears in the OpenRouter catalogue. AA index 55: 7 points behind the best closed model (Claude Fable 5.2). Rank 4 of 36. Blended price $3 per million tokens. Of the 3 models with a similar AA index (±2 points of its 55), none costs less. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 36). Published on 2026-12-18; detected on 2026-12-19. Source: OpenRouter (https://openrouter.ai/google/gemini-helium). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <description>Gemini Helium (Google) appears in the OpenRouter catalogue. AA index 55: 10 points behind the best closed model (Claude Opus 5.6). Rank 6 of 39. Blended price $3 per million tokens. Of the 3 models with a similar AA index (±2 points of its 55), none costs less. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 6 of 39). Published on 2026-12-18; detected on 2026-12-19. Source: OpenRouter (https://openrouter.ai/google/gemini-helium). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Open weights for Mistral 5 Flash, rank 16 on the AA index</title>
@@ -36,7 +71,7 @@
     <description>Mistral 5 Flash: downloadable weights on Hugging Face (licence mistral-5-ecosystem-open-weight-license). It can be downloaded and served outside the lab’s API. Licence: mistral-5-ecosystem-open-weight-license. AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 16 of 36. It is in the briefing because a top-20 model on the AA index publishes open weights (rank 16). Published on 2026-12-16; detected on 2026-12-19. Source: Hugging Face (https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
-    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
+    <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-19</guid>
     <pubDate>Sat, 19 Dec 2026 03:54:12 GMT</pubDate>
@@ -50,11 +85,11 @@
     <description>DeepSeek V4.1 Flash 1214 becomes the most used model on OpenRouter over the last 7 days (27.4% of tokens), ahead of DeepSeek V4.1 Flash 1017. 27.4% of OpenRouter’s tokens from 2026-12-12 to 2026-12-18; before, the first was DeepSeek V4.1 Flash 1017. This is usage on OpenRouter, not across the whole market. It is in the briefing because the most used model on OpenRouter over the last 7 days changes. Published on 2026-12-18; detected on 2026-12-19. Source: OpenRouter · usage (https://openrouter.ai/rankings).</description>
   </item>
   <item>
-    <title>Mistral 5 Flash (Mistral AI) arrives on OpenRouter: rank 16 on the AA index</title>
+    <title>Mistral 5 Flash (Mistral AI) arrives on OpenRouter: rank 19 on the AA index</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/mistralai/mistral-5-flash</link>
     <guid isPermaLink="false">nuevo|mistralai/mistral-5-flash</guid>
     <pubDate>Fri, 18 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Mistral 5 Flash (Mistral AI) appears in the OpenRouter catalogue. AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 16 of 36. Blended price $0.123 per million tokens. Of the 6 models with a similar AA index (±2 points of its 37), none costs less. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 16 of 36). Published on 2026-12-17; detected on 2026-12-18. Source: OpenRouter (https://openrouter.ai/mistralai/mistral-5-flash). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <description>Mistral 5 Flash (Mistral AI) appears in the OpenRouter catalogue. AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 19 of 39. Blended price $0.123 per million tokens. Of the 6 models with a similar AA index (±2 points of its 37), none costs less. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 19 of 39). Published on 2026-12-17; detected on 2026-12-18. Source: OpenRouter (https://openrouter.ai/mistralai/mistral-5-flash). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Meta starts charging for Muse Ember 1.1 on OpenRouter</title>
@@ -64,21 +99,21 @@
     <description>Meta starts charging for Muse Ember 1.1 on OpenRouter: $0.07 input and $0.35 output per million tokens. Until now it was free. Its blended price on OpenRouter goes from free to $0.14 per million tokens. Of the 4 models with a similar AA index (±2 points of its 41), none costs less. It is in the briefing because the lab itself starts charging for it on OpenRouter, where it was free. Detected on 2026-12-17. Source: OpenRouter (https://openrouter.ai/meta/muse-ember-1.1/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
-    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
+    <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-17</guid>
     <pubDate>Thu, 17 Dec 2026 03:53:58 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 174.91 to 175.08 points (GPT-6.3 Astra). GPT-6.3 Astra, from OpenAI, with 175.1 points. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-12-17. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
-    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
+    <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-16</guid>
     <pubDate>Wed, 16 Dec 2026 01:34:46 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 172.35 to 174.91 points (GPT-6.3 Astra). GPT-6.3 Astra, from OpenAI, with 174.9 points. ECI gaps: US − China, from 11.4 to 14.1 points; closed − open, from 11.4 to 14.1; between the top two labs, from 1.6 to 2.7. A few ECI points do not equate to months of lag. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-12-16. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
-    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
+    <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-12</guid>
     <pubDate>Sat, 12 Dec 2026 03:55:18 GMT</pubDate>
@@ -120,7 +155,7 @@
     <description>GLM 5.4: first score on the Artificial Analysis Intelligence Index (42, v5). AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43. It is in the briefing because it receives its first AA score and enters the top 20 of the AA index (rank 19 of 58). Detected on 2026-12-04. Source: Artificial Analysis (https://artificialanalysis.ai/models/glm-5-4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
-    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
+    <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-03</guid>
     <pubDate>Thu, 03 Dec 2026 02:26:46 GMT</pubDate>
@@ -148,7 +183,7 @@
     <description>Ant Digital starts charging for Ling 3.2 Flash on OpenRouter: $0.3 input and $0.9 output per million tokens. Until now it was free. Its blended price on OpenRouter goes from free to $0.45 per million tokens. It is in the briefing because the lab itself starts charging for it on OpenRouter, where it was free. Detected on 2026-11-28. Source: OpenRouter (https://openrouter.ai/inclusionai/ling-3.2-flash/providers).</description>
   </item>
   <item>
-    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
+    <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-11-28</guid>
     <pubDate>Sat, 28 Nov 2026 03:54:07 GMT</pubDate>
@@ -160,13 +195,6 @@
     <guid isPermaLink="false">uso|primero|deepseek/deepseek-v4.1-flash-20261017|2026-11-27</guid>
     <pubDate>Fri, 27 Nov 2026 03:54:17 GMT</pubDate>
     <description>DeepSeek V4.1 Flash 1017 becomes the most used model on OpenRouter over the last 7 days (28.7% of tokens), ahead of Hy4 flash. 28.7% of OpenRouter’s tokens from 2026-11-20 to 2026-11-26; before, the first was Hy4 flash. This is usage on OpenRouter, not across the whole market. It is in the briefing because the most used model on OpenRouter over the last 7 days changes. Published on 2026-11-26; detected on 2026-11-27. Source: OpenRouter · usage (https://openrouter.ai/rankings).</description>
-  </item>
-  <item>
-    <title>GPT-6.3 Astra becomes the best model on Epoch’s ECI</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-11-21</guid>
-    <pubDate>Sat, 21 Nov 2026 03:54:14 GMT</pubDate>
-    <description>Best model on Epoch’s ECI: from 174.17 to 173.4 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 173.4 points. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-11-21. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
 </channel>
 </rss>
