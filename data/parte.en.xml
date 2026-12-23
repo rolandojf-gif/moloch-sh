@@ -6,7 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 22 Dec 2026 03:53:50 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 03:54:14 GMT</lastBuildDate>
   <item>
     <title>Claude Opus 5.6 becomes the best closed model on the AA index</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/anthropic/claude-opus-5.6</link>
@@ -18,14 +18,14 @@
     <title>Claude Sonnet 5.6 (Anthropic) arrives on OpenRouter: rank 4 on the AA index</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/anthropic/claude-sonnet-5.6</link>
     <guid isPermaLink="false">nuevo|anthropic/claude-sonnet-5.6</guid>
-    <pubDate>Tue, 22 Dec 2026 03:53:50 GMT</pubDate>
+    <pubDate>Tue, 22 Dec 2026 05:00:00 GMT</pubDate>
     <description>Claude Sonnet 5.6 (Anthropic) appears in the OpenRouter catalogue. AA index 59: 6 points behind the best closed model (Claude Opus 5.6). Rank 4 of 39. Blended price $4 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 39). Published on 2026-12-21; detected on 2026-12-22. Source: OpenRouter (https://openrouter.ai/anthropic/claude-sonnet-5.6). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Kimi K3.2 Flash (Moonshot AI) enters the AA index at rank 13, still without a public API</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/moonshotai/kimi-k3.2-flash</link>
     <guid isPermaLink="false">sinapi|moonshotai/kimi-k3.2-flash</guid>
-    <pubDate>Tue, 22 Dec 2026 03:53:50 GMT</pubDate>
+    <pubDate>Tue, 22 Dec 2026 05:00:00 GMT</pubDate>
     <description>Kimi K3.2 Flash (Moonshot AI) appears scored on Artificial Analysis with 43 points, still without a public API: it is not on OpenRouter. AA index 43: 22 points behind the best closed model (Claude Opus 5.6). Rank 13 of 39. It is not on OpenRouter yet: no public API and no price. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 13 of 39). Published on 2026-12-21; detected on 2026-12-22. Source: Artificial Analysis (https://artificialanalysis.ai/models/kimi-k3-2-flash). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>

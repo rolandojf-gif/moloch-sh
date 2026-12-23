@@ -217,6 +217,170 @@
  ],
  "events": [
   {
+   "kind": "retirada",
+   "key": "retirada|inclusionai/ling-3.0-flash|2026-12-23",
+   "published": null,
+   "detected": "2026-12-23",
+   "date": "2026-12-23",
+   "mag": null,
+   "model": "inclusionai/ling-3.0-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-23T03:54:14Z"
+   },
+   "what": "Ling 3.0 Flash deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Ling 3.0 Flash"
+   },
+   "i18n": {
+    "en": {
+     "what": "Ling 3.0 Flash is no longer listed in the OpenRouter catalogue.",
+     "titular": "Ling 3.0 Flash is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Ling 3.0 Flash deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|nvidia/nemotron-3-nano-30b-a3b|2026-12-23",
+   "published": null,
+   "detected": "2026-12-23",
+   "date": "2026-12-23",
+   "mag": null,
+   "model": "nvidia/nemotron-3-nano-30b-a3b",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-23T03:54:14Z"
+   },
+   "what": "Nemotron 3 Nano 30B A3B deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Nemotron 3 Nano 30B A3B"
+   },
+   "i18n": {
+    "en": {
+     "what": "Nemotron 3 Nano 30B A3B is no longer listed in the OpenRouter catalogue.",
+     "titular": "Nemotron 3 Nano 30B A3B is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Nemotron 3 Nano 30B A3B deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2026-12-23",
+   "published": null,
+   "detected": "2026-12-23",
+   "date": "2026-12-23",
+   "mag": {
+    "v": 47,
+    "pct": 0.3,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-23T03:54:14Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.442 a 16.489 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 16442,
+    "to": 16489
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 16,442 to 16,489 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 16,489 MW",
+     "consecuencia": "101 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 16.489 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "101 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2026-12-23",
+   "published": null,
+   "detected": "2026-12-23",
+   "date": "2026-12-23",
+   "mag": {
+    "v": 1.7,
+    "pct": 0.3,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-23T03:54:14Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 623 a 625 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 622.9,
+    "to": 624.6
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 623 to 625 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 623 to 625 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 623 a 625 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|meta/muse-ember-1.1-20261208|2026-12-23",
+   "published": "2026-12-22",
+   "detected": "2026-12-23",
+   "date": "2026-12-22",
+   "mag": {
+    "v": 8,
+    "unit": "puesto"
+   },
+   "model": "meta/muse-ember-1.1",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-23T03:54:14Z"
+   },
+   "what": "Muse Ember 1.1 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 8, 1,8 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "meta/muse-ember-1.1-20261208",
+    "rank": 8,
+    "share": 1.8,
+    "tokens": 5585584181125,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "Muse Ember 1.1 enters the ten most used models on OpenRouter over the last 7 days: rank 8, 1.8% of tokens.",
+     "titular": "Muse Ember 1.1 enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.8% of OpenRouter’s tokens from 2026-12-16 to 2026-12-22. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "Muse Ember 1.1 entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/meta/muse-ember-1.1",
+   "consecuencia": "1,8 % de los tokens de OpenRouter del 2026-12-16 al 2026-12-22. Es el uso en OpenRouter, no en todo el mercado."
+  },
+  {
    "kind": "evaluacion",
    "key": "evaluacion|meta/muse-glimmer-1.5|eci",
    "published": null,
