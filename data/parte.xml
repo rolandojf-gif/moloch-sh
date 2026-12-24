@@ -6,7 +6,14 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.xml" rel="self" type="application/rss+xml"/>
   <description>Las noticias de la carrera por la IA que detecta cada día el observatorio, elegidas con una regla fija. Cifras de OpenRouter, Artificial Analysis, Epoch AI, Hugging Face y METR, con su fuente.</description>
   <language>es</language>
-  <lastBuildDate>Wed, 23 Dec 2026 03:54:14 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 03:54:19 GMT</lastBuildDate>
+  <item>
+    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
+    <link>https://moloch-sh.netlify.app/#carrera</link>
+    <guid isPermaLink="false">indicador|eci|2026-12-24</guid>
+    <pubDate>Thu, 24 Dec 2026 03:54:19 GMT</pubDate>
+    <description>Mejor modelo en el ECI de Epoch: de 177,39 a 177,25 puntos (GPT-Ada). GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,3 a 2,6 puntos. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-24. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+  </item>
   <item>
     <title>Claude Opus 5.6 pasa a ser el mejor modelo cerrado del índice de AA</title>
     <link>https://moloch-sh.netlify.app/#modelos/anthropic/claude-opus-5.6</link>
@@ -26,7 +33,7 @@
     <link>https://moloch-sh.netlify.app/#modelos/moonshotai/kimi-k3.2-flash</link>
     <guid isPermaLink="false">sinapi|moonshotai/kimi-k3.2-flash</guid>
     <pubDate>Tue, 22 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Kimi K3.2 Flash (Moonshot AI) aparece puntuado en Artificial Analysis con 43 puntos, aún sin API pública: no está en OpenRouter. Índice de AA 43: a 22 puntos del mejor cerrado (Claude Opus 5.6). Puesto 13 de 39. Aún no está en OpenRouter: sin API pública ni precio. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 13 de 39). Publicado el 2026-12-21; detectado el 2026-12-22. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/kimi-k3-2-flash). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
+    <description>Kimi K3.2 Flash (Moonshot AI) aparece puntuado en Artificial Analysis con 44 puntos, aún sin API pública: no está en OpenRouter. Índice de AA 44: a 21 puntos del mejor cerrado (Claude Opus 5.6). Puesto 13 de 39. Aún no está en OpenRouter: sin API pública ni precio. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 13 de 39). Publicado el 2026-12-21; detectado el 2026-12-22. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/kimi-k3-2-flash). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
     <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
@@ -83,13 +90,6 @@
     <guid isPermaLink="false">uso|primero|deepseek/deepseek-v4.1-flash-20261214|2026-12-19</guid>
     <pubDate>Sat, 19 Dec 2026 03:54:12 GMT</pubDate>
     <description>DeepSeek V4.1 Flash 1214 pasa a ser el modelo más usado en OpenRouter en los últimos 7 días (27,4 % de los tokens), por delante de DeepSeek V4.1 Flash 1017. 27,4 % de los tokens de OpenRouter del 2026-12-12 al 2026-12-18; antes el primero era DeepSeek V4.1 Flash 1017. Es el uso en OpenRouter, no en todo el mercado. Está en el parte porque cambia el modelo más usado en OpenRouter en los últimos 7 días. Publicado el 2026-12-18; detectado el 2026-12-19. Fuente: OpenRouter · uso (https://openrouter.ai/rankings).</description>
-  </item>
-  <item>
-    <title>Mistral 5 Flash (Mistral AI) llega a OpenRouter: puesto 19 del índice de AA</title>
-    <link>https://moloch-sh.netlify.app/#modelos/mistralai/mistral-5-flash</link>
-    <guid isPermaLink="false">nuevo|mistralai/mistral-5-flash</guid>
-    <pubDate>Fri, 18 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Mistral 5 Flash (Mistral AI) aparece en el catálogo de OpenRouter. Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 19 de 39. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 37), ninguno cuesta menos. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 39). Publicado el 2026-12-17; detectado el 2026-12-18. Fuente: OpenRouter (https://openrouter.ai/mistralai/mistral-5-flash). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
     <title>Meta empieza a cobrar Muse Ember 1.1 en OpenRouter</title>

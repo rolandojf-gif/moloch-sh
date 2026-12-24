@@ -1,23 +1,15 @@
 {
  "schema": 2,
- "generated": "2026-12-23T03:54:14Z",
+ "generated": "2026-12-24T03:54:19Z",
  "window": 7,
- "since": "2026-12-17",
- "base": "2026-12-22",
+ "since": "2026-12-18",
+ "base": "2026-12-23",
  "parte": {
-  "fecha": "2026-12-23",
-  "noticias": [],
-  "ultima": {
-   "key": "lider|closed|anthropic/claude-opus-5.6|2026-12-22",
-   "fecha": "2026-12-22",
-   "titular": "Claude Opus 5.6 pasa a ser el mejor modelo cerrado del índice de AA",
-   "ficha": "#modelos/anthropic/claude-opus-5.6",
-   "i18n": {
-    "en": {
-     "titular": "Claude Opus 5.6 becomes the best closed model on the AA index"
-    }
-   }
-  },
+  "fecha": "2026-12-24",
+  "noticias": [
+   "indicador|eci|2026-12-24"
+  ],
+  "ultima": null,
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -55,7 +47,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
-    "got": "2026-12-23T03:54:14Z"
+    "got": "2026-12-24T03:54:19Z"
    },
    "what": "GPT-6.2 Cyber (OpenAI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -89,7 +81,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
-    "got": "2026-12-23T03:54:14Z"
+    "got": "2026-12-24T03:54:19Z"
    },
    "what": "Claude Opus 5.6 (Anthropic) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -97,7 +89,7 @@
     "in": 4,
     "out": 20,
     "ii": 65,
-    "eci": null,
+    "eci": 174.7,
     "identity": "confirmada",
     "rankAA": 1,
     "of": 39
@@ -130,7 +122,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
-    "got": "2026-12-23T03:54:14Z"
+    "got": "2026-12-24T03:54:19Z"
    },
    "what": "Claude Sonnet 5.6 (Anthropic) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -138,7 +130,7 @@
     "in": 2,
     "out": 10,
     "ii": 59,
-    "eci": null,
+    "eci": 168.94,
     "identity": "confirmada",
     "rankAA": 4,
     "of": 39
@@ -171,7 +163,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
-    "got": "2026-12-23T03:54:14Z"
+    "got": "2026-12-24T03:54:19Z"
    },
    "what": "Muse Glimmer 1.5 (Meta) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -179,7 +171,7 @@
     "in": 0.3,
     "out": 1.2,
     "ii": 31,
-    "eci": 156.34,
+    "eci": 156.81,
     "identity": "confirmada",
     "rankAA": 28,
     "of": 39
@@ -188,13 +180,13 @@
     "en": {
      "what": "Muse Glimmer 1.5 (Meta) appears in the OpenRouter catalogue.",
      "titular": "Muse Glimmer 1.5 (Meta) arrives on OpenRouter: rank 28 on the AA index",
-     "consecuencia": "AA index 31: 12 points behind the best open-weight model (MiniMax M4). Rank 28 of 39. Blended price $0.525 per million tokens. Of the 5 models with a similar AA index (±2 points of its 31), 4 cost less; the cheapest is Mistral 5 Nano, at $0.062."
+     "consecuencia": "AA index 31: 12 points behind the best open-weight model (MiniMax M4). Rank 28 of 39. Blended price $0.525 per million tokens. Of the 4 models with a similar AA index (±2 points of its 31), 3 cost less; the cheapest is DeepSeek V4.1 Flash 1017, at $0.096."
     }
    },
    "titular": "Muse Glimmer 1.5 (Meta) llega a OpenRouter: puesto 28 del índice de AA",
    "importancia": null,
    "ficha": "#modelos/meta/muse-glimmer-1.5",
-   "consecuencia": "Índice de AA 31: a 12 puntos del mejor abierto (MiniMax M4). Puesto 28 de 39. Precio combinado 0,525 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 31), 4 cuestan menos; el más barato es Mistral 5 Nano, a 0,062 $."
+   "consecuencia": "Índice de AA 31: a 12 puntos del mejor abierto (MiniMax M4). Puesto 28 de 39. Precio combinado 0,525 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 31), 3 cuestan menos; el más barato es DeepSeek V4.1 Flash 1017, a 0,096 $."
   },
   {
    "kind": "nuevo",
@@ -207,7 +199,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-helium",
-    "got": "2026-12-23T03:54:14Z"
+    "got": "2026-12-24T03:54:19Z"
    },
    "what": "Gemini Helium (Google) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -215,7 +207,7 @@
     "in": 1.5,
     "out": 7.5,
     "ii": 55,
-    "eci": null,
+    "eci": 166.72,
     "identity": "confirmada",
     "rankAA": 6,
     "of": 39
@@ -239,83 +231,6 @@
   },
   {
    "kind": "nuevo",
-   "key": "nuevo|mistralai/mistral-5-flash",
-   "model": "mistralai/mistral-5-flash",
-   "published": "2026-12-17",
-   "detected": "2026-12-18",
-   "date": "2026-12-17",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/mistralai/mistral-5-flash",
-    "got": "2026-12-23T03:54:14Z"
-   },
-   "what": "Mistral 5 Flash (Mistral AI) aparece en el catálogo de OpenRouter.",
-   "data": {
-    "weights": "abiertos",
-    "in": 0.084,
-    "out": 0.24,
-    "ii": 37,
-    "eci": 160.2,
-    "identity": "confirmada",
-    "rankAA": 19,
-    "of": 39
-   },
-   "i18n": {
-    "en": {
-     "what": "Mistral 5 Flash (Mistral AI) appears in the OpenRouter catalogue.",
-     "titular": "Mistral 5 Flash (Mistral AI) arrives on OpenRouter: rank 19 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 19 of 39)",
-     "consecuencia": "AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 19 of 39. Blended price $0.123 per million tokens. Of the 6 models with a similar AA index (±2 points of its 37), none costs less."
-    }
-   },
-   "titular": "Mistral 5 Flash (Mistral AI) llega a OpenRouter: puesto 19 del índice de AA",
-   "importancia": {
-    "tier": 3,
-    "w": 2,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 19 de 39)"
-   },
-   "ficha": "#modelos/mistralai/mistral-5-flash",
-   "consecuencia": "Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 19 de 39. Precio combinado 0,123 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 37), ninguno cuesta menos."
-  },
-  {
-   "kind": "nuevo",
-   "key": "nuevo|mistralai/mistral-5-nano",
-   "model": "mistralai/mistral-5-nano",
-   "published": "2026-12-17",
-   "detected": "2026-12-18",
-   "date": "2026-12-17",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/mistralai/mistral-5-nano",
-    "got": "2026-12-23T03:54:14Z"
-   },
-   "what": "Mistral 5 Nano (Mistral AI) aparece en el catálogo de OpenRouter.",
-   "data": {
-    "weights": "abiertos",
-    "in": 0.042,
-    "out": 0.12,
-    "ii": 33,
-    "eci": 157.19,
-    "identity": "confirmada",
-    "rankAA": 26,
-    "of": 39
-   },
-   "i18n": {
-    "en": {
-     "what": "Mistral 5 Nano (Mistral AI) appears in the OpenRouter catalogue.",
-     "titular": "Mistral 5 Nano (Mistral AI) arrives on OpenRouter: rank 26 on the AA index",
-     "consecuencia": "AA index 33: 10 points behind the best open-weight model (MiniMax M4). Rank 26 of 39. Blended price $0.062 per million tokens. Of the 6 models with a similar AA index (±2 points of its 33), none costs less."
-    }
-   },
-   "titular": "Mistral 5 Nano (Mistral AI) llega a OpenRouter: puesto 26 del índice de AA",
-   "importancia": null,
-   "ficha": "#modelos/mistralai/mistral-5-nano",
-   "consecuencia": "Índice de AA 33: a 10 puntos del mejor abierto (MiniMax M4). Puesto 26 de 39. Precio combinado 0,062 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 33), ninguno cuesta menos."
-  },
-  {
-   "kind": "nuevo",
    "key": "sinapi|moonshotai/kimi-k3.2-flash",
    "model": "moonshotai/kimi-k3.2-flash",
    "published": "2026-12-21",
@@ -325,15 +240,15 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
-    "got": "2026-12-23T03:54:14Z"
+    "got": "2026-12-24T03:54:19Z"
    },
-   "what": "Kimi K3.2 Flash (Moonshot AI) aparece puntuado en Artificial Analysis con 43 puntos, aún sin API pública: no está en OpenRouter.",
+   "what": "Kimi K3.2 Flash (Moonshot AI) aparece puntuado en Artificial Analysis con 44 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
     "sub": "sin-api",
     "weights": "cerrados",
     "in": null,
     "out": null,
-    "ii": 43,
+    "ii": 44,
     "eci": null,
     "identity": "confirmada",
     "rankAA": 13,
@@ -341,10 +256,10 @@
    },
    "i18n": {
     "en": {
-     "what": "Kimi K3.2 Flash (Moonshot AI) appears scored on Artificial Analysis with 43 points, still without a public API: it is not on OpenRouter.",
+     "what": "Kimi K3.2 Flash (Moonshot AI) appears scored on Artificial Analysis with 44 points, still without a public API: it is not on OpenRouter.",
      "titular": "Kimi K3.2 Flash (Moonshot AI) enters the AA index at rank 13, still without a public API",
      "porque": "it is a new model and enters the top 20 of the AA index (rank 13 of 39)",
-     "consecuencia": "AA index 43: 22 points behind the best closed model (Claude Opus 5.6). Rank 13 of 39. It is not on OpenRouter yet: no public API and no price."
+     "consecuencia": "AA index 44: 21 points behind the best closed model (Claude Opus 5.6). Rank 13 of 39. It is not on OpenRouter yet: no public API and no price."
     }
    },
    "titular": "Kimi K3.2 Flash (Moonshot AI) entra en el índice de AA en el puesto 13, aún sin API pública",
@@ -354,7 +269,331 @@
     "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 13 de 39)"
    },
    "ficha": "#modelos/moonshotai/kimi-k3.2-flash",
-   "consecuencia": "Índice de AA 43: a 22 puntos del mejor cerrado (Claude Opus 5.6). Puesto 13 de 39. Aún no está en OpenRouter: sin API pública ni precio."
+   "consecuencia": "Índice de AA 44: a 21 puntos del mejor cerrado (Claude Opus 5.6). Puesto 13 de 39. Aún no está en OpenRouter: sin API pública ni precio."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|anthropic/claude-opus-5.6|eci",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": 174.7,
+    "unit": "puntos ECI"
+   },
+   "model": "anthropic/claude-opus-5.6",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Claude Opus 5.6: primera puntuación en el índice ECI de Epoch AI (174.7).",
+   "data": {
+    "field": "eci",
+    "eci": 174.7,
+    "rankAA": 1,
+    "of": 39
+   },
+   "i18n": {
+    "en": {
+     "what": "Claude Opus 5.6: first score on Epoch AI’s ECI (174.7).",
+     "titular": "Epoch AI scores Claude Opus 5.6 on the ECI for the first time",
+     "consecuencia": "AA index 65: 3 points above the previous best closed model (Claude Fable 5.2). Rank 1 of 39. Blended price $8 per million tokens."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Claude Opus 5.6 en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/anthropic/claude-opus-5.6",
+   "consecuencia": "Índice de AA 65: supera en 3 puntos al mejor cerrado anterior (Claude Fable 5.2). Puesto 1 de 39. Precio combinado 8 $ por millón de tokens."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|anthropic/claude-sonnet-5.6|eci",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": 168.94,
+    "unit": "puntos ECI"
+   },
+   "model": "anthropic/claude-sonnet-5.6",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Claude Sonnet 5.6: primera puntuación en el índice ECI de Epoch AI (168.94).",
+   "data": {
+    "field": "eci",
+    "eci": 168.94,
+    "rankAA": 4,
+    "of": 39
+   },
+   "i18n": {
+    "en": {
+     "what": "Claude Sonnet 5.6: first score on Epoch AI’s ECI (168.94).",
+     "titular": "Epoch AI scores Claude Sonnet 5.6 on the ECI for the first time",
+     "consecuencia": "AA index 59: 6 points behind the best closed model (Claude Opus 5.6). Rank 4 of 39. Blended price $4 per million tokens."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Claude Sonnet 5.6 en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/anthropic/claude-sonnet-5.6",
+   "consecuencia": "Índice de AA 59: a 6 puntos del mejor cerrado (Claude Opus 5.6). Puesto 4 de 39. Precio combinado 4 $ por millón de tokens."
+  },
+  {
+   "kind": "evaluacion",
+   "key": "evaluacion|google/gemini-helium|eci",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": 166.72,
+    "unit": "puntos ECI"
+   },
+   "model": "google/gemini-helium",
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Gemini Helium: primera puntuación en el índice ECI de Epoch AI (166.72).",
+   "data": {
+    "field": "eci",
+    "eci": 166.72,
+    "rankAA": 6,
+    "of": 39
+   },
+   "i18n": {
+    "en": {
+     "what": "Gemini Helium: first score on Epoch AI’s ECI (166.72).",
+     "titular": "Epoch AI scores Gemini Helium on the ECI for the first time",
+     "consecuencia": "AA index 55: 10 points behind the best closed model (Claude Opus 5.6). Rank 6 of 39. Blended price $3 per million tokens. Of the 3 models with a similar AA index (±2 points of its 55), none costs less."
+    }
+   },
+   "titular": "Epoch AI puntúa por primera vez Gemini Helium en el ECI",
+   "importancia": null,
+   "ficha": "#modelos/google/gemini-helium",
+   "consecuencia": "Índice de AA 55: a 10 puntos del mejor cerrado (Claude Opus 5.6). Puesto 6 de 39. Precio combinado 3 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 55), ninguno cuesta menos."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-12-24",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": -0.14,
+    "pct": -0.1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 177,39 a 177,25 puntos (GPT-Ada).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 177.39,
+    "to": 177.25
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 177.39 to 177.25 points (GPT-Ada).",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "GPT-Ada, from OpenAI, with 177.3 points. ECI gaps: between the top two labs, from 5.3 to 2.6 points. A few ECI points do not equate to months of lag."
+    }
+   },
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,3 a 2,6 puntos. Unos puntos ECI no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|usCn|2026-12-24",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": -0.15,
+    "pct": -0.9,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Distancia EE. UU. − China en el ECI: de 16,32 a 16,17 puntos (GPT-Ada frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "usCn",
+    "path": "eci.gapUsCn",
+    "from": 16.32,
+    "to": 16.17
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the ECI: from 16.32 to 16.17 points (GPT-Ada versus Kimi K3.1 Pro).",
+     "titular": "The US − China gap on the ECI falls from 16.3 to 16.2 points",
+     "consecuencia": "GPT-Ada (OpenAI, 177.3) versus Kimi K3.1 Pro (Moonshot, 161.1). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “China, about six months behind with 12% of the compute”."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el ECI baja de 16,3 a 16,2 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-Ada (OpenAI, 177,3) frente a Kimi K3.1 Pro (Moonshot, 161,1). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «China, unos seis meses por detrás con el 12 % del cómputo»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|closedOpen|2026-12-24",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": -0.06,
+    "pct": -0.4,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Distancia cerrados − abiertos en el ECI: de 13,68 a 13,62 puntos (Claude Opus 5.6 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "closedOpen",
+    "path": "eci.gapClosedOpen",
+    "from": 13.68,
+    "to": 13.62
+   },
+   "i18n": {
+    "en": {
+     "what": "Closed − open gap on the ECI: from 13.68 to 13.62 points (Claude Opus 5.6 versus Kimi K3.1 Pro).",
+     "titular": "The closed − open gap on the ECI falls from 13.7 to 13.6 points",
+     "consecuencia": "Claude Opus 5.6 (Anthropic, 174.7) versus Kimi K3.1 Pro (Moonshot, 161.1). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”."
+    }
+   },
+   "titular": "La distancia cerrados − abiertos en el ECI baja de 13,7 a 13,6 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Opus 5.6 (Anthropic, 174,7) frente a Kimi K3.1 Pro (Moonshot, 161,1). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|labs|2026-12-24",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": -2.73,
+    "pct": -51.7,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el ECI: de 5,28 a 2,55 puntos (OpenAI frente a Anthropic).",
+   "data": {
+    "ind": "labs",
+    "path": "eci.gapLabs",
+    "from": 5.28,
+    "to": 2.55
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the ECI: from 5.28 to 2.55 points (OpenAI versus Anthropic).",
+     "titular": "The gap between the top two labs on the ECI falls from 5.3 to 2.6 points",
+     "porque": "the gap between the top two labs changes by at least 1 ECI point, the threshold at which Epoch no longer treats them as having the same capability",
+     "consecuencia": "GPT-Ada (OpenAI, 177.3) versus Claude Opus 5.6 (Anthropic, 174.7), with overlapping confidence intervals. In AI 2027 it is evidence for “Rivals 3 to 9 months behind”."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el ECI baja de 5,3 a 2,6 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 52.730000000000004,
+    "porque": "la distancia entre los dos primeros laboratorios cambia al menos 1 punto ECI, el margen con el que Epoch deja de hablar de la misma capacidad"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-Ada (OpenAI, 177,3) frente a Claude Opus 5.6 (Anthropic, 174,7), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|rate12m|2026-12-24",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": -0.2,
+    "pct": -1,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Avance de la frontera del ECI en 12 meses: de 20,2 a 20 puntos.",
+   "data": {
+    "ind": "rate12m",
+    "path": "eci.rate12m",
+    "from": 20.2,
+    "to": 20
+   },
+   "i18n": {
+    "en": {
+     "what": "Frontier gain on the ECI over 12 months: from 20.2 to 20 points.",
+     "titular": "Frontier gain on the ECI over 12 months: from 20.2 to 20 points."
+    }
+   },
+   "titular": "Avance de la frontera del ECI en 12 meses: de 20,2 a 20 puntos.",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|aaUsCn|2026-12-24",
+   "published": null,
+   "detected": "2026-12-24",
+   "date": "2026-12-24",
+   "mag": {
+    "v": -1,
+    "pct": -4.5,
+    "unit": "puntos AA"
+   },
+   "src": {
+    "name": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "Distancia EE. UU. − China en el índice de AA: de 22 a 21 puntos (Claude Opus 5.6 frente a Kimi K3.2 Flash).",
+   "data": {
+    "ind": "aaUsCn",
+    "path": "aa.gapUsCn",
+    "from": 22,
+    "to": 21
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the AA index: from 22 to 21 points (Claude Opus 5.6 versus Kimi K3.2 Flash).",
+     "titular": "The US − China gap on the AA index falls from 22 to 21 points",
+     "consecuencia": "Claude Opus 5.6 (Anthropic, 65) versus Kimi K3.2 Flash (Moonshot AI, 44). A few AA index points do not equate to months of lag."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el índice de AA baja de 22 a 21 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Opus 5.6 (Anthropic, 65) frente a Kimi K3.2 Flash (Moonshot AI, 44). Unos puntos del índice de AA no equivalen a meses de retraso."
   },
   {
    "kind": "retirada",
@@ -1728,279 +1967,6 @@
    "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
-   "kind": "precio",
-   "key": "precio|meta/muse-ember-1.1|2026-12-17",
-   "published": null,
-   "detected": "2026-12-17",
-   "date": "2026-12-17",
-   "mag": null,
-   "model": "meta/muse-ember-1.1",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/meta/muse-ember-1.1/providers",
-    "got": "2026-12-17T03:53:58Z"
-   },
-   "what": "Meta empieza a cobrar Muse Ember 1.1 en OpenRouter: 0,07 $ de entrada y 0,35 $ de salida por millón de tokens. Hasta ahora era gratis.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "cobra",
-    "provider": "Meta",
-    "from": {
-     "in": 0,
-     "out": 0
-    },
-    "to": {
-     "in": 0.07,
-     "out": 0.35
-    },
-    "pct": null,
-    "tiersFrom": [
-     [
-      0,
-      0
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.07,
-      0.35
-     ]
-    ],
-    "since": "2026-12-16",
-    "rankAA": 23,
-    "of": 63
-   },
-   "i18n": {
-    "en": {
-     "what": "Meta starts charging for Muse Ember 1.1 on OpenRouter: $0.07 input and $0.35 output per million tokens. Until now it was free.",
-     "titular": "Meta starts charging for Muse Ember 1.1 on OpenRouter",
-     "porque": "the lab itself starts charging for it on OpenRouter, where it was free",
-     "consecuencia": "Its blended price on OpenRouter goes from free to $0.14 per million tokens. Of the 4 models with a similar AA index (±2 points of its 41), none costs less."
-    }
-   },
-   "titular": "Meta empieza a cobrar Muse Ember 1.1 en OpenRouter",
-   "importancia": {
-    "tier": 5,
-    "w": 100,
-    "porque": "el propio laboratorio empieza a cobrarlo en OpenRouter, donde era gratis"
-   },
-   "ficha": "#modelos/meta/muse-ember-1.1",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de gratis a 0,14 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 41), ninguno cuesta menos."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|eci|2026-12-17",
-   "published": null,
-   "detected": "2026-12-17",
-   "date": "2026-12-17",
-   "mag": {
-    "v": 0.17,
-    "pct": 0.1,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-17T03:53:58Z"
-   },
-   "what": "Mejor modelo en el ECI de Epoch: de 174,91 a 175,08 puntos (GPT-6.3 Astra).",
-   "data": {
-    "ind": "eci",
-    "path": "eci.frontier",
-    "from": 174.91,
-    "to": 175.08
-   },
-   "i18n": {
-    "en": {
-     "what": "Best model on Epoch’s ECI: from 174.91 to 175.08 points (GPT-6.3 Astra).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
-     "consecuencia": "GPT-6.3 Astra, from OpenAI, with 175.1 points."
-    }
-   },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
-   "ficha": "#carrera",
-   "consecuencia": "GPT-6.3 Astra, de OpenAI, con 175,1 puntos."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|usCn|2026-12-17",
-   "published": null,
-   "detected": "2026-12-17",
-   "date": "2026-12-17",
-   "mag": {
-    "v": 0.09,
-    "pct": 0.6,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-17T03:53:58Z"
-   },
-   "what": "Distancia EE. UU. − China en el ECI: de 14,09 a 14,18 puntos (GPT-6.3 Astra frente a Kimi K3.1 Pro).",
-   "data": {
-    "ind": "usCn",
-    "path": "eci.gapUsCn",
-    "from": 14.09,
-    "to": 14.18
-   },
-   "i18n": {
-    "en": {
-     "what": "US − China gap on the ECI: from 14.09 to 14.18 points (GPT-6.3 Astra versus Kimi K3.1 Pro).",
-     "titular": "The US − China gap on the ECI rises from 14.1 to 14.2 points",
-     "consecuencia": "GPT-6.3 Astra (OpenAI, 175.1) versus Kimi K3.1 Pro (Moonshot, 160.9). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “China, about six months behind with 12% of the compute”."
-    }
-   },
-   "titular": "La distancia EE. UU. − China en el ECI sube de 14,1 a 14,2 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "GPT-6.3 Astra (OpenAI, 175,1) frente a Kimi K3.1 Pro (Moonshot, 160,9). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «China, unos seis meses por detrás con el 12 % del cómputo»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|closedOpen|2026-12-17",
-   "published": null,
-   "detected": "2026-12-17",
-   "date": "2026-12-17",
-   "mag": {
-    "v": 0.09,
-    "pct": 0.6,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-17T03:53:58Z"
-   },
-   "what": "Distancia cerrados − abiertos en el ECI: de 14,09 a 14,18 puntos (GPT-6.3 Astra frente a Kimi K3.1 Pro).",
-   "data": {
-    "ind": "closedOpen",
-    "path": "eci.gapClosedOpen",
-    "from": 14.09,
-    "to": 14.18
-   },
-   "i18n": {
-    "en": {
-     "what": "Closed − open gap on the ECI: from 14.09 to 14.18 points (GPT-6.3 Astra versus Kimi K3.1 Pro).",
-     "titular": "The closed − open gap on the ECI rises from 14.1 to 14.2 points",
-     "consecuencia": "GPT-6.3 Astra (OpenAI, 175.1) versus Kimi K3.1 Pro (Moonshot, 160.9). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”."
-    }
-   },
-   "titular": "La distancia cerrados − abiertos en el ECI sube de 14,1 a 14,2 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "GPT-6.3 Astra (OpenAI, 175,1) frente a Kimi K3.1 Pro (Moonshot, 160,9). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|labs|2026-12-17",
-   "published": null,
-   "detected": "2026-12-17",
-   "date": "2026-12-17",
-   "mag": {
-    "v": 0.37,
-    "pct": 14,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-17T03:53:58Z"
-   },
-   "what": "Distancia entre los dos primeros laboratorios en el ECI: de 2,65 a 3,02 puntos (OpenAI frente a Anthropic).",
-   "data": {
-    "ind": "labs",
-    "path": "eci.gapLabs",
-    "from": 2.65,
-    "to": 3.02
-   },
-   "i18n": {
-    "en": {
-     "what": "Gap between the top two labs on the ECI: from 2.65 to 3.02 points (OpenAI versus Anthropic).",
-     "titular": "The gap between the top two labs on the ECI rises from 2.7 to 3 points",
-     "consecuencia": "GPT-6.3 Astra (OpenAI, 175.1) versus Claude Fable 5.2 (Anthropic, 172.1), with overlapping confidence intervals. In AI 2027 it is evidence for “Rivals 3 to 9 months behind”."
-    }
-   },
-   "titular": "La distancia entre los dos primeros laboratorios en el ECI sube de 2,7 a 3 puntos",
-   "importancia": null,
-   "ficha": "#carrera/coordinacion",
-   "consecuencia": "GPT-6.3 Astra (OpenAI, 175,1) frente a Claude Fable 5.2 (Anthropic, 172,1), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|rate12m|2026-12-17",
-   "published": null,
-   "detected": "2026-12-17",
-   "date": "2026-12-17",
-   "mag": {
-    "v": 0.2,
-    "pct": 1.1,
-    "unit": "puntos ECI"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-17T03:53:58Z"
-   },
-   "what": "Avance de la frontera del ECI en 12 meses: de 17,6 a 17,8 puntos.",
-   "data": {
-    "ind": "rate12m",
-    "path": "eci.rate12m",
-    "from": 17.6,
-    "to": 17.8
-   },
-   "i18n": {
-    "en": {
-     "what": "Frontier gain on the ECI over 12 months: from 17.6 to 17.8 points.",
-     "titular": "Frontier gain on the ECI over 12 months: from 17.6 to 17.8 points."
-    }
-   },
-   "titular": "Avance de la frontera del ECI en 12 meses: de 17,6 a 17,8 puntos.",
-   "importancia": null,
-   "ficha": "#carrera/evaluacion",
-   "consecuencia": null
-  },
-  {
-   "kind": "indicador",
-   "key": "indicador|ediOpen|2026-12-17",
-   "published": null,
-   "detected": "2026-12-17",
-   "date": "2026-12-17",
-   "mag": {
-    "v": 1,
-    "pct": 33.3,
-    "unit": "evaluaciones"
-   },
-   "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/eci",
-    "got": "2026-12-17T03:53:58Z"
-   },
-   "what": "Evaluaciones del ECI que el mejor modelo aún no resuelve a medias: de 3 a 4 evaluaciones (de 59).",
-   "data": {
-    "ind": "ediOpen",
-    "path": "edi.open",
-    "from": 3,
-    "to": 4
-   },
-   "i18n": {
-    "en": {
-     "what": "ECI evaluations the best model does not yet half-solve: from 3 to 4 evaluations (of 59).",
-     "titular": "ECI evaluations the best model does not yet half-solve: from 3 to 4 evaluations (of 59)."
-    }
-   },
-   "titular": "Evaluaciones del ECI que el mejor modelo aún no resuelve a medias: de 3 a 4 evaluaciones (de 59).",
-   "importancia": null,
-   "ficha": "#carrera/evaluacion",
-   "consecuencia": null
-  },
-  {
    "kind": "pesos",
    "key": "pesos|mistralai/mistral-5-flash",
    "published": "2026-12-16",
@@ -2070,42 +2036,6 @@
    "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: mistral-5-ecosystem-open-weight-license. Índice de AA 33: a 10 puntos del mejor abierto (MiniMax M4). Puesto 23 de 36."
   },
   {
-   "kind": "uso",
-   "key": "uso|entra|typesafe/jev-1.13-20260917|2026-12-17",
-   "published": "2026-12-16",
-   "detected": "2026-12-17",
-   "date": "2026-12-16",
-   "mag": {
-    "v": 10,
-    "unit": "puesto"
-   },
-   "src": {
-    "name": "OpenRouter · uso",
-    "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-17T03:53:58Z"
-   },
-   "what": "typesafe/jev-1.13-20260917 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,5 % de los tokens.",
-   "data": {
-    "sub": "entra",
-    "slug": "typesafe/jev-1.13-20260917",
-    "rank": 10,
-    "share": 1.5,
-    "tokens": 4349203721751,
-    "window": 7
-   },
-   "i18n": {
-    "en": {
-     "what": "typesafe/jev-1.13-20260917 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.5% of tokens.",
-     "titular": "typesafe/jev-1.13-20260917 enters OpenRouter’s top 10 by usage",
-     "consecuencia": "1.5% of OpenRouter’s tokens from 2026-12-10 to 2026-12-16. This is usage on OpenRouter, not across the whole market."
-    }
-   },
-   "titular": "typesafe/jev-1.13-20260917 entra en el top 10 de uso de OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "1,5 % de los tokens de OpenRouter del 2026-12-10 al 2026-12-16. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
    "kind": "pesos",
    "key": "pesos|meta/muse-glimmer-1.5",
    "published": "2026-12-10",
@@ -2136,6 +2066,38 @@
    "importancia": null,
    "ficha": "#modelos/meta/muse-glimmer-1.5",
    "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: apache-2.0. Índice de AA 31: a 12 puntos del mejor abierto (MiniMax M4). Puesto 25 de 36."
+  },
+  {
+   "kind": "pesos",
+   "key": "pesos|z-ai/glm-5.4",
+   "published": "2026-12-01",
+   "detected": "2026-12-24",
+   "date": "2026-12-01",
+   "mag": null,
+   "model": "z-ai/glm-5.4",
+   "src": {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/zai-org/GLM-5.4",
+    "got": "2026-12-24T03:54:19Z"
+   },
+   "what": "GLM 5.4: pesos descargables en Hugging Face (licencia other).",
+   "data": {
+    "license": "other",
+    "weightsSrc": "hf",
+    "rankAA": 21,
+    "of": 39
+   },
+   "i18n": {
+    "en": {
+     "what": "GLM 5.4: downloadable weights on Hugging Face (licence other).",
+     "titular": "Open weights for GLM 5.4, rank 21 on the AA index",
+     "consecuencia": "It can be downloaded and served outside the lab’s API. Licence: other. AA index 37: 6 points behind the best open-weight model (MiniMax M4). Rank 21 of 39."
+    }
+   },
+   "titular": "Pesos abiertos de GLM 5.4, puesto 21 del índice de AA",
+   "importancia": null,
+   "ficha": "#modelos/z-ai/glm-5.4",
+   "consecuencia": "Se puede descargar y servir fuera de la API del laboratorio. Licencia: other. Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 21 de 39."
   }
  ]
 }
