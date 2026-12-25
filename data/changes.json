@@ -1,15 +1,23 @@
 {
  "schema": 2,
- "generated": "2026-12-24T03:54:19Z",
+ "generated": "2026-12-25T03:54:01Z",
  "window": 7,
- "since": "2026-12-18",
- "base": "2026-12-23",
+ "since": "2026-12-19",
+ "base": "2026-12-24",
  "parte": {
-  "fecha": "2026-12-24",
-  "noticias": [
-   "indicador|eci|2026-12-24"
-  ],
-  "ultima": null,
+  "fecha": "2026-12-25",
+  "noticias": [],
+  "ultima": {
+   "key": "indicador|eci|2026-12-24",
+   "fecha": "2026-12-24",
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
+   "ficha": "#carrera",
+   "i18n": {
+    "en": {
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI"
+    }
+   }
+  },
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -38,6 +46,40 @@
  "items": [
   {
    "kind": "nuevo",
+   "key": "nuevo|tencent/hy4.1-flash",
+   "model": "tencent/hy4.1-flash",
+   "published": "2026-12-24",
+   "detected": "2026-12-25",
+   "date": "2026-12-24",
+   "mag": null,
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/tencent/hy4.1-flash",
+    "got": "2026-12-25T03:54:01Z"
+   },
+   "what": "Hy4.1 flash (Tencent) aparece en el catálogo de OpenRouter.",
+   "data": {
+    "weights": "abiertos",
+    "in": 0.035,
+    "out": 0.1405,
+    "ii": null,
+    "eci": null,
+    "identity": "confirmada"
+   },
+   "i18n": {
+    "en": {
+     "what": "Hy4.1 flash (Tencent) appears in the OpenRouter catalogue.",
+     "titular": "Hy4.1 flash (Tencent) arrives on OpenRouter",
+     "consecuencia": "No independent score yet on Artificial Analysis or Epoch AI. Blended price $0.061 per million tokens."
+    }
+   },
+   "titular": "Hy4.1 flash (Tencent) llega a OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/tencent/hy4.1-flash",
+   "consecuencia": "Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI. Precio combinado 0,061 $ por millón de tokens."
+  },
+  {
+   "kind": "nuevo",
    "key": "nuevo|openai/gpt-6.2-cyber",
    "model": "openai/gpt-6.2-cyber",
    "published": "2026-12-21",
@@ -47,7 +89,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
-    "got": "2026-12-24T03:54:19Z"
+    "got": "2026-12-25T03:54:01Z"
    },
    "what": "GPT-6.2 Cyber (OpenAI) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -81,7 +123,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
-    "got": "2026-12-24T03:54:19Z"
+    "got": "2026-12-25T03:54:01Z"
    },
    "what": "Claude Opus 5.6 (Anthropic) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -122,7 +164,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
-    "got": "2026-12-24T03:54:19Z"
+    "got": "2026-12-25T03:54:01Z"
    },
    "what": "Claude Sonnet 5.6 (Anthropic) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -154,83 +196,6 @@
   },
   {
    "kind": "nuevo",
-   "key": "nuevo|meta/muse-glimmer-1.5",
-   "model": "meta/muse-glimmer-1.5",
-   "published": "2026-12-18",
-   "detected": "2026-12-19",
-   "date": "2026-12-18",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
-    "got": "2026-12-24T03:54:19Z"
-   },
-   "what": "Muse Glimmer 1.5 (Meta) aparece en el catálogo de OpenRouter.",
-   "data": {
-    "weights": "abiertos",
-    "in": 0.3,
-    "out": 1.2,
-    "ii": 31,
-    "eci": 156.81,
-    "identity": "confirmada",
-    "rankAA": 28,
-    "of": 39
-   },
-   "i18n": {
-    "en": {
-     "what": "Muse Glimmer 1.5 (Meta) appears in the OpenRouter catalogue.",
-     "titular": "Muse Glimmer 1.5 (Meta) arrives on OpenRouter: rank 28 on the AA index",
-     "consecuencia": "AA index 31: 12 points behind the best open-weight model (MiniMax M4). Rank 28 of 39. Blended price $0.525 per million tokens. Of the 4 models with a similar AA index (±2 points of its 31), 3 cost less; the cheapest is DeepSeek V4.1 Flash 1017, at $0.096."
-    }
-   },
-   "titular": "Muse Glimmer 1.5 (Meta) llega a OpenRouter: puesto 28 del índice de AA",
-   "importancia": null,
-   "ficha": "#modelos/meta/muse-glimmer-1.5",
-   "consecuencia": "Índice de AA 31: a 12 puntos del mejor abierto (MiniMax M4). Puesto 28 de 39. Precio combinado 0,525 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 31), 3 cuestan menos; el más barato es DeepSeek V4.1 Flash 1017, a 0,096 $."
-  },
-  {
-   "kind": "nuevo",
-   "key": "nuevo|google/gemini-helium",
-   "model": "google/gemini-helium",
-   "published": "2026-12-18",
-   "detected": "2026-12-19",
-   "date": "2026-12-18",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/google/gemini-helium",
-    "got": "2026-12-24T03:54:19Z"
-   },
-   "what": "Gemini Helium (Google) aparece en el catálogo de OpenRouter.",
-   "data": {
-    "weights": "cerrados",
-    "in": 1.5,
-    "out": 7.5,
-    "ii": 55,
-    "eci": 166.72,
-    "identity": "confirmada",
-    "rankAA": 6,
-    "of": 39
-   },
-   "i18n": {
-    "en": {
-     "what": "Gemini Helium (Google) appears in the OpenRouter catalogue.",
-     "titular": "Gemini Helium (Google) arrives on OpenRouter: rank 6 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 6 of 39)",
-     "consecuencia": "AA index 55: 10 points behind the best closed model (Claude Opus 5.6). Rank 6 of 39. Blended price $3 per million tokens. Of the 3 models with a similar AA index (±2 points of its 55), none costs less."
-    }
-   },
-   "titular": "Gemini Helium (Google) llega a OpenRouter: puesto 6 del índice de AA",
-   "importancia": {
-    "tier": 3,
-    "w": 15,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 6 de 39)"
-   },
-   "ficha": "#modelos/google/gemini-helium",
-   "consecuencia": "Índice de AA 55: a 10 puntos del mejor cerrado (Claude Opus 5.6). Puesto 6 de 39. Precio combinado 3 $ por millón de tokens. De los 3 modelos con un índice de AA parecido (±2 puntos de su 55), ninguno cuesta menos."
-  },
-  {
-   "kind": "nuevo",
    "key": "sinapi|moonshotai/kimi-k3.2-flash",
    "model": "moonshotai/kimi-k3.2-flash",
    "published": "2026-12-21",
@@ -240,7 +205,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
-    "got": "2026-12-24T03:54:19Z"
+    "got": "2026-12-25T03:54:01Z"
    },
    "what": "Kimi K3.2 Flash (Moonshot AI) aparece puntuado en Artificial Analysis con 44 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
@@ -1843,128 +1808,6 @@
    },
    "ficha": "#modelos/deepseek/deepseek-v4.1-flash-1214",
    "consecuencia": "27,4 % de los tokens de OpenRouter del 2026-12-12 al 2026-12-18; antes el primero era DeepSeek V4.1 Flash 1017. Es el uso en OpenRouter, no en todo el mercado."
-  },
-  {
-   "kind": "evaluacion",
-   "key": "evaluacion|qwen/qwen3.8-flash|ii",
-   "published": null,
-   "detected": "2026-12-18",
-   "date": "2026-12-18",
-   "mag": {
-    "v": 28,
-    "unit": "puntos AA"
-   },
-   "model": "qwen/qwen3.8-flash",
-   "src": {
-    "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/models/qwen3-8-flash-next",
-    "got": "2026-12-18T03:54:05Z"
-   },
-   "what": "Qwen3.8 Flash: primera puntuación en el índice de inteligencia de Artificial Analysis (28, v5).",
-   "data": {
-    "field": "ii",
-    "ii": 28,
-    "rankAA": 43,
-    "of": 65
-   },
-   "i18n": {
-    "en": {
-     "what": "Qwen3.8 Flash: first score on the Artificial Analysis Intelligence Index (28, v5).",
-     "titular": "Qwen3.8 Flash enters the AA index at rank 43",
-     "consecuencia": "AA index 28: 37 points behind the best closed model (Claude Fable 5.2). Rank 43 of 65. Blended price $0.23 per million tokens. Of the 6 models with a similar AA index (±2 points of its 28), 2 cost less; the cheapest is MiMo-V2.6-Flash, at $0.175."
-    }
-   },
-   "titular": "Qwen3.8 Flash entra en el índice de AA en el puesto 43",
-   "importancia": null,
-   "ficha": "#modelos/qwen/qwen3.8-flash",
-   "consecuencia": "Índice de AA 28: a 37 puntos del mejor cerrado (Claude Fable 5.2). Puesto 43 de 65. Precio combinado 0,23 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 28), 2 cuestan menos; el más barato es MiMo-V2.6-Flash, a 0,175 $."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|qwen/qwen3.8-flash-next|2026-12-18",
-   "published": null,
-   "detected": "2026-12-18",
-   "date": "2026-12-18",
-   "mag": null,
-   "model": "qwen/qwen3.8-flash-next",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-18T03:54:05Z"
-   },
-   "what": "Qwen3.8 Flash Next deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Qwen3.8 Flash Next"
-   },
-   "i18n": {
-    "en": {
-     "what": "Qwen3.8 Flash Next is no longer listed in the OpenRouter catalogue.",
-     "titular": "Qwen3.8 Flash Next is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Qwen3.8 Flash Next deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|meta/muse-spark-1.3-contributor|2026-12-18",
-   "published": null,
-   "detected": "2026-12-18",
-   "date": "2026-12-18",
-   "mag": null,
-   "model": "meta/muse-spark-1.3-contributor",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-18T03:54:05Z"
-   },
-   "what": "Muse Spark 1.3 Contributor deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Muse Spark 1.3 Contributor"
-   },
-   "i18n": {
-    "en": {
-     "what": "Muse Spark 1.3 Contributor is no longer listed in the OpenRouter catalogue.",
-     "titular": "Muse Spark 1.3 Contributor is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Muse Spark 1.3 Contributor deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
-  },
-  {
-   "kind": "retirada",
-   "key": "retirada|meta/muse-spark-1.2-contributor|2026-12-18",
-   "published": null,
-   "detected": "2026-12-18",
-   "date": "2026-12-18",
-   "mag": null,
-   "model": "meta/muse-spark-1.2-contributor",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/models",
-    "got": "2026-12-18T03:54:05Z"
-   },
-   "what": "Muse Spark 1.2 Contributor deja de figurar en el catálogo de OpenRouter.",
-   "data": {
-    "name": "Muse Spark 1.2 Contributor"
-   },
-   "i18n": {
-    "en": {
-     "what": "Muse Spark 1.2 Contributor is no longer listed in the OpenRouter catalogue.",
-     "titular": "Muse Spark 1.2 Contributor is no longer listed on OpenRouter",
-     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
-    }
-   },
-   "titular": "Muse Spark 1.2 Contributor deja de figurar en OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
   },
   {
    "kind": "pesos",
