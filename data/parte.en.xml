@@ -6,7 +6,14 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 25 Dec 2026 03:54:01 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 03:53:50 GMT</lastBuildDate>
+  <item>
+    <title>Ling 3.3 Flash (Ant Group (inclusionAI)) enters the AA index at rank 16, still without a public API</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.3-flash</link>
+    <guid isPermaLink="false">sinapi|inclusionai/ling-3.3-flash</guid>
+    <pubDate>Sat, 26 Dec 2026 03:53:50 GMT</pubDate>
+    <description>Ling 3.3 Flash (Ant Group (inclusionAI)) appears scored on Artificial Analysis with 41 points, still without a public API: it is not on OpenRouter. AA index 41: 2 points behind the best open-weight model (MiniMax M4). Rank 16 of 40. It is not on OpenRouter yet: no public API and no price. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 16 of 40). Published on 2026-12-25; detected on 2026-12-26. Source: Artificial Analysis (https://artificialanalysis.ai/models/ling-3-3-flash). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
   <item>
     <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
     <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
@@ -26,14 +33,7 @@
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/anthropic/claude-sonnet-5.6</link>
     <guid isPermaLink="false">nuevo|anthropic/claude-sonnet-5.6</guid>
     <pubDate>Tue, 22 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Claude Sonnet 5.6 (Anthropic) appears in the OpenRouter catalogue. AA index 59: 6 points behind the best closed model (Claude Opus 5.6). Rank 4 of 39. Blended price $4 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 39). Published on 2026-12-21; detected on 2026-12-22. Source: OpenRouter (https://openrouter.ai/anthropic/claude-sonnet-5.6). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
-  </item>
-  <item>
-    <title>Kimi K3.2 Flash (Moonshot AI) enters the AA index at rank 13, still without a public API</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/moonshotai/kimi-k3.2-flash</link>
-    <guid isPermaLink="false">sinapi|moonshotai/kimi-k3.2-flash</guid>
-    <pubDate>Tue, 22 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Kimi K3.2 Flash (Moonshot AI) appears scored on Artificial Analysis with 44 points, still without a public API: it is not on OpenRouter. AA index 44: 21 points behind the best closed model (Claude Opus 5.6). Rank 13 of 39. It is not on OpenRouter yet: no public API and no price. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 13 of 39). Published on 2026-12-21; detected on 2026-12-22. Source: Artificial Analysis (https://artificialanalysis.ai/models/kimi-k3-2-flash). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+    <description>Claude Sonnet 5.6 (Anthropic) appears in the OpenRouter catalogue. AA index 59: 6 points behind the best closed model (Claude Opus 5.6). Rank 4 of 40. Blended price $4 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 40). Published on 2026-12-21; detected on 2026-12-22. Source: OpenRouter (https://openrouter.ai/anthropic/claude-sonnet-5.6). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
