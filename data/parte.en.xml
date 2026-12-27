@@ -6,12 +6,19 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 26 Dec 2026 03:53:50 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 03:53:48 GMT</lastBuildDate>
+  <item>
+    <title>OpenAI halves the price of GPT-6 Luna</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/openai/gpt-6-luna</link>
+    <guid isPermaLink="false">precio|openai/gpt-6-luna|2026-12-27</guid>
+    <pubDate>Sun, 27 Dec 2026 03:53:48 GMT</pubDate>
+    <description>OpenAI cuts the price of GPT-6 Luna on OpenRouter: input from $0.1 to $0.05 and output from $0.5 to $0.25 per million tokens. Its blended price on OpenRouter goes from $0.2 to $0.1 per million tokens. Of the 4 models with a similar AA index (±2 points of its 24), 1 costs less; the cheapest is Hy4 flash, at $0.061. It is in the briefing because the lab itself cuts its blended price by 50% (threshold: +50% or −33%). Detected on 2026-12-27. Source: OpenRouter (https://openrouter.ai/openai/gpt-6-luna/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
   <item>
     <title>Ling 3.3 Flash (Ant Group (inclusionAI)) enters the AA index at rank 16, still without a public API</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.3-flash</link>
     <guid isPermaLink="false">sinapi|inclusionai/ling-3.3-flash</guid>
-    <pubDate>Sat, 26 Dec 2026 03:53:50 GMT</pubDate>
+    <pubDate>Sat, 26 Dec 2026 05:00:00 GMT</pubDate>
     <description>Ling 3.3 Flash (Ant Group (inclusionAI)) appears scored on Artificial Analysis with 41 points, still without a public API: it is not on OpenRouter. AA index 41: 2 points behind the best open-weight model (MiniMax M4). Rank 16 of 40. It is not on OpenRouter yet: no public API and no price. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 16 of 40). Published on 2026-12-25; detected on 2026-12-26. Source: Artificial Analysis (https://artificialanalysis.ai/models/ling-3-3-flash). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
