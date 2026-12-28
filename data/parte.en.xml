@@ -6,14 +6,7 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 27 Dec 2026 03:53:48 GMT</lastBuildDate>
-  <item>
-    <title>OpenAI halves the price of GPT-6 Luna</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/openai/gpt-6-luna</link>
-    <guid isPermaLink="false">precio|openai/gpt-6-luna|2026-12-27</guid>
-    <pubDate>Sun, 27 Dec 2026 03:53:48 GMT</pubDate>
-    <description>OpenAI cuts the price of GPT-6 Luna on OpenRouter: input from $0.1 to $0.05 and output from $0.5 to $0.25 per million tokens. Its blended price on OpenRouter goes from $0.2 to $0.1 per million tokens. Of the 4 models with a similar AA index (±2 points of its 24), 1 costs less; the cheapest is Hy4 flash, at $0.061. It is in the briefing because the lab itself cuts its blended price by 50% (threshold: +50% or −33%). Detected on 2026-12-27. Source: OpenRouter (https://openrouter.ai/openai/gpt-6-luna/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
-  </item>
+  <lastBuildDate>Mon, 28 Dec 2026 03:53:59 GMT</lastBuildDate>
   <item>
     <title>Ling 3.3 Flash (Ant Group (inclusionAI)) enters the AA index at rank 16, still without a public API</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.3-flash</link>
@@ -34,13 +27,6 @@
     <guid isPermaLink="false">lider|closed|anthropic/claude-opus-5.6|2026-12-22</guid>
     <pubDate>Tue, 22 Dec 2026 03:53:50 GMT</pubDate>
     <description>Claude Opus 5.6 becomes the best closed model in the catalogue on the Artificial Analysis Intelligence Index v5.1: 65 points, 3 more than Claude Fable 5.2 (62). The gap between the best closed and the best open-weight model on the AA index stands at 22 points (19 the day before). It does not equate to months of lag. It is in the briefing because the best closed model changes with the same AA index version and a margin of 3 points (minimum 1). Detected on 2026-12-22. Source: Artificial Analysis (https://artificialanalysis.ai/models/claude-opus-5-6). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
-  </item>
-  <item>
-    <title>Claude Sonnet 5.6 (Anthropic) arrives on OpenRouter: rank 4 on the AA index</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/anthropic/claude-sonnet-5.6</link>
-    <guid isPermaLink="false">nuevo|anthropic/claude-sonnet-5.6</guid>
-    <pubDate>Tue, 22 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Claude Sonnet 5.6 (Anthropic) appears in the OpenRouter catalogue. AA index 59: 6 points behind the best closed model (Claude Opus 5.6). Rank 4 of 40. Blended price $4 per million tokens. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 40). Published on 2026-12-21; detected on 2026-12-22. Source: OpenRouter (https://openrouter.ai/anthropic/claude-sonnet-5.6). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
@@ -188,13 +174,6 @@
     <guid isPermaLink="false">indicador|eci|2026-11-28</guid>
     <pubDate>Sat, 28 Nov 2026 03:54:07 GMT</pubDate>
     <description>Best model on Epoch’s ECI: from 173.4 to 173.16 points (Claude Fable 5.2). Claude Fable 5.2, from Anthropic, with 173.2 points. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-11-28. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>DeepSeek V4.1 Flash 1017 becomes the most used model on OpenRouter</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/deepseek/deepseek-v4.1-flash-1017</link>
-    <guid isPermaLink="false">uso|primero|deepseek/deepseek-v4.1-flash-20261017|2026-11-27</guid>
-    <pubDate>Fri, 27 Nov 2026 03:54:17 GMT</pubDate>
-    <description>DeepSeek V4.1 Flash 1017 becomes the most used model on OpenRouter over the last 7 days (28.7% of tokens), ahead of Hy4 flash. 28.7% of OpenRouter’s tokens from 2026-11-20 to 2026-11-26; before, the first was Hy4 flash. This is usage on OpenRouter, not across the whole market. It is in the briefing because the most used model on OpenRouter over the last 7 days changes. Published on 2026-11-26; detected on 2026-11-27. Source: OpenRouter · usage (https://openrouter.ai/rankings).</description>
   </item>
 </channel>
 </rss>

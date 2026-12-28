@@ -1,15 +1,23 @@
 {
  "schema": 2,
- "generated": "2026-12-27T03:53:48Z",
+ "generated": "2026-12-28T03:53:59Z",
  "window": 7,
- "since": "2026-12-21",
- "base": "2026-12-26",
+ "since": "2026-12-22",
+ "base": "2026-12-27",
  "parte": {
-  "fecha": "2026-12-27",
-  "noticias": [
-   "precio|openai/gpt-6-luna|2026-12-27"
-  ],
-  "ultima": null,
+  "fecha": "2026-12-28",
+  "noticias": [],
+  "ultima": {
+   "key": "sinapi|inclusionai/ling-3.3-flash",
+   "fecha": "2026-12-26",
+   "titular": "Ling 3.3 Flash (Ant Group (inclusionAI)) entra en el índice de AA en el puesto 16, aún sin API pública",
+   "ficha": "#modelos/inclusionai/ling-3.3-flash",
+   "i18n": {
+    "en": {
+     "titular": "Ling 3.3 Flash (Ant Group (inclusionAI)) enters the AA index at rank 16, still without a public API"
+    }
+   }
+  },
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -47,7 +55,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
-    "got": "2026-12-27T03:53:48Z"
+    "got": "2026-12-28T03:53:59Z"
    },
    "what": "Kimi K3.2 Flash (Moonshot AI) llega a OpenRouter: ya tiene API pública. Hasta ahora sólo constaba su puntuación en Artificial Analysis.",
    "data": {
@@ -85,7 +93,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/tencent/hy4.1-flash",
-    "got": "2026-12-27T03:53:48Z"
+    "got": "2026-12-28T03:53:59Z"
    },
    "what": "Hy4.1 flash (Tencent) aparece en el catálogo de OpenRouter.",
    "data": {
@@ -110,122 +118,6 @@
   },
   {
    "kind": "nuevo",
-   "key": "nuevo|openai/gpt-6.2-cyber",
-   "model": "openai/gpt-6.2-cyber",
-   "published": "2026-12-21",
-   "detected": "2026-12-22",
-   "date": "2026-12-21",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
-    "got": "2026-12-27T03:53:48Z"
-   },
-   "what": "GPT-6.2 Cyber (OpenAI) aparece en el catálogo de OpenRouter.",
-   "data": {
-    "weights": "cerrados",
-    "in": 40,
-    "out": 200,
-    "ii": null,
-    "eci": null,
-    "identity": "confirmada"
-   },
-   "i18n": {
-    "en": {
-     "what": "GPT-6.2 Cyber (OpenAI) appears in the OpenRouter catalogue.",
-     "titular": "GPT-6.2 Cyber (OpenAI) arrives on OpenRouter",
-     "consecuencia": "No independent score yet on Artificial Analysis or Epoch AI. Blended price $80 per million tokens."
-    }
-   },
-   "titular": "GPT-6.2 Cyber (OpenAI) llega a OpenRouter",
-   "importancia": null,
-   "ficha": "#modelos/openai/gpt-6.2-cyber",
-   "consecuencia": "Sin puntuación independiente todavía en Artificial Analysis ni en Epoch AI. Precio combinado 80 $ por millón de tokens."
-  },
-  {
-   "kind": "nuevo",
-   "key": "nuevo|anthropic/claude-opus-5.6",
-   "model": "anthropic/claude-opus-5.6",
-   "published": "2026-12-21",
-   "detected": "2026-12-22",
-   "date": "2026-12-21",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
-    "got": "2026-12-27T03:53:48Z"
-   },
-   "what": "Claude Opus 5.6 (Anthropic) aparece en el catálogo de OpenRouter.",
-   "data": {
-    "weights": "cerrados",
-    "in": 4,
-    "out": 20,
-    "ii": 65,
-    "eci": 174.7,
-    "identity": "confirmada",
-    "rankAA": 1,
-    "of": 40
-   },
-   "i18n": {
-    "en": {
-     "what": "Claude Opus 5.6 (Anthropic) appears in the OpenRouter catalogue.",
-     "titular": "Claude Opus 5.6 (Anthropic) arrives on OpenRouter: rank 1 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 1 of 40)",
-     "consecuencia": "AA index 65: 3 points above the previous best closed model (Claude Fable 5.2). Rank 1 of 40. Blended price $8 per million tokens."
-    }
-   },
-   "titular": "Claude Opus 5.6 (Anthropic) llega a OpenRouter: puesto 1 del índice de AA",
-   "importancia": {
-    "tier": 3,
-    "w": 20,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 1 de 40)"
-   },
-   "ficha": "#modelos/anthropic/claude-opus-5.6",
-   "consecuencia": "Índice de AA 65: supera en 3 puntos al mejor cerrado anterior (Claude Fable 5.2). Puesto 1 de 40. Precio combinado 8 $ por millón de tokens."
-  },
-  {
-   "kind": "nuevo",
-   "key": "nuevo|anthropic/claude-sonnet-5.6",
-   "model": "anthropic/claude-sonnet-5.6",
-   "published": "2026-12-21",
-   "detected": "2026-12-22",
-   "date": "2026-12-21",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
-    "got": "2026-12-27T03:53:48Z"
-   },
-   "what": "Claude Sonnet 5.6 (Anthropic) aparece en el catálogo de OpenRouter.",
-   "data": {
-    "weights": "cerrados",
-    "in": 2,
-    "out": 10,
-    "ii": 59,
-    "eci": 168.94,
-    "identity": "confirmada",
-    "rankAA": 4,
-    "of": 40
-   },
-   "i18n": {
-    "en": {
-     "what": "Claude Sonnet 5.6 (Anthropic) appears in the OpenRouter catalogue.",
-     "titular": "Claude Sonnet 5.6 (Anthropic) arrives on OpenRouter: rank 4 on the AA index",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 4 of 40)",
-     "consecuencia": "AA index 59: 6 points behind the best closed model (Claude Opus 5.6). Rank 4 of 40. Blended price $4 per million tokens."
-    }
-   },
-   "titular": "Claude Sonnet 5.6 (Anthropic) llega a OpenRouter: puesto 4 del índice de AA",
-   "importancia": {
-    "tier": 3,
-    "w": 17,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 4 de 40)"
-   },
-   "ficha": "#modelos/anthropic/claude-sonnet-5.6",
-   "consecuencia": "Índice de AA 59: a 6 puntos del mejor cerrado (Claude Opus 5.6). Puesto 4 de 40. Precio combinado 4 $ por millón de tokens."
-  },
-  {
-   "kind": "nuevo",
    "key": "sinapi|inclusionai/ling-3.3-flash",
    "model": "inclusionai/ling-3.3-flash",
    "published": "2026-12-25",
@@ -235,7 +127,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
-    "got": "2026-12-27T03:53:48Z"
+    "got": "2026-12-28T03:53:59Z"
    },
    "what": "Ling 3.3 Flash (Ant Group (inclusionAI)) aparece puntuado en Artificial Analysis con 41 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
@@ -265,73 +157,6 @@
    },
    "ficha": "#modelos/inclusionai/ling-3.3-flash",
    "consecuencia": "Índice de AA 41: a 2 puntos del mejor abierto (MiniMax M4). Puesto 16 de 40. Aún no está en OpenRouter: sin API pública ni precio."
-  },
-  {
-   "kind": "precio",
-   "key": "precio|openai/gpt-6-luna|2026-12-27",
-   "published": null,
-   "detected": "2026-12-27",
-   "date": "2026-12-27",
-   "mag": {
-    "v": -50,
-    "unit": "%"
-   },
-   "model": "openai/gpt-6-luna",
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/openai/gpt-6-luna/providers",
-    "got": "2026-12-27T03:53:48Z"
-   },
-   "what": "OpenAI baja el precio de GPT-6 Luna en OpenRouter: entrada de 0,1 $ a 0,05 $ y salida de 0,5 $ a 0,25 $ por millón de tokens.",
-   "data": {
-    "basis": "laboratorio",
-    "sub": "precio",
-    "provider": "OpenAI",
-    "from": {
-     "in": 0.1,
-     "out": 0.5
-    },
-    "to": {
-     "in": 0.05,
-     "out": 0.25
-    },
-    "pct": -50,
-    "tiersFrom": [
-     [
-      0.1,
-      0.5
-     ]
-    ],
-    "tiersTo": [
-     [
-      0.05,
-      0.25
-     ],
-     [
-      0.2,
-      1
-     ]
-    ],
-    "since": "2026-12-26",
-    "rankAA": 37,
-    "of": 40
-   },
-   "i18n": {
-    "en": {
-     "what": "OpenAI cuts the price of GPT-6 Luna on OpenRouter: input from $0.1 to $0.05 and output from $0.5 to $0.25 per million tokens.",
-     "titular": "OpenAI halves the price of GPT-6 Luna",
-     "porque": "the lab itself cuts its blended price by 50% (threshold: +50% or −33%)",
-     "consecuencia": "Its blended price on OpenRouter goes from $0.2 to $0.1 per million tokens. Of the 4 models with a similar AA index (±2 points of its 24), 1 costs less; the cheapest is Hy4 flash, at $0.061."
-    }
-   },
-   "titular": "OpenAI reduce a la mitad el precio de GPT-6 Luna",
-   "importancia": {
-    "tier": 5,
-    "w": 50,
-    "porque": "el propio laboratorio baja su precio combinado un 50 % (umbral: +50 % o −33 %)"
-   },
-   "ficha": "#modelos/openai/gpt-6-luna",
-   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,2 $ a 0,1 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 24), 1 cuesta menos; el más barato es Hy4 flash, a 0,061 $."
   },
   {
    "kind": "uso",
@@ -1420,43 +1245,6 @@
    "importancia": null,
    "ficha": "#carrera/evaluacion",
    "consecuencia": null
-  },
-  {
-   "kind": "uso",
-   "key": "uso|entra|upstage/solar-mini-4-5-20261125|2026-12-21",
-   "published": "2026-12-20",
-   "detected": "2026-12-21",
-   "date": "2026-12-20",
-   "mag": {
-    "v": 10,
-    "unit": "puesto"
-   },
-   "model": "upstage/solar-mini-4-5",
-   "src": {
-    "name": "OpenRouter · uso",
-    "url": "https://openrouter.ai/rankings",
-    "got": "2026-12-21T03:54:05Z"
-   },
-   "what": "Solar Mini 4.5 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,4 % de los tokens.",
-   "data": {
-    "sub": "entra",
-    "slug": "upstage/solar-mini-4-5-20261125",
-    "rank": 10,
-    "share": 1.4,
-    "tokens": 4472173112387,
-    "window": 7
-   },
-   "i18n": {
-    "en": {
-     "what": "Solar Mini 4.5 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.4% of tokens.",
-     "titular": "upstage/solar-mini-4-5 enters OpenRouter’s top 10 by usage",
-     "consecuencia": "1.4% of OpenRouter’s tokens from 2026-12-14 to 2026-12-20. This is usage on OpenRouter, not across the whole market."
-    }
-   },
-   "titular": "upstage/solar-mini-4-5 entra en el top 10 de uso de OpenRouter",
-   "importancia": null,
-   "ficha": null,
-   "consecuencia": "1,4 % de los tokens de OpenRouter del 2026-12-14 al 2026-12-20. Es el uso en OpenRouter, no en todo el mercado."
   },
   {
    "kind": "pesos",
