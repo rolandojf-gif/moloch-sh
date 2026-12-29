@@ -217,6 +217,413 @@
  ],
  "events": [
   {
+   "kind": "precio",
+   "key": "precio|anthropic/claude-fable-5.2|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "anthropic/claude-fable-5.2",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/anthropic/claude-fable-5.2/providers",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "Anthropic sube el precio de Claude Fable 5.2 en OpenRouter: entrada de 8 $ a 16 $ y salida de 40 $ a 80 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Anthropic",
+    "from": {
+     "in": 8,
+     "out": 40
+    },
+    "to": {
+     "in": 16,
+     "out": 80
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      8,
+      40
+     ]
+    ],
+    "tiersTo": [
+     [
+      16,
+      80
+     ]
+    ],
+    "since": "2026-12-28",
+    "rankAA": 2,
+    "of": 40
+   },
+   "i18n": {
+    "en": {
+     "what": "Anthropic raises the price of Claude Fable 5.2 on OpenRouter: input from $8 to $16 and output from $40 to $80 per million tokens.",
+     "titular": "Anthropic doubles the price of Claude Fable 5.2",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $16 to $32 per million tokens."
+    }
+   },
+   "titular": "Anthropic duplica el precio de Claude Fable 5.2",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/anthropic/claude-fable-5.2",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 16 $ a 32 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|inclusionai/ling-3.1-flash|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": {
+    "v": 433.3,
+    "unit": "%"
+   },
+   "model": "inclusionai/ling-3.1-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/inclusionai/ling-3.1-flash/providers",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "Ant Digital sube el precio de Ling 3.1 Flash en OpenRouter: entrada de 0,075 $ a 0,4 $ y salida de 0,225 $ a 1,2 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Ant Digital",
+    "from": {
+     "in": 0.075,
+     "out": 0.225
+    },
+    "to": {
+     "in": 0.4,
+     "out": 1.2
+    },
+    "pct": 433.3,
+    "tiersFrom": [
+     [
+      0.075,
+      0.225
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.4,
+      1.2
+     ]
+    ],
+    "since": "2026-12-28"
+   },
+   "i18n": {
+    "en": {
+     "what": "Ant Digital raises the price of Ling 3.1 Flash on OpenRouter: input from $0.075 to $0.4 and output from $0.225 to $1.2 per million tokens.",
+     "titular": "Ant Digital raises the price of Ling 3.1 Flash by 433%",
+     "porque": "the lab itself raises its blended price by 433% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.112 to $0.6 per million tokens."
+    }
+   },
+   "titular": "Ant Digital sube un 433 % el precio de Ling 3.1 Flash",
+   "importancia": {
+    "tier": 5,
+    "w": 433.3,
+    "porque": "el propio laboratorio sube su precio combinado un 433 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/inclusionai/ling-3.1-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,112 $ a 0,6 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|openai/gpt-6-sol|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": {
+    "v": -50,
+    "unit": "%"
+   },
+   "model": "openai/gpt-6-sol",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/openai/gpt-6-sol/providers",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "OpenAI baja el precio de GPT-6 Sol en OpenRouter: entrada de 2 $ a 1 $ y salida de 10 $ a 5 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "OpenAI",
+    "from": {
+     "in": 2,
+     "out": 10
+    },
+    "to": {
+     "in": 1,
+     "out": 5
+    },
+    "pct": -50,
+    "tiersFrom": [
+     [
+      2,
+      10
+     ]
+    ],
+    "tiersTo": [
+     [
+      1,
+      5
+     ],
+     [
+      4,
+      20
+     ]
+    ],
+    "since": "2026-12-28"
+   },
+   "i18n": {
+    "en": {
+     "what": "OpenAI cuts the price of GPT-6 Sol on OpenRouter: input from $2 to $1 and output from $10 to $5 per million tokens.",
+     "titular": "OpenAI halves the price of GPT-6 Sol",
+     "porque": "the lab itself cuts its blended price by 50% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $4 to $2 per million tokens."
+    }
+   },
+   "titular": "OpenAI reduce a la mitad el precio de GPT-6 Sol",
+   "importancia": {
+    "tier": 5,
+    "w": 50,
+    "porque": "el propio laboratorio baja su precio combinado un 50 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/openai/gpt-6-sol",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 4 $ a 2 $ por millón de tokens."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|google/gemini-3.1-flash-lite-preview|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": null,
+   "model": "google/gemini-3.1-flash-lite-preview",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "Gemini 3.1 Flash Lite Preview deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Gemini 3.1 Flash Lite Preview"
+   },
+   "i18n": {
+    "en": {
+     "what": "Gemini 3.1 Flash Lite Preview is no longer listed in the OpenRouter catalogue.",
+     "titular": "Gemini 3.1 Flash Lite Preview is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Gemini 3.1 Flash Lite Preview deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|eci|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": {
+    "v": 0.05,
+    "pct": 0,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "Mejor modelo en el ECI de Epoch: de 177,25 a 177,3 puntos (GPT-Ada).",
+   "data": {
+    "ind": "eci",
+    "path": "eci.frontier",
+    "from": 177.25,
+    "to": 177.3
+   },
+   "i18n": {
+    "en": {
+     "what": "Best model on Epoch’s ECI: from 177.25 to 177.3 points (GPT-Ada).",
+     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
+     "porque": "the best model on Epoch’s ECI changes",
+     "consecuencia": "GPT-Ada, from OpenAI, with 177.3 points. ECI gaps: closed − open, from 13.6 to 14.8 points; between the top two labs, from 2.6 to 1.5. A few ECI points do not equate to months of lag."
+    }
+   },
+   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
+   "importancia": {
+    "tier": 6,
+    "w": 100,
+    "porque": "cambia el mejor modelo según el ECI de Epoch"
+   },
+   "ficha": "#carrera",
+   "consecuencia": "GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: cerrados − abiertos, de 13,6 a 14,8 puntos; entre los dos primeros laboratorios, de 2,6 a 1,5. Unos puntos ECI no equivalen a meses de retraso."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|usCn|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": {
+    "v": 0.09,
+    "pct": 0.6,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "Distancia EE. UU. − China en el ECI: de 16,17 a 16,26 puntos (GPT-Ada frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "usCn",
+    "path": "eci.gapUsCn",
+    "from": 16.17,
+    "to": 16.26
+   },
+   "i18n": {
+    "en": {
+     "what": "US − China gap on the ECI: from 16.17 to 16.26 points (GPT-Ada versus Kimi K3.1 Pro).",
+     "titular": "The US − China gap on the ECI rises from 16.2 to 16.3 points",
+     "consecuencia": "GPT-Ada (OpenAI, 177.3) versus Kimi K3.1 Pro (Moonshot, 161). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “China, about six months behind with 12% of the compute”."
+    }
+   },
+   "titular": "La distancia EE. UU. − China en el ECI sube de 16,2 a 16,3 puntos",
+   "importancia": null,
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-Ada (OpenAI, 177,3) frente a Kimi K3.1 Pro (Moonshot, 161). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «China, unos seis meses por detrás con el 12 % del cómputo»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|closedOpen|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": {
+    "v": 1.13,
+    "pct": 8.3,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "Distancia cerrados − abiertos en el ECI: de 13,62 a 14,75 puntos (Claude Opus 5.6 frente a Kimi K3.1 Pro).",
+   "data": {
+    "ind": "closedOpen",
+    "path": "eci.gapClosedOpen",
+    "from": 13.62,
+    "to": 14.75
+   },
+   "i18n": {
+    "en": {
+     "what": "Closed − open gap on the ECI: from 13.62 to 14.75 points (Claude Opus 5.6 versus Kimi K3.1 Pro).",
+     "titular": "The closed − open gap on the ECI rises from 13.6 to 14.8 points",
+     "porque": "the closed − open gap changes by at least 1 ECI point, the threshold at which Epoch no longer treats them as having the same capability",
+     "consecuencia": "Claude Opus 5.6 (Anthropic, 175.8) versus Kimi K3.1 Pro (Moonshot, 161). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”."
+    }
+   },
+   "titular": "La distancia cerrados − abiertos en el ECI sube de 13,6 a 14,8 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 51.13,
+    "porque": "la distancia cerrados − abiertos cambia al menos 1 punto ECI, el margen con el que Epoch deja de hablar de la misma capacidad"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "Claude Opus 5.6 (Anthropic, 175,8) frente a Kimi K3.1 Pro (Moonshot, 161). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|labs|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": {
+    "v": -1.04,
+    "pct": -40.8,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "Distancia entre los dos primeros laboratorios en el ECI: de 2,55 a 1,51 puntos (OpenAI frente a Anthropic).",
+   "data": {
+    "ind": "labs",
+    "path": "eci.gapLabs",
+    "from": 2.55,
+    "to": 1.51
+   },
+   "i18n": {
+    "en": {
+     "what": "Gap between the top two labs on the ECI: from 2.55 to 1.51 points (OpenAI versus Anthropic).",
+     "titular": "The gap between the top two labs on the ECI falls from 2.6 to 1.5 points",
+     "porque": "the gap between the top two labs changes by at least 1 ECI point, the threshold at which Epoch no longer treats them as having the same capability",
+     "consecuencia": "GPT-Ada (OpenAI, 177.3) versus Claude Opus 5.6 (Anthropic, 175.8), with overlapping confidence intervals. In AI 2027 it is evidence for “Rivals 3 to 9 months behind”."
+    }
+   },
+   "titular": "La distancia entre los dos primeros laboratorios en el ECI baja de 2,6 a 1,5 puntos",
+   "importancia": {
+    "tier": 6,
+    "w": 51.04,
+    "porque": "la distancia entre los dos primeros laboratorios cambia al menos 1 punto ECI, el margen con el que Epoch deja de hablar de la misma capacidad"
+   },
+   "ficha": "#carrera/coordinacion",
+   "consecuencia": "GPT-Ada (OpenAI, 177,3) frente a Claude Opus 5.6 (Anthropic, 175,8), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|rate12m|2026-12-29",
+   "published": null,
+   "detected": "2026-12-29",
+   "date": "2026-12-29",
+   "mag": {
+    "v": 0.1,
+    "pct": 0.5,
+    "unit": "puntos ECI"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/eci",
+    "got": "2026-12-29T03:54:01Z"
+   },
+   "what": "Avance de la frontera del ECI en 12 meses: de 20 a 20,1 puntos.",
+   "data": {
+    "ind": "rate12m",
+    "path": "eci.rate12m",
+    "from": 20,
+    "to": 20.1
+   },
+   "i18n": {
+    "en": {
+     "what": "Frontier gain on the ECI over 12 months: from 20 to 20.1 points.",
+     "titular": "Frontier gain on the ECI over 12 months: from 20 to 20.1 points."
+    }
+   },
+   "titular": "Avance de la frontera del ECI en 12 meses: de 20 a 20,1 puntos.",
+   "importancia": null,
+   "ficha": "#carrera/evaluacion",
+   "consecuencia": null
+  },
+  {
    "kind": "uso",
    "key": "uso|entra|tencent/hy4.1-flash-20261224|2026-12-26",
    "published": "2026-12-25",
@@ -8625,13 +9032,13 @@
    "i18n": {
     "en": {
      "what": "Gemini 3.1 Flash Lite Preview: first score on the Artificial Analysis Intelligence Index (6.2, v5).",
-     "titular": "Gemini 3.1 Flash Lite Preview enters the AA index at rank 39",
+     "titular": "google/gemini-3.1-flash-lite-preview enters the AA index at rank 39",
      "consecuencia": "AA index 6.2: 53.8 points behind the best closed model (Gemini 4 Carbon). Rank 39 of 43. Blended price $0.281 per million tokens. Of the 6 models with a similar AA index (±2 points of its 6.2), 3 cost less; the cheapest is Nemotron 3.5 Lightning, at $0.049."
     }
    },
-   "titular": "Gemini 3.1 Flash Lite Preview entra en el índice de AA en el puesto 39",
+   "titular": "google/gemini-3.1-flash-lite-preview entra en el índice de AA en el puesto 39",
    "importancia": null,
-   "ficha": "#modelos/google/gemini-3.1-flash-lite-preview",
+   "ficha": null,
    "consecuencia": "Índice de AA 6,2: a 53,8 puntos del mejor cerrado (Gemini 4 Carbon). Puesto 39 de 43. Precio combinado 0,281 $ por millón de tokens. De los 6 modelos con un índice de AA parecido (±2 puntos de su 6,2), 3 cuestan menos; el más barato es Nemotron 3.5 Lightning, a 0,049 $."
   },
   {
