@@ -32,7 +32,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectIndicators } from './indicadores.mjs';
 import { aaRace, aaCoverage } from '../js/fmt.js';
-import { detectChanges, mergeLog, snapshotExtras, indSnapshot, vigilados, labPrices, vaiven, PRICE_BACK_DAYS, usoVaiven, USO_BACK_DAYS } from './cambios.mjs';
+import { detectChanges, mergeLog, snapshotExtras, indSnapshot, indModels, vigilados, labPrices, vaiven, PRICE_BACK_DAYS, usoVaiven, USO_BACK_DAYS } from './cambios.mjs';
 import { enrich, parte, rss } from './parte.mjs';
 import { AVISOS, failedStatus } from './textos.mjs';
 import { norm, matchCatalogAA, aaBase, aaOnlyCandidates } from './emparejar.mjs';
@@ -1150,6 +1150,7 @@ async function main() {
     aaIndexVersion: aaVersion ?? curated.aaIndexVersion ?? null,
     leaders: leaders(models, aaVersion),
     ind: indSnapshot(indicators.ind),
+    indM: indModels(indicators.ind),
     ...snapshotExtras({ ai2027, checks: indicators.checks, uso: usoNow }),
     models: snapshot(models)
   };

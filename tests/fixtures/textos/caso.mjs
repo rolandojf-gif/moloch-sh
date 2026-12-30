@@ -100,7 +100,7 @@ export const ctx = {
   firstSeen: new Map(), ind, checks, ai2027, uso, usoPrev: ['beta/dos', 'x/y'],
   leaders: { aa: { v: '4.0', open: { id: 'delta/lider-abierto', ii: 75.5 }, closed: { id: 'eps/cerrado', ii: 74.1 } } },
   base: {
-    date: '2026-10-24', models: prevModels, aaIndexVersion: '4.0', ind: baseInd, a7: baseA7, uso: ['beta/dos', 'x/y'],
+    date: '2026-10-24', models: prevModels, aaIndexVersion: '4.0', ind: baseInd, indM: { eci: 'Beta Tres' }, a7: baseA7, uso: ['beta/dos', 'x/y'],
     leaders: { aa: { v: '4.0', open: { id: 'old/open', ii: 70 }, closed: { id: 'old/closed', ii: 73 } } }
   }
 };

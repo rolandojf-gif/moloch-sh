@@ -360,7 +360,7 @@ test('parte y rss: deduplicación causal agrupa récord y distancias del ECI en 
   const D = '2026-11-10', NOW_ISO = '2026-11-10T13:47:13Z';
   const src = { name: 'Epoch AI', url: 'https://epoch.ai/benchmarks/eci', got: NOW_ISO };
   const items = [
-    { kind: 'indicador', key: `indicador|eci|${D}`, detected: D, published: '2026-11-09', src, what: 'Mejor modelo en el ECI', data: { ind: 'eci', path: 'eci.frontier', from: 169.07, to: 174.24 }, i18n: { en: { what: 'Best model on ECI' } } },
+    { kind: 'indicador', key: `indicador|eci|${D}`, detected: D, published: '2026-11-09', src, what: 'Mejor modelo en el ECI', data: { ind: 'eci', path: 'eci.frontier', from: 169.07, to: 174.24, model: 'Claude Fable 5.2', prev: 'GPT-6 Astra' }, i18n: { en: { what: 'Best model on ECI' } } },
     { kind: 'indicador', key: `indicador|labs|${D}`, detected: D, published: null, src, what: 'Distancia laboratorios', data: { ind: 'labs', path: 'eci.gapLabs', from: 0.71, to: 5.08 }, i18n: { en: { what: 'Labs gap' } } },
     { kind: 'indicador', key: `indicador|usCn|${D}`, detected: D, published: null, src, what: 'Distancia EE. UU. − China', data: { ind: 'usCn', path: 'eci.gapUsCn', from: 9.76, to: 12.22 }, i18n: { en: { what: 'US − China gap' } } },
     { kind: 'indicador', key: `indicador|closedOpen|${D}`, detected: D, published: null, src, what: 'Distancia cerrados − abiertos', data: { ind: 'closedOpen', path: 'eci.gapClosedOpen', from: 9.76, to: 12.22 }, i18n: { en: { what: 'Closed − open gap' } } },
@@ -715,3 +715,62 @@ test('selectPendingReleases: muestra estrenos de ≤ 3 días sin AA ni ECI y exc
   assert.deepEqual(out.map(x => x.model.id), ['deepseek/v4.1-flash-1214', 'lab/closed-fresh']);
 });
 
+
+test('ECI: el mismo líder que pasa de 177,3 a 177,67 no es cambio de líder ni noticia', () => {
+  const TODAY = '2026-12-30', NOW_ISO = '2026-12-30T03:53:55Z';
+  const eciF = model => ({ frontier: { v: 177.67, src: 'epoch', url: 'https://epoch.ai/benchmarks/eci', asOf: '2026-12-12', got: NOW_ISO, model, org: 'OpenAI' } });
+  const run = (prevModel, model) => detectChanges({
+    models: [], listed: new Set(), TODAY, NOW_ISO, hoyFrom: '2026-12-24',
+    base: { date: '2026-12-29', models: {}, ind: { eci: 177.3 }, indM: { eci: prevModel } },
+    ind: { eci: eciF(model) }
+  }).items.find(e => e.data?.ind === 'eci');
+  const C = { byId: new Map(), models: [], hitos: new Map(), carrera: { frentes: [] }, base: { ind: { eci: 177.3 } }, ind: { eci: eciF('GPT-Ada') } };
+
+  const mismo = run('GPT-Ada', 'GPT-Ada');
+  assert.equal(mismo.data.model, 'GPT-Ada'); assert.equal(mismo.data.prev, 'GPT-Ada');
+  enrich([mismo], C, TODAY);
+  assert.equal(mismo.importancia, null, 'el mismo líder con décimas de más no es noticia');
+  assert.equal(mismo.titular, 'GPT-Ada, mejor modelo del ECI de Epoch, sube de 177,3 a 177,67 puntos');
+  assert.equal(mismo.i18n.en.titular, 'GPT-Ada, the best model on Epoch’s ECI, rises from 177.3 to 177.67 points');
+  assert.ok(!/pasa a ser/.test(mismo.titular));
+  assert.deepEqual(parte([mismo], TODAY).noticias, [], 'el parte no lo publica');
+  assert.ok(!rss([mismo], { NOW_ISO, TODAY }).includes('<item>'), 'ni el RSS');
+  // Mismo modelo con otro formato de nombre: tampoco.
+  assert.equal(importancia({ kind: 'indicador', data: { ind: 'eci', from: 177.3, to: 177.67, model: 'GPT Ada', prev: 'gpt-ada' } }), null);
+  // Sin líder anterior conocido no se afirma un relevo.
+  assert.equal(importancia({ kind: 'indicador', data: { ind: 'eci', from: 177.3, to: 177.67, model: 'GPT-Ada' } }), null);
+
+  const relevo = run('GPT-6.3 Astra', 'GPT-Ada');
+  enrich([relevo], C, TODAY);
+  assert.equal(relevo.importancia.tier, 6);
+  assert.equal(relevo.titular, 'GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch');
+});
+
+test('ECI: en el registro antiguo (sin data.model) el líder anterior sale del cambio del ECI previo', () => {
+  const ev = (d, from, to, m) => ({ kind: 'indicador', key: `indicador|eci|${d}`, detected: d, date: d, src: { name: 'Epoch AI', url: 'https://epoch.ai/benchmarks/eci' },
+    what: `Mejor modelo en el ECI de Epoch: de ${from} a ${to} puntos (${m}).`, data: { ind: 'eci', path: 'eci.frontier', from, to } });
+  const log = [ev('2026-12-30', 177.3, 177.67, 'GPT-Ada'), ev('2026-12-22', 174.7, 177.39, 'GPT-Ada'), ev('2026-12-19', 175.08, 174.7, 'GPT-6.3 Astra'), ev('2026-12-16', 172.35, 174.91, 'GPT-6.3 Astra'), ev('2026-12-12', 173.16, 172.35, 'Claude Fable 5.2')];
+  const C = { byId: new Map(), models: [], hitos: new Map(), carrera: { frentes: [] }, base: { ind: {} }, ind: { eci: { frontier: { v: 177.67, model: 'GPT-Ada' } } } };
+  enrich(log, C, '2026-12-30');
+  const news = Object.fromEntries(log.map(e => [e.detected, e.importancia ? e.titular : null]));
+  assert.deepEqual(news, {
+    '2026-12-30': null, '2026-12-22': 'GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch',
+    '2026-12-19': null, '2026-12-16': 'GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch', '2026-12-12': null
+  });
+  assert.equal(log.find(e => e.detected === '2026-12-16').data.prev, 'Claude Fable 5.2');
+  assert.match(log.find(e => e.detected === '2026-12-19').titular, /^GPT-6\.3 Astra, mejor modelo del ECI de Epoch, baja/, 'cada cambio con su propio líder, no el de hoy');
+});
+
+test('AA: el mismo modelo líder no genera cambio de líder aunque cambie su puntuación', () => {
+  const TODAY = '2026-12-30', NOW_ISO = '2026-12-30T03:53:55Z';
+  const m = { id: 'anthropic/claude-opus-5.6', name: 'Claude Opus 5.6', identity: 'confirmada', weights: { v: 'cerrados' }, aa: { intelligence: { v: 66 } } };
+  const { items } = detectChanges({
+    models: [], listed: new Set(), TODAY, NOW_ISO, hoyFrom: '2026-12-24',
+    leaders: { aa: { v: '5.1', closed: { id: m.id, ii: 66 }, open: null } },
+    base: { date: '2026-12-29', models: { [m.id]: { w: 'c', ii: 65, n: m.name } }, aaIndexVersion: '5.1', leaders: { aa: { v: '5.1', closed: { id: m.id, ii: 65 }, open: null } } }
+  });
+  assert.equal(items.filter(e => e.kind === 'lider').length, 0);
+  // Y aunque llegara un evento con el mismo modelo a los dos lados, no sería noticia.
+  assert.equal(importancia({ kind: 'lider', data: { block: 'cerrados', margin: 3, from: { id: m.id, n: m.name, iiNow: 63 }, to: { id: m.id, n: m.name } } }), null);
+  assert.equal(importancia({ kind: 'lider', data: { block: 'cerrados', margin: 3, from: { id: 'a/x-preview', n: 'Claude Opus 5.6', iiNow: 63 }, to: { id: m.id, n: 'Claude Opus 5.6' } } }), null, 'otro id con el mismo nombre');
+});
