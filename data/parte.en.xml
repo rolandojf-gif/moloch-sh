@@ -6,27 +6,20 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 29 Dec 2026 03:54:01 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 03:53:55 GMT</lastBuildDate>
+  <item>
+    <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#carrera</link>
+    <guid isPermaLink="false">indicador|eci|2026-12-30</guid>
+    <pubDate>Wed, 30 Dec 2026 03:53:55 GMT</pubDate>
+    <description>Best model on Epoch’s ECI: from 177.3 to 177.67 points (GPT-Ada). GPT-Ada, from OpenAI, with 177.7 points. It is in the briefing because the best model on Epoch’s ECI changes. Detected on 2026-12-30. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+  </item>
   <item>
     <title>Ant Digital raises the price of Ling 3.1 Flash by 433%</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.1-flash</link>
     <guid isPermaLink="false">precio|inclusionai/ling-3.1-flash|2026-12-29</guid>
     <pubDate>Tue, 29 Dec 2026 03:54:01 GMT</pubDate>
     <description>Ant Digital raises the price of Ling 3.1 Flash on OpenRouter: input from $0.075 to $0.4 and output from $0.225 to $1.2 per million tokens. Its blended price on OpenRouter goes from $0.112 to $0.6 per million tokens. It is in the briefing because the lab itself raises its blended price by 433% (threshold: +50% or −33%). Detected on 2026-12-29. Source: OpenRouter (https://openrouter.ai/inclusionai/ling-3.1-flash/providers).</description>
-  </item>
-  <item>
-    <title>Anthropic doubles the price of Claude Fable 5.2</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/anthropic/claude-fable-5.2</link>
-    <guid isPermaLink="false">precio|anthropic/claude-fable-5.2|2026-12-29</guid>
-    <pubDate>Tue, 29 Dec 2026 03:54:01 GMT</pubDate>
-    <description>Anthropic raises the price of Claude Fable 5.2 on OpenRouter: input from $8 to $16 and output from $40 to $80 per million tokens. Its blended price on OpenRouter goes from $16 to $32 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-29. Source: OpenRouter (https://openrouter.ai/anthropic/claude-fable-5.2/providers).</description>
-  </item>
-  <item>
-    <title>OpenAI halves the price of GPT-6 Sol</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/openai/gpt-6-sol</link>
-    <guid isPermaLink="false">precio|openai/gpt-6-sol|2026-12-29</guid>
-    <pubDate>Tue, 29 Dec 2026 03:54:01 GMT</pubDate>
-    <description>OpenAI cuts the price of GPT-6 Sol on OpenRouter: input from $2 to $1 and output from $10 to $5 per million tokens. Its blended price on OpenRouter goes from $4 to $2 per million tokens. It is in the briefing because the lab itself cuts its blended price by 50% (threshold: +50% or −33%). Detected on 2026-12-29. Source: OpenRouter (https://openrouter.ai/openai/gpt-6-sol/providers).</description>
   </item>
   <item>
     <title>GPT-Ada becomes the best model on Epoch’s ECI</title>
