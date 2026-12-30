@@ -536,7 +536,9 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 157.1,
-    "to": 158.4
+    "to": 158.4,
+    "model": "Alfa Uno",
+    "prev": "Beta Tres"
    },
    "titular": "Alfa Uno pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {

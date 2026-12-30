@@ -157,4 +157,9 @@ export function applyStatic(root = document) {
     el._esA ??= Object.fromEntries(el.dataset.tAttr.split(',').map(a => [a.trim(), el.getAttribute(a.trim())]));
     for (const [a, es] of Object.entries(el._esA)) el.setAttribute(a, en ? look(es) : es);
   }
+  // Contenido que se redacta cada día (la descripción del parte, scripts/prerender-hoy.mjs): trae su inglés al lado.
+  for (const el of root.querySelectorAll('[data-en-content]')) {
+    el._esC ??= el.getAttribute('content');
+    el.setAttribute('content', en ? el.dataset.enContent : el._esC);
+  }
 }

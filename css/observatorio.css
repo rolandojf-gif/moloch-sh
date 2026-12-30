@@ -240,6 +240,9 @@ h3.sub-sec { font: 700 12px/1.2 var(--f-mono); text-transform: uppercase; letter
 .pending-grid.p-1 .pending-d { order: 5; margin-left: 0; }
 .pending-grid.p-1 .pending-cta { order: 6; align-self: center; }
 .week-strip { margin-top: 18px; }
+/* Portada estática (scripts/prerender-hoy.mjs): sólo se ve sin JavaScript o mientras cargan los datos. */
+.prerender-hoy { display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
+.prerender-hoy .lede, .prerender-hoy .podio, .prerender-hoy .note { margin: 0; }
 .week-strip[hidden] { display: none; }
 .week-head { font: 700 11px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
 .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }

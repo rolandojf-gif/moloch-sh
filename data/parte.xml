@@ -8,13 +8,6 @@
   <language>es</language>
   <lastBuildDate>Wed, 30 Dec 2026 03:53:55 GMT</lastBuildDate>
   <item>
-    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-12-30</guid>
-    <pubDate>Wed, 30 Dec 2026 03:53:55 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 177,3 a 177,67 puntos (GPT-Ada). GPT-Ada, de OpenAI, con 177,7 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-30. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
     <title>Ant Digital sube un 433 % el precio de Ling 3.1 Flash</title>
     <link>https://moloch-sh.netlify.app/#modelos/inclusionai/ling-3.1-flash</link>
     <guid isPermaLink="false">precio|inclusionai/ling-3.1-flash|2026-12-29</guid>
@@ -22,11 +15,11 @@
     <description>Ant Digital sube el precio de Ling 3.1 Flash en OpenRouter: entrada de 0,075 $ a 0,4 $ y salida de 0,225 $ a 1,2 $ por millón de tokens. Su precio combinado en OpenRouter pasa de 0,112 $ a 0,6 $ por millón de tokens. Está en el parte porque el propio laboratorio sube su precio combinado un 433 % (umbral: +50 % o −33 %). Detectado el 2026-12-29. Fuente: OpenRouter (https://openrouter.ai/inclusionai/ling-3.1-flash/providers).</description>
   </item>
   <item>
-    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-12-29</guid>
+    <title>La distancia cerrados − abiertos en el ECI sube de 13,6 a 14,8 puntos</title>
+    <link>https://moloch-sh.netlify.app/#carrera/coordinacion</link>
+    <guid isPermaLink="false">indicador|closedOpen|2026-12-29</guid>
     <pubDate>Tue, 29 Dec 2026 03:54:01 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 177,25 a 177,3 puntos (GPT-Ada). GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: cerrados − abiertos, de 13,6 a 14,8 puntos; entre los dos primeros laboratorios, de 2,6 a 1,5. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-29. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+    <description>Distancia cerrados − abiertos en el ECI: de 13,62 a 14,75 puntos (Claude Opus 5.6 frente a Kimi K3.1 Pro). Claude Opus 5.6 (Anthropic, 175,8) frente a Kimi K3.1 Pro (Moonshot, 161). Unos puntos ECI no equivalen a meses de retraso. En AI 2027 es evidencia de «Un modelo de pesos abiertos iguala a Agent-0». Está en el parte porque la distancia cerrados − abiertos cambia al menos 1 punto ECI, el margen con el que Epoch deja de hablar de la misma capacidad. Detectado el 2026-12-29. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>Ling 3.3 Flash (Ant Group (inclusionAI)) entra en el índice de AA en el puesto 16, aún sin API pública</title>
@@ -36,11 +29,11 @@
     <description>Ling 3.3 Flash (Ant Group (inclusionAI)) aparece puntuado en Artificial Analysis con 41 puntos, aún sin API pública: no está en OpenRouter. Índice de AA 41: a 2 puntos del mejor abierto (MiniMax M4). Puesto 16 de 40. Aún no está en OpenRouter: sin API pública ni precio. Está en el parte porque es un modelo nuevo y entra en el top 20 del índice de AA (puesto 16 de 40). Publicado el 2026-12-25; detectado el 2026-12-26. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/ling-3-3-flash). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
-    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-12-24</guid>
+    <title>La distancia entre los dos primeros laboratorios en el ECI baja de 5,3 a 2,6 puntos</title>
+    <link>https://moloch-sh.netlify.app/#carrera/coordinacion</link>
+    <guid isPermaLink="false">indicador|labs|2026-12-24</guid>
     <pubDate>Thu, 24 Dec 2026 03:54:19 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 177,39 a 177,25 puntos (GPT-Ada). GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,3 a 2,6 puntos. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-24. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
+    <description>Distancia entre los dos primeros laboratorios en el ECI: de 5,28 a 2,55 puntos (OpenAI frente a Anthropic). GPT-Ada (OpenAI, 177,3) frente a Claude Opus 5.6 (Anthropic, 174,7), con intervalos de confianza solapados. En AI 2027 es evidencia de «Los rivales, de 3 a 9 meses por detrás». Está en el parte porque la distancia entre los dos primeros laboratorios cambia al menos 1 punto ECI, el margen con el que Epoch deja de hablar de la misma capacidad. Detectado el 2026-12-24. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>Claude Opus 5.6 pasa a ser el mejor modelo cerrado del índice de AA</title>
@@ -85,13 +78,6 @@
     <description>Mistral 5 Flash: pesos descargables en Hugging Face (licencia mistral-5-ecosystem-open-weight-license). Se puede descargar y servir fuera de la API del laboratorio. Licencia: mistral-5-ecosystem-open-weight-license. Índice de AA 37: a 6 puntos del mejor abierto (MiniMax M4). Puesto 16 de 36. Está en el parte porque publica pesos abiertos un modelo del top 20 del índice de AA (puesto 16). Publicado el 2026-12-16; detectado el 2026-12-19. Fuente: Hugging Face (https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
-    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-12-19</guid>
-    <pubDate>Sat, 19 Dec 2026 03:54:12 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 175,08 a 174,7 puntos (GPT-6.3 Astra). GPT-6.3 Astra, de OpenAI, con 174,7 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-19. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
     <title>DeepSeek V4.1 Flash 1214 pasa a ser el modelo más usado en OpenRouter</title>
     <link>https://moloch-sh.netlify.app/#modelos/deepseek/deepseek-v4.1-flash-1214</link>
     <guid isPermaLink="false">uso|primero|deepseek/deepseek-v4.1-flash-20261214|2026-12-19</guid>
@@ -106,25 +92,11 @@
     <description>Meta empieza a cobrar Muse Ember 1.1 en OpenRouter: 0,07 $ de entrada y 0,35 $ de salida por millón de tokens. Hasta ahora era gratis. Su precio combinado en OpenRouter pasa de gratis a 0,14 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 41), ninguno cuesta menos. Está en el parte porque el propio laboratorio empieza a cobrarlo en OpenRouter, donde era gratis. Detectado el 2026-12-17. Fuente: OpenRouter (https://openrouter.ai/meta/muse-ember-1.1/providers). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
   </item>
   <item>
-    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-12-17</guid>
-    <pubDate>Thu, 17 Dec 2026 03:53:58 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 174,91 a 175,08 puntos (GPT-6.3 Astra). GPT-6.3 Astra, de OpenAI, con 175,1 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-17. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
+    <title>GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch</title>
     <link>https://moloch-sh.netlify.app/#carrera</link>
     <guid isPermaLink="false">indicador|eci|2026-12-16</guid>
     <pubDate>Wed, 16 Dec 2026 01:34:46 GMT</pubDate>
     <description>Mejor modelo en el ECI de Epoch: de 172,35 a 174,91 puntos (GPT-6.3 Astra). GPT-6.3 Astra, de OpenAI, con 174,9 puntos. Distancias en el ECI: EE. UU. − China, de 11,4 a 14,1 puntos; cerrados − abiertos, de 11,4 a 14,1; entre los dos primeros laboratorios, de 1,6 a 2,7. Unos puntos ECI no equivalen a meses de retraso. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-16. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-12-12</guid>
-    <pubDate>Sat, 12 Dec 2026 03:55:18 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 172,87 a 172,35 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 172,4 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-12. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>La distancia entre los dos primeros laboratorios en el índice de AA baja de 3 a 1 puntos</title>
@@ -160,13 +132,6 @@
     <guid isPermaLink="false">evaluacion|z-ai/glm-5.4|ii</guid>
     <pubDate>Fri, 04 Dec 2026 18:02:54 GMT</pubDate>
     <description>GLM 5.4: primera puntuación en el índice de inteligencia de Artificial Analysis (42, v5). Índice de AA 42. Puesto 19 de 58. Precio combinado 2,15 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 42), 2 cuestan menos; el más barato es Step 5, a 1,43 $. Está en el parte porque recibe su primera puntuación de AA y entra en el top 20 del índice de AA (puesto 19 de 58). Detectado el 2026-12-04. Fuente: Artificial Analysis (https://artificialanalysis.ai/models/glm-5-4). Datos de Artificial Analysis (https://artificialanalysis.ai), publicados con su permiso.</description>
-  </item>
-  <item>
-    <title>GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch</title>
-    <link>https://moloch-sh.netlify.app/#carrera</link>
-    <guid isPermaLink="false">indicador|eci|2026-12-03</guid>
-    <pubDate>Thu, 03 Dec 2026 02:26:46 GMT</pubDate>
-    <description>Mejor modelo en el ECI de Epoch: de 173,16 a 172,87 puntos (Claude Fable 5.2). Claude Fable 5.2, de Anthropic, con 172,9 puntos. Está en el parte porque cambia el mejor modelo según el ECI de Epoch. Detectado el 2026-12-03. Fuente: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
   </item>
   <item>
     <title>Google duplica el precio de Gemini 4 Argon</title>

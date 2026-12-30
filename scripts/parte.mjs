@@ -56,7 +56,7 @@ export function importancia(e, F = globalF.es) {
   const pct = v => F.pct(v);
   switch (e.kind) {
     case 'lider':
-      return d.from?.iiNow != null && d.margin >= LIDER_MIN
+      return d.from?.iiNow != null && d.margin >= LIDER_MIN && mismoModelo(d.from, d.to) !== true
         ? { tier: 0, w: d.margin, porque: F.t(`cambia el mejor modelo ${d.block === 'abiertos' ? 'abierto' : 'cerrado'} con la misma versión del índice de AA y ${es(d.margin, 1)} puntos de margen (mínimo ${LIDER_MIN})`,
           `the best ${adj(F, d.block)} model changes with the same AA index version and a margin of ${F.n(d.margin, 1)} points (minimum ${LIDER_MIN})`) } : null;
     case 'version': return { tier: 1, w: 0, porque: F.t('Artificial Analysis cambia la versión de su índice', 'Artificial Analysis changes the version of its index') };
@@ -77,7 +77,7 @@ export function importancia(e, F = globalF.es) {
           `the lab itself ${d.pct > 0 ? 'raises' : 'cuts'} its blended price by ${pct(d.pct)} (threshold: +${SUBE}% or ${String(BAJA).replace('-', '−')}%)`) } : null;
     case 'indicador': {
       const rel = d.from ? Math.abs((d.to - d.from) / d.from * 100) : 100;
-      if (d.ind === 'eci') return { tier: 6, w: 100, porque: F.t('cambia el mejor modelo según el ECI de Epoch', 'the best model on Epoch’s ECI changes') };
+      if (d.ind === 'eci') return !nuevoLiderECI(d) ? null : { tier: 6, w: 100, porque: F.t('cambia el mejor modelo según el ECI de Epoch', 'the best model on Epoch’s ECI changes') };
       if (d.ind === 'metrP80h') return { tier: 6, w: 90, porque: F.t('METR publica un nuevo punto del modelo puntero', 'METR publishes a new data point for the leading model') };
       if (d.ind === 'mirror') return d.to > d.from ? { tier: 6, w: 90, porque: F.t('nuevo récord en MirrorCode, la medida de tareas de semanas con la que el observatorio sustituye a METR', 'a new MirrorCode record, the measure of tasks lasting weeks with which the observatory replaces METR') } : null;
       if (GAP[d.ind]) return Math.abs(d.to - d.from) >= DIST ? { tier: 6, w: 50 + Math.abs(d.to - d.from), porque: F.t(`la distancia ${GAP[d.ind]} cambia al menos ${DIST} punto ECI, el margen con el que Epoch deja de hablar de la misma capacidad`,
@@ -131,7 +131,12 @@ export function titular(e, C, F = globalF.es) {
     }
     case 'indicador': {
       const f = at(C.ind, d.path) || {}, up = d.to > d.from;
-      if (d.ind === 'eci') return f.model ? F.t(`${f.model} pasa a ser el mejor modelo según el ECI de Epoch`, `${f.model} becomes the best model on Epoch’s ECI`) : F.t(`El mejor ECI de Epoch ${up ? 'sube' : 'baja'} a ${es(d.to)}`, `Epoch’s best ECI ${up ? 'rises' : 'falls'} to ${n(d.to)}`);
+      if (d.ind === 'eci') {
+        if (nuevoLiderECI(d)) return F.t(`${d.model} pasa a ser el mejor modelo según el ECI de Epoch`, `${d.model} becomes the best model on Epoch’s ECI`);
+        const who = d.model || f.model;
+        return who ? F.t(`${who}, mejor modelo del ECI de Epoch, ${up ? 'sube' : 'baja'} de ${es(d.from)} a ${es(d.to)} puntos`, `${who}, the best model on Epoch’s ECI, ${up ? 'rises' : 'falls'} from ${n(d.from, 2)} to ${n(d.to, 2)} points`)
+          : F.t(`El mejor ECI de Epoch ${up ? 'sube' : 'baja'} a ${es(d.to)}`, `Epoch’s best ECI ${up ? 'rises' : 'falls'} to ${n(d.to, 2)}`);
+      }
       if (GAP[d.ind]) return F.t(`La distancia ${GAP[d.ind]} en el ECI ${up ? 'sube' : 'baja'} de ${es(d.from, 1)} a ${es(d.to, 1)} puntos`, `The ${GAP_EN[d.ind]} on the ECI ${up ? 'rises' : 'falls'} from ${n(d.from, 1)} to ${n(d.to, 1)} points`);
       if (AA_GAP[d.ind]) return F.t(`La distancia ${AA_GAP[d.ind]} en el índice de AA ${up ? 'sube' : 'baja'} de ${es(d.from, 1)} a ${es(d.to, 1)} puntos`, `The ${AA_GAP_EN[d.ind]} on the AA index ${up ? 'rises' : 'falls'} from ${n(d.from, 1)} to ${n(d.to, 1)} points`);
       if (d.ind === 'dcMW') return F.t(`La potencia en servicio de los centros que sigue Epoch ${up ? 'sube' : 'baja'} a ${es(d.to, 0)} MW`, `The power in service at the data centres Epoch tracks ${up ? 'rises' : 'falls'} to ${n(d.to, 0)} MW`);
@@ -266,7 +271,30 @@ export function ficha(e, C) {
 
 /* Completa cada cambio con titular, importancia y ficha; la consecuencia, sólo en lo detectado en esta recogida
    (la de días anteriores queda como se escribió entonces). El inglés va al lado, en i18n.en. */
+/* Identidad de un modelo por su nombre, sin mayúsculas ni signos: «GPT-Ada» = «gpt ada». */
+const normName = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+/* Cambio de líder del ECI sólo si se conoce el anterior y es otro modelo: el mismo líder que sube o baja unas décimas
+   porque Epoch recalcula su ajuste no es noticia. */
+export const nuevoLiderECI = d => !!(d?.model && d?.prev && normName(d.model) !== normName(d.prev));
+/* Líder del índice de AA: true si son modelos distintos, false si es el mismo (mismo id o mismo nombre). */
+export const mismoModelo = (a, b) => !a || !b ? null : (a.id && a.id === b.id) || (a.n && b.n && normName(a.n) === normName(b.n)) ? true : false;
+/* Cambios del ECI registrados antes de que el recolector guardara el líder (data.model / data.prev): el modelo sale del
+   texto («… (GPT-Ada).») y el anterior, del cambio del ECI previo del registro. */
+const eciModel = e => e.data?.model ?? /\(([^()]+)\)\.?$/.exec(e.what || '')?.[1] ?? null;
+export function lideresECI(items) {
+  const eci = items.filter(e => e.kind === 'indicador' && e.data?.ind === 'eci').sort((a, b) => (a.detected || '').localeCompare(b.detected || ''));
+  let prev;
+  for (const e of eci) {
+    const m = eciModel(e);
+    if (m && e.data.model == null) e.data.model = m;
+    if (e.data.prev === undefined && prev !== undefined) e.data.prev = prev;
+    prev = m ?? prev;
+  }
+  return items;
+}
+
 export function enrich(items, C, TODAY) {
+  lideresECI(items);
   for (const e of items) {
     e.titular = titular(e, C);
     e.importancia = importancia(e);

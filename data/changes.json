@@ -6,10 +6,18 @@
  "base": "2026-12-29",
  "parte": {
   "fecha": "2026-12-30",
-  "noticias": [
-   "indicador|eci|2026-12-30"
-  ],
-  "ultima": null,
+  "noticias": [],
+  "ultima": {
+   "key": "precio|inclusionai/ling-3.1-flash|2026-12-29",
+   "fecha": "2026-12-29",
+   "titular": "Ant Digital sube un 433 % el precio de Ling 3.1 Flash",
+   "ficha": "#modelos/inclusionai/ling-3.1-flash",
+   "i18n": {
+    "en": {
+     "titular": "Ant Digital raises the price of Ling 3.1 Flash by 433%"
+    }
+   }
+  },
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -241,22 +249,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 177.3,
-    "to": 177.67
+    "to": 177.67,
+    "model": "GPT-Ada",
+    "prev": "GPT-Ada"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 177.3 to 177.67 points (GPT-Ada).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-Ada, the best model on Epoch’s ECI, rises from 177.3 to 177.67 points",
      "consecuencia": "GPT-Ada, from OpenAI, with 177.7 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-Ada, mejor modelo del ECI de Epoch, sube de 177,3 a 177,67 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-Ada, de OpenAI, con 177,7 puntos."
   },
@@ -510,22 +515,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 177.25,
-    "to": 177.3
+    "to": 177.3,
+    "model": "GPT-Ada",
+    "prev": "GPT-Ada"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 177.25 to 177.3 points (GPT-Ada).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-Ada, the best model on Epoch’s ECI, rises from 177.25 to 177.3 points",
      "consecuencia": "GPT-Ada, from OpenAI, with 177.3 points. ECI gaps: closed − open, from 13.6 to 14.8 points; between the top two labs, from 2.6 to 1.5. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-Ada, mejor modelo del ECI de Epoch, sube de 177,25 a 177,3 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: cerrados − abiertos, de 13,6 a 14,8 puntos; entre los dos primeros laboratorios, de 2,6 a 1,5. Unos puntos ECI no equivalen a meses de retraso."
   },
@@ -841,22 +843,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 177.39,
-    "to": 177.25
+    "to": 177.25,
+    "model": "GPT-Ada",
+    "prev": "GPT-Ada"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 177.39 to 177.25 points (GPT-Ada).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-Ada, the best model on Epoch’s ECI, falls from 177.39 to 177.25 points",
      "consecuencia": "GPT-Ada, from OpenAI, with 177.3 points. ECI gaps: between the top two labs, from 5.3 to 2.6 points. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-Ada, mejor modelo del ECI de Epoch, baja de 177,39 a 177,25 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,3 a 2,6 puntos. Unos puntos ECI no equivalen a meses de retraso."
   },

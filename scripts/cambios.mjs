@@ -80,6 +80,9 @@ const factOf = (ind, d) => at(ind, d.fact || d.path);
 const valueOf = (ind, d) => { const f = factOf(ind, d); return f ? (d.get ? d.get(f) : f.v) ?? null : null; };
 /* Valores de la instantánea diaria (clave k de cada indicador vigilado).
    Un indicador con cobertura incompleta (incompleto) se guarda vacío: el día que se complete no cuenta como cambio. */
+/* Quién es el mejor modelo del ECI en la instantánea: un cambio de puntuación del mismo líder (Epoch recalcula el ajuste
+   cada día) no es un cambio de líder. */
+export const indModels = ind => ({ eci: at(ind || {}, 'eci.frontier')?.model ?? null });
 export const indSnapshot = ind => Object.fromEntries(IND.map(d => [d.k, ind && !factOf(ind, d)?.incompleto ? valueOf(ind, d) : null]));
 /* Lista para la web: qué se vigila y desde cuándo. Una serie detenida (scripts/indicadores.mjs) o con cobertura incompleta
    deja de compararse. */
@@ -245,7 +248,7 @@ export function detectChanges(ctx) {
         return F.t(`${d.label}: de ${d.n(a, F)} a ${d.n(b, F)}${u ? ` ${u}` : ''}${cx ? ` (${cx})` : ''}.`,
           `${d.en.label}: from ${d.n(a, F)} to ${d.n(b, F)}${u ? (u === '%' ? u : ` ${u}`) : ''}${cx ? ` (${cx})` : ''}.`);
       }),
-      data: { ind: d.k, path: d.path, from: a, to: b }
+      data: { ind: d.k, path: d.path, from: a, to: b, ...(d.k === 'eci' ? { model: f.model ?? null, ...(base.indM?.eci !== undefined ? { prev: base.indM.eci } : {}) } : {}) }
     }));
   }
 
