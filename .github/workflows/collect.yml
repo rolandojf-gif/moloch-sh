@@ -60,12 +60,18 @@ jobs:
       - name: Imagen para compartir
         if: steps.frescura.outputs.falta != 'false'
         run: node scripts/imagen.mjs
+      # Parte del día, podio y descripciones escritos en index.html para buscadores y lectores sin JavaScript. Si falla,
+      # se publican igual los datos y la portada estática se queda con la recogida anterior.
+      - name: Portada estática
+        if: steps.frescura.outputs.falta != 'false'
+        continue-on-error: true
+        run: node scripts/prerender-hoy.mjs
       - name: Publicar datos
         if: steps.frescura.outputs.falta != 'false'
         run: |
           git config user.name 'moloch-collector'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data
+          git add data index.html
           if git diff --cached --quiet; then echo 'Sin cambios'; exit 0; fi
           git commit -m "datos: recogida $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash

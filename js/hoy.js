@@ -403,6 +403,8 @@ export function renderHoy(d) {
   if (ctl) for (const x of ctl.querySelectorAll('[data-sf]')) x.setAttribute('aria-pressed', String(x.dataset.sf === SCATTER_FILTER));
   renderNews(d);
   renderPodio(d);
+  // Ya está la portada real: fuera la estática de index.html (scripts/prerender-hoy.mjs). Si algo falla antes, se queda.
+  document.getElementById('hoy-prerender')?.remove();
   renderKPIs(d, GAP_PTS);
   renderScatter(d, GAP_PTS);
   renderDaily(d);

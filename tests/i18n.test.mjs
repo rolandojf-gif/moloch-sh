@@ -74,9 +74,17 @@ test('interfaz: todo literal permitido tiene traducción (se traduce al mostrarl
 
 test('index.html: título y descripción en los dos idiomas, y sin hreflang engañoso', () => {
   const html = text('index.html'), ui = dic.ui.exact;
-  const title = /<title[^>]*>([^<]*)<\/title>/.exec(html)[1], desc = /<meta name="description"[^>]*\scontent="([^"]*)"/.exec(html)[1];
-  const dec = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
-  for (const [k, v] of [[title, 'título'], [dec(desc), 'descripción']]) assert.ok(ui[k], `${v} sin traducción en ui.json`);
+  const title = /<title[^>]*>([^<]*)<\/title>/.exec(html)[1], meta = /<meta name="description"[^>]*>/.exec(html)[0];
+  const desc = /\scontent="([^"]*)"/.exec(meta)[1], descEn = /\sdata-en-content="([^"]*)"/.exec(meta)?.[1];
+  const dec = s => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  assert.ok(ui[title], 'título sin traducción en ui.json');
+  // La descripción la redacta cada día scripts/prerender-hoy.mjs y lleva su inglés al lado (data-en-content), con las mismas cifras.
+  if (descEn === undefined) assert.ok(ui[dec(desc)], 'descripción sin traducción en ui.json ni data-en-content');
+  else {
+    assert.ok(descEn.trim(), 'data-en-content vacío');
+    assert.equal(nums(dec(descEn), 'en'), nums(dec(desc), 'es'), 'la descripción inglesa no lleva las mismas cifras');
+    assert.ok(!/[áíóúñ¿¡]/i.test(dec(descEn)), 'la descripción inglesa conserva rastros de español');
+  }
   assert.ok(!/<link[^>]*hreflang/.test(html), 'hreflang: las páginas inglesas no son indexables sin JavaScript');
   assert.match(html, /<html lang="es"/);
 });

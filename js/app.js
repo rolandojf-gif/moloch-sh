@@ -242,6 +242,8 @@ function initLang() {
 
 async function main() {
   const first = initialLang();
+  // La portada estática sólo está en español: en inglés no se enseña mientras cargan los datos.
+  if (first === 'en') document.getElementById('hoy-prerender')?.remove();
   initTheme();
   initLang();
   initCopyLinks();
