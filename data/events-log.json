@@ -307,22 +307,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 177.3,
-    "to": 177.67
+    "to": 177.67,
+    "model": "GPT-Ada",
+    "prev": "GPT-Ada"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 177.3 to 177.67 points (GPT-Ada).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-Ada, the best model on Epoch’s ECI, rises from 177.3 to 177.67 points",
      "consecuencia": "GPT-Ada, from OpenAI, with 177.7 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-Ada, mejor modelo del ECI de Epoch, sube de 177,3 a 177,67 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-Ada, de OpenAI, con 177,7 puntos."
   },
@@ -576,22 +573,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 177.25,
-    "to": 177.3
+    "to": 177.3,
+    "model": "GPT-Ada",
+    "prev": "GPT-Ada"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 177.25 to 177.3 points (GPT-Ada).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-Ada, the best model on Epoch’s ECI, rises from 177.25 to 177.3 points",
      "consecuencia": "GPT-Ada, from OpenAI, with 177.3 points. ECI gaps: closed − open, from 13.6 to 14.8 points; between the top two labs, from 2.6 to 1.5. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-Ada, mejor modelo del ECI de Epoch, sube de 177,25 a 177,3 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: cerrados − abiertos, de 13,6 a 14,8 puntos; entre los dos primeros laboratorios, de 2,6 a 1,5. Unos puntos ECI no equivalen a meses de retraso."
   },
@@ -907,22 +901,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 177.39,
-    "to": 177.25
+    "to": 177.25,
+    "model": "GPT-Ada",
+    "prev": "GPT-Ada"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 177.39 to 177.25 points (GPT-Ada).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-Ada, the best model on Epoch’s ECI, falls from 177.39 to 177.25 points",
      "consecuencia": "GPT-Ada, from OpenAI, with 177.3 points. ECI gaps: between the top two labs, from 5.3 to 2.6 points. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-Ada, mejor modelo del ECI de Epoch, baja de 177,39 a 177,25 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-Ada, de OpenAI, con 177,3 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,3 a 2,6 puntos. Unos puntos ECI no equivalen a meses de retraso."
   },
@@ -1476,7 +1467,9 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 174.7,
-    "to": 177.39
+    "to": 177.39,
+    "model": "GPT-Ada",
+    "prev": "GPT-6.3 Astra"
    },
    "i18n": {
     "en": {
@@ -2117,22 +2110,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 175.08,
-    "to": 174.7
+    "to": 174.7,
+    "model": "GPT-6.3 Astra",
+    "prev": "GPT-6.3 Astra"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 175.08 to 174.7 points (GPT-6.3 Astra).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-6.3 Astra, the best model on Epoch’s ECI, falls from 175.08 to 174.7 points",
      "consecuencia": "GPT-6.3 Astra, from OpenAI, with 174.7 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-6.3 Astra, mejor modelo del ECI de Epoch, baja de 175,08 a 174,7 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-6.3 Astra, de OpenAI, con 174,7 puntos."
   },
@@ -2557,22 +2547,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 174.91,
-    "to": 175.08
+    "to": 175.08,
+    "model": "GPT-6.3 Astra",
+    "prev": "GPT-6.3 Astra"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 174.91 to 175.08 points (GPT-6.3 Astra).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-6.3 Astra, the best model on Epoch’s ECI, rises from 174.91 to 175.08 points",
      "consecuencia": "GPT-6.3 Astra, from OpenAI, with 175.1 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-6.3 Astra, mejor modelo del ECI de Epoch, sube de 174,91 a 175,08 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-6.3 Astra, de OpenAI, con 175,1 puntos."
   },
@@ -2974,17 +2961,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 172.35,
-    "to": 174.91
+    "to": 174.91,
+    "model": "GPT-6.3 Astra",
+    "prev": "Claude Fable 5.2"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 172.35 to 174.91 points (GPT-6.3 Astra).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
+     "titular": "GPT-6.3 Astra becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6.3 Astra, from OpenAI, with 174.9 points. ECI gaps: US − China, from 11.4 to 14.1 points; closed − open, from 11.4 to 14.1; between the top two labs, from 1.6 to 2.7. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-6.3 Astra pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -3554,22 +3543,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 172.87,
-    "to": 172.35
+    "to": 172.35,
+    "model": "Claude Fable 5.2",
+    "prev": "Claude Fable 5.2"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 172.87 to 172.35 points (Claude Fable 5.2).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "Claude Fable 5.2, the best model on Epoch’s ECI, falls from 172.87 to 172.35 points",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.4 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "Claude Fable 5.2, mejor modelo del ECI de Epoch, baja de 172,87 a 172,35 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,4 puntos."
   },
@@ -4923,22 +4909,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 173.16,
-    "to": 172.87
+    "to": 172.87,
+    "model": "Claude Fable 5.2",
+    "prev": "Claude Fable 5.2"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 173.16 to 172.87 points (Claude Fable 5.2).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "Claude Fable 5.2, the best model on Epoch’s ECI, falls from 173.16 to 172.87 points",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 172.9 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "Claude Fable 5.2, mejor modelo del ECI de Epoch, baja de 173,16 a 172,87 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "Claude Fable 5.2, de Anthropic, con 172,9 puntos."
   },
@@ -6027,22 +6010,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 173.4,
-    "to": 173.16
+    "to": 173.16,
+    "model": "Claude Fable 5.2",
+    "prev": "Claude Fable 5.2"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 173.4 to 173.16 points (Claude Fable 5.2).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "Claude Fable 5.2, the best model on Epoch’s ECI, falls from 173.4 to 173.16 points",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.2 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "Claude Fable 5.2, mejor modelo del ECI de Epoch, baja de 173,4 a 173,16 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,2 puntos."
   },
@@ -6811,17 +6791,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 174.17,
-    "to": 173.4
+    "to": 173.4,
+    "model": "Claude Fable 5.2",
+    "prev": "GPT-6.2 Astra"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 174.17 to 173.4 points (Claude Fable 5.2).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.4 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -7121,17 +7103,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 173.44,
-    "to": 174.17
+    "to": 174.17,
+    "model": "GPT-6.2 Astra",
+    "prev": "Claude Fable 5.2"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 173.44 to 174.17 points (GPT-6.2 Astra).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
+     "titular": "GPT-6.2 Astra becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "GPT-6.2 Astra, from OpenAI, with 174.2 points. ECI gaps: between the top two labs, from 3.7 to 0.7 points. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "GPT-6.2 Astra pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -7961,22 +7945,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 174.24,
-    "to": 173.44
+    "to": 173.44,
+    "model": "Claude Fable 5.2",
+    "prev": "Claude Fable 5.2"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 174.24 to 173.44 points (Claude Fable 5.2).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "Claude Fable 5.2, the best model on Epoch’s ECI, falls from 174.24 to 173.44 points",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 173.4 points. ECI gaps: between the top two labs, from 5.1 to 3.7 points. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "Claude Fable 5.2, mejor modelo del ECI de Epoch, baja de 174,24 a 173,44 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "Claude Fable 5.2, de Anthropic, con 173,4 puntos. Distancias en el ECI: entre los dos primeros laboratorios, de 5,1 a 3,7 puntos. Unos puntos ECI no equivalen a meses de retraso."
   },
@@ -8403,17 +8384,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 169.07,
-    "to": 174.24
+    "to": 174.24,
+    "model": "Claude Fable 5.2",
+    "prev": "GPT-6 Astra"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 169.07 to 174.24 points (Claude Fable 5.2).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
+     "titular": "Claude Fable 5.2 becomes the best model on Epoch’s ECI",
      "porque": "the best model on Epoch’s ECI changes",
      "consecuencia": "Claude Fable 5.2, from Anthropic, with 174.2 points. ECI gaps: US − China, from 9.8 to 12.2 points; closed − open, from 9.8 to 12.2; between the top two labs, from 0.7 to 5.1. A few ECI points do not equate to months of lag."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
+   "titular": "Claude Fable 5.2 pasa a ser el mejor modelo según el ECI de Epoch",
    "importancia": {
     "tier": 6,
     "w": 100,
@@ -9478,22 +9461,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 169.06,
-    "to": 169.07
+    "to": 169.07,
+    "model": "GPT-6 Astra",
+    "prev": "GPT-6 Astra"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 169.06 to 169.07 points (GPT-6 Astra).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-6 Astra, the best model on Epoch’s ECI, rises from 169.06 to 169.07 points",
      "consecuencia": "GPT-6 Astra, from OpenAI, with 169.1 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-6 Astra, mejor modelo del ECI de Epoch, sube de 169,06 a 169,07 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-6 Astra, de OpenAI, con 169,1 puntos."
   },
@@ -10201,22 +10181,19 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 168.92,
-    "to": 169.06
+    "to": 169.06,
+    "model": "GPT-6 Astra",
+    "prev": "GPT-6 Astra"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 168.92 to 169.06 points (GPT-6 Astra).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-6 Astra, the best model on Epoch’s ECI, rises from 168.92 to 169.06 points",
      "consecuencia": "GPT-6 Astra, from OpenAI, with 169.1 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-6 Astra, mejor modelo del ECI de Epoch, sube de 168,92 a 169,06 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-6 Astra, de OpenAI, con 169,1 puntos."
   },
@@ -10773,22 +10750,18 @@
     "ind": "eci",
     "path": "eci.frontier",
     "from": 168.83,
-    "to": 168.92
+    "to": 168.92,
+    "model": "GPT-6 Astra"
    },
    "i18n": {
     "en": {
      "what": "Best model on Epoch’s ECI: from 168.83 to 168.92 points (GPT-6 Astra).",
-     "titular": "GPT-Ada becomes the best model on Epoch’s ECI",
-     "porque": "the best model on Epoch’s ECI changes",
+     "titular": "GPT-6 Astra, the best model on Epoch’s ECI, rises from 168.83 to 168.92 points",
      "consecuencia": "GPT-6 Astra, from OpenAI, with 168.9 points."
     }
    },
-   "titular": "GPT-Ada pasa a ser el mejor modelo según el ECI de Epoch",
-   "importancia": {
-    "tier": 6,
-    "w": 100,
-    "porque": "cambia el mejor modelo según el ECI de Epoch"
-   },
+   "titular": "GPT-6 Astra, mejor modelo del ECI de Epoch, sube de 168,83 a 168,92 puntos",
+   "importancia": null,
    "ficha": "#carrera",
    "consecuencia": "GPT-6 Astra, de OpenAI, con 168,9 puntos."
   },
