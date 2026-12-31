@@ -217,6 +217,112 @@
  ],
  "events": [
   {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2026-12-31",
+   "published": null,
+   "detected": "2026-12-31",
+   "date": "2026-12-31",
+   "mag": {
+    "v": 168,
+    "pct": 1,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-31T03:54:04Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.489 a 16.657 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 16489,
+    "to": 16657
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 16,489 to 16,657 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 16,657 MW",
+     "consecuencia": "102 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 16.657 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "102 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2026-12-31",
+   "published": null,
+   "detected": "2026-12-31",
+   "date": "2026-12-31",
+   "mag": {
+    "v": 6.4,
+    "pct": 1,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2026-12-31T03:54:04Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 625 a 631 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 624.6,
+    "to": 631
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 625 to 631 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 625 to 631 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 625 a 631 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
+  },
+  {
+   "kind": "uso",
+   "key": "uso|entra|minimax/minimax-m4-20261203|2026-12-31",
+   "published": "2026-12-30",
+   "detected": "2026-12-31",
+   "date": "2026-12-30",
+   "mag": {
+    "v": 10,
+    "unit": "puesto"
+   },
+   "model": "minimax/minimax-m4",
+   "src": {
+    "name": "OpenRouter · uso",
+    "url": "https://openrouter.ai/rankings",
+    "got": "2026-12-31T03:54:04Z"
+   },
+   "what": "MiniMax M4 entra en los diez modelos más usados en OpenRouter en los últimos 7 días: puesto 10, 1,5 % de los tokens.",
+   "data": {
+    "sub": "entra",
+    "slug": "minimax/minimax-m4-20261203",
+    "rank": 10,
+    "share": 1.5,
+    "tokens": 4376982742482,
+    "window": 7
+   },
+   "i18n": {
+    "en": {
+     "what": "MiniMax M4 enters the ten most used models on OpenRouter over the last 7 days: rank 10, 1.5% of tokens.",
+     "titular": "MiniMax M4 enters OpenRouter’s top 10 by usage",
+     "consecuencia": "1.5% of OpenRouter’s tokens from 2026-12-24 to 2026-12-30. This is usage on OpenRouter, not across the whole market."
+    }
+   },
+   "titular": "MiniMax M4 entra en el top 10 de uso de OpenRouter",
+   "importancia": null,
+   "ficha": "#modelos/minimax/minimax-m4",
+   "consecuencia": "1,5 % de los tokens de OpenRouter del 2026-12-24 al 2026-12-30. Es el uso en OpenRouter, no en todo el mercado."
+  },
+  {
    "kind": "evaluacion",
    "key": "evaluacion|deepseek/deepseek-v4.1-flash-1214|eci",
    "published": null,
