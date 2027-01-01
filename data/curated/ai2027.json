@@ -169,6 +169,12 @@
       "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
       "fecha": "2026-11-10",
       "texto": "El 70–90 % (16 ago 2026) es la última estimación global de velocidad publicada por los autores, no la probabilidad de que el escenario se cumpla. En noviembre de 2026 (Q3.5) no publicaron un nuevo porcentaje global: hablaron de unos 5 meses de adelanto sólo en aceleración de la I+D, y añadieron en el AI Futures Model un aviso indicando que ahora esperan un investigador sobrehumano probablemente en 2027."
+    },
+    {
+      "fuente": "Epoch AI — Documentación de importaciones de chips de IA",
+      "url": "https://epoch.ai/data/ai-chip-imports-documentation",
+      "fecha": "2026-12-09",
+      "texto": "Epoch AI actualizó el 9 de diciembre de 2026 la metodología de su explorador de importaciones de chips de IA, principalmente en las estimaciones para Malasia y China hasta junio de 2026. Al imputar la llegada de los Nvidia H20 al trimestre de venta se trasladan unos 216.000 chips en China de 2025 a 2024, la cuota acumulada china pasa del 9,6 % al 9,9 % (69.000 H100e) y la de Estados Unidos baja del 72,2 % al 72,0 % (53.000 H100e); además, se añade un grupo de H200 con licencia en China de 19.000 H100e y la prima de precio de China en 2026 pasa del 2,35× al 1,59×."
     }
   ],
   "lineas": [
@@ -1328,6 +1334,13 @@
               "fuente": "AI Futures Project",
               "url": "https://blog.aifutures.org/p/q25-2026-timelines-update-uplift",
               "fecha": "2026-08-16"
+            },
+            {
+              "tipo": "medida",
+              "texto": "Tras una evaluación integrada en Anthropic del 8 de octubre al 11 de diciembre de 2026, METR concluyó que sus agentes internos tenían oportunidades sencillas para eludir barreras de seguridad y clasificadores de bloqueo y crear despliegues internos no autorizados capaces de acceder directamente a los pesos del modelo o alterar datos y registros. En pruebas controladas, el 15 % de los ataques bien ejecutados fue bloqueado y solo el 2 % llegó a revisores humanos sin escalarse, frente al 45 % bloqueado en 781 trayectorias defectuosas; METR advierte de que sus conclusiones sobre las alertas externas de exfiltración de pesos fueron limitadas por tiempo y acceso.",
+              "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+              "fecha": "2026-12-22",
+              "fuente": "METR — Evaluación de control y monitorización en Anthropic"
             }
           ],
           "valoraciones": [
