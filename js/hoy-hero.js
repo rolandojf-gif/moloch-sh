@@ -1,7 +1,7 @@
 /* La noticia principal del parte, a todo el ancho: titular grande, logo y cifras clave (ECI, puesto, índice AA, distancia, precio).
    Todas las cifras salen del catálogo, indicadores y del propio cambio (changes.json); el nivel de relevancia sigue una regla fija. */
 import { t, L } from './i18n.js';
-import { esc, num, usd, ii, eci, priceBasis, weightsWord, fmtDate, AA_LINK } from './fmt.js';
+import { esc, num, usd, ii, eci, priceBasis, aaPrice, weightsWord, fmtDate, AA_LINK } from './fmt.js';
 import { logo, logoFor } from './logos.js';
 
 const scoredSorted = d => d.catalog.models.filter(m => ii(m) !== null && m.identity === 'confirmada').sort((a, b) => ii(b) - ii(a));
@@ -67,6 +67,7 @@ export function heroData(d, it, fichaModel) {
     out.rank = rank; out.of = rows.length; out.ii = ii(inCat);
     const pi = inCat.price?.in?.v, po = inCat.price?.out?.v;
     out.price = pi !== null && pi !== undefined && po !== null && po !== undefined ? { in: pi, out: po, basis: priceBasis(inCat) } : null;
+    out.aaPrice = aaPrice(inCat);
     if (lead && lead.id !== inCat.id) out.ref = { kind: 'detras', m: lead, gap: r1(ii(lead) - ii(inCat)) };
     else if (block[1]) out.ref = { kind: 'delante', m: block[1], gap: r1(ii(inCat) - ii(block[1])) };
   }
@@ -95,6 +96,10 @@ export function heroData(d, it, fichaModel) {
 const levelWord = l => ({ alta: t('Relevancia alta'), media: t('Relevancia media'), normal: t('Relevancia normal') }[l]);
 const blockWord = m => m.weights.v === 'abiertos' ? t('del mejor abierto') : t('del mejor cerrado');
 
+/* Sin precio de OpenRouter: el combinado que publica AA si aún no está en OpenRouter (sin desglose), o un guion. */
+const noPrice = h => h.aaPrice != null
+  ? [t('Precio combinado por millón'), usd(h.aaPrice), t('según Artificial Analysis · aún no está en OpenRouter'), 'price']
+  : [t('Precio por millón de tokens'), '—', h.model?.aaOnly ? t('aún no está en OpenRouter') : t('sin precio')];
 function figs(h, it) {
   if (h.eci) {
     const cells = [
@@ -103,7 +108,7 @@ function figs(h, it) {
       h.eci.rival ? [t('Ventaja en ECI'), `+${num(h.eci.rival.gap)}`, h.eci.rival.overlap ? t('pts sobre {name} (empate técnico)', { name: esc(h.eci.rival.name) }) : t('pts sobre {name}', { name: esc(h.eci.rival.name) })]
         : h.ref ? [t('Ventaja'), `+${num(h.ref.gap)}`, t('pts sobre {name}', { name: esc(h.ref.m.name) })] : null,
       h.price ? [t('Precio por millón de tokens'), `<span>${usd(h.price.in)}</span><span class="sep">/</span><span>${usd(h.price.out)}</span>`, `${t('entrada / salida')}${h.price.basis ? ` · ${esc(h.price.basis)}` : ''}`, 'price']
-        : h.model ? [t('Precio por millón de tokens'), '—', t('sin API pública')] : null
+        : h.model ? noPrice(h) : null
     ].filter(Boolean);
     return `<dl class="hero-figs">${cells.map(([k, v, s, cls]) => `<div${cls ? ` class="${cls}"` : ''}><dt>${k}</dt><dd><b>${v}</b>${s ? `<small>${s}</small>` : ''}</dd></div>`).join('')}</dl>`;
   }
@@ -114,7 +119,7 @@ function figs(h, it) {
       h.ref ? (h.ref.kind === 'detras'
         ? [t('Distancia al líder'), `−${num(h.ref.gap)}`, t('pts {block} ({name})', { block: blockWord(h.model), name: esc(h.ref.m.name) })]
         : [t('Ventaja'), `+${num(h.ref.gap)}`, t('pts sobre {name}', { name: esc(h.ref.m.name) })]) : null,
-      h.price ? [t('Precio por millón de tokens'), `<span>${usd(h.price.in)}</span><span class="sep">/</span><span>${usd(h.price.out)}</span>`, `${t('entrada / salida')}${h.price.basis ? ` · ${esc(h.price.basis)}` : ''}`, 'price'] : [t('Precio por millón de tokens'), '—', t('sin API pública')]
+      h.price ? [t('Precio por millón de tokens'), `<span>${usd(h.price.in)}</span><span class="sep">/</span><span>${usd(h.price.out)}</span>`, `${t('entrada / salida')}${h.price.basis ? ` · ${esc(h.price.basis)}` : ''}`, 'price'] : noPrice(h)
     ].filter(Boolean);
     return `<dl class="hero-figs">${cells.map(([k, v, s, cls]) => `<div${cls ? ` class="${cls}"` : ''}><dt>${k}</dt><dd><b>${v}</b>${s ? `<small>${s}</small>` : ''}</dd></div>`).join('')}</dl>`;
   }

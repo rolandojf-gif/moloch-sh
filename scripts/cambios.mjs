@@ -223,12 +223,12 @@ export function detectChanges(ctx) {
             ? `${nb?.name || b.id} pasa a ser el mejor modelo ${adj} del catálogo en el índice de inteligencia de Artificial Analysis v${vNow}: ${es(b.ii, 1)} puntos, ${margin >= 0 ? `${es(margin, 1)} más` : `${es(-margin, 1)} menos`} que ${aName} (${es(aNow, 1)}).`
             : `${nb?.name || b.id} pasa a ser el mejor modelo ${adj} del catálogo en el índice de inteligencia de Artificial Analysis v${vNow}, con ${es(b.ii, 1)} puntos: ${aName}, que tenía ${es(a.ii, 1)}, ya no figura como ${adj} con puntuación.`)
             + (nb?.weights?.announced ? ' Su descripción en OpenRouter lo presenta como de pesos abiertos, pero aún no se pueden descargar.' : '')
-            + (nb?.aaOnly ? ' Aún no tiene API pública: no está en OpenRouter.' : ''),
+            + (nb?.aaOnly ? ' Aún no está en OpenRouter.' : ''),
           (aNow !== null
             ? `${nb?.name || b.id} becomes the best ${adjEn} model in the catalogue on the Artificial Analysis Intelligence Index v${vNow}: ${F.n(b.ii, 1)} points, ${margin >= 0 ? `${F.n(margin, 1)} more` : `${F.n(-margin, 1)} fewer`} than ${aName} (${F.n(aNow, 1)}).`
             : `${nb?.name || b.id} becomes the best ${adjEn} model in the catalogue on the Artificial Analysis Intelligence Index v${vNow}, with ${F.n(b.ii, 1)} points: ${aName}, which had ${F.n(a.ii, 1)}, is no longer listed as a scored ${adjEn} model.`)
             + (nb?.weights?.announced ? ' Its OpenRouter description presents it as open-weight, but it cannot be downloaded yet.' : '')
-            + (nb?.aaOnly ? ' It has no public API yet: it is not on OpenRouter.' : ''))),
+            + (nb?.aaOnly ? ' It is not on OpenRouter yet.' : ''))),
         data: { block: w, version: vNow, from: { id: a.id, n: aName, ii: a.ii, iiNow: aNow }, to: { id: b.id, n: nb?.name || null, ii: b.ii }, margin }
       }));
     }
@@ -321,8 +321,8 @@ export function novedades(models, ctx, rk) {
   const or = models.filter(m => !m.aaOnly && m.orCreated.v && m.orCreated.v >= ctx.hoyFrom).map(m => {
     const v = m.orVariant ? m.orVariant.slice(m.orVariant.lastIndexOf(':')) : null;
     const what = both(F => m.preApi
-      ? F.t(`${m.name} (${m.lab.name}) llega a OpenRouter${v ? `, de momento sólo como variante ${v}` : ''}: ya tiene API pública. Hasta ahora sólo constaba su puntuación en Artificial Analysis.`,
-        `${m.name} (${m.lab.name}) arrives on OpenRouter${v ? `, for now only as the ${v} variant` : ''}: it now has a public API. Until now only its Artificial Analysis score was known.`)
+      ? F.t(`${m.name} (${m.lab.name}) llega a OpenRouter${v ? `, de momento sólo como variante ${v}` : ''}. Hasta ahora sólo constaba en Artificial Analysis, con su puntuación y su precio combinado según AA si lo publicaba; desde hoy cuenta el precio de OpenRouter.`,
+        `${m.name} (${m.lab.name}) arrives on OpenRouter${v ? `, for now only as the ${v} variant` : ''}. Until now it was only listed on Artificial Analysis, with its score and its blended price per AA if published; from today the OpenRouter price applies.`)
       : F.t(`${m.name} (${m.lab.name}) aparece en el catálogo de OpenRouter${v ? `, de momento sólo como variante ${v}` : ''}.`,
         `${m.name} (${m.lab.name}) appears in the OpenRouter catalogue${v ? `, for now only as the ${v} variant` : ''}.`));
     return {
@@ -336,9 +336,9 @@ export function novedades(models, ctx, rk) {
   });
   const aaDate = m => m.aa?.release?.v || m.aaOnly.since;
   const aa = models.filter(m => m.aaOnly && aaDate(m) >= ctx.hoyFrom).map(m => {
-    const s = m.aa.intelligence.v;
-    const what = both(F => F.t(`${m.name} (${m.lab.name}) aparece puntuado en Artificial Analysis con ${es(s, 1)} puntos, aún sin API pública: no está en OpenRouter.`,
-      `${m.name} (${m.lab.name}) appears scored on Artificial Analysis with ${F.n(s, 1)} points, still without a public API: it is not on OpenRouter.`));
+    const s = m.aa.intelligence.v, p = m.aa.blended?.v > 0 ? m.aa.blended.v : null;
+    const what = both(F => F.t(`${m.name} (${m.lab.name}) aparece puntuado en Artificial Analysis con ${es(s, 1)} puntos, aunque aún no está en OpenRouter.${p !== null ? ` Precio combinado según AA: ${F.usd(p)} por millón de tokens.` : ''}`,
+      `${m.name} (${m.lab.name}) appears scored on Artificial Analysis with ${F.n(s, 1)} points, although it is not on OpenRouter yet.${p !== null ? ` Blended price per AA: ${F.usd(p)} per million tokens.` : ''}`));
     return {
       kind: 'nuevo', key: `sinapi|${m.id}`, model: m.id,
       published: m.aa.release?.v || null, detected: ctx.firstSeen?.get(m.id) || ctx.TODAY, date: aaDate(m), mag: null,

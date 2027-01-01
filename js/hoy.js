@@ -1,6 +1,6 @@
 /* Vista «Hoy»: el parte del día, lo detectado en la semana, cuatro indicadores y capacidad frente a precio. */
 import { t, tn, tr, L } from './i18n.js';
-import { esc, fact, src, usd, pricePair, num, fmtDate, rssUrl, ord, weightsWord, blended, ii, capFact, eci, aaConfig, aaConfigShort, aaIndexName, priceBasis, nd, AA_LINK, quote, sinApiTag } from './fmt.js';
+import { esc, fact, src, usd, pricePair, num, fmtDate, rssUrl, ord, weightsWord, blended, aaPrice, priceFact, ii, capFact, eci, aaConfig, aaConfigShort, aaIndexName, priceBasis, nd, AA_LINK, quote, sinApiTag } from './fmt.js';
 import { logo, logoFor } from './logos.js';
 import { scatter, daily, tip } from './charts.js';
 import { renderHero, pickHero, selectCarryover, selectPendingReleases, eventModel, modelLogo } from './hoy-hero.js';
@@ -200,7 +200,7 @@ function renderKPIs(d, gapPts) {
     const stats = `<div class="lead-stats">
       <div><span>${t('Índice AA')}</span><b>${fact(capFact(m), v => num(v))}</b></div>
       ${eci(m) !== null ? `<div><span>ECI</span><b>${fact(m.epoch.eci, v => num(v))}</b></div>` : ''}
-      ${pair ? `<div><span>${t('Entrada / salida')}</span><b>${pair}</b></div>` : ''}
+      ${pair ? `<div><span>${t('Entrada / salida')}</span><b>${pair}</b></div>` : aaPrice(m) !== null ? `<div><span>${t('Combinado (AA)')}</span><b>${usd(aaPrice(m))}${src(m.aa.blended)}</b></div>` : ''}
     </div>`;
     const notes = [
       `${esc(m.lab.name)}${aaConfigShort(m) ? ` · ${esc(aaConfigShort(m))}` : ''}.`,
@@ -252,7 +252,7 @@ function renderKPIs(d, gapPts) {
     const sel = `<label>${t('umbral')} <select id="kpi-pct">${GAPS.map(g => `<option value="${g}"${g === gapPts ? ' selected' : ''}>${t('líder − {g} pts', { g })}</option>`).join('')}</select></label>`;
     const bestWho = best ? `<span class="kpi-who">${logo(best)}<span>${modelLink(d, best.id, best.name)}</span></span>` : '';
     costCard = `<div class="kpi"><span class="k">${t('Coste con capacidad comparable')}</span>
-      <span class="v">${best ? usd(blended(best)) + src(best.price.in) : nd()}</span>${bestWho}
+      <span class="v">${best ? usd(blended(best)) + src(priceFact(best)) : nd()}</span>${bestWho}
       <span class="s">${best ? t('El más barato con índice AA ≥ {num}, precio combinado por millón{priceBy}.', { num: num(T), priceBy: priceBy(best) }) : t('Ningún modelo con índice AA ≥ {num} tiene precio.', { num: num(T) })}${bestOpen && bestOpen !== best ? ` ${t('Abierto más barato: {name}, {usd}.', { name: esc(bestOpen.name), usd: usd(blended(bestOpen)) })}` : ''}${delta}</span>${sel}</div>`;
   } else {
     costCard = `<div class="kpi"><span class="k">${t('Coste con capacidad comparable')}</span><span class="v">${nd()}</span><span class="s">${reason || t('Sin modelos con índice.')}</span></div>`;
@@ -260,7 +260,7 @@ function renderKPIs(d, gapPts) {
 
   $('#hoy-kpis').innerHTML = leadCard(lc, 'closed', t('Líder cerrado'), prevAA?.closed) + leadCard(lo, 'open', t('Líder abierto'), prevAA?.open) + gapCard + costCard;
   $('#hoy-kpi-note').innerHTML = `<p class="note">${t('Líderes del catálogo en el {aaIndexName} ({AA_LINK}, con su permiso).', { aaIndexName: esc(aaIndexName(ver)), AA_LINK })}</p>
-    <details class="method-note"><summary>${t('Cómo se calculan estos indicadores')}</summary><p class="note">${t('Líderes calculados entre los modelos del catálogo con puntuación en el {aaIndexName}: los que se pueden usar por API en OpenRouter y los que AA ya puntúa aunque aún no tengan API pública, marcados «sin API pública». Datos de {AA_LINK}, publicados con su permiso. De cada modelo se toma la configuración de razonamiento de mayor índice. Umbral de capacidad comparable: índice del mejor modelo menos los puntos elegidos. Precio combinado: (3 × entrada + salida) / 4, con el precio que cobra el propio laboratorio en OpenRouter o, si no lo sirve él, el del proveedor más barato, que se indica.', { aaIndexName: esc(aaIndexName(ver)), AA_LINK })}</p></details>`;
+    <details class="method-note"><summary>${t('Cómo se calculan estos indicadores')}</summary><p class="note">${t('Líderes calculados entre los modelos del catálogo con puntuación en el {aaIndexName}: los que se pueden usar por API en OpenRouter y los que AA ya puntúa aunque aún no estén en OpenRouter, marcados «aún no está en OpenRouter». Datos de {AA_LINK}, publicados con su permiso. De cada modelo se toma la configuración de razonamiento de mayor índice. Umbral de capacidad comparable: índice del mejor modelo menos los puntos elegidos. Precio combinado: (3 × entrada + salida) / 4, con el precio que cobra el propio laboratorio en OpenRouter o, si no lo sirve él, el del proveedor más barato, que se indica. Si aún no está en OpenRouter, el precio combinado que publica Artificial Analysis, sin desglose de entrada y salida.', { aaIndexName: esc(aaIndexName(ver)), AA_LINK })}</p></details>`;
   $('#kpi-pct')?.addEventListener('change', e => { GAP_PTS = Number(e.target.value); renderKPIs(d, GAP_PTS); renderScatter(d, GAP_PTS); });
 }
 
@@ -286,12 +286,14 @@ function renderScatter(d, gapPts) {
       [t('Índice AA'), `${num(ii(m))}${aaConfigShort(m) ? ` (${aaConfigShort(m)})` : ''}`],
       [t('ECI (Epoch)'), eci(m) !== null ? num(eci(m)) : null],
       [t('Precio combinado'), t('{usd} por millón', { usd: usd(blended(m)) })],
-      [t('Entrada / salida'), `${usd(m.price.in.v)} / ${usd(m.price.out.v)}`],
+      [t('Entrada / salida'), aaPrice(m) !== null ? null : `${usd(m.price.in.v)} / ${usd(m.price.out.v)}`],
       [t('Precio de'), priceBasis(m)],
       [t('Pesos'), m.weights.v ? weightsWord(m.weights.v) : t('sin datos')]
     ], t('Pulsa para abrir su ficha en Modelos.'), logoFor(m))
   }));
-  const sinApi = allScored.filter(m => m.aaOnly).length, excluded = allScored.length - allScored.filter(m => blended(m) > 0).length - sinApi;
+  // Fuera de OpenRouter: con el precio combinado de AA si lo publica; si no, sin punto.
+  const conAA = allScored.filter(m => aaPrice(m) !== null).length, sinApi = allScored.filter(m => m.aaOnly && aaPrice(m) === null).length;
+  const excluded = allScored.length - allScored.filter(m => blended(m) > 0).length - sinApi;
   const lo = leader(allScored, 'abiertos'), lc = leader(allScored, 'cerrados');
   const top = lc ? ii(lc) : ii(lo);
   const T = Math.round((top - gapPts) * 10) / 10;
@@ -315,7 +317,8 @@ function renderScatter(d, gapPts) {
   }
   if (best) bits.push(t('Por encima del umbral de {T} puntos del índice AA, la opción más barata es {name} ({tipo}), a {usd} por millón.', { T: num(T), name: esc(best.name), tipo: best.weights.v === 'abiertos' ? t('abierto') : t('cerrado'), usd: usd(blended(best)) }));
   if (excluded) bits.push(tn(excluded, ['{n} modelo con índice pero sin precio positivo no aparece en el gráfico.', '{n} modelos con índice pero sin precio positivo no aparecen en el gráfico.']));
-  if (sinApi) bits.push(tn(sinApi, ['{n} modelo puntuado por AA que aún no tiene API pública, y por tanto precio, tampoco aparece.', '{n} modelos puntuados por AA que aún no tiene API pública, y por tanto precio, tampoco aparecen.']));
+  if (conAA) bits.push(tn(conAA, ['{n} modelo que aún no está en OpenRouter aparece con el precio combinado que publica Artificial Analysis.', '{n} modelos que aún no están en OpenRouter aparecen con el precio combinado que publica Artificial Analysis.']));
+  if (sinApi) bits.push(tn(sinApi, ['{n} modelo que aún no está en OpenRouter, y del que AA tampoco publica precio, no aparece.', '{n} modelos que aún no están en OpenRouter, y de los que AA tampoco publica precio, no aparecen.']));
   $('#hoy-reading').innerHTML = `<span class="lbl">${t('Lectura automática a partir de las cifras')}</span>${bits.join(' ')}<span class="m-sub">${t('Capacidad: {aaIndexName}, datos de {AA_LINK}. Precio:', { aaIndexName: esc(aaIndexName(d.catalog.aaIndexVersion)), AA_LINK })} <a href="https://openrouter.ai/models" target="_blank" rel="noopener">${t('OpenRouter')}</a>${t(', el del propio laboratorio o, si no lo sirve, el del proveedor más barato.')}</span>`;
 }
 

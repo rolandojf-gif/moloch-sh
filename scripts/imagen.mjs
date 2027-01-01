@@ -39,7 +39,7 @@ const card = (m, cls, label) => {
     <div class="lbl">${label}</div>
     <div class="row">${src ? `<div class="logo"><img src="${src}" alt=""></div>` : ''}
       <div class="who"><div class="nm" style="font-size:${size}px">${esc(m.name)}</div>
-      <div class="lab">${esc(m.lab.name)}${m.aaOnly ? ' · sin API pública' : ''}</div></div></div>
+      <div class="lab">${esc(m.lab.name)}${m.aaOnly ? ' · aún no está en OpenRouter' : ''}</div></div></div>
     <div class="val">${num(ii(m))}<span>índice AA${ver}</span></div>
   </div>`;
 };
