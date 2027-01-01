@@ -1,23 +1,16 @@
 {
  "schema": 2,
- "generated": "2026-12-31T03:54:04Z",
+ "generated": "2027-01-01T03:53:48Z",
  "window": 7,
- "since": "2026-12-25",
- "base": "2026-12-30",
+ "since": "2026-12-26",
+ "base": "2026-12-31",
  "parte": {
-  "fecha": "2026-12-31",
-  "noticias": [],
-  "ultima": {
-   "key": "precio|inclusionai/ling-3.1-flash|2026-12-29",
-   "fecha": "2026-12-29",
-   "titular": "Ant Digital sube un 433 % el precio de Ling 3.1 Flash",
-   "ficha": "#modelos/inclusionai/ling-3.1-flash",
-   "i18n": {
-    "en": {
-     "titular": "Ant Digital raises the price of Ling 3.1 Flash by 433%"
-    }
-   }
-  },
+  "fecha": "2027-01-01",
+  "noticias": [
+   "valoracion|horizonte3s|observatorio|2027-01-01",
+   "sinapi|x-ai/grok-5"
+  ],
+  "ultima": null,
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
@@ -46,83 +39,250 @@
  "items": [
   {
    "kind": "nuevo",
-   "key": "nuevo|moonshotai/kimi-k3.2-flash",
-   "model": "moonshotai/kimi-k3.2-flash",
-   "published": "2026-12-25",
-   "detected": "2026-12-22",
-   "date": "2026-12-25",
-   "mag": null,
-   "src": {
-    "name": "OpenRouter",
-    "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
-    "got": "2026-12-31T03:54:04Z"
-   },
-   "what": "Kimi K3.2 Flash (Moonshot AI) llega a OpenRouter: ya tiene API pública. Hasta ahora sólo constaba su puntuación en Artificial Analysis.",
-   "data": {
-    "sub": "llega-api",
-    "sinApiDesde": "2026-12-22",
-    "weights": "cerrados",
-    "in": 0.3,
-    "out": 1.2,
-    "ii": 44,
-    "eci": null,
-    "identity": "confirmada",
-    "rankAA": 13,
-    "of": 40
-   },
-   "i18n": {
-    "en": {
-     "what": "Kimi K3.2 Flash (Moonshot AI) arrives on OpenRouter: it now has a public API. Until now only its Artificial Analysis score was known.",
-     "titular": "Kimi K3.2 Flash (Moonshot AI) arrives on OpenRouter and now has a public API: rank 13 on the AA index",
-     "consecuencia": "AA index 44: 21 points behind the best closed model (Claude Opus 5.6). Rank 13 of 40. Blended price $0.525 per million tokens."
-    }
-   },
-   "titular": "Kimi K3.2 Flash (Moonshot AI) llega a OpenRouter y ya tiene API pública: puesto 13 del índice de AA",
-   "importancia": null,
-   "ficha": "#modelos/moonshotai/kimi-k3.2-flash",
-   "consecuencia": "Índice de AA 44: a 21 puntos del mejor cerrado (Claude Opus 5.6). Puesto 13 de 40. Precio combinado 0,525 $ por millón de tokens."
-  },
-  {
-   "kind": "nuevo",
-   "key": "sinapi|inclusionai/ling-3.3-flash",
-   "model": "inclusionai/ling-3.3-flash",
-   "published": "2026-12-25",
-   "detected": "2026-12-26",
-   "date": "2026-12-25",
+   "key": "sinapi|x-ai/grok-5",
+   "model": "x-ai/grok-5",
+   "published": "2026-12-31",
+   "detected": "2027-01-01",
+   "date": "2026-12-31",
    "mag": null,
    "src": {
     "name": "Artificial Analysis",
-    "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
-    "got": "2026-12-31T03:54:04Z"
+    "url": "https://artificialanalysis.ai/models/grok-5-high",
+    "got": "2027-01-01T03:53:48Z"
    },
-   "what": "Ling 3.3 Flash (Ant Group (inclusionAI)) aparece puntuado en Artificial Analysis con 41 puntos, aún sin API pública: no está en OpenRouter.",
+   "what": "Grok 5 (xAI) aparece puntuado en Artificial Analysis con 60 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
     "sub": "sin-api",
-    "weights": "abiertos",
+    "weights": "cerrados",
     "in": null,
     "out": null,
-    "ii": 41,
+    "ii": 60,
     "eci": null,
     "identity": "confirmada",
-    "rankAA": 16,
-    "of": 40
+    "rankAA": 4,
+    "of": 41
    },
    "i18n": {
     "en": {
-     "what": "Ling 3.3 Flash (Ant Group (inclusionAI)) appears scored on Artificial Analysis with 41 points, still without a public API: it is not on OpenRouter.",
-     "titular": "Ling 3.3 Flash (Ant Group (inclusionAI)) enters the AA index at rank 16, still without a public API",
-     "porque": "it is a new model and enters the top 20 of the AA index (rank 16 of 40)",
-     "consecuencia": "AA index 41: 2 points behind the best open-weight model (MiniMax M4). Rank 16 of 40. It is not on OpenRouter yet: no public API and no price."
+     "what": "Grok 5 (xAI) appears scored on Artificial Analysis with 60 points, still without a public API: it is not on OpenRouter.",
+     "titular": "Grok 5 (xAI) enters the AA index at rank 4, still without a public API",
+     "porque": "it is a new model and enters the top 20 of the AA index (rank 4 of 41)",
+     "consecuencia": "AA index 60: 5 points behind the best closed model (Claude Opus 5.6). Rank 4 of 41. It is not on OpenRouter yet: no public API and no price."
     }
    },
-   "titular": "Ling 3.3 Flash (Ant Group (inclusionAI)) entra en el índice de AA en el puesto 16, aún sin API pública",
+   "titular": "Grok 5 (xAI) entra en el índice de AA en el puesto 4, aún sin API pública",
    "importancia": {
     "tier": 3,
-    "w": 5,
-    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 16 de 40)"
+    "w": 17,
+    "porque": "es un modelo nuevo y entra en el top 20 del índice de AA (puesto 4 de 41)"
    },
-   "ficha": "#modelos/inclusionai/ling-3.3-flash",
-   "consecuencia": "Índice de AA 41: a 2 puntos del mejor abierto (MiniMax M4). Puesto 16 de 40. Aún no está en OpenRouter: sin API pública ni precio."
+   "ficha": "#modelos/x-ai/grok-5",
+   "consecuencia": "Índice de AA 60: a 5 puntos del mejor cerrado (Claude Opus 5.6). Puesto 4 de 41. Aún no está en OpenRouter: sin API pública ni precio."
+  },
+  {
+   "kind": "retirada",
+   "key": "retirada|mistralai/codestral-2508|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": null,
+   "model": "mistralai/codestral-2508",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/models",
+    "got": "2027-01-01T03:53:48Z"
+   },
+   "what": "Codestral 2508 deja de figurar en el catálogo de OpenRouter.",
+   "data": {
+    "name": "Codestral 2508"
+   },
+   "i18n": {
+    "en": {
+     "what": "Codestral 2508 is no longer listed in the OpenRouter catalogue.",
+     "titular": "Codestral 2508 is no longer listed on OpenRouter",
+     "consecuencia": "It can no longer be used through OpenRouter. It may still be available through the lab’s own API."
+    }
+   },
+   "titular": "Codestral 2508 deja de figurar en OpenRouter",
+   "importancia": null,
+   "ficha": null,
+   "consecuencia": "Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcMW|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": {
+    "v": 1356,
+    "pct": 8.1,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2027-01-01T03:53:48Z"
+   },
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.657 a 18.013 MW.",
+   "data": {
+    "ind": "dcMW",
+    "path": "dc.now",
+    "from": 16657,
+    "to": 18013
+   },
+   "i18n": {
+    "en": {
+     "what": "IT power in service at the data centres Epoch tracks: from 16,657 to 18,013 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 18,013 MW",
+     "consecuencia": "102 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 18.013 MW",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "102 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|capexB|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": {
+    "v": 51.4,
+    "pct": 8.1,
+    "unit": "mil millones de $"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data-centers",
+    "got": "2027-01-01T03:53:48Z"
+   },
+   "what": "Coste de capital de los centros que sigue Epoch: de 631 a 682 mil millones de $.",
+   "data": {
+    "ind": "capexB",
+    "path": "dc.capex",
+    "from": 631,
+    "to": 682.4
+   },
+   "i18n": {
+    "en": {
+     "what": "Capital cost of the data centres Epoch tracks: from 631 to 682 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 631 to 682 billion dollars."
+    }
+   },
+   "titular": "Coste de capital de los centros que sigue Epoch: de 631 a 682 mil millones de $.",
+   "importancia": null,
+   "ficha": "#carrera/economia",
+   "consecuencia": null
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|horizonte3s|observatorio|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": null,
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/benchmarks/mirrorcode",
+    "got": "2027-01-01T03:53:48Z"
+   },
+   "what": "«Horizonte de unas tres semanas de trabajo»: la valoración del observatorio pasa de «todavía no evaluable» a «sin evidencia suficiente».",
+   "data": {
+    "hito": "horizonte3s",
+    "which": "observatorio",
+    "from": "todavía no evaluable",
+    "to": "sin evidencia suficiente",
+    "plazo": "2026-12-31",
+    "ficha": "#ai2027/horizonte3s"
+   },
+   "i18n": {
+    "en": {
+     "what": "“Horizon of about three weeks of work”: the observatory’s assessment goes from “not yet assessable” to “insufficient evidence”.",
+     "titular": "AI 2027: “Horizon of about three weeks of work” is left without public data to check it",
+     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
+     "consecuencia": "The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours, and the last model it has measured was published on 7 Apr 2026. MirrorCode, from Epoch and METR, reimplements whole programs from their behaviour, but it only covers bounded programming and its score is not equivalent to success on general three-week tasks. The first model to reach 80% is Claude Opus 5 (max), with 87.8%, published on 24 Jul 2026. For that reason the milestone cannot be marked ahead or met: MirrorCode remains only a partial signal limited to programming. The benchmark is now saturated (current best: 98.9%): its ceiling limits what it can say about general multi-week tasks. Before: “not yet assessable”. Scenario deadline: late 2026."
+    }
+   },
+   "titular": "AI 2027: «Horizonte de unas tres semanas de trabajo» se queda sin datos públicos para comprobarlo",
+   "importancia": {
+    "tier": 2,
+    "w": 0,
+    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
+   },
+   "ficha": "#ai2027/horizonte3s",
+   "consecuencia": "Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas, y el último modelo que ha medido se publicó el 7 abr 2026. MirrorCode, de Epoch y METR, reimplementa programas enteros a partir de su comportamiento, pero sólo cubre programación acotada y su puntuación no equivale al éxito en tareas generales de tres semanas. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. Por eso no puede darse el hito por adelantado ni por cumplido: MirrorCode queda sólo como pista parcial acotada en programación. La prueba está ya saturada (mejor resultado actual: 98,9 %): su techo limita lo que puede decir sobre tareas generales de varias semanas. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|chipsH100e|2027-01-01",
+   "published": "2026-12-31",
+   "detected": "2027-01-01",
+   "date": "2026-12-31",
+   "mag": {
+    "v": 3144981,
+    "pct": 8,
+    "unit": "H100e"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/ai-chip-sales",
+    "got": "2027-01-01T03:53:48Z"
+   },
+   "what": "Chips de IA entregados, acumulado: de 39,2 a 42,3 millones de H100e.",
+   "data": {
+    "ind": "chipsH100e",
+    "path": "chips.cum",
+    "from": 39199413,
+    "to": 42344394
+   },
+   "i18n": {
+    "en": {
+     "what": "AI chips delivered, cumulative: from 39.2 to 42.3 million H100e.",
+     "titular": "Epoch raises AI chips delivered to 42.3 million H100e",
+     "consecuencia": "Chips delivered according to Epoch, not necessarily installed. In AI 2027 it is evidence for “40 million H100e available”."
+    }
+   },
+   "titular": "Epoch eleva a 42,3 millones de H100e los chips de IA entregados",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "Chips entregados según Epoch, no necesariamente instalados. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|tdpGW|2027-01-01",
+   "published": "2026-12-31",
+   "detected": "2027-01-01",
+   "date": "2026-12-31",
+   "mag": {
+    "v": 1.1,
+    "pct": 4.9,
+    "unit": "GW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/ai-chip-sales",
+    "got": "2027-01-01T03:53:48Z"
+   },
+   "what": "Consumo nominal (TDP) de los chips entregados: de 22,4 a 23,5 GW.",
+   "data": {
+    "ind": "tdpGW",
+    "path": "chips.tdp",
+    "from": 22.4,
+    "to": 23.5
+   },
+   "i18n": {
+    "en": {
+     "what": "Nominal consumption (TDP) of the chips delivered: from 22.4 to 23.5 GW.",
+     "titular": "Nominal consumption (TDP) of the chips delivered: from 22.4 to 23.5 GW."
+    }
+   },
+   "titular": "Consumo nominal (TDP) de los chips entregados: de 22,4 a 23,5 GW.",
+   "importancia": null,
+   "ficha": "#carrera/energia",
+   "consecuencia": null
   },
   {
    "kind": "indicador",

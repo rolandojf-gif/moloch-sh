@@ -6,7 +6,21 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 31 Dec 2026 03:54:04 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 03:53:48 GMT</lastBuildDate>
+  <item>
+    <title>AI 2027: “Horizon of about three weeks of work” is left without public data to check it</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#ai2027/horizonte3s</link>
+    <guid isPermaLink="false">valoracion|horizonte3s|observatorio|2027-01-01</guid>
+    <pubDate>Fri, 01 Jan 2027 03:53:48 GMT</pubDate>
+    <description>“Horizon of about three weeks of work”: the observatory’s assessment goes from “not yet assessable” to “insufficient evidence”. The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours, and the last model it has measured was published on 7 Apr 2026. MirrorCode, from Epoch and METR, reimplements whole programs from their behaviour, but it only covers bounded programming and its score is not equivalent to success on general three-week tasks. The first model to reach 80% is Claude Opus 5 (max), with 87.8%, published on 24 Jul 2026. For that reason the milestone cannot be marked ahead or met: MirrorCode remains only a partial signal limited to programming. The benchmark is now saturated (current best: 98.9%): its ceiling limits what it can say about general multi-week tasks. Before: “not yet assessable”. Scenario deadline: late 2026. It is in the briefing because the observatory’s assessment of an AI 2027 milestone changes. Detected on 2027-01-01. Source: Epoch AI (https://epoch.ai/benchmarks/mirrorcode).</description>
+  </item>
+  <item>
+    <title>Grok 5 (xAI) enters the AA index at rank 4, still without a public API</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/x-ai/grok-5</link>
+    <guid isPermaLink="false">sinapi|x-ai/grok-5</guid>
+    <pubDate>Fri, 01 Jan 2027 03:53:48 GMT</pubDate>
+    <description>Grok 5 (xAI) appears scored on Artificial Analysis with 60 points, still without a public API: it is not on OpenRouter. AA index 60: 5 points behind the best closed model (Claude Opus 5.6). Rank 4 of 41. It is not on OpenRouter yet: no public API and no price. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 41). Published on 2026-12-31; detected on 2027-01-01. Source: Artificial Analysis (https://artificialanalysis.ai/models/grok-5-high). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
   <item>
     <title>Ant Digital raises the price of Ling 3.1 Flash by 433%</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.1-flash</link>
@@ -20,13 +34,6 @@
     <guid isPermaLink="false">indicador|closedOpen|2026-12-29</guid>
     <pubDate>Tue, 29 Dec 2026 03:54:01 GMT</pubDate>
     <description>Closed − open gap on the ECI: from 13.62 to 14.75 points (Claude Opus 5.6 versus Kimi K3.1 Pro). Claude Opus 5.6 (Anthropic, 175.8) versus Kimi K3.1 Pro (Moonshot, 161). A few ECI points do not equate to months of lag. In AI 2027 it is evidence for “An open-weight model matches Agent-0”. It is in the briefing because the closed − open gap changes by at least 1 ECI point, the threshold at which Epoch no longer treats them as having the same capability. Detected on 2026-12-29. Source: Epoch AI (https://epoch.ai/benchmarks/eci).</description>
-  </item>
-  <item>
-    <title>Ling 3.3 Flash (Ant Group (inclusionAI)) enters the AA index at rank 16, still without a public API</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/inclusionai/ling-3.3-flash</link>
-    <guid isPermaLink="false">sinapi|inclusionai/ling-3.3-flash</guid>
-    <pubDate>Sat, 26 Dec 2026 05:00:00 GMT</pubDate>
-    <description>Ling 3.3 Flash (Ant Group (inclusionAI)) appears scored on Artificial Analysis with 41 points, still without a public API: it is not on OpenRouter. AA index 41: 2 points behind the best open-weight model (MiniMax M4). Rank 16 of 40. It is not on OpenRouter yet: no public API and no price. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 16 of 40). Published on 2026-12-25; detected on 2026-12-26. Source: Artificial Analysis (https://artificialanalysis.ai/models/ling-3-3-flash). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>The gap between the top two labs on the ECI falls from 5.3 to 2.6 points</title>
@@ -139,13 +146,6 @@
     <guid isPermaLink="false">precio|google/gemini-4-argon|2026-12-02</guid>
     <pubDate>Wed, 02 Dec 2026 00:24:50 GMT</pubDate>
     <description>Google raises the price of Gemini 4 Argon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens. Its blended price on OpenRouter goes from $4 to $8 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/google/gemini-4-argon/providers).</description>
-  </item>
-  <item>
-    <title>Tencent doubles the price of Hy4 flash</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/tencent/hy4-flash</link>
-    <guid isPermaLink="false">precio|tencent/hy4-flash|2026-12-01</guid>
-    <pubDate>Tue, 01 Dec 2026 03:53:49 GMT</pubDate>
-    <description>Tencent raises the price of Hy4 flash on OpenRouter: input from $0.035 to $0.07 and output from $0.1405 to $0.281 per million tokens. Its blended price on OpenRouter goes from $0.061 to $0.123 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-01. Source: OpenRouter (https://openrouter.ai/tencent/hy4-flash/providers).</description>
   </item>
 </channel>
 </rss>
