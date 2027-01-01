@@ -489,3 +489,12 @@ test('parte: varias valoraciones de AI 2027 en una recogida ocupan un solo hueco
   assert.match(resumen.titular, /el observatorio revisa 2 predicciones/);
   assert.equal(resumen.ficha, '#ai2027');
 });
+
+test('valoraciones provisionales: llevan fecha de próxima revisión posterior al plazo', () => {
+  for (const id of ['h100e40m', 'potencia2026']) {
+    const h = allReal.find(x => x.id === id);
+    const o = h.valoraciones.find(v => v.quien === 'observatorio');
+    assert.match(o.revisar || '', /^\d{4}-\d{2}-\d{2}$/, `${id}: tiene «revisar»`);
+    assert.ok(o.revisar > h.plazo, `${id}: la revisión es posterior al plazo`);
+  }
+});

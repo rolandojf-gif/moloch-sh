@@ -1,5 +1,5 @@
 {
-  "_doc": "Seguimiento de AI 2027. «corto» es el rótulo del hito en el calendario. Cada hito conserva la predicción original («prediccion», y «cita» cuando el texto es literal); las revisiones de los autores se añaden fechadas en «revisiones» y nunca sustituyen la original. «evidencia» separa lo medido, lo declarado por laboratorios y lo que valoran los autores. «estimacion»: para hitos sin plazo vencido o sin medida directa; metodo «regla» (cálculo del recolector, scripts/indicadores.mjs, claves est_), «autores» (su valoración), «ritmo» (fecha ajustada con el ritmo que estiman los autores) o «fuente» (estimación del observatorio con fuentes); «muros» dice qué podría frenarla o invalidarla; «rotulo» cambia el nombre del método en la ficha. No sustituye la valoración del observatorio. «evidencia».momento: «plazo» si la medida se toma en la fecha del hito; si falta, es la situación de hoy. «evidencia».tipo: medida (dato de un tercero independiente), declarada (cifra de un laboratorio o empresa sobre sí mismo), valoración de los autores o contexto (otro hecho con fuente). «partes»: cuando la predicción junta varias afirmaciones, el observatorio las separa para valorar cada una (lectura propia; la predicción y la cita originales no cambian); cada parte lleva su texto, un plazo si no es el del hito y su valoración, fija o con «regla». «valoraciones»: una de los autores (sus palabras, situadas por el observatorio en la escala común) y una del observatorio, fija o derivada de una regla de scripts/indicadores.mjs («regla»). Escala: adelantado, compatible, retrasado, todavía no evaluable, sin evidencia suficiente.",
+  "_doc": "Seguimiento de AI 2027. «corto» es el rótulo del hito en el calendario. Cada hito conserva la predicción original («prediccion», y «cita» cuando el texto es literal); las revisiones de los autores se añaden fechadas en «revisiones» y nunca sustituyen la original. «evidencia» separa lo medido, lo declarado por laboratorios y lo que valoran los autores. «estimacion»: para hitos sin plazo vencido o sin medida directa; metodo «regla» (cálculo del recolector, scripts/indicadores.mjs, claves est_), «autores» (su valoración), «ritmo» (fecha ajustada con el ritmo que estiman los autores) o «fuente» (estimación del observatorio con fuentes); «muros» dice qué podría frenarla o invalidarla; «rotulo» cambia el nombre del método en la ficha. No sustituye la valoración del observatorio. «evidencia».momento: «plazo» si la medida se toma en la fecha del hito; si falta, es la situación de hoy. «evidencia».tipo: medida (dato de un tercero independiente), declarada (cifra de un laboratorio o empresa sobre sí mismo), valoración de los autores o contexto (otro hecho con fuente). «partes»: cuando la predicción junta varias afirmaciones, el observatorio las separa para valorar cada una (lectura propia; la predicción y la cita originales no cambian); cada parte lleva su texto, un plazo si no es el del hito y su valoración, fija o con «regla». «valoraciones»: una de los autores (sus palabras, situadas por el observatorio en la escala común) y una del observatorio, fija o derivada de una regla de scripts/indicadores.mjs («regla»). Escala: adelantado, compatible, retrasado, todavía no evaluable, sin evidencia suficiente. «revisar» (AAAA-MM-DD) en una valoración fija provisional o a la espera de cifras de cierre: fecha de la próxima revisión; la ficha la muestra y scripts/validate.mjs avisa cuando pasa.",
   "schema": 1,
   "actualizado": "2027-01-01",
   "escenario": {
@@ -631,7 +631,8 @@
               "valoracion": {
                 "v": "compatible",
                 "fecha": "2027-01-01",
-                "texto": "Provisional. Epoch suma 39,7 millones de H100e entregados hasta el 30 sept 2026 y 42,3 millones con el cuarto trimestre aún incompleto, por encima de los 40 millones. Son chips entregados, no instalados, y no descuenta los retirados. Se revisará cuando Epoch cierre el cuarto trimestre: con el margen de ±10 % que usa el observatorio, más de 44 millones sería «por delante»."
+                "texto": "Provisional. Epoch suma 39,7 millones de H100e entregados hasta el 30 sept 2026 y 42,3 millones con el cuarto trimestre aún incompleto, por encima de los 40 millones. Son chips entregados, no instalados, y no descuenta los retirados. Se revisará cuando Epoch cierre el cuarto trimestre: con el margen de ±10 % que usa el observatorio, más de 44 millones sería «por delante».",
+                "revisar": "2027-03-31"
               }
             },
             {
@@ -668,7 +669,8 @@
               "v": "compatible",
               "fecha": "2027-01-01",
               "texto": "Provisional. Epoch suma 39,7 millones de H100e entregados hasta el 30 sept 2026 y 42,3 millones con el cuarto trimestre aún incompleto, por encima de los 40 millones. Son chips entregados, no instalados, y no descuenta los retirados. Se revisará cuando Epoch cierre el cuarto trimestre: con el margen de ±10 % que usa el observatorio, más de 44 millones sería «por delante».",
-              "provisional": true
+              "provisional": true,
+              "revisar": "2027-03-31"
             }
           ]
         },
@@ -728,7 +730,8 @@
               "valoracion": {
                 "v": "todavía no evaluable",
                 "fecha": "2027-01-01",
-                "texto": "El plazo venció el 31 dic 2026 y aún no hay cifras de cierre. Se revisará con el informe anual de la IEA sobre energía e IA, que se publica en primavera. La estimación de la ficha sólo acota un rango muy amplio."
+                "texto": "El plazo venció el 31 dic 2026 y aún no hay cifras de cierre. Se revisará con el informe anual de la IEA sobre energía e IA, que se publica en primavera. La estimación de la ficha sólo acota un rango muy amplio.",
+                "revisar": "2027-04-30"
               }
             },
             {
@@ -746,7 +749,8 @@
               "quien": "observatorio",
               "v": "todavía no evaluable",
               "fecha": "2027-01-01",
-              "texto": "El plazo venció el 31 dic 2026 y aún no hay cifras de cierre. Se revisará con el informe anual de la IEA sobre energía e IA, que se publica en primavera. La estimación de la ficha sólo acota un rango muy amplio."
+              "texto": "El plazo venció el 31 dic 2026 y aún no hay cifras de cierre. Se revisará con el informe anual de la IEA sobre energía e IA, que se publica en primavera. La estimación de la ficha sólo acota un rango muy amplio.",
+              "revisar": "2027-04-30"
             }
           ]
         }
