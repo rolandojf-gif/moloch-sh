@@ -1,6 +1,6 @@
 /* Hitos fechados de disponibilidad, con el historial y la evidencia de cada modelo. */
 import { t, tn, tr, L } from './i18n.js';
-import { esc, fact, src, weightsTag, provLine, fmtDate, dateFmt, num, usdShort, pricePair, paidPair, priceFact, ctxShort, ii, eci, aaConfig, aaIndexName, priceBasis } from './fmt.js';
+import { esc, fact, src, weightsTag, provLine, fmtDate, dateFmt, num, usdShort, pricePair, paidPair, priceFact, ctxShort, ii, eci, aaConfig, aaIndexName, priceBasis, aaPrice, sinApiTag } from './fmt.js';
 import { logo } from './logos.js';
 
 const $ = s => document.querySelector(s);
@@ -91,12 +91,17 @@ const SECONDARY_LABELS = {
   next: () => t('Otro estreno destacado')
 };
 
+/* Hito con el que ya se puede usar el modelo (OpenRouter, API del laboratorio, pesos): el único que puede ser protagonista. */
+const usable = s => !!TYPES[s.type]?.action;
+/* Modelo que AA ya puntúa y aún no está en OpenRouter: puede ocupar un destacado secundario, con su marca y el enlace a AA. */
+const early = s => s.type === 'sinapi' && !!s.model?.aaOnly;
+
 export function selectSpotlight(milestones, date) {
   const recent = milestones.filter(s => s.date <= date && s.date >= shift(date, 1 - FEATURE_FALLBACK_DAYS)
-    && s.model?.identity === 'confirmada' && TYPES[s.type]?.action && s.source?.url && !s.source.stale);
-  if (!recent.length) return null;
+    && s.model?.identity === 'confirmada' && (usable(s) || early(s)) && s.source?.url && !s.source.stale);
+  if (!recent.some(usable)) return null;
   const fresh = recent.filter(s => s.date >= shift(date, 1 - FEATURE_DAYS));
-  const pool = fresh.length ? fresh : recent;
+  const pool = fresh.some(usable) ? fresh : recent;
   const hasAA = pool.some(s => ii(s.model) !== null);
   const hasECI = !hasAA && pool.some(s => eci(s.model) !== null);
   const score = s => {
@@ -114,7 +119,7 @@ export function selectSpotlight(milestones, date) {
   };
   const ordered = [...pool].sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date)
     || (b.type === 'pesos') - (a.type === 'pesos'));
-  const main = ordered[0];
+  const main = ordered.find(usable);
   const seen = new Set([main.model.id]);
   const secondary = [];
   const take = (reason, list) => {
@@ -145,7 +150,7 @@ export function selectSpotlight(milestones, date) {
     if (secondary.length === before) break;
   }
 
-  return { main, secondary, poolSize: pool.length, windowDays: fresh.length ? FEATURE_DAYS : FEATURE_FALLBACK_DAYS };
+  return { main, secondary, poolSize: pool.filter(usable).length, windowDays: pool === fresh ? FEATURE_DAYS : FEATURE_FALLBACK_DAYS };
 }
 
 export function selectFeatured(milestones, date) {
@@ -291,7 +296,8 @@ function renderFeature(milestones, date, models) {
           </div>
           ${aa !== null ? `<span class="ln-chip is-aa">${num(aa)} AA</span>` : eci(m) !== null ? `<span class="ln-chip is-aa">${num(eci(m))} ECI</span>` : `<span class="ln-chip is-pending">${t('Pendiente de AA')}</span>`}
         </div>
-        <div class="ln-sec-foot">${stageLink(s)}</div>
+        ${early(s) ? `<div class="ln-sec-note">${sinApiTag(m).trim()}${aaPrice(m) !== null ? ` <span class="ln-chip" title="${t('Precio combinado por millón de tokens según Artificial Analysis')}">${usdShort(aaPrice(m))} · ${t('según AA')}</span>` : ''}</div>` : ''}
+        <div class="ln-sec-foot">${early(s) ? `<a href="${esc(s.source.url)}" target="_blank" rel="noopener"><span>${t('Ver en Artificial Analysis')} <span class="ln-external" aria-hidden="true"></span></span></a>` : stageLink(s)}</div>
       </article>`;
     }).join('')}</div>` : ''}
     <details class="ln-why">
@@ -363,7 +369,7 @@ function stageDetails(s) {
 }
 
 function releaseRow(s, assessments) {
-  const { model, stages, type } = s;
+  const { model, stages, type, also = [] } = s;
   const notes = (stages || [s]).filter(x => x.delta);
   const kind = TYPES[type];
   const weights = stages?.find(x => x.type === 'pesos');
@@ -374,7 +380,7 @@ function releaseRow(s, assessments) {
       <span class="ln-date">${time(s.date, true)}</span>
       <span class="ln-model">${logo(model)}<span><strong>${esc(s.name)}</strong>${model ? `<small>${esc(model.lab.name)}</small>` : ''}</span></span>
       <span class="ln-chips">${chips.join('')}</span>
-      <span class="ln-stage">${kind.label()}</span>
+      <span class="ln-stage">${kind.label()}${also.map(x => `<small>${TYPES[x.type].label()} · ${time(x.date, true)}</small>`).join('')}</span>
       <span class="ln-toggle" aria-hidden="true"></span>
     </summary>
     <div class="ln-detail">
@@ -412,11 +418,16 @@ function renderTimeline() {
   const rows = period.filter(s => state.kind === 'all' || TYPES[s.type].group === state.kind);
   const count = tn(rows.length, ['{n} hito', '{n} hitos'], { n: num(rows.length, 0) });
   $('#ln-status').textContent = t('{count} · Datos hasta el {fecha}', { count, fecha: fmtDate(snapshot) });
-  const groups = new Map(), assessments = new Map();
+  // Varios hitos del mismo modelo en la misma semana van en una sola fila: la del más reciente, con los demás debajo.
+  const groups = new Map(), assessments = new Map(), rowOf = new Map();
   for (const s of rows) {
     const week = weekOf(s.date);
     if (!groups.has(week)) groups.set(week, []);
-    groups.get(week).push(s);
+    const same = s.model ? rowOf.get(`${week}|${s.model.id}`) : null;
+    if (same) { same.also.push(s); continue; }
+    const row = { ...s, also: [] };
+    if (s.model) rowOf.set(`${week}|${s.model.id}`, row);
+    groups.get(week).push(row);
     if (s.model && !assessments.has(s.model.id)) assessments.set(s.model.id, assessment(s.model, D.catalog.models));
   }
   $('#ln-list').innerHTML = groups.size ? [...groups].map(([week, items]) => `<section class="ln-week">
