@@ -627,6 +627,20 @@ test('selectSpotlight: elige protagonista y hasta dos secundarios por méritos d
   ]);
   assert.equal(spot.poolSize, 4);
   assert.equal(spot.windowDays, 14);
+
+  // Un modelo que AA ya puntúa y aún no está en OpenRouter puede ser secundario, nunca protagonista, aunque puntúe más.
+  const early = { ...mk('Grok 5', 'xAI', 'sinapi', '2027-01-01', { aa: 60 }) };
+  early.model.aaOnly = { v: true, since: '2027-01-01' };
+  const spot2 = selectSpotlight([
+    early,
+    mk('Claude Opus 5.6', 'Anthropic', 'openrouter', '2026-12-21', { aa: 65 }),
+    mk('Kimi K3.2 Flash', 'Moonshot AI', 'openrouter', '2026-12-25', { aa: 44 })
+  ], '2027-01-01');
+  assert.equal(spot2.main.model.name, 'Claude Opus 5.6');
+  assert.deepEqual(spot2.secondary.map(s => [s.reason, s.model.name]), [['next', 'Grok 5'], ['next', 'Kimi K3.2 Flash']]);
+  assert.equal(spot2.poolSize, 2, 'sólo cuentan los hitos accionables');
+  // Sin ningún hito accionable no hay destacado.
+  assert.equal(selectSpotlight([early], '2027-01-01'), null);
 });
 
 test('evaluarFrescura: usa el día UTC para evitar el bloqueo cruzando la medianoche de Madrid', t => {
