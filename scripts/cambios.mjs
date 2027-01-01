@@ -271,6 +271,18 @@ export function detectChanges(ctx) {
       if (old[0] !== o) push('observatorio', old[0], o);
       else if (old[1] !== e) push('estimacion', old[1], e);
     }
+    // Varias valoraciones del observatorio en la misma recogida (p. ej. un corte de plazos): una sola noticia que las
+    // resume; cada cambio sigue en la lista, marcado como agrupado, para que no ocupe él solo un hueco del parte.
+    const obs = out.filter(e => e.kind === 'valoracion' && e.detected === TODAY && e.data.which === 'observatorio');
+    if (obs.length >= 2) {
+      for (const e of obs) e.data.agrupada = true;
+      out.push(item('valoracion', `valoracion|resumen|${TODAY}`, {
+        src: { name: 'AI 2027', url: '#ai2027', got: NOW_ISO },
+        what: both(F => F.t(`Cambian ${obs.length} valoraciones del observatorio en AI 2027: ${obs.map(e => `«${hitos.get(e.data.hito).titulo}» (de «${e.data.from ?? 'sin valoración'}» a «${e.data.to ?? 'sin valoración'}»)`).join(', ')}.`,
+          `${obs.length} observatory assessments change in AI 2027: ${obs.map(e => `“${F.tm(hitos.get(e.data.hito).titulo)}” (from “${e.data.from ? F.tm(e.data.from) : 'no assessment'}” to “${e.data.to ? F.tm(e.data.to) : 'no assessment'}”)`).join(', ')}.`)),
+        data: { which: 'observatorio', resumen: obs.map(e => ({ hito: e.data.hito, from: e.data.from, to: e.data.to })), ficha: '#ai2027' }
+      }));
+    }
   }
 
   /* ── Ranking de uso de OpenRouter (7 días): nuevo primero y entradas en el top 10 ── */

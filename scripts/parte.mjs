@@ -24,7 +24,7 @@ const reglas = F => [
   F.t(`Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos ${LIDER_MIN} punto de margen.`,
     `The best open-weight or closed model on the Artificial Analysis index changes, with the same index version and a margin of at least ${LIDER_MIN} point.`),
   F.t('Artificial Analysis cambia la versión de su índice.', 'Artificial Analysis changes the version of its index.'),
-  F.t('Cambia la valoración del observatorio de un hito de AI 2027.', 'The observatory’s assessment of an AI 2027 milestone changes.'),
+  F.t('Cambia la valoración del observatorio de un hito de AI 2027. Si cambian varias en la misma recogida, cuentan como una sola noticia.', 'The observatory’s assessment of an AI 2027 milestone changes. If several change in the same check, they count as a single news item.'),
   F.t(`Un modelo nuevo (también uno que AA puntúa antes de que tenga API pública), o uno que recibe su primera puntuación de AA, entra en el top ${TOP} del índice de AA. Su llegada posterior a OpenRouter no vuelve a contar.`,
     `A new model (including one that AA scores before it has a public API), or one that receives its first AA score, enters the top ${TOP} of the AA index. Its later arrival on OpenRouter does not count again.`),
   F.t(`Publica pesos abiertos un modelo del top ${TOP} del índice de AA.`, `A top-${TOP} model on the AA index publishes open weights.`),
@@ -41,12 +41,21 @@ const at = (o, path) => path.split('.').reduce((x, k) => x?.[k], o);
 const ii = m => m?.aa?.intelligence?.v ?? null;
 const blend = p => p && p.in != null && p.out != null ? (3 * p.in + p.out) / 4 : null;
 const blendM = m => blend({ in: m.price.in.v, out: m.price.out.v });
-const PLAIN = { adelantado: 'va por delante del escenario', compatible: 'se cumple como preveía', retrasado: 'va por detrás del escenario', 'todavía no evaluable': 'aún no se puede evaluar', 'sin evidencia suficiente': 'se queda sin datos públicos para comprobarlo' };
-const PLAIN_EN = { adelantado: 'is ahead of the scenario', compatible: 'is unfolding as predicted', retrasado: 'is behind the scenario', 'todavía no evaluable': 'cannot be assessed yet', 'sin evidencia suficiente': 'is left without public data to check it' };
+const PLAIN = { adelantado: 'va por delante del escenario', compatible: 'encaja con lo previsto', retrasado: 'va por detrás del escenario', 'todavía no evaluable': 'aún no se puede evaluar', 'sin evidencia suficiente': 'se queda sin datos públicos para comprobarlo' };
+const PLAIN_EN = { adelantado: 'is ahead of the scenario', compatible: 'is consistent with the scenario', retrasado: 'is behind the scenario', 'todavía no evaluable': 'cannot be assessed yet', 'sin evidencia suficiente': 'is left without public data to check it' };
 const GAP = { usCn: 'EE. UU. − China', closedOpen: 'cerrados − abiertos', labs: 'entre los dos primeros laboratorios' };
 const GAP_EN = { usCn: 'US − China gap', closedOpen: 'closed − open gap', labs: 'gap between the top two labs' };
 const AA_GAP = { aaUsCn: 'EE. UU. − China', aaClosedOpen: 'cerrados − abiertos', aaLabs: 'entre los dos primeros laboratorios' };
 const AA_GAP_EN = { aaUsCn: 'US − China gap', aaClosedOpen: 'closed − open gap', aaLabs: 'gap between the top two labs' };
+/* Recuento de las valoraciones de un resumen de AI 2027: «1 por delante, 2 en línea con el escenario y 2 por detrás». */
+const CUENTA = [['adelantado', 'por delante', 'ahead'], ['compatible', 'en línea con el escenario', 'consistent with the scenario'], ['retrasado', 'por detrás', 'behind'],
+  ['sin evidencia suficiente', 'sin datos públicos', 'without public data'], ['todavía no evaluable', 'pendientes', 'pending']];
+function cuenta(res, F) {
+  const p = CUENTA.map(([k, es_, en]) => [res.filter(r => r.to === k).length, es_, en]).filter(([n]) => n).map(([n, es_, en]) => F.t(`${n} ${es_}`, `${n} ${en}`));
+  return p.length > 1 ? `${p.slice(0, -1).join(', ')} ${F.t('y', 'and')} ${p.at(-1)}` : p[0] || '';
+}
+/* Valoración fija marcada como provisional (se revisará con cifras de cierre): el titular lo dice. */
+const provisional = (h, C) => !!h && !!valOf(h, 'observatorio', C.checks)?.provisional;
 const CIFRAS = new Set(['dcMW', 'chipsH100e', 'revLeader']);   // potencia, chips e ingresos; el resto de indicadores vigilados sólo va a su frente
 const adj = (F, block) => block === 'abiertos' ? F.t('abierto', 'open-weight') : F.t('cerrado', 'closed');
 
@@ -61,6 +70,8 @@ export function importancia(e, F = globalF.es) {
           `the best ${adj(F, d.block)} model changes with the same AA index version and a margin of ${F.n(d.margin, 1)} points (minimum ${LIDER_MIN})`) } : null;
     case 'version': return { tier: 1, w: 0, porque: F.t('Artificial Analysis cambia la versión de su índice', 'Artificial Analysis changes the version of its index') };
     case 'valoracion':
+      if (d.agrupada) return null;   // va dentro de la noticia que resume las valoraciones del día
+      if (d.resumen) return { tier: 2, w: 0, porque: F.t(`cambian las valoraciones del observatorio de ${d.resumen.length} hitos de AI 2027, que cuentan como una sola noticia`, `the observatory’s assessments of ${d.resumen.length} AI 2027 milestones change, counting as a single news item`) };
       return d.which === 'observatorio' ? { tier: 2, w: 0, porque: F.t('cambia la valoración del observatorio de un hito de AI 2027', 'the observatory’s assessment of an AI 2027 milestone changes') } : null;
     case 'nuevo': case 'evaluacion': {
       const r = (e.kind === 'nuevo' && d.sub !== 'llega-api') || d.field === 'ii' ? d.rankAA : null;
@@ -124,9 +135,11 @@ export function titular(e, C, F = globalF.es) {
     case 'pesos': return F.t(`Pesos abiertos de ${name}${d.rankAA ? `, puesto ${d.rankAA} del índice de AA` : ''}`, `Open weights for ${name}${d.rankAA ? `, rank ${d.rankAA} on the AA index` : ''}`);
     case 'retirada': return F.t(`${name} deja de figurar en OpenRouter`, `${name} is no longer listed on OpenRouter`);
     case 'valoracion': {
+      if (d.resumen) return F.t(`AI 2027: el observatorio revisa ${d.resumen.length} predicciones (${cuenta(d.resumen, F)})`, `AI 2027: the observatory reviews ${d.resumen.length} predictions (${cuenta(d.resumen, F)})`);
       const h = C.hitos.get(d.hito);
+      const prov = d.which === 'observatorio' && provisional(h, C) ? F.t(' (provisional)', ' (provisional)') : '';
       return d.which === 'observatorio'
-        ? F.t(`AI 2027: «${h?.titulo || d.hito}» ${PLAIN[d.to] || `pasa a «${d.to}»`}`, `AI 2027: “${F.tm(h?.titulo || d.hito)}” ${PLAIN_EN[d.to] || `moves to “${F.tm(d.to)}”`}`)
+        ? F.t(`AI 2027: «${h?.titulo || d.hito}» ${PLAIN[d.to] || `pasa a «${d.to}»`}${prov}`, `AI 2027: “${F.tm(h?.titulo || d.hito)}” ${PLAIN_EN[d.to] || `moves to “${F.tm(d.to)}”`}${prov}`)
         : F.t(`AI 2027: cambia la estimación de «${h?.titulo || d.hito}»`, `AI 2027: the estimate for “${F.tm(h?.titulo || d.hito)}” changes`);
     }
     case 'indicador': {
@@ -201,6 +214,11 @@ export function consecuencia(e, C, F = globalF.es) {
     case 'pesos': return m ? F.t(`Se puede descargar y servir fuera de la API del laboratorio. Licencia: ${m.license.v || 'sin datos'}. ${posicion(m, C, F)}`, `It can be downloaded and served outside the lab’s API. Licence: ${m.license.v || 'no data'}. ${posicion(m, C, F)}`) : null;
     case 'retirada': return F.t('Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio.', 'It can no longer be used through OpenRouter. It may still be available through the lab’s own API.');
     case 'valoracion': {
+      if (d.resumen) {
+        const una = r => { const h = C.hitos.get(r.hito); const p = provisional(h, C) ? F.t(' (provisional)', ' (provisional)') : '';
+          return F.t(`«${h?.titulo || r.hito}» ${PLAIN[r.to] || `pasa a «${r.to}»`}${p}`, `“${F.tm(h?.titulo || r.hito)}” ${PLAIN_EN[r.to] || `moves to “${F.tm(r.to)}”`}${p}`); };
+        return F.t(`${d.resumen.map(una).join('; ')}. Cada una, con sus datos y salvedades, en su ficha de AI 2027.`, `${d.resumen.map(una).join('; ')}. Each one, with its data and caveats, on its AI 2027 card.`);
+      }
       const h = C.hitos.get(d.hito);
       if (!h) return null;
       const v = d.which === 'observatorio' ? valOf(h, 'observatorio', C.checks) : estimateCore(h, C.checks, C.ai2027);

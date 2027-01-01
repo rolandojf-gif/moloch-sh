@@ -1243,6 +1243,10 @@
   ],
   "revisión editorial pendiente": "editorial review pending",
   "Último corte": "Latest cut-off",
-  "Próximo corte": "Next cut-off"
+  "Próximo corte": "Next cut-off",
+  "Plazo vencido, a la espera de cifras de cierre": "Deadline passed, awaiting closing figures",
+  "a la espera de cifras de cierre": "awaiting closing figures",
+  "Plazo vencido, pendiente de veredicto": "Deadline passed, verdict pending",
+  "Pendientes": "Pending"
  }
 }

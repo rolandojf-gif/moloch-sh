@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { guideData, quizDiagnosis } from '../js/ai2027-guide.js';
 import { valOf, resolve } from '../js/valoracion.js';
-import { statusDate, isOverdue, verdictText, timelineMode, groupIdx, renderHero } from '../js/ai2027.js';
+import { statusDate, isOverdue, verdictText, timelineMode, groupIdx, renderHero, awaiting } from '../js/ai2027.js';
 import { checks as buildChecks } from '../scripts/indicadores.mjs';
 import { checkParity, isAllowedPrimaryUrl, registerTranslation, validateRevisionScope, validateVigenciaScope, validateEvidenciaRelevance, buildPrompt, verifyAndApplyProposals, formatPrSummary } from '../scripts/check_ai2027_editorial.mjs';
 import { setDictionary, find } from '../js/i18n.js';
@@ -58,6 +58,11 @@ const a7Real = JSON.parse(readFileSync(new URL('../data/curated/ai2027.json', im
 const indReal = JSON.parse(readFileSync(new URL('../data/indicadores.json', import.meta.url), 'utf8'));
 const allReal = a7Real.lineas.flatMap(l => l.hitos.map(h => ({ ...h, lane: l.id })));
 const DEC31_IDS = ['horizonte3s', 'mult19', 'h100e40m', 'potencia2026', 'ingresos2026', 'lider55'];
+// Estado de los datos antes de la revisión editorial del 1 ene 2027: las valoraciones fijas del 31 dic seguían abiertas.
+const OPEN_DEC31 = { v: 'todavía no evaluable', fecha: '2026-10-20', texto: 'El plazo no ha vencido.' };
+const allAt1220 = allReal.map(h => DEC31_IDS.includes(h.id) && h.id !== 'horizonte3s'
+  ? { ...h, valoraciones: h.valoraciones.map(v => v.quien === 'observatorio' ? { quien: 'observatorio', ...OPEN_DEC31 } : v) }
+  : h);
 
 test('2026-12-20: horizonte3s no es adelantado, guía y hero cuadran en 2, statusDate usa la fecha real y hero es compacto', () => {
   const today = '2026-12-20';
@@ -65,17 +70,17 @@ test('2026-12-20: horizonte3s no es adelantado, guía y hero cuadran en 2, statu
     ...indReal.checks,
     mirror80: { ...indReal.checks.mirror80, v: 'adelantado', sentido: 'Llegó al 80 % mucho antes del plazo' }
   };
-  const h3 = allReal.find(h => h.id === 'horizonte3s');
+  const h3 = allAt1220.find(h => h.id === 'horizonte3s');
   const o3 = valOf(h3, 'observatorio', legacyChecks, today);
   assert.equal(o3.v, 'todavía no evaluable');
   assert.equal(o3.sentido, null);
 
-  const g = guideData(allReal, legacyChecks, today, a7Real);
-  const heroDueAhead = allReal.filter(h => h.plazo < today && valOf(h, 'observatorio', legacyChecks, today)?.v === 'adelantado').length;
+  const g = guideData(allAt1220, legacyChecks, today, a7Real);
+  const heroDueAhead = allAt1220.filter(h => h.plazo < today && valOf(h, 'observatorio', legacyChecks, today)?.v === 'adelantado').length;
   assert.equal(g.counts[0], 2, 'guía cuenta 2 por delante');
   assert.equal(heroDueAhead, 2, 'hero cuenta 2 por delante (sin descuadre 3 vs 2)');
 
-  const futures = allReal.filter(h => h.plazo >= today);
+  const futures = allAt1220.filter(h => h.plazo >= today);
   assert.ok(futures.length >= 8);
   for (const h of futures) {
     const o = valOf(h, 'observatorio', legacyChecks, today);
@@ -84,7 +89,7 @@ test('2026-12-20: horizonte3s no es adelantado, guía y hero cuadran en 2, statu
   }
   assert.equal(statusDate({ fecha: '2026-10-20' }, null), '2026-10-20', 'fallback a o.fecha sin today');
 
-  const html = renderHero(allReal, legacyChecks, today, a7Real);
+  const html = renderHero(allAt1220, legacyChecks, today, a7Real);
   assert.match(html, /class="a7-hero-top"/);
   assert.match(html, /class="hx-cal"/);
   assert.match(html, /class="hx-strip"/);
@@ -102,10 +107,11 @@ test('2026-12-20: horizonte3s no es adelantado, guía y hero cuadran en 2, statu
   assert.match(html, /href="#hito-horizonte3s"/);
 });
 
-test('2027-01-01: las 6 predicciones del 31 dic salen limpiamente de Por llegar sin mostrar "El plazo no ha vencido."', () => {
+test('2027-01-01: las 6 predicciones del 31 dic salen de Por llegar con veredicto revisado o pendientes de cifras de cierre', () => {
   const today = '2027-01-01';
   const freshChecks = buildChecks(indReal.ind, today);
   for (const checks of [indReal.checks, freshChecks]) {
+    const fresh = checks === freshChecks;
     const dec31 = allReal.filter(h => DEC31_IDS.includes(h.id));
     assert.equal(dec31.length, 6);
 
@@ -115,32 +121,38 @@ test('2027-01-01: las 6 predicciones del 31 dic salen limpiamente de Por llegar 
     });
     assert.equal(stillUpcoming.length, 0, 'ninguna de las 6 del 31 dic queda en Por llegar');
 
+    // Horizonte: con la regla nueva, la medida de METR al 80 % lo deja por detrás; nunca adelantado ni cumplido.
     const h3 = dec31.find(h => h.id === 'horizonte3s');
     const o3 = valOf(h3, 'observatorio', checks, today);
-    assert.equal(o3.v, 'sin evidencia suficiente');
-    assert.equal(o3.sentido, null);
-    assert.equal(groupIdx(o3.v, true), 3);
+    if (fresh) {
+      assert.equal(o3.v, 'retrasado');
+      assert.match(o3.texto, /METR del horizonte al 80 %/);
+      assert.equal(timelineMode(o3, true), 'verified');
+    } else assert.ok(['sin evidencia suficiente', 'retrasado'].includes(o3.v));
 
     const lider = dec31.find(h => h.id === 'lider55');
-    const ingPart = lider.partes.find(p => p.id === 'ingresos55');
-    const ingVal = resolve(ingPart.valoracion, checks, today);
+    const ingVal = resolve(lider.partes.find(p => p.id === 'ingresos55').valoracion, checks, today);
     assert.equal(ingVal.v, 'compatible');
 
-    const fixedIds = ['mult19', 'h100e40m', 'potencia2026', 'ingresos2026', 'lider55'];
-    for (const id of fixedIds) {
-      const h = dec31.find(x => x.id === id);
-      const o = valOf(h, 'observatorio', checks, today);
-      assert.equal(isOverdue(o, true), true, `${id}: marcado overdue`);
-      assert.equal(groupIdx(o.v, true), 'pending', `${id}: fuera de Por llegar en filtros`);
-      assert.equal(timelineMode(o, true), 'nodata', `${id}: fuera de upcoming en calendario`);
-      assert.doesNotMatch(verdictText(o, true), /El plazo no ha vencido/);
-      for (const pt of h.partes || []) {
-        const pv = resolve(pt.valoracion, checks, today);
-        const pDue = (pt.plazo || h.plazo) < today;
-        if (pDue && isOverdue(pv, pDue)) {
-          assert.doesNotMatch(verdictText(pv, pDue), /El plazo no ha vencido/);
-        }
-      }
+    const expected = { mult19: 'compatible', h100e40m: 'compatible', ingresos2026: 'adelantado', lider55: 'retrasado' };
+    for (const [id, v] of Object.entries(expected)) {
+      const o = valOf(dec31.find(x => x.id === id), 'observatorio', checks, today);
+      assert.equal(o.v, v, `${id}: veredicto revisado`);
+      assert.equal(o.fecha, '2027-01-01');
+      assert.equal(timelineMode(o, true), 'verified', `${id}: comprobada en el calendario`);
+    }
+    // Potencia: vencida y revisada, pero a la espera de la IEA: estado propio «pendiente», con su motivo.
+    const pot = dec31.find(h => h.id === 'potencia2026');
+    const op = valOf(pot, 'observatorio', checks, today);
+    assert.equal(isOverdue(op, true), true);
+    assert.equal(awaiting(op, pot.plazo), true);
+    assert.equal(groupIdx(op.v, true), 'pending');
+    assert.equal(timelineMode(op, true), 'pending', 'potencia: ◷ en el calendario, no «sin datos»');
+    assert.match(verdictText(op, true, pot.plazo), /IEA/);
+
+    for (const h of dec31) for (const pt of h.partes || []) {
+      const pl = pt.plazo || h.plazo, pv = resolve(pt.valoracion, checks, today), pDue = pl < today;
+      if (pDue) assert.doesNotMatch(verdictText(pv, pDue, pl), /El plazo no ha vencido/, `${h.id}.${pt.id}`);
     }
 
     const future2027 = allReal.filter(h => h.plazo >= today);
@@ -157,6 +169,16 @@ test('2027-01-01: las 6 predicciones del 31 dic salen limpiamente de Por llegar 
     assert.match(heroHtml, /href="#hito-roboAgent2"/);
   }
   assert.equal(freshChecks.est_mirror80?.v, 'adelantado', 'est_mirror80 sigue disponible como pista parcial en 2027-01-01');
+  assert.equal(freshChecks.est_potencia2026?.v, null, 'un rango que no discrimina no lleva color');
+});
+
+test('calendario: sin revisar tras el plazo es «pendiente» con su texto genérico; «sin datos» sigue siendo «?»', () => {
+  const sinRevisar = { v: 'todavía no evaluable', fecha: '2026-10-20', texto: 'El plazo no ha vencido.' };
+  assert.equal(timelineMode(sinRevisar, true), 'pending');
+  assert.equal(awaiting(sinRevisar, '2026-12-31'), false);
+  assert.match(verdictText(sinRevisar, true, '2026-12-31'), /Falta revisar los datos vigentes/);
+  assert.equal(timelineMode({ v: 'sin evidencia suficiente' }, true), 'nodata');
+  assert.equal(timelineMode({ v: 'todavía no evaluable' }, false), 'upcoming');
 });
 
 test('check_ai2027_editorial: valida dominio primario, HTTP 200, paridad ES/EN y deduplicación antes de escribir', async () => {
@@ -454,3 +476,16 @@ test('check_ai2027_editorial: descarta revision, vigencia y evidencia fuera de c
 
 
 
+
+test('parte: varias valoraciones de AI 2027 en una recogida ocupan un solo hueco, con un resumen', async () => {
+  const { salida } = await import('./fixtures/textos/salida.mjs');
+  const { items, brief } = salida();
+  const val = items.filter(e => e.kind === 'valoracion' && e.data.which === 'observatorio');
+  const resumen = val.find(e => e.data.resumen);
+  assert.ok(resumen, 'hay una noticia resumen');
+  assert.equal(resumen.data.resumen.length, 2);
+  for (const e of val.filter(x => !x.data.resumen)) { assert.equal(e.data.agrupada, true); assert.equal(e.importancia, null); }
+  assert.equal(brief.noticias.filter(k => k.startsWith('valoracion|')).length, 1, 'un solo hueco del parte para AI 2027');
+  assert.match(resumen.titular, /el observatorio revisa 2 predicciones/);
+  assert.equal(resumen.ficha, '#ai2027');
+});

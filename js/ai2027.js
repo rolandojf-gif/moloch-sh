@@ -24,11 +24,14 @@ const plainOf = k => ({
   'todavía no evaluable': t('Aún no ha llegado su fecha'),
   'sin evidencia suficiente': t('No hay datos públicos para comprobarlo')
 }[k]);
-const plain = (v, due) => !v ? t('Sin valoración') : v.v === 'todavía no evaluable' && due ? t('Plazo vencido, todavía sin evaluar') : plainOf(v.v) || v.v;
+/* Vencida y revisada después del plazo, pero sin veredicto porque faltan las cifras de cierre (el texto dice cuáles). */
+export const awaiting = (v, plazo) => Boolean(plazo && v?.v === 'todavía no evaluable' && !v.regla && v.fecha && v.fecha >= plazo);
+const plain = (v, due, plazo) => !v ? t('Sin valoración') : v.v === 'todavía no evaluable' && due ? (awaiting(v, plazo) ? t('Plazo vencido, a la espera de cifras de cierre') : t('Plazo vencido, todavía sin evaluar')) : plainOf(v.v) || v.v;
 export const statusDate = (o, today) => today || o?.fecha || null;
 export const isOverdue = (v, due) => Boolean(due && v?.v === 'todavía no evaluable');
-export const verdictText = (v, due) => isOverdue(v, due) ? t('El plazo ya ha pasado. Falta revisar los datos vigentes.') : (v?.texto ? L(v, 'texto') : t('Sin valoración del observatorio.'));
-export const timelineMode = (o, due) => !OPEN.includes(o?.v) ? 'verified' : (due || o?.v === 'sin evidencia suficiente') ? 'nodata' : 'upcoming';
+export const verdictText = (v, due, plazo) => isOverdue(v, due) && !awaiting(v, plazo) ? t('El plazo ya ha pasado. Falta revisar los datos vigentes.') : (v?.texto ? L(v, 'texto') : t('Sin valoración del observatorio.'));
+/* Calendario: comprobada, pendiente (plazo vencido sin veredicto), sin datos públicos o por llegar. */
+export const timelineMode = (o, due) => !OPEN.includes(o?.v) ? 'verified' : (due && o?.v === 'todavía no evaluable') ? 'pending' : (due || o?.v === 'sin evidencia suficiente') ? 'nodata' : 'upcoming';
 
 /* Valoración y estimación vigentes: js/valoracion.js, compartido con el detector de cambios del recolector. */
 const monthYear = d => dateFmt({ month: 'long', year: 'numeric' }).format(new Date(d + 'T00:00:00Z'));
@@ -71,14 +74,14 @@ function evidence(e, ind) {
 /* Predicción por partes: lectura del observatorio que separa las afirmaciones de una misma predicción. */
 function partes(h, checks, today) {
   if (!h.partes?.length) return '';
-  const items = h.partes.map(pt => ({ pt, v: resolve(pt.valoracion, checks, today), due: (pt.plazo || h.plazo) < today }));
-  const chips = items.map(({ pt, v, due }) => `<li><span class="chip ${cls(v?.v)}" aria-hidden="true"></span><span><b>${esc(plain(v, due))}</b>${pt.plazo ? ` (${esc(tr(pt.plazo_texto))})` : ''}</span></li>`).join('');
+  const items = h.partes.map(pt => ({ pt, v: resolve(pt.valoracion, checks, today), due: (pt.plazo || h.plazo) < today, pl: pt.plazo || h.plazo }));
+  const chips = items.map(({ pt, v, due, pl }) => `<li><span class="chip ${cls(v?.v)}" aria-hidden="true"></span><span><b>${esc(plain(v, due, pl))}</b>${pt.plazo ? ` (${esc(tr(pt.plazo_texto))})` : ''}</span></li>`).join('');
   return `<div class="partes"><span class="lbl">${t('La predicción, por partes')}</span>
     <ul class="partes-chips">${chips}</ul>
     <details class="partes-det"><summary>${t('Ver desglose por partes ({n})', { n: h.partes.length })}</summary>
       <p class="m-sub">${t('Lectura del observatorio: el escenario lo dice todo junto y aquí se separa para valorar cada afirmación. La predicción completa y la cita, sin cambios, en «Texto original».')}</p>
-      <ol>${items.map(({ pt, v, due }) => `<li><span class="chip ${cls(v?.v)}" aria-hidden="true"></span><div><p class="pt-t">${esc(tr(pt.texto))}${pt.plazo ? ` <span class="pt-when">${t('Para {plazo_texto}.', { plazo_texto: esc(tr(pt.plazo_texto)) })}</span>` : ''}</p>
-        <p><b>${esc(plain(v, due))}.</b> ${esc(isOverdue(v, due) ? t('El plazo ya ha pasado. Falta revisar los datos vigentes.') : (v?.texto ? L(v, 'texto') : ''))}${v?.fuentes?.length ? ` ${v.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(tr(f.texto))}</a>`).join(' · ')}` : ''}</p></div></li>`).join('')}</ol>
+      <ol>${items.map(({ pt, v, due, pl }) => `<li><span class="chip ${cls(v?.v)}" aria-hidden="true"></span><div><p class="pt-t">${esc(tr(pt.texto))}${pt.plazo ? ` <span class="pt-when">${t('Para {plazo_texto}.', { plazo_texto: esc(tr(pt.plazo_texto)) })}</span>` : ''}</p>
+        <p><b>${esc(plain(v, due, pl))}.</b> ${esc(isOverdue(v, due) && !awaiting(v, pl) ? t('El plazo ya ha pasado. Falta revisar los datos vigentes.') : (v?.texto ? L(v, 'texto') : ''))}${v?.fuentes?.length ? ` ${v.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(tr(f.texto))}</a>`).join(' · ')}` : ''}</p></div></li>`).join('')}</ol>
     </details></div>`;
 }
 
@@ -107,12 +110,12 @@ function hito(h, ind, checks, today, a7) {
         <span class="a7-e-when"><span class="a7-e-date">${esc(fmtDate(h.plazo))}</span><span class="due-pill ${dueCls}">${esc(when(h, today))}</span></span>
         <b>${esc(tr(h.titulo))}</b>
         <span class="a7-e-badges">
-          <span class="val ${cls(o?.v)}">${esc(plain(o, due))}</span>
+          <span class="val ${cls(o?.v)}">${esc(plain(o, due, h.plazo))}</span>
           ${est ? `<span class="val ${cls(est.v)} is-est">${t('Est.')} ${esc(estLabel(est))}</span>` : ''}
         </span>
       </summary>
       <div class="hito-grid">
-        <div class="verdict ${cls(o?.v)}"><span class="lbl">${t('Valoración del observatorio')}</span><b>${esc(plain(o, due))}</b>${o?.sentido ? `<span class="sentido">${esc(L(o, 'sentido'))}</span>` : ''}${o?.regla ? `<small>${t('Calculada con una regla explícita en cada recogida.')}</small>` : ''}${est ? `<span class="est-line"><i class="chip ${cls(est.v)}"></i><span><span class="lbl">${t('Estimación')}</span>${esc(estLabel(est))}</span></span>` : ''}</div>
+        <div class="verdict ${cls(o?.v)}"><span class="lbl">${t('Valoración del observatorio')}</span><b>${esc(plain(o, due, h.plazo))}</b>${o?.sentido ? `<span class="sentido">${esc(L(o, 'sentido'))}</span>` : ''}${o?.regla ? `<small>${t('Calculada con una regla explícita en cada recogida.')}</small>` : ''}${est ? `<span class="est-line"><i class="chip ${cls(est.v)}"></i><span><span class="lbl">${t('Estimación')}</span>${esc(estLabel(est))}</span></span>` : ''}</div>
         <div class="hito-main">
           <header class="hito-top">
             <div class="hito-time">
@@ -125,9 +128,9 @@ function hito(h, ind, checks, today, a7) {
             <div class="hito-cols">
               <div><span class="lbl">${t('Qué predecía')}</span><p>${esc(tr(h.prediccion))}</p></div>
               ${due
-                ? `<div><span class="lbl">${t('Al vencer el plazo ({fmtDate})', { fmtDate: esc(fmtDate(h.plazo)) })}</span><p>${esc(verdictText(o, due))}</p>${rows(atDue)}
+                ? `<div><span class="lbl">${t('Al vencer el plazo ({fmtDate})', { fmtDate: esc(fmtDate(h.plazo)) })}</span><p>${esc(verdictText(o, due, h.plazo))}</p>${rows(atDue)}
                 ${now.length ? `<span class="lbl lbl-hoy">${t('Y hoy ({curDate})', { curDate: esc(curDate(today)) })}</span>${rows(now)}` : ''}</div>`
-                : `<div><span class="lbl">${t('Dónde estamos')}${sd ? ` (${esc(curDate(sd))})` : ''}</span><p>${esc(verdictText(o, due))}</p>${rows(measured)}</div>`}
+                : `<div><span class="lbl">${t('Dónde estamos')}${sd ? ` (${esc(curDate(sd))})` : ''}</span><p>${esc(verdictText(o, due, h.plazo))}</p>${rows(measured)}</div>`}
             </div>
             ${partes(h, checks, today)}
             ${est ? `<div class="est-block"><span class="lbl"><span class="proj-key" aria-hidden="true"></span>${t('Estimación · {p1}', { p1: esc(est.rotulo ? tr(est.rotulo) : estKind(est.metodo)) })}</span><p>${esc(est.ready ? est.texto : L(est, 'texto'))}</p>${est.muros ? `<p class="muros"><b>${t('Qué podría frenarla o invalidarla.')}</b> ${esc(tr(est.muros))}</p>` : ''}${est.fuentes?.length ? `<p class="prov">${est.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(tr(f.texto))}</a>`).join(' · ')}</p>` : ''}</div>` : ''}
@@ -215,7 +218,7 @@ export function renderHero(all, checks, today, a7) {
   if (G.length) {
     const chips = G.map(h => {
       const o = valOf(h, 'observatorio', checks, today);
-      const [big, small] = (STAMP[o?.v] || STAMP['sin evidencia suficiente'])();
+      const [big, small] = awaiting(o, h.plazo) ? [t('Plazo vencido'), t('a la espera de cifras de cierre')] : (STAMP[o?.v] || STAMP['sin evidencia suficiente'])();
       const tipTxt = `${big} — ${o?.sentido ? L(o, 'sentido') : small}`;
       return `<a class="hx-pill" href="#hito-${esc(h.id)}" data-jump title="${esc(tipTxt)}"><i class="chip ${dot(o)}"></i><b>${esc(tr(h.corto || h.titulo))}</b><em>${esc(shortOf(o?.v))}</em></a>`;
     }).join('');
@@ -348,7 +351,7 @@ function drawTimeline(d) {
     const open = OPEN.includes(o?.v);
     const est = open ? estimate(h, checks, a, today) : null;
     const mode = timelineMode(o, due);
-    const pace = !open ? o?.v : (est?.v || 'none');
+    const pace = !open ? o?.v : mode === 'pending' ? 'none' : (est?.v || 'none');
     return {
       lane: h.lane, date: h.plazo, pace, mode, dim: TL_FILTER !== 'all' && TL_FILTER !== mode,
       short: tr(h.corto || h.titulo),
@@ -360,7 +363,7 @@ function drawTimeline(d) {
         el.classList.add('flash');
         setTimeout(() => el.classList.remove('flash'), 1600);
       },
-      tip: tip(tr(h.titulo), [[t('Plazo'), `${tr(h.plazo_texto)} (${when(h, today)})`], [t('Qué predecía'), tr(h.prediccion)], [t('Observatorio'), plain(o, due)], [t('Estimación'), est ? estLabel(est) : null], [t('Autores'), au ? escala(au.v) : t('sin valoración publicada')]], t('Pulsa para ir a su ficha.'))
+      tip: tip(tr(h.titulo), [[t('Plazo'), `${tr(h.plazo_texto)} (${when(h, today)})`], [t('Qué predecía'), tr(h.prediccion)], [t('Observatorio'), plain(o, due, h.plazo)], [t('Estimación'), est ? estLabel(est) : null], [t('Autores'), au ? escala(au.v) : t('sin valoración publicada')]], t('Pulsa para ir a su ficha.'))
     };
   }), { today, from: '2025-04-01', to });
   $('#a7-tl-legend').innerHTML = `
@@ -373,6 +376,7 @@ function drawTimeline(d) {
       <span><i class="tl-key solid m-adelantado"></i>${t('Comprobada con datos')}</span>
       <span><i class="tl-key est"></i>${t('Por llegar (barra = estimación)')}</span>
       <span><i class="tl-key nodata">?</i>${t('Sin datos públicos (barra = estimación)')}</span>
+      <span><i class="tl-key pending">◷</i>${t('Plazo vencido, pendiente de veredicto')}</span>
     </div>`;
 }
 
@@ -399,6 +403,8 @@ export function renderAi2027(d) {
 
   const ctl = $('#a7-tl-ctl');
   if (ctl) for (const b of ctl.querySelectorAll('[data-tlf]')) b.setAttribute('aria-pressed', String(b.dataset.tlf === TL_FILTER));
+  const pendBtn = ctl?.querySelector('[data-tlf="pending"]');
+  if (pendBtn) pendBtn.hidden = !all.some(h => timelineMode(valOf(h, 'observatorio', checks, today), h.plazo < today) === 'pending');
   drawTimeline(d);
 
   const groupOf = h => groupIdx(valOf(h, 'observatorio', checks, today)?.v, h.plazo < today);
