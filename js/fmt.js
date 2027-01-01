@@ -102,12 +102,17 @@ export const country = c => c ? (COUNTRY[c] ? tr(COUNTRY[c]) : c) : t('sin confi
 export const priceBasis = m => m.price?.basis === 'laboratorio' ? t('precio de {provider}', { provider: m.price.provider })
   : m.price?.basis === 'proveedor' ? t('proveedor más barato: {provider}{p2}', { provider: m.price.provider, p2: m.price.quant ? t(', cuantización {quant}', { quant: m.price.quant }) : '' })
   : m.price?.basis === 'referencia' ? t('precio de referencia de OpenRouter')
-  : m.price?.basis === 'sin-api' ? t('sin API pública') : null;
-/* Precio combinado 3:1 (convención de Artificial Analysis), a partir de los precios de OpenRouter. */
+  : m.price?.basis === 'sin-api' ? (aaPrice(m) !== null ? t('según Artificial Analysis; aún no está en OpenRouter') : t('aún no está en OpenRouter')) : null;
+/* Precio combinado 3:1 que publica Artificial Analysis. Sólo se usa mientras el modelo no está en OpenRouter (aaOnly):
+   AA no da aquí entrada y salida por separado, así que no hay desglose. Al llegar a OpenRouter manda el precio de OpenRouter. */
+export const aaPrice = m => m.aaOnly && m.aa?.blended?.v > 0 ? m.aa.blended.v : null;
+/* Precio combinado 3:1 (convención de Artificial Analysis), a partir de los precios de OpenRouter o, si aún no está, el de AA. */
 export function blended(m) {
   const i = m.price?.in?.v, o = m.price?.out?.v;
-  return (i === null || i === undefined || o === null || o === undefined) ? null : (3 * i + o) / 4;
+  return (i === null || i === undefined || o === null || o === undefined) ? aaPrice(m) : (3 * i + o) / 4;
 }
+/* Hecho del que sale el precio combinado, para src(): el de AA o la entrada de OpenRouter. */
+export const priceFact = m => aaPrice(m) !== null ? m.aa.blended : m.price?.in;
 /* Capacidad en las vistas de modelos: Artificial Analysis Intelligence Index (configuración de mayor índice).
    Epoch Capabilities Index y SWE-bench Verified (Epoch AI, CC BY 4.0) como referencia; las escalas no se mezclan. */
 export const ii = m => m.aa?.intelligence?.v ?? null;
@@ -130,7 +135,7 @@ export const aaConfigShort = m => {
    modelos del catálogo puntuados por AA, colocados en la fecha del modelo según AA (si falta, la de Epoch o el alta en
    OpenRouter) con su índice actual. Abiertos y cerrados según el catálogo: los abiertos anunciados cuentan como abiertos y
    un «cerrados» inferido, como cerrado.
-   Sólo entran los modelos del catálogo (los que siguen en OpenRouter y los que AA ya puntúa sin API pública): los retirados
+   Sólo entran los modelos del catálogo (los que siguen en OpenRouter y los que AA ya puntúa aunque aún no estén en OpenRouter): los retirados
    faltan en los meses antiguos. */
 export function aaRace(catalog) {
   const ver = catalog?.aaIndexVersion ?? null, today = (catalog?.generated || new Date().toISOString()).slice(0, 10);
@@ -252,9 +257,13 @@ export function speed(m) {
 export const anunText = m => t('Su descripción en OpenRouter lo presenta como de pesos abiertos{since}, pero aún no hay repositorio público en Hugging Face: cuenta como abierto, aunque todavía no se puede descargar.',
   { since: m.weights?.since ? ' ' + t('(consta desde el {fecha})', { fecha: fmtDate(m.weights.since) }) : '' });
 /* Modelos que Artificial Analysis ya puntúa y aún no están en OpenRouter (aaOnly): cuentan como los demás, sin precio. */
-export const sinApiText = m => t('Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter: sin API pública ni precio{since}.',
-  { since: m.aaOnly?.since ? ' ' + t('(consta desde el {fecha})', { fecha: fmtDate(m.aaOnly.since) }) : '' });
-export const sinApiTag = m => m.aaOnly ? ` <span class="sinapi" title="${esc(sinApiText(m))}">${t('sin API pública')}</span>` : '';
+export const sinApiText = m => {
+  const since = m.aaOnly?.since ? ' ' + t('(consta desde el {fecha})', { fecha: fmtDate(m.aaOnly.since) }) : '';
+  return aaPrice(m) !== null
+    ? t('Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter{since}. Su precio es el combinado 3:1 que publica AA, sin desglose de entrada y salida; cuando llegue a OpenRouter se usará el de OpenRouter.', { since })
+    : t('Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter{since}. Sin precio: AA tampoco lo publica.', { since });
+};
+export const sinApiTag = m => m.aaOnly ? ` <span class="sinapi" title="${esc(sinApiText(m))}">${t('aún no está en OpenRouter')}</span>` : '';
 /* Valor de pesos de los datos (abiertos / cerrados) en el idioma de la página. */
 export const weightsWord = v => v === 'abiertos' ? t('abiertos') : v === 'cerrados' ? t('cerrados') : t('pesos sin datos');
 export function weightsTag(m) {

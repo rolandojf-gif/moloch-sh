@@ -1,7 +1,7 @@
 /* Vista «Modelos»: comparador, ficha desplegable (con su posición frente a otros modelos), comparación de hasta tres,
    evolución de la frontera y caída del coste por capacidad. */
 import { t, tn, tr, L } from './i18n.js';
-import { esc, fact, src, weightsTag, usd, usdShort, num, tokens, ctxShort, fmtDate, country, ord, weightsWord, blended, ii, coding, agentic, eci, swe, aaConfig, aaConfigShort, aaIndexName, aaRace, aaCoverage, coverageText, speed, priceBasis, nd, AA_LINK, sinApiTag, sinApiText } from './fmt.js';
+import { esc, fact, src, weightsTag, usd, usdShort, num, tokens, ctxShort, fmtDate, country, ord, weightsWord, blended, aaPrice, ii, coding, agentic, eci, swe, aaConfig, aaConfigShort, aaIndexName, aaRace, aaCoverage, coverageText, speed, priceBasis, nd, AA_LINK, sinApiTag, sinApiText } from './fmt.js';
 import { logo, logoUrl } from './logos.js';
 import { frontier, costCurve, hbars, tip } from './charts.js';
 
@@ -142,8 +142,8 @@ function detail(m) {
     [t('Contexto'), fact(m.ctx, v => tokens(v) + ' tokens')],
     [t('Razonamiento'), fact(m.reasoning, yesNo)],
     [t('Caché (lectura)'), m.price.cacheRead.v !== null ? usd(m.price.cacheRead.v) + ' / M' + src(m.price.cacheRead) : nd() + src(m.price.cacheRead)],
-    [t('Precio combinado 3:1'), m.aaOnly ? esc(sinApiText(m)) : freeOnly(m) ? t('gratis: solo variante {p1}, sin precio de pago todavía', { p1: esc(m.orVariant.slice(m.orVariant.lastIndexOf(':'))) }) : blended(m) !== null ? usd(blended(m)) + ' / M' + src(m.price.in) + (priceBasis(m) ? `<span class="m-sub">${esc(priceBasis(m))}</span>` : '') : nd()],
-    [t('Alta en OpenRouter'), m.aaOnly ? t('aún no está en OpenRouter') + src(m.aaOnly) : fact(m.orCreated, v => fmtDate(v)) + (m.preApi ? `<span class="m-sub">${t('antes, puntuado por AA sin API pública desde el {fecha}', { fecha: esc(fmtDate(m.preApi.since)) })}</span>` : '')],
+    [t('Precio combinado 3:1'), m.aaOnly ? (aaPrice(m) !== null ? usd(aaPrice(m)) + ' / M' + src(m.aa.blended) + `<span class="m-sub">${esc(sinApiText(m))}</span>` : esc(sinApiText(m))) : freeOnly(m) ? t('gratis: solo variante {p1}, sin precio de pago todavía', { p1: esc(m.orVariant.slice(m.orVariant.lastIndexOf(':'))) }) : blended(m) !== null ? usd(blended(m)) + ' / M' + src(m.price.in) + (priceBasis(m) ? `<span class="m-sub">${esc(priceBasis(m))}</span>` : '') : nd()],
+    [t('Alta en OpenRouter'), m.aaOnly ? t('aún no está en OpenRouter') + src(m.aaOnly) : fact(m.orCreated, v => fmtDate(v)) + (m.preApi ? `<span class="m-sub">${t('antes, puntuado por AA fuera de OpenRouter desde el {fecha}', { fecha: esc(fmtDate(m.preApi.since)) })}</span>` : '')],
     [t('Repositorio de pesos'), m.hfCreated ? fact(m.hfCreated, v => fmtDate(v)) : nd()],
     [t('Inteligencia (Artificial Analysis)'), aa ? `${fact(aa.intelligence, v => num(v))}<span class="m-sub">${t('{aaIndexName} · como', { aaIndexName: esc(aaIndexName(aa.version)) })} <a href="${esc(aa.url)}" target="_blank" rel="noopener">«${esc(aa.name)}»</a> ${t('en AA{how}', { how: aa.how && aa.how !== 'nombre exacto' ? ` (${esc(tr(aa.how))})` : '' })}</span>` : t('sin puntuación en Artificial Analysis todavía')],
     ...(hasCoding || coding(m) !== null ? [[t('Programación (AA)'), aa?.coding ? fact(aa.coding, v => num(v)) + '<span class="m-sub">Artificial Analysis Coding Index</span>' : nd()]] : []),
@@ -225,7 +225,9 @@ function renderTable() {
       ? `${esc(m.price.provider)}${m.price.quant ? ` (${esc(m.price.quant)})` : ''}`
       : m.price.tier ? esc(m.price.tier) : '';
     const priceHtml = m.aaOnly
-      ? `<span class="big">${nd()}</span><span class="m-sub">${t('sin API pública')}</span>`
+      ? (aaPrice(m) !== null
+        ? `<span class="big" title="${esc(sinApiText(m))}">${usdShort(aaPrice(m))}</span>${src(m.aa.blended)}<span class="m-sub" title="${esc(sinApiText(m))}">${t('combinado, según AA')}</span>`
+        : `<span class="big">${nd()}</span><span class="m-sub">${t('aún no está en OpenRouter')}</span>`)
       : freeOnly(m)
       ? `<span class="big">${t('gratis')}</span>${src(m.price.in)}<span class="m-sub">${t('solo variante {p1}; sin precio de pago todavía', { p1: esc(m.orVariant.slice(m.orVariant.lastIndexOf(':'))) })}</span>`
       : `<span class="big price-pair" title="${esc(priceBasis(m) || '')}">${pin !== null && pin !== undefined && pout !== null && pout !== undefined ? `${usdShort(pin)}<span class="sep">/</span>${usdShort(pout)}` : fact(m.price.in, usdShort)}</span>${src(m.price.in)}${provExtra ? `<span class="m-sub" title="${esc(priceBasis(m) || '')}">${provExtra}</span>` : ''}`;
@@ -314,7 +316,7 @@ function renderFrontierAA() {
     ? t('Distancia actual: {num} puntos ({name} frente a {p3}). Datos de {AA_LINK}, publicados con su permiso.', { num: num(gap), name: esc(last.closed.name), p3: esc(last.open.name), AA_LINK })
     : t('Datos de {AA_LINK}, publicados con su permiso.', { AA_LINK });
   $('#mx-frontier-aa-note').innerHTML = `<span class="lbl">${t('Cómo leerlo')}</span>${shortLine}
-    <details class="method-note"><summary>${t('Detalle y metodología')}</summary><p>${t('Cada línea es el mejor {idx} de un modelo con pesos abiertos y de uno cerrado publicado hasta esa fecha; los puntos claros son el resto. Con nombre, el líder de cada grupo y los mayores saltos.', { idx: esc(aaIndexName(r.ver)) })}${nuevos.length ? ` ${t('En punto lleno y con nombre si cabe, lo publicado en los últimos 14 días que está entre los diez primeros ({p1}).', { p1: esc(nuevos.map(m => m.n).join(', ')) })}` : ''} ${t('Cada modelo va en su fecha según AA, con su índice de hoy. Es una reconstrucción hecha hoy, no una serie medida en cada fecha: sólo cuentan los {n} modelos puntuados del catálogo (los que siguen en OpenRouter y los que AA ya puntúa sin API pública), así que los retirados faltan y los meses antiguos pueden quedar por debajo de lo que hubo.', { n: r.n })}${esc(coverageText(cov))} ${t('«Abiertos» incluye los que su descripción en OpenRouter presenta como de pesos abiertos aunque aún no se puedan descargar')}${anun.length ? ` ${t('(entre los diez primeros: {p1})', { p1: esc(anun.join(', ')) })}` : ''}.</p></details>`;
+    <details class="method-note"><summary>${t('Detalle y metodología')}</summary><p>${t('Cada línea es el mejor {idx} de un modelo con pesos abiertos y de uno cerrado publicado hasta esa fecha; los puntos claros son el resto. Con nombre, el líder de cada grupo y los mayores saltos.', { idx: esc(aaIndexName(r.ver)) })}${nuevos.length ? ` ${t('En punto lleno y con nombre si cabe, lo publicado en los últimos 14 días que está entre los diez primeros ({p1}).', { p1: esc(nuevos.map(m => m.n).join(', ')) })}` : ''} ${t('Cada modelo va en su fecha según AA, con su índice de hoy. Es una reconstrucción hecha hoy, no una serie medida en cada fecha: sólo cuentan los {n} modelos puntuados del catálogo (los que siguen en OpenRouter y los que AA ya puntúa aunque aún no estén en OpenRouter), así que los retirados faltan y los meses antiguos pueden quedar por debajo de lo que hubo.', { n: r.n })}${esc(coverageText(cov))} ${t('«Abiertos» incluye los que su descripción en OpenRouter presenta como de pesos abiertos aunque aún no se puedan descargar')}${anun.length ? ` ${t('(entre los diez primeros: {p1})', { p1: esc(anun.join(', ')) })}` : ''}.</p></details>`;
 }
 
 function renderFrontier() {

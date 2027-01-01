@@ -30,7 +30,7 @@ export const models = [
   mk('eta/peer3', 'Eta 3', { price: price(3, 9), aa: { intelligence: { v: 71 } } }),
   // Puntuado por AA sin estar en OpenRouter (aaOnly) y uno que llega hoy a OpenRouter tras constar así (preApi).
   mk('theta/sinapi', 'Theta Sin API', { aaOnly: { v: true, since: '2026-10-25' }, orCreated: { v: null }, price: { basis: 'sin-api', provider: null, in: { v: null }, out: { v: null } },
-    aa: { intelligence: { v: 72.4 }, release: { v: '2026-10-24' }, url: 'https://aa.test/theta' } }),
+    aa: { intelligence: { v: 72.4 }, release: { v: '2026-10-24' }, blended: { v: 1.5 }, url: 'https://aa.test/theta' } }),
   mk('theta/llega', 'Theta Llega', { orCreated: { v: '2026-10-23' }, preApi: { id: 'theta/llega', since: '2026-10-10' }, aa: { intelligence: { v: 68 }, url: 'https://aa.test/tl' } })
 ];
 const byId = new Map(models.map(m => [m.id, m]));

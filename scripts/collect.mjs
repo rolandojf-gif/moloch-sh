@@ -689,8 +689,8 @@ function buildModel(m, lab, endpoints, hf, aaMatch, prev, ep, epochOv, pesosOv) 
 function asAAOnly(m, prev) {
   const aaUrl = m.aa?.url || SOURCES.aa.url;
   const none = (note) => fact(null, 'openrouter', null, TODAY, { note });
-  const noApi = 'sin API pública: aún no está en OpenRouter';
-  m.aaOnly = fact(true, 'aa', aaUrl, TODAY, { since: prev?.aaOnly?.since || TODAY, note: 'Artificial Analysis lo puntúa, pero aún no está en OpenRouter: sin API pública ni precio' });
+  const noApi = 'aún no está en OpenRouter';
+  m.aaOnly = fact(true, 'aa', aaUrl, TODAY, { since: prev?.aaOnly?.since || TODAY, note: m.aa?.blended?.v > 0 ? 'Artificial Analysis lo puntúa, pero aún no está en OpenRouter: se muestra el precio combinado de AA' : 'Artificial Analysis lo puntúa, pero aún no está en OpenRouter ni AA publica su precio' });
   m.orCreated = none('aún no está en OpenRouter');
   m.price = { basis: 'sin-api', provider: null, in: none(noApi), out: none(noApi), cacheRead: none(noApi), cacheWrite: none(noApi) };
   m.endpoints = null; m.endpointsMeta = null;
@@ -1212,7 +1212,7 @@ async function main() {
       price: 'Precio: la tarifa estándar que cobra el propio laboratorio cuando sirve el modelo en OpenRouter (sin contar niveles promocionales como flex ni tarifas prioritarias más caras, salvo si no ofrece tarifa estándar); si no lo sirve, el proveedor estándar más barato, nombrado y con su cuantización cuando OpenRouter la publica (puede no ser la versión que evalúan AA o Epoch). Si no se pueden leer los proveedores de un modelo, se usa temporalmente el precio de referencia de OpenRouter, marcado como tal. Sólo se registran como cambio de precio los del propio laboratorio, y no cuando el precio nuevo ya se vio en los 14 días anteriores o el anterior vuelve en los 14 siguientes: algunos laboratorios cobran distinto según la hora.',
       weights: '«Abiertos» con un repositorio público en Hugging Face, enlazado por OpenRouter o con el mismo nombre en la organización del laboratorio. Sin repositorio, la clasificación de Epoch si la hay; si no, «abiertos · anunciados» cuando su descripción de OpenRouter lo presenta como de pesos abiertos (no consta quién la redacta, así que no se atribuye al laboratorio; cuenta como abierto, aunque aún no se pueda descargar), y si no, «cerrados», marcado como inferido. La licencia procede de la ficha de Hugging Face.',
       speed: 'Artificial Analysis mide la velocidad y el tiempo hasta el primer token de la respuesta, incluido el razonamiento. La versión 3 publica medias y las versiones anteriores, medianas. Si faltan ambas medidas, se muestra el proveedor más rápido de OpenRouter cuando hay datos.',
-      window: `Entran los modelos de los laboratorios seguidos dados de alta en OpenRouter en los últimos ${WINDOW_DAYS} días, y los que Artificial Analysis ya puntúa sin que estén en OpenRouter (publicados en los últimos ${AA_ONLY_DAYS} días), marcados «sin API pública» y sin precio hasta que llegan.`
+      window: `Entran los modelos de los laboratorios seguidos dados de alta en OpenRouter en los últimos ${WINDOW_DAYS} días, y los que Artificial Analysis ya puntúa sin que estén en OpenRouter (publicados en los últimos ${AA_ONLY_DAYS} días), marcados «aún no está en OpenRouter» y con el precio combinado que publica AA, si lo hay, hasta que llegan.`
     },
     models,
     excluded: orModels.excluded || prevCatalog?.excluded || [],

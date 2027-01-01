@@ -82,7 +82,9 @@
   "aún no está en OpenRouter": "not on OpenRouter yet",
   "inferido: aún no está en OpenRouter y no hay un repositorio con su nombre en la organización del laboratorio en Hugging Face": "inferred: not on OpenRouter yet and there is no repository with its name in the lab’s Hugging Face organisation",
   "inferido: sin pesos publicados": "inferred: no published weights",
-  "sin pareja en OpenRouter": "no OpenRouter counterpart"
+  "sin pareja en OpenRouter": "no OpenRouter counterpart",
+  "Artificial Analysis lo puntúa, pero aún no está en OpenRouter: se muestra el precio combinado de AA": "Artificial Analysis scores it, but it is not on OpenRouter yet: AA’s blended price is shown",
+  "Artificial Analysis lo puntúa, pero aún no está en OpenRouter ni AA publica su precio": "Artificial Analysis scores it, but it is not on OpenRouter yet and AA does not publish its price"
  },
  "patterns": [
   [
@@ -172,6 +174,10 @@
   [
    "mejor modelo del primer laboratorio menos el del segundo; índice de inteligencia de Artificial Analysis v{v}, con la puntuación actual de cada modelo del catálogo",
    "best model of the first lab minus that of the second; Artificial Analysis Intelligence Index v{v}, with each catalogue model’s current score"
+  ],
+  [
+   "Entran los modelos de los laboratorios seguidos dados de alta en OpenRouter en los últimos {a} días, y los que Artificial Analysis ya puntúa sin que estén en OpenRouter (publicados en los últimos {b} días), marcados «aún no está en OpenRouter» y con el precio combinado que publica AA, si lo hay, hasta que llegan.",
+   "Models from the tracked labs listed on OpenRouter in the last {a} days are included, as are those Artificial Analysis already scores while they are not on OpenRouter (published in the last {b} days), marked “not on OpenRouter yet” and with the blended price published by AA, if any, until they arrive."
   ],
   [
    "Entran los modelos de los laboratorios seguidos dados de alta en OpenRouter en los últimos {a} días, y los que Artificial Analysis ya puntúa sin que estén en OpenRouter (publicados en los últimos {b} días), marcados «sin API pública» y sin precio hasta que llegan.",

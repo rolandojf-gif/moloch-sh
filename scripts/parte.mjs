@@ -25,8 +25,8 @@ const reglas = F => [
     `The best open-weight or closed model on the Artificial Analysis index changes, with the same index version and a margin of at least ${LIDER_MIN} point.`),
   F.t('Artificial Analysis cambia la versión de su índice.', 'Artificial Analysis changes the version of its index.'),
   F.t('Cambia la valoración del observatorio de un hito de AI 2027. Si cambian varias en la misma recogida, cuentan como una sola noticia.', 'The observatory’s assessment of an AI 2027 milestone changes. If several change in the same check, they count as a single news item.'),
-  F.t(`Un modelo nuevo (también uno que AA puntúa antes de que tenga API pública), o uno que recibe su primera puntuación de AA, entra en el top ${TOP} del índice de AA. Su llegada posterior a OpenRouter no vuelve a contar.`,
-    `A new model (including one that AA scores before it has a public API), or one that receives its first AA score, enters the top ${TOP} of the AA index. Its later arrival on OpenRouter does not count again.`),
+  F.t(`Un modelo nuevo (también uno que AA puntúa antes de que esté en OpenRouter), o uno que recibe su primera puntuación de AA, entra en el top ${TOP} del índice de AA. Su llegada posterior a OpenRouter no vuelve a contar.`,
+    `A new model (including one that AA scores before it is on OpenRouter), or one that receives its first AA score, enters the top ${TOP} of the AA index. Its later arrival on OpenRouter does not count again.`),
   F.t(`Publica pesos abiertos un modelo del top ${TOP} del índice de AA.`, `A top-${TOP} model on the AA index publishes open weights.`),
   F.t(`El propio laboratorio cambia su precio en OpenRouter al menos un +${SUBE} % o un ${String(BAJA).replace('-', '−')} % (precio combinado), lo deja gratis o empieza a cobrarlo. No cuenta que retire o añada una tarifa, ni un precio que va y vuelve: el nuevo ya visto en los 14 días anteriores o el anterior que vuelve en los 14 siguientes.`,
     `The lab itself changes its price on OpenRouter by at least +${SUBE}% or ${String(BAJA).replace('-', '−')}% (blended price), makes it free or starts charging for it. Withdrawing or adding a rate does not count, nor a price that comes and goes: a new one already seen in the previous 14 days or an old one that returns within the next 14.`),
@@ -126,10 +126,10 @@ export function titular(e, C, F = globalF.es) {
     case 'lider': return F.t(`${name} pasa a ser el mejor modelo ${d.block === 'abiertos' ? 'abierto' : 'cerrado'} del índice de AA`, `${name} becomes the best ${adj(F, d.block)} model on the AA index`);
     case 'version': return F.t(`Artificial Analysis estrena la versión ${d.to} de su índice de inteligencia`, `Artificial Analysis launches version ${d.to} of its Intelligence Index`);
     case 'nuevo': return d.sub === 'sin-api'
-      ? F.t(`${name} (${m?.lab?.name || 'laboratorio sin confirmar'}) entra en el índice de AA${d.rankAA ? ` en el puesto ${d.rankAA}` : ''}, aún sin API pública`,
-        `${name} (${m?.lab?.name || 'unconfirmed lab'}) enters the AA index${d.rankAA ? ` at rank ${d.rankAA}` : ''}, still without a public API`)
-      : F.t(`${name} (${m?.lab?.name || 'laboratorio sin confirmar'}) llega a OpenRouter${d.sub === 'llega-api' ? ' y ya tiene API pública' : ''}${d.rankAA ? `: puesto ${d.rankAA} del índice de AA` : ''}`,
-        `${name} (${m?.lab?.name || 'unconfirmed lab'}) arrives on OpenRouter${d.sub === 'llega-api' ? ' and now has a public API' : ''}${d.rankAA ? `: rank ${d.rankAA} on the AA index` : ''}`);
+      ? F.t(`${name} (${m?.lab?.name || 'laboratorio sin confirmar'}) entra en el índice de AA${d.rankAA ? ` en el puesto ${d.rankAA}` : ''}, aunque aún no está en OpenRouter`,
+        `${name} (${m?.lab?.name || 'unconfirmed lab'}) enters the AA index${d.rankAA ? ` at rank ${d.rankAA}` : ''}, although it is not on OpenRouter yet`)
+      : F.t(`${name} (${m?.lab?.name || 'laboratorio sin confirmar'}) llega a OpenRouter${d.sub === 'llega-api' ? ' tras constar sólo en AA' : ''}${d.rankAA ? `: puesto ${d.rankAA} del índice de AA` : ''}`,
+        `${name} (${m?.lab?.name || 'unconfirmed lab'}) arrives on OpenRouter${d.sub === 'llega-api' ? ' after being listed only on AA' : ''}${d.rankAA ? `: rank ${d.rankAA} on the AA index` : ''}`);
     case 'evaluacion': return d.field === 'ii' ? F.t(`${name} entra en el índice de AA en el puesto ${d.rankAA ?? '—'}`, `${name} enters the AA index at rank ${d.rankAA ?? '—'}`)
       : F.t(`Epoch AI puntúa por primera vez ${name} en el ECI`, `Epoch AI scores ${name} on the ECI for the first time`);
     case 'pesos': return F.t(`Pesos abiertos de ${name}${d.rankAA ? `, puesto ${d.rankAA} del índice de AA` : ''}`, `Open weights for ${name}${d.rankAA ? `, rank ${d.rankAA} on the AA index` : ''}`);
@@ -180,18 +180,21 @@ function posicion(m, C, F) {
       `${head}: ${diff > 0 ? `${F.n(diff, 1)} points above the previous best ${a} model (${lead.name})` : diff === 0 ? `ties with the best ${a} model (${lead.name})` : `${F.n(-diff, 1)} points behind the best ${a} model (${lead.name})`}. Rank ${rank} of ${all.length}.`)
     : F.t(`${head}. Puesto ${rank} de ${all.length}.`, `${head}. Rank ${rank} of ${all.length}.`);
 }
+/* Precio combinado: el de OpenRouter o, mientras el modelo no está en OpenRouter, el que publica AA (sin desglose). */
+const precioM = m => blendM(m) ?? (m.aaOnly && m.aa?.blended?.v > 0 ? m.aa.blended.v : null);
 /* Precio frente a los modelos con un índice de AA parecido; con «conPrecio», empieza diciendo el precio. */
 function precioRel(m, C, F, conPrecio = true) {
-  const b = blendM(m);
+  const b = precioM(m), deAA = blendM(m) === null;
   if (b === null) return '';
   if (b === 0) return conPrecio ? F.t('Gratis en OpenRouter en el momento de la consulta.', 'Free on OpenRouter at the time of the check.') : '';
-  const head = conPrecio ? F.t(`Precio combinado ${F.usd(b)} por millón de tokens.`, `Blended price ${F.usd(b)} per million tokens.`) : '';
+  const head = !conPrecio ? '' : deAA ? F.t(`Precio combinado según AA: ${F.usd(b)} por millón de tokens.`, `Blended price per AA: ${F.usd(b)} per million tokens.`)
+    : F.t(`Precio combinado ${F.usd(b)} por millón de tokens.`, `Blended price ${F.usd(b)} per million tokens.`);
   const s = ii(m);
-  const peers = s === null ? [] : scored(C).filter(x => x.id !== m.id && Math.abs(ii(x) - s) <= PARECIDO && blendM(x) > 0);
+  const peers = s === null ? [] : scored(C).filter(x => x.id !== m.id && Math.abs(ii(x) - s) <= PARECIDO && precioM(x) > 0);
   if (peers.length < 3) return head;
-  const cheaper = peers.filter(x => blendM(x) < b).length, low = peers.slice().sort((a, c) => blendM(a) - blendM(c))[0];
-  return F.t(`${head} De los ${peers.length} modelos con un índice de AA parecido (±${PARECIDO} puntos de su ${F.n(s, 1)}), ${cheaper === 0 ? 'ninguno cuesta menos' : `${cheaper} cuesta${cheaper > 1 ? 'n' : ''} menos; el más barato es ${low.name}, a ${F.usd(blendM(low))}`}.`.trim(),
-    `${head} Of the ${peers.length} models with a similar AA index (±${PARECIDO} points of its ${F.n(s, 1)}), ${cheaper === 0 ? 'none costs less' : `${cheaper} ${cheaper > 1 ? 'cost' : 'costs'} less; the cheapest is ${low.name}, at ${F.usd(blendM(low))}`}.`.trim());
+  const cheaper = peers.filter(x => precioM(x) < b).length, low = peers.slice().sort((a, c) => precioM(a) - precioM(c))[0];
+  return F.t(`${head} De los ${peers.length} modelos con un índice de AA parecido (±${PARECIDO} puntos de su ${F.n(s, 1)}), ${cheaper === 0 ? 'ninguno cuesta menos' : `${cheaper} cuesta${cheaper > 1 ? 'n' : ''} menos; el más barato es ${low.name}, a ${F.usd(precioM(low))}`}.`.trim(),
+    `${head} Of the ${peers.length} models with a similar AA index (±${PARECIDO} points of its ${F.n(s, 1)}), ${cheaper === 0 ? 'none costs less' : `${cheaper} ${cheaper > 1 ? 'cost' : 'costs'} less; the cheapest is ${low.name}, at ${F.usd(precioM(low))}`}.`.trim());
 }
 export function consecuencia(e, C, F = globalF.es) {
   const d = e.data || {}, m = C.byId.get(e.model);
@@ -209,8 +212,8 @@ export function consecuencia(e, C, F = globalF.es) {
         `The gap between the best closed and the best open-weight model on the AA index stands at ${F.n(gap(now), 1)} points${gap(then) !== null ? ` (${F.n(gap(then), 1)} the day before)` : ''}. It does not equate to months of lag.`) : null;
     }
     case 'version': return F.t('Las puntuaciones de una versión y otra no se comparan: la evolución diaria de los líderes empieza de nuevo con esta versión.', 'Scores from one version and the other are not comparable: the daily evolution of the leaders starts over with this version.');
-    case 'nuevo': case 'evaluacion': return m ? F.t(`${m.identity !== 'confirmada' ? 'Modelo anónimo: el laboratorio no está confirmado. ' : ''}${posicion(m, C, F)} ${m.aaOnly ? 'Aún no está en OpenRouter: sin API pública ni precio.' : precioRel(m, C, F)}`.trim(),
-      `${m.identity !== 'confirmada' ? 'Anonymous model: the lab is not confirmed. ' : ''}${posicion(m, C, F)} ${m.aaOnly ? 'It is not on OpenRouter yet: no public API and no price.' : precioRel(m, C, F)}`.trim()) : null;
+    case 'nuevo': case 'evaluacion': return m ? F.t(`${m.identity !== 'confirmada' ? 'Modelo anónimo: el laboratorio no está confirmado. ' : ''}${posicion(m, C, F)} ${m.aaOnly ? `Aún no está en OpenRouter. ${precioRel(m, C, F) || 'AA tampoco publica su precio.'}` : precioRel(m, C, F)}`.trim(),
+      `${m.identity !== 'confirmada' ? 'Anonymous model: the lab is not confirmed. ' : ''}${posicion(m, C, F)} ${m.aaOnly ? `It is not on OpenRouter yet. ${precioRel(m, C, F) || 'AA does not publish its price either.'}` : precioRel(m, C, F)}`.trim()) : null;
     case 'pesos': return m ? F.t(`Se puede descargar y servir fuera de la API del laboratorio. Licencia: ${m.license.v || 'sin datos'}. ${posicion(m, C, F)}`, `It can be downloaded and served outside the lab’s API. Licence: ${m.license.v || 'no data'}. ${posicion(m, C, F)}`) : null;
     case 'retirada': return F.t('Deja de poder usarse a través de OpenRouter. Puede seguir disponible en la API del propio laboratorio.', 'It can no longer be used through OpenRouter. It may still be available through the lab’s own API.');
     case 'valoracion': {
