@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2027-01-01T10:30:48Z",
+ "generated": "2027-01-01T11:27:46Z",
  "window": 7,
  "since": "2026-12-26",
  "base": "2026-12-31",
@@ -49,7 +49,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/grok-5-high",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Grok 5 (xAI) aparece puntuado en Artificial Analysis con 60 puntos, aunque aún no está en OpenRouter. Precio combinado según AA: 3 $ por millón de tokens.",
    "data": {
@@ -94,7 +94,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-3.8-flash/providers",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Google AI Studio sube el precio de Gemini 3.8 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
    "data": {
@@ -155,7 +155,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-3.7-flash/providers",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Google AI Studio sube el precio de Gemini 3.7 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
    "data": {
@@ -216,7 +216,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-3.6-flash/providers",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Google AI Studio sube el precio de Gemini 3.6 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
    "data": {
@@ -274,7 +274,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/models",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Codestral 2508 deja de figurar en el catálogo de OpenRouter.",
    "data": {
@@ -306,7 +306,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data-centers",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.657 a 17.957 MW.",
    "data": {
@@ -341,7 +341,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 23.328 a 23.048 MW.",
    "data": {
@@ -376,7 +376,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data-centers",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Coste de capital de los centros que sigue Epoch: de 631 a 680 mil millones de $.",
    "data": {
@@ -406,7 +406,7 @@
    "src": {
     "name": "METR",
     "url": "https://metr.org/time-horizons",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "«Horizonte de unas tres semanas de trabajo»: la valoración del observatorio pasa de «todavía no evaluable» a «retrasado».",
    "data": {
@@ -440,7 +440,7 @@
    "src": {
     "name": "AI 2027",
     "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "«Aceleración de 1,9× en la I+D de IA»: la valoración del observatorio pasa de «todavía no evaluable» a «compatible».",
    "data": {
@@ -474,7 +474,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "«40 millones de H100e disponibles»: la valoración del observatorio pasa de «todavía no evaluable» a «compatible».",
    "data": {
@@ -508,7 +508,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "«Potencia de la IA en 2026»: la estimación pasa de «compatible» a «sin estimación».",
    "data": {
@@ -541,7 +541,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "«Ingresos de OpenBrain en 2026»: la valoración del observatorio pasa de «todavía no evaluable» a «adelantado».",
    "data": {
@@ -575,7 +575,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "«55.000 millones anualizados y 2,5 billones de valoración»: la valoración del observatorio pasa de «todavía no evaluable» a «retrasado».",
    "data": {
@@ -609,7 +609,7 @@
    "src": {
     "name": "AI 2027",
     "url": "#ai2027",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Cambian 5 valoraciones del observatorio en AI 2027: «Horizonte de unas tres semanas de trabajo» (de «todavía no evaluable» a «retrasado»), «Aceleración de 1,9× en la I+D de IA» (de «todavía no evaluable» a «compatible»), «40 millones de H100e disponibles» (de «todavía no evaluable» a «compatible»), «Ingresos de OpenBrain en 2026» (de «todavía no evaluable» a «adelantado»), «55.000 millones anualizados y 2,5 billones de valoración» (de «todavía no evaluable» a «retrasado»).",
    "data": {
@@ -674,7 +674,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Chips de IA entregados, acumulado: de 39,2 a 42,3 millones de H100e.",
    "data": {
@@ -709,7 +709,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2027-01-01T10:30:48Z"
+    "got": "2027-01-01T11:27:46Z"
    },
    "what": "Consumo nominal (TDP) de los chips entregados: de 22,4 a 23,5 GW.",
    "data": {
