@@ -6,40 +6,40 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 10:31:21 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 10:30:48 GMT</lastBuildDate>
   <item>
     <title>AI 2027: the observatory reviews 5 predictions (1 ahead, 2 consistent with the scenario and 2 behind)</title>
     <link>https://moloch-sh.netlify.app/?lang=en#ai2027</link>
     <guid isPermaLink="false">valoracion|resumen|2027-01-01</guid>
-    <pubDate>Fri, 01 Jan 2027 10:31:21 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 10:30:48 GMT</pubDate>
     <description>5 observatory assessments change in AI 2027: “Horizon of about three weeks of work” (from “not yet assessable” to “behind”), “1.9× acceleration in AI R&amp;D” (from “not yet assessable” to “consistent with the scenario”), “40 million H100e available” (from “not yet assessable” to “consistent with the scenario”), “OpenBrain revenue in 2026” (from “not yet assessable” to “ahead”), “$55 billion annualised and $2.5 trillion valuation” (from “not yet assessable” to “behind”). “Horizon of about three weeks of work” is behind the scenario; “1.9× acceleration in AI R&amp;D” is consistent with the scenario; “40 million H100e available” is consistent with the scenario (provisional); “OpenBrain revenue in 2026” is ahead of the scenario; “$55 billion annualised and $2.5 trillion valuation” is behind the scenario. Each one, with its data and caveats, on its AI 2027 card. It is in the briefing because the observatory’s assessments of 5 AI 2027 milestones change, counting as a single news item. Detected on 2027-01-01. Source: AI 2027 (https://moloch-sh.netlify.app/#ai2027).</description>
   </item>
   <item>
     <title>Grok 5 (xAI) enters the AA index at rank 4, although it is not on OpenRouter yet</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/x-ai/grok-5</link>
     <guid isPermaLink="false">sinapi|x-ai/grok-5</guid>
-    <pubDate>Fri, 01 Jan 2027 10:31:21 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 10:30:48 GMT</pubDate>
     <description>Grok 5 (xAI) appears scored on Artificial Analysis with 60 points, although it is not on OpenRouter yet. Blended price per AA: $3 per million tokens. AA index 60: 5 points behind the best closed model (Claude Opus 5.6). Rank 4 of 41. It is not on OpenRouter yet. Blended price per AA: $3 per million tokens. Of the 4 models with a similar AA index (±2 points of its 60), none costs less. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 41). Published on 2026-12-31; detected on 2027-01-01. Source: Artificial Analysis (https://artificialanalysis.ai/models/grok-5-high). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
     <title>Google AI Studio doubles the price of Gemini 3.8 Flash</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/google/gemini-3.8-flash</link>
     <guid isPermaLink="false">precio|google/gemini-3.8-flash|2027-01-01</guid>
-    <pubDate>Fri, 01 Jan 2027 10:31:21 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 10:30:48 GMT</pubDate>
     <description>Google AI Studio raises the price of Gemini 3.8 Flash on OpenRouter: input from $0.75 to $1.5 and output from $3.75 to $7.5 per million tokens. Its blended price on OpenRouter goes from $1.5 to $3 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2027-01-01. Source: OpenRouter (https://openrouter.ai/google/gemini-3.8-flash/providers).</description>
   </item>
   <item>
     <title>Google AI Studio doubles the price of Gemini 3.7 Flash</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/google/gemini-3.7-flash</link>
     <guid isPermaLink="false">precio|google/gemini-3.7-flash|2027-01-01</guid>
-    <pubDate>Fri, 01 Jan 2027 10:31:21 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 10:30:48 GMT</pubDate>
     <description>Google AI Studio raises the price of Gemini 3.7 Flash on OpenRouter: input from $0.75 to $1.5 and output from $3.75 to $7.5 per million tokens. Its blended price on OpenRouter goes from $1.5 to $3 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2027-01-01. Source: OpenRouter (https://openrouter.ai/google/gemini-3.7-flash/providers).</description>
   </item>
   <item>
     <title>Google AI Studio doubles the price of Gemini 3.6 Flash</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/google/gemini-3.6-flash</link>
     <guid isPermaLink="false">precio|google/gemini-3.6-flash|2027-01-01</guid>
-    <pubDate>Fri, 01 Jan 2027 10:31:21 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 10:30:48 GMT</pubDate>
     <description>Google AI Studio raises the price of Gemini 3.6 Flash on OpenRouter: input from $0.75 to $1.5 and output from $3.75 to $7.5 per million tokens. Its blended price on OpenRouter goes from $1.5 to $3 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2027-01-01. Source: OpenRouter (https://openrouter.ai/google/gemini-3.6-flash/providers).</description>
   </item>
   <item>
