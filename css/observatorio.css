@@ -486,6 +486,9 @@ ol.reglas li { margin-bottom: 4px; }
 .chart .tl-node.k-upcoming .tl-box { fill: var(--card); stroke-dasharray: 3 2; }
 /* Sin datos públicos: caja rayada + barra lateral de estimación + ? */
 .chart .tl-node.k-nodata .tl-box { fill: url(#hatch); }
+/* Plazo vencido sin veredicto: caja sólida con borde naranja discontinuo, sin barra de estimación */
+.chart .tl-node.k-pending .tl-box { fill: var(--card); stroke: var(--orange); stroke-dasharray: 4 2; stroke-width: 2.5; }
+.chart .tl-node.k-pending .tl-glyph { font-size: 11px; }
 .chart .tl-node.m-adelantado .tl-bar { fill: var(--orange); }
 .chart .tl-node.m-compatible .tl-bar { fill: var(--lime); }
 .chart .tl-node.m-retrasado .tl-bar { fill: var(--ink); }
@@ -502,6 +505,7 @@ ol.reglas li { margin-bottom: 4px; }
 .tl-key.solid.m-compatible { background: var(--lime); color: #121211; }
 .tl-key.solid.m-retrasado { background: var(--ink); color: var(--paper); }
 .tl-key.est { background: linear-gradient(90deg, var(--orange) 0 5px, var(--ink) 5px 6px, var(--card) 6px 100%); border-style: dashed; color: var(--text); }
+.tl-key.pending { background: var(--card); border: 2.5px dashed var(--orange); color: var(--text); }
 .tl-key.nodata { background: linear-gradient(90deg, var(--orange) 0 5px, var(--ink) 5px 6px, transparent 6px 100%), repeating-linear-gradient(135deg, var(--card) 0 3px, var(--line) 3px 5px); color: var(--text); padding-left: 5px; }
 /* Ventana emergente de los gráficos, al estilo de Epoch */
 .chart-tip { position: fixed; z-index: 50; pointer-events: none; min-width: 260px; max-width: min(380px, calc(100vw - 16px)); background: var(--card); color: var(--text); border: 2px solid var(--ink); box-shadow: var(--shadow); font: 400 13.5px/1.35 var(--f-body); }

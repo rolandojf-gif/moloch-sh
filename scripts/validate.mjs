@@ -199,6 +199,11 @@ if (a7) {
         else { if (!ESCALA.includes(v.v)) errors.push(`${wp}: valoración fuera de la escala ${v.v}`); need(v, 'fecha', wp, DAYMONTH); need(v, 'texto', wp); for (const f of v.fuentes || []) need(f, 'url', `${wp}.fuentes`, URL_RE); }
       }
       if ((h.partes || []).length === 1) errors.push(`${w}: una sola parte no divide nada`);
+      // Un plazo vencido no puede quedarse en silencio con una valoración fija escrita antes de vencer.
+      const hoy = (ind?.generated || new Date().toISOString()).slice(0, 10);
+      const sinRevisar = (v, plazo) => v && !v.regla && v.v === 'todavía no evaluable' && plazo < hoy && !(v.fecha >= plazo);
+      if (sinRevisar(obsDef, h.plazo)) warnings.push(`${w}: el plazo venció el ${h.plazo} y la valoración del observatorio sigue siendo la de ${obsDef.fecha}; revísala`);
+      for (const pt of h.partes || []) if (sinRevisar(pt.valoracion, pt.plazo || h.plazo)) warnings.push(`${w}.partes.${pt.id}: el plazo venció y su valoración sigue siendo la de ${pt.valoracion.fecha}; revísala`);
       const vals = h.valoraciones || [];
       if (vals.filter(v => v.quien === 'observatorio').length !== 1) errors.push(`${w}: debe tener exactamente una valoración del observatorio`);
       for (const v of vals) {
@@ -213,7 +218,8 @@ if (a7) {
     }
   }
 }
-if (ind) for (const [k, ch] of Object.entries(ind.checks || {})) if (!ESCALA.includes(ch.v)) errors.push(`indicadores.checks.${k}: valoración fuera de la escala ${ch.v}`);
+// Una estimación puede quedar sin veredicto (v: null) cuando su rango no permite decidir; las reglas, nunca.
+if (ind) for (const [k, ch] of Object.entries(ind.checks || {})) if (!ESCALA.includes(ch.v) && !(k.startsWith('est_') && ch.v === null)) errors.push(`indicadores.checks.${k}: valoración fuera de la escala ${ch.v}`);
 
 /* Cambios detectados (scripts/cambios.mjs): tipo conocido, clave, fechas de detección y, si la hay, de publicación, y evidencia enlazada. */
 const KINDS = ['nuevo', 'precio', 'pesos', 'evaluacion', 'retirada', 'lider', 'version', 'indicador', 'valoracion', 'uso'];

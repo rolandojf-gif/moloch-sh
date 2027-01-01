@@ -767,7 +767,7 @@ export function dotci(el, rows, opts = {}) {
 
 /* ── Calendario de hitos (AI 2027) ──────────────────────────────────────── */
 /* lanes: [{ id, title }]; items: [{ lane, date, pace, mode, dim?, short, tip, go }]; today: 'AAAA-MM-DD'.
-   pace: 'adelantado'|'compatible'|'retrasado'|'none'; mode: 'verified'|'upcoming'|'nodata'. */
+   pace: 'adelantado'|'compatible'|'retrasado'|'none'; mode: 'verified'|'upcoming'|'nodata'|'pending'. */
 export function hitoTimeline(el, lanes, items, opts = {}) {
   const { today, from, to } = opts;
   watchWidth(el, () => hitoTimeline(el, lanes, items, opts));
@@ -841,18 +841,19 @@ export function hitoTimeline(el, lanes, items, opts = {}) {
   s += `<line class="today" x1="${xt.toFixed(1)}" x2="${xt.toFixed(1)}" y1="${G.T - 12}" y2="${curY}"/>`;
   s += `<g class="today-pill"><rect x="${px.toFixed(1)}" y="${G.T - 34}" width="${pw.toFixed(1)}" height="20"/><text x="${(px + pw / 2).toFixed(1)}" y="${G.T - 20}" text-anchor="middle">${esc(todayTxt)}</text></g>`;
 
-  // Símbolo de dirección: ▲ adelantado, ● en plazo, ▼ retrasado; ? cuando no hay datos públicos.
-  const glyph = (mode, pace) => mode === 'nodata' ? '?' : pace === 'adelantado' ? '▲' : pace === 'compatible' ? '●' : pace === 'retrasado' ? '▼' : '·';
+  // Símbolo de dirección: ▲ adelantado, ● en plazo, ▼ retrasado; ? cuando no hay datos públicos; ◷ plazo vencido sin veredicto.
+  const glyph = (mode, pace) => mode === 'pending' ? '◷' : mode === 'nodata' ? '?' : pace === 'adelantado' ? '▲' : pace === 'compatible' ? '●' : pace === 'retrasado' ? '▼' : '·';
   const targets = placed.map((n, k) => {
     const x = n.x, y = n.y, tx = n.leftSide ? x - 14 : x + 14, anchor = n.leftSide ? 'end' : 'start';
     const estW = Math.min(labelW, n.short.length * (nw ? 6.1 : 6.7) + 18);
     const hitX = n.leftSide ? x - 14 - estW : x - 11, hitW = estW + 24;
     const g = glyph(n.mode, n.pace);
-    const gx = n.mode === 'verified' ? x : x + 2.5;
+    const bar = n.mode === 'upcoming' || n.mode === 'nodata';
+    const gx = bar ? x + 2.5 : x;
     s += `<g data-k="${k}" class="tl-node m-${n.pace || 'none'} k-${n.mode}${n.dim ? ' is-dim' : ''}">`;
     s += `<rect class="tl-hit" x="${hitX.toFixed(1)}" y="${(y - 12).toFixed(1)}" width="${hitW.toFixed(1)}" height="24"/>`;
     s += `<rect class="tl-box" x="${(x - 9).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="18" height="18"/>`;
-    if (n.mode !== 'verified') s += `<rect class="tl-bar" x="${(x - 8).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="5" height="16"/>`;
+    if (bar) s += `<rect class="tl-bar" x="${(x - 8).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="5" height="16"/>`;
     s += `<text class="tl-glyph" x="${gx.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle">${g}</text>`;
     s += `<text class="tl-lbl" x="${tx.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}">${esc(n.short)}</text>`;
     s += '</g>';

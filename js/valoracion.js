@@ -11,10 +11,11 @@ export function resolve(val, checks, today) {
   if (!val?.regla) return val;
   const c = checks?.[val.regla];
   if (c) {
-    // Protección para mirror80: nunca clasifica como adelantado/cumplido y, al vencer el plazo, pasa a «sin evidencia suficiente».
+    // Protección para mirror80: nunca clasifica como adelantado ni cumplido (MirrorCode es sólo una pista parcial) y, al vencer
+    // el plazo, pasa a «sin evidencia suficiente» salvo que la regla lo dé por retrasado con la medida de METR.
     if (val.regla === 'mirror80') {
       const over = !!(today && today > MIRROR80_PLAZO);
-      if (!OPEN.includes(c.v) || (over && c.v === 'todavía no evaluable')) {
+      if ((!OPEN.includes(c.v) && c.v !== 'retrasado') || (over && c.v === 'todavía no evaluable')) {
         const v = over ? 'sin evidencia suficiente' : 'todavía no evaluable';
         const i18n = c.i18n?.en ? { en: { ...(c.i18n.en.texto ? { texto: c.i18n.en.texto } : {}) } } : c.i18n;
         return { ...val, v, texto: c.texto, fecha: c.fecha, sentido: null, i18n };

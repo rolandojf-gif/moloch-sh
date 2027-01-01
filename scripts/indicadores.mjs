@@ -49,6 +49,8 @@ const SAME_ECI = 1;            // Epoch trata como «misma capacidad» dos model
 const VARIOS = 3;              // «several competing AIs»: en inglés, más de dos; al menos tres laboratorios (lectura del observatorio)
 const REV_TOLERANCE = 0.10;    // margen para dar por «compatible» una cifra de ingresos prevista
 const PARADA = 92;             // serie detenida: más de tres meses sin medir un modelo publicado después (o su editor la cierra)
+const H3S_HORAS = 120;         // «tres semanas» de trabajo experto: 3 × 40 horas (conversión del observatorio)
+const METR_DUPLICA_DIAS = 88;  // supuesto generoso: duplicación del horizonte más rápida que los 3,6 meses del último informe de METR
 const MIRROR_UMBRAL = 80;      // hito «horizonte de tres semanas»: el mejor resultado en MirrorCode llega al 80 % (lectura del observatorio)
 
 const n = s => { const v = Number(String(s ?? '').replace(/,/g, '')); return s !== '' && s !== undefined && s !== null && Number.isFinite(v) ? v : null; };
@@ -697,13 +699,15 @@ function checksIn(ind, TODAY, F) {
   const plan = ind.dc?.plan, tdp = c.est_h100e40m?.tdpGW;
   if (plan?.end2026?.mw || tdp) {
     const lo = plan?.end2026?.mw ? plan.end2026.mw / 1000 : null, hi = tdp ? tdp * SERVER_OVER_GPU : null;
-    const v = hi !== null && hi < 29 ? 'retrasado' : lo !== null && lo > 38 ? 'adelantado' : 'compatible';
+    // Si la cota superior dobla de sobra la inferior, casi cualquier valor cabe dentro: el rango no permite decidir (v: null, sin color).
+    const ancho = lo !== null && hi !== null && hi / lo >= 1.5;
+    const v = hi !== null && hi < 29 ? 'retrasado' : lo !== null && lo > 38 ? 'adelantado' : ancho ? null : 'compatible';
     const gw = x => `${es(r1(x))} GW`;
     const nowTdp = ch?.cum?.tdpGW ? T(` (frente a ${gw(ch.cum.tdpGW)} entregados hasta hoy)`, ` (versus ${gw(ch.cum.tdpGW)} delivered to date)`) : '';
     c.est_potencia2026 = {
-      v, sentido: { retrasado: T('Por debajo de lo previsto', 'Below what was predicted'), adelantado: T('Por encima de lo previsto', 'Above what was predicted'), compatible: T('Dentro del rango estimado', 'Within the estimated range') }[v],
-      texto: T(`${lo !== null ? `Cota inferior: según el calendario de Epoch, los ${plan.centres} centros que sigue tendrían ${gw(lo)} a fin de 2026.` : ''}${hi !== null ? ` Cota superior: proyectando las entregas a fin de 2026, los chips acumulados sumarían unos ${gw(tdp)} de consumo nominal${nowTdp}; con el resto del servidor (un DGX H100 consume 10,2 kW para 5,6 kW de GPU), unos ${gw(hi)} si funcionaran todos a la vez, sin contar la refrigeración.` : ''} La predicción, entre 29 y 38 GW, ${v === 'compatible' ? 'cae dentro de ese rango' : v === 'retrasado' ? 'queda por encima del máximo' : 'queda por debajo del mínimo'}.`.trim(),
-        `${lo !== null ? `Lower bound: according to Epoch’s schedule, the ${plan.centres} data centres it tracks would have ${gw(lo)} by the end of 2026.` : ''}${hi !== null ? ` Upper bound: projecting deliveries to the end of 2026, cumulative chips would add up to about ${gw(tdp)} of nominal consumption${nowTdp}; with the rest of the server (a DGX H100 draws 10.2 kW for 5.6 kW of GPU), about ${gw(hi)} if they all ran at once, not counting cooling.` : ''} The prediction, between 29 and 38 GW, ${v === 'compatible' ? 'falls within that range' : v === 'retrasado' ? 'lies above the maximum' : 'lies below the minimum'}.`.trim())
+      v, sentido: v === null ? T('El rango no permite decidir', 'The range does not allow a decision') : { retrasado: T('Por debajo de lo previsto', 'Below what was predicted'), adelantado: T('Por encima de lo previsto', 'Above what was predicted'), compatible: T('Dentro del rango estimado', 'Within the estimated range') }[v],
+      texto: T(`${lo !== null ? `Cota inferior: según el calendario de Epoch, los ${plan.centres} centros que sigue tendrían ${gw(lo)} a fin de 2026.` : ''}${hi !== null ? ` Cota superior: proyectando las entregas a fin de 2026, los chips acumulados sumarían unos ${gw(tdp)} de consumo nominal${nowTdp}; con el resto del servidor (un DGX H100 consume 10,2 kW para 5,6 kW de GPU), unos ${gw(hi)} si funcionaran todos a la vez, sin contar la refrigeración.` : ''} La predicción, entre 29 y 38 GW, ${v === null ? 'cae dentro de ese rango, pero es tan ancho que no permite decir si se cumple' : v === 'compatible' ? 'cae dentro de ese rango' : v === 'retrasado' ? 'queda por encima del máximo' : 'queda por debajo del mínimo'}.`.trim(),
+        `${lo !== null ? `Lower bound: according to Epoch’s schedule, the ${plan.centres} data centres it tracks would have ${gw(lo)} by the end of 2026.` : ''}${hi !== null ? ` Upper bound: projecting deliveries to the end of 2026, cumulative chips would add up to about ${gw(tdp)} of nominal consumption${nowTdp}; with the rest of the server (a DGX H100 draws 10.2 kW for 5.6 kW of GPU), about ${gw(hi)} if they all ran at once, not counting cooling.` : ''} The prediction, between 29 and 38 GW, ${v === null ? 'falls within that range, but it is so wide that it does not say whether it is met' : v === 'compatible' ? 'falls within that range' : v === 'retrasado' ? 'lies above the maximum' : 'lies below the minimum'}.`.trim())
     };
   }
   const y = ind.companies?.y2026;
@@ -723,7 +727,12 @@ function checksIn(ind, TODAY, F) {
   if (ms?.v?.length) {
     const upto = ms.v.filter(p => p.d <= PLAZO3S), best = upto.slice().sort((a, b) => b.v - a.v)[0];
     const reach = upto.find(p => p.v >= MIRROR_UMBRAL) || null, over = TODAY > PLAZO3S;
-    const v = over ? 'sin evidencia suficiente' : 'todavía no evaluable';
+    let v = over ? 'sin evidencia suficiente' : 'todavía no evaluable';
+    // Al vencer el plazo: si ni duplicándose cada METR_DUPLICA_DIAS desde su última medida al 80 % llegaría a las 120 horas,
+    // el hito va por detrás. La medida está dentro del rango fiable de METR, así que el techo de 16 horas no afecta.
+    const p80 = mt?.p80?.est ?? mt?.v ?? null, lastM = mt?.ultimo || mt?.asOf || null;
+    const opt = over && p80 != null && lastM && lastM <= PLAZO3S ? p80 * 2 ** (daysBetween(lastM, PLAZO3S) / METR_DUPLICA_DIAS) : null;
+    if (opt !== null && opt < H3S_HORAS) v = 'retrasado';
     const metr = mt?.v != null ? `${mt.detenida ? T(`, y el último modelo que ha medido se publicó el ${dia(mt.ultimo)}`, `, and the last model it has measured was published on ${dia(mt.ultimo)}`) : ''}` : '';
     const sat = best && best.v >= 90 ? T(` La prueba está ya saturada (mejor resultado actual: ${es(best.v)} %): su techo limita lo que puede decir sobre tareas generales de varias semanas.`,
       ` The benchmark is now saturated (current best: ${es(best.v)}%): its ceiling limits what it can say about general multi-week tasks.`) : '';
@@ -734,7 +743,12 @@ function checksIn(ind, TODAY, F) {
         ? T(`Mejor resultado ${over ? 'hasta el plazo' : 'hasta hoy'}: ${es(best.v)} %, de ${best.n}, publicado el ${dia(best.d)}.`,
           `Best result ${over ? 'up to the deadline' : 'to date'}: ${es(best.v)}%, from ${best.n}, published on ${dia(best.d)}.`)
         : '';
-    c.mirror80 = {
+    const hh = x => es(x < 10 ? r1(x) : Math.round(x));
+    c.mirror80 = v === 'retrasado' ? {
+      v, sentido: T('Muy lejos de las tres semanas', 'Far short of three weeks'),
+      texto: T(`La última medida de METR del horizonte al 80 % es de ${hh(p80)} horas, para un modelo publicado el ${dia(lastM)}. Aunque desde entonces se hubiera duplicado cada ${METR_DUPLICA_DIAS} días, más deprisa que los 3,6 meses por duplicación del último informe de METR, a fin de 2026 sería de unas ${hh(opt)} horas, lejos de las ${H3S_HORAS} horas (tres semanas de 40 horas) que pide la predicción. Esa medida está dentro del rango en que METR mide con fiabilidad. MirrorCode, de Epoch y METR, sólo cubre programación acotada y no cambia esta valoración. ${mcFinding}${sat}`,
+        `METR’s latest measurement of the 80% horizon is ${hh(p80)} hours, for a model published on ${dia(lastM)}. Even if it had doubled every ${METR_DUPLICA_DIAS} days since then, faster than the 3.6 months per doubling in METR’s latest report, by the end of 2026 it would be about ${hh(opt)} hours, far from the ${H3S_HORAS} hours (three 40-hour weeks) the prediction calls for. That measurement lies within the range METR measures reliably. MirrorCode, from Epoch and METR, only covers bounded programming and does not change this assessment. ${mcFinding}${sat}`)
+    } : {
       v, sentido: null,
       texto: T(`Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas${metr}. MirrorCode, de Epoch y METR, reimplementa programas enteros a partir de su comportamiento, pero sólo cubre programación acotada y su puntuación no equivale al éxito en tareas generales de tres semanas. ${mcFinding} Por eso no puede darse el hito por adelantado ni por cumplido: MirrorCode queda sólo como pista parcial acotada en programación.${sat}`,
         `The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours${metr}. MirrorCode, from Epoch and METR, reimplements whole programs from their behaviour, but it only covers bounded programming and its score is not equivalent to success on general three-week tasks. ${mcFinding} For that reason the milestone cannot be marked ahead or met: MirrorCode remains only a partial signal limited to programming.${sat}`)
