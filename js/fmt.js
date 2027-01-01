@@ -102,7 +102,7 @@ export const country = c => c ? (COUNTRY[c] ? tr(COUNTRY[c]) : c) : t('sin confi
 export const priceBasis = m => m.price?.basis === 'laboratorio' ? t('precio de {provider}', { provider: m.price.provider })
   : m.price?.basis === 'proveedor' ? t('proveedor más barato: {provider}{p2}', { provider: m.price.provider, p2: m.price.quant ? t(', cuantización {quant}', { quant: m.price.quant }) : '' })
   : m.price?.basis === 'referencia' ? t('precio de referencia de OpenRouter')
-  : m.price?.basis === 'sin-api' ? (aaPrice(m) !== null ? t('precio combinado de Artificial Analysis; aún no está en OpenRouter') : t('aún no está en OpenRouter')) : null;
+  : m.price?.basis === 'sin-api' ? (aaPrice(m) !== null ? t('según Artificial Analysis; aún no está en OpenRouter') : t('aún no está en OpenRouter')) : null;
 /* Precio combinado 3:1 que publica Artificial Analysis. Sólo se usa mientras el modelo no está en OpenRouter (aaOnly):
    AA no da aquí entrada y salida por separado, así que no hay desglose. Al llegar a OpenRouter manda el precio de OpenRouter. */
 export const aaPrice = m => m.aaOnly && m.aa?.blended?.v > 0 ? m.aa.blended.v : null;

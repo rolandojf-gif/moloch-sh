@@ -1252,7 +1252,7 @@
    "{n} model that is not on OpenRouter yet is shown with the blended price published by Artificial Analysis.",
    "{n} models that are not on OpenRouter yet are shown with the blended price published by Artificial Analysis."
   ],
-  "precio combinado de Artificial Analysis; aún no está en OpenRouter": "blended price from Artificial Analysis; not on OpenRouter yet",
+  "según Artificial Analysis; aún no está en OpenRouter": "per Artificial Analysis; not on OpenRouter yet",
   "Combinado (AA)": "Blended (AA)",
   "combinado, según AA": "blended, per AA",
   "Precio combinado por millón": "Blended price per million",
