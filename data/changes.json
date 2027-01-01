@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated": "2027-01-01T03:53:48Z",
+ "generated": "2027-01-01T09:48:03Z",
  "window": 7,
  "since": "2026-12-26",
  "base": "2026-12-31",
@@ -8,7 +8,8 @@
   "fecha": "2027-01-01",
   "noticias": [
    "valoracion|horizonte3s|observatorio|2027-01-01",
-   "sinapi|x-ai/grok-5"
+   "valoracion|mult19|observatorio|2027-01-01",
+   "valoracion|h100e40m|observatorio|2027-01-01"
   ],
   "ultima": null,
   "reglas": [
@@ -48,7 +49,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/grok-5-high",
-    "got": "2027-01-01T03:53:48Z"
+    "got": "2027-01-01T09:48:03Z"
    },
    "what": "Grok 5 (xAI) aparece puntuado en Artificial Analysis con 60 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
@@ -80,6 +81,189 @@
    "consecuencia": "Índice de AA 60: a 5 puntos del mejor cerrado (Claude Opus 5.6). Puesto 4 de 41. Aún no está en OpenRouter: sin API pública ni precio."
   },
   {
+   "kind": "precio",
+   "key": "precio|google/gemini-3.8-flash|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "google/gemini-3.8-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/google/gemini-3.8-flash/providers",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "Google AI Studio sube el precio de Gemini 3.8 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Google AI Studio",
+    "from": {
+     "in": 0.75,
+     "out": 3.75
+    },
+    "to": {
+     "in": 1.5,
+     "out": 7.5
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      0.75,
+      3.75
+     ]
+    ],
+    "tiersTo": [
+     [
+      1.5,
+      7.5
+     ]
+    ],
+    "since": "2026-12-31"
+   },
+   "i18n": {
+    "en": {
+     "what": "Google AI Studio raises the price of Gemini 3.8 Flash on OpenRouter: input from $0.75 to $1.5 and output from $3.75 to $7.5 per million tokens.",
+     "titular": "Google AI Studio doubles the price of Gemini 3.8 Flash",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $1.5 to $3 per million tokens."
+    }
+   },
+   "titular": "Google AI Studio duplica el precio de Gemini 3.8 Flash",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/google/gemini-3.8-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 1,5 $ a 3 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|google/gemini-3.7-flash|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "google/gemini-3.7-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/google/gemini-3.7-flash/providers",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "Google AI Studio sube el precio de Gemini 3.7 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Google AI Studio",
+    "from": {
+     "in": 0.75,
+     "out": 3.75
+    },
+    "to": {
+     "in": 1.5,
+     "out": 7.5
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      0.75,
+      3.75
+     ]
+    ],
+    "tiersTo": [
+     [
+      1.5,
+      7.5
+     ]
+    ],
+    "since": "2026-12-31"
+   },
+   "i18n": {
+    "en": {
+     "what": "Google AI Studio raises the price of Gemini 3.7 Flash on OpenRouter: input from $0.75 to $1.5 and output from $3.75 to $7.5 per million tokens.",
+     "titular": "Google AI Studio doubles the price of Gemini 3.7 Flash",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $1.5 to $3 per million tokens."
+    }
+   },
+   "titular": "Google AI Studio duplica el precio de Gemini 3.7 Flash",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/google/gemini-3.7-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 1,5 $ a 3 $ por millón de tokens."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|google/gemini-3.6-flash|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "google/gemini-3.6-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/google/gemini-3.6-flash/providers",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "Google AI Studio sube el precio de Gemini 3.6 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Google AI Studio",
+    "from": {
+     "in": 0.75,
+     "out": 3.75
+    },
+    "to": {
+     "in": 1.5,
+     "out": 7.5
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      0.75,
+      3.75
+     ]
+    ],
+    "tiersTo": [
+     [
+      1.5,
+      7.5
+     ]
+    ],
+    "since": "2026-12-31"
+   },
+   "i18n": {
+    "en": {
+     "what": "Google AI Studio raises the price of Gemini 3.6 Flash on OpenRouter: input from $0.75 to $1.5 and output from $3.75 to $7.5 per million tokens.",
+     "titular": "Google AI Studio doubles the price of Gemini 3.6 Flash",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $1.5 to $3 per million tokens."
+    }
+   },
+   "titular": "Google AI Studio duplica el precio de Gemini 3.6 Flash",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/google/gemini-3.6-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 1,5 $ a 3 $ por millón de tokens."
+  },
+  {
    "kind": "retirada",
    "key": "retirada|mistralai/codestral-2508|2027-01-01",
    "published": null,
@@ -90,7 +274,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/models",
-    "got": "2027-01-01T03:53:48Z"
+    "got": "2027-01-01T09:48:03Z"
    },
    "what": "Codestral 2508 deja de figurar en el catálogo de OpenRouter.",
    "data": {
@@ -115,33 +299,68 @@
    "detected": "2027-01-01",
    "date": "2027-01-01",
    "mag": {
-    "v": 1356,
-    "pct": 8.1,
+    "v": 1300,
+    "pct": 7.8,
     "unit": "MW"
    },
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data-centers",
-    "got": "2027-01-01T03:53:48Z"
+    "got": "2027-01-01T09:48:03Z"
    },
-   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.657 a 18.013 MW.",
+   "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.657 a 17.957 MW.",
    "data": {
     "ind": "dcMW",
     "path": "dc.now",
     "from": 16657,
-    "to": 18013
+    "to": 17957
    },
    "i18n": {
     "en": {
-     "what": "IT power in service at the data centres Epoch tracks: from 16,657 to 18,013 MW.",
-     "titular": "The power in service at the data centres Epoch tracks rises to 18,013 MW",
-     "consecuencia": "102 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
+     "what": "IT power in service at the data centres Epoch tracks: from 16,657 to 17,957 MW.",
+     "titular": "The power in service at the data centres Epoch tracks rises to 17,957 MW",
+     "consecuencia": "103 data centres. Power of the equipment, without cooling; it is not the world total. In AI 2027 it is evidence for “40 million H100e available”."
     }
    },
-   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 18.013 MW",
+   "titular": "La potencia en servicio de los centros que sigue Epoch sube a 17.957 MW",
    "importancia": null,
    "ficha": "#carrera/computo",
-   "consecuencia": "102 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+   "consecuencia": "103 centros. Potencia de los equipos, sin refrigeración; no es el total mundial. En AI 2027 es evidencia de «40 millones de H100e disponibles»."
+  },
+  {
+   "kind": "indicador",
+   "key": "indicador|dcPlan26|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": {
+    "v": -280,
+    "pct": -1.2,
+    "unit": "MW"
+   },
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 23.328 a 23.048 MW.",
+   "data": {
+    "ind": "dcPlan26",
+    "path": "dc.plan",
+    "from": 23328,
+    "to": 23048
+   },
+   "i18n": {
+    "en": {
+     "what": "Power planned for the end of 2026 in Epoch’s schedule: from 23,328 to 23,048 MW.",
+     "titular": "Power planned for the end of 2026 in Epoch’s schedule: from 23,328 to 23,048 MW.",
+     "consecuencia": "In AI 2027 it is evidence for “AI power in 2026”."
+    }
+   },
+   "titular": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 23.328 a 23.048 MW.",
+   "importancia": null,
+   "ficha": "#carrera/computo",
+   "consecuencia": "En AI 2027 es evidencia de «Potencia de la IA en 2026»."
   },
   {
    "kind": "indicador",
@@ -150,29 +369,29 @@
    "detected": "2027-01-01",
    "date": "2027-01-01",
    "mag": {
-    "v": 51.4,
-    "pct": 8.1,
+    "v": 49.2,
+    "pct": 7.8,
     "unit": "mil millones de $"
    },
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data-centers",
-    "got": "2027-01-01T03:53:48Z"
+    "got": "2027-01-01T09:48:03Z"
    },
-   "what": "Coste de capital de los centros que sigue Epoch: de 631 a 682 mil millones de $.",
+   "what": "Coste de capital de los centros que sigue Epoch: de 631 a 680 mil millones de $.",
    "data": {
     "ind": "capexB",
     "path": "dc.capex",
     "from": 631,
-    "to": 682.4
+    "to": 680.2
    },
    "i18n": {
     "en": {
-     "what": "Capital cost of the data centres Epoch tracks: from 631 to 682 billion dollars.",
-     "titular": "Capital cost of the data centres Epoch tracks: from 631 to 682 billion dollars."
+     "what": "Capital cost of the data centres Epoch tracks: from 631 to 680 billion dollars.",
+     "titular": "Capital cost of the data centres Epoch tracks: from 631 to 680 billion dollars."
     }
    },
-   "titular": "Coste de capital de los centros que sigue Epoch: de 631 a 682 mil millones de $.",
+   "titular": "Coste de capital de los centros que sigue Epoch: de 631 a 680 mil millones de $.",
    "importancia": null,
    "ficha": "#carrera/economia",
    "consecuencia": null
@@ -187,33 +406,218 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/benchmarks/mirrorcode",
-    "got": "2027-01-01T03:53:48Z"
+    "got": "2027-01-01T09:48:03Z"
    },
-   "what": "«Horizonte de unas tres semanas de trabajo»: la valoración del observatorio pasa de «todavía no evaluable» a «sin evidencia suficiente».",
+   "what": "«Horizonte de unas tres semanas de trabajo»: la valoración del observatorio pasa de «todavía no evaluable» a «retrasado».",
    "data": {
     "hito": "horizonte3s",
     "which": "observatorio",
     "from": "todavía no evaluable",
-    "to": "sin evidencia suficiente",
+    "to": "retrasado",
     "plazo": "2026-12-31",
     "ficha": "#ai2027/horizonte3s"
    },
    "i18n": {
     "en": {
-     "what": "“Horizon of about three weeks of work”: the observatory’s assessment goes from “not yet assessable” to “insufficient evidence”.",
-     "titular": "AI 2027: “Horizon of about three weeks of work” is left without public data to check it",
+     "what": "“Horizon of about three weeks of work”: the observatory’s assessment goes from “not yet assessable” to “behind”.",
+     "titular": "AI 2027: “Horizon of about three weeks of work” is behind the scenario",
      "porque": "the observatory’s assessment of an AI 2027 milestone changes",
-     "consecuencia": "The authors frame it with METR’s 80% horizon, which does not measure reliably above 16 hours, and the last model it has measured was published on 7 Apr 2026. MirrorCode, from Epoch and METR, reimplements whole programs from their behaviour, but it only covers bounded programming and its score is not equivalent to success on general three-week tasks. The first model to reach 80% is Claude Opus 5 (max), with 87.8%, published on 24 Jul 2026. For that reason the milestone cannot be marked ahead or met: MirrorCode remains only a partial signal limited to programming. The benchmark is now saturated (current best: 98.9%): its ceiling limits what it can say about general multi-week tasks. Before: “not yet assessable”. Scenario deadline: late 2026."
+     "consecuencia": "METR’s latest measurement of the 80% horizon is 3.1 hours, for a model published on 7 Apr 2026. Even if it had doubled every 88 days since then, faster than the 3.6 months per doubling in METR’s latest report, by the end of 2026 it would be about 26 hours, far from the 120 hours (three 40-hour weeks) the prediction calls for. That measurement lies within the range METR measures reliably. MirrorCode, from Epoch and METR, only covers bounded programming and does not change this assessment. The first model to reach 80% is Claude Opus 5 (max), with 87.8%, published on 24 Jul 2026. The benchmark is now saturated (current best: 98.9%): its ceiling limits what it can say about general multi-week tasks. Before: “not yet assessable”. Scenario deadline: late 2026."
     }
    },
-   "titular": "AI 2027: «Horizonte de unas tres semanas de trabajo» se queda sin datos públicos para comprobarlo",
+   "titular": "AI 2027: «Horizonte de unas tres semanas de trabajo» va por detrás del escenario",
    "importancia": {
     "tier": 2,
     "w": 0,
     "porque": "cambia la valoración del observatorio de un hito de AI 2027"
    },
    "ficha": "#ai2027/horizonte3s",
-   "consecuencia": "Los autores lo plantean con el horizonte al 80 % de METR, que no mide con fiabilidad por encima de 16 horas, y el último modelo que ha medido se publicó el 7 abr 2026. MirrorCode, de Epoch y METR, reimplementa programas enteros a partir de su comportamiento, pero sólo cubre programación acotada y su puntuación no equivale al éxito en tareas generales de tres semanas. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. Por eso no puede darse el hito por adelantado ni por cumplido: MirrorCode queda sólo como pista parcial acotada en programación. La prueba está ya saturada (mejor resultado actual: 98,9 %): su techo limita lo que puede decir sobre tareas generales de varias semanas. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
+   "consecuencia": "La última medida de METR del horizonte al 80 % es de 3,1 horas, para un modelo publicado el 7 abr 2026. Aunque desde entonces se hubiera duplicado cada 88 días, más deprisa que los 3,6 meses por duplicación del último informe de METR, a fin de 2026 sería de unas 26 horas, lejos de las 120 horas (tres semanas de 40 horas) que pide la predicción. Esa medida está dentro del rango en que METR mide con fiabilidad. MirrorCode, de Epoch y METR, sólo cubre programación acotada y no cambia esta valoración. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. La prueba está ya saturada (mejor resultado actual: 98,9 %): su techo limita lo que puede decir sobre tareas generales de varias semanas. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|mult19|observatorio|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": null,
+   "src": {
+    "name": "AI 2027",
+    "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "«Aceleración de 1,9× en la I+D de IA»: la valoración del observatorio pasa de «todavía no evaluable» a «compatible».",
+   "data": {
+    "hito": "mult19",
+    "which": "observatorio",
+    "from": "todavía no evaluable",
+    "to": "compatible",
+    "plazo": "2026-12-31",
+    "ficha": "#ai2027/mult19"
+   },
+   "i18n": {
+    "en": {
+     "what": "“1.9× acceleration in AI R&D”: the observatory’s assessment goes from “not yet assessable” to “consistent with the scenario”.",
+     "titular": "AI 2027: “1.9× acceleration in AI R&D” is unfolding as predicted",
+     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
+     "consecuencia": "The only independent measurement is METR’s assessment with internal access to Anthropic: its internal AECI index grows at 1.9× its previous pace (95% CI: 1.5–2.8×), of which about 1.7× would be attributable to AI according to the authors. It is consistent with the scenario’s 1.9×, with two caveats: Anthropic redacted part of the evidence, and it is a single lab, not necessarily the leader. Before: “not yet assessable”. Scenario deadline: late 2026."
+    }
+   },
+   "titular": "AI 2027: «Aceleración de 1,9× en la I+D de IA» se cumple como preveía",
+   "importancia": {
+    "tier": 2,
+    "w": 0,
+    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
+   },
+   "ficha": "#ai2027/mult19",
+   "consecuencia": "La única medida independiente es la evaluación de METR con acceso interno a Anthropic: su índice interno AECI crece a 1,9× su ritmo previo (IC del 95 %: 1,5–2,8×), de lo que unas 1,7× serían atribuibles a la IA según los autores. Es compatible con el 1,9× del escenario, con dos salvedades: Anthropic censuró parte de las pruebas y es un solo laboratorio, no necesariamente el líder. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|h100e40m|observatorio|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": null,
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/ai-chip-sales",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "«40 millones de H100e disponibles»: la valoración del observatorio pasa de «todavía no evaluable» a «compatible».",
+   "data": {
+    "hito": "h100e40m",
+    "which": "observatorio",
+    "from": "todavía no evaluable",
+    "to": "compatible",
+    "plazo": "2026-12-31",
+    "ficha": "#ai2027/h100e40m"
+   },
+   "i18n": {
+    "en": {
+     "what": "“40 million H100e available”: the observatory’s assessment goes from “not yet assessable” to “consistent with the scenario”.",
+     "titular": "AI 2027: “40 million H100e available” is unfolding as predicted",
+     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
+     "consecuencia": "Provisional. Epoch counts 39.7 million H100e delivered up to 30 Sept 2026 and 42.3 million with the fourth quarter still incomplete, above the 40 million. These are chips delivered, not installed, and retired ones are not subtracted. It will be reviewed when Epoch closes the fourth quarter: with the ±10% margin the observatory uses, more than 44 million would be “ahead”. Before: “not yet assessable”. Scenario deadline: late 2026."
+    }
+   },
+   "titular": "AI 2027: «40 millones de H100e disponibles» se cumple como preveía",
+   "importancia": {
+    "tier": 2,
+    "w": 0,
+    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
+   },
+   "ficha": "#ai2027/h100e40m",
+   "consecuencia": "Provisional. Epoch suma 39,7 millones de H100e entregados hasta el 30 sept 2026 y 42,3 millones con el cuarto trimestre aún incompleto, por encima de los 40 millones. Son chips entregados, no instalados, y no descuenta los retirados. Se revisará cuando Epoch cierre el cuarto trimestre: con el margen de ±10 % que usa el observatorio, más de 44 millones sería «por delante». Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|potencia2026|estimacion|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": null,
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "«Potencia de la IA en 2026»: la estimación pasa de «compatible» a «sin estimación».",
+   "data": {
+    "hito": "potencia2026",
+    "which": "estimacion",
+    "from": "compatible",
+    "to": null,
+    "plazo": "2026-12-31",
+    "ficha": "#ai2027/potencia2026"
+   },
+   "i18n": {
+    "en": {
+     "what": "“AI power in 2026”: the estimate goes from “consistent with the scenario” to “no estimate”.",
+     "titular": "AI 2027: the estimate for “AI power in 2026” changes",
+     "consecuencia": "Lower bound: according to Epoch’s schedule, the 103 data centres it tracks would have 23 GW by the end of 2026. Upper bound: projecting deliveries to the end of 2026, cumulative chips would add up to about 25.3 GW of nominal consumption (versus 23.5 GW delivered to date); with the rest of the server (a DGX H100 draws 10.2 kW for 5.6 kW of GPU), about 46.1 GW if they all ran at once, not counting cooling. The prediction, between 29 and 38 GW, falls within that range, but it is so wide that it does not say whether it is met. Before: “consistent with the scenario”. Scenario deadline: 2026."
+    }
+   },
+   "titular": "AI 2027: cambia la estimación de «Potencia de la IA en 2026»",
+   "importancia": null,
+   "ficha": "#ai2027/potencia2026",
+   "consecuencia": "Cota inferior: según el calendario de Epoch, los 103 centros que sigue tendrían 23 GW a fin de 2026. Cota superior: proyectando las entregas a fin de 2026, los chips acumulados sumarían unos 25,3 GW de consumo nominal (frente a 23,5 GW entregados hasta hoy); con el resto del servidor (un DGX H100 consume 10,2 kW para 5,6 kW de GPU), unos 46,1 GW si funcionaran todos a la vez, sin contar la refrigeración. La predicción, entre 29 y 38 GW, cae dentro de ese rango, pero es tan ancho que no permite decir si se cumple. Antes: «compatible». Plazo del escenario: 2026."
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|ingresos2026|observatorio|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": null,
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "«Ingresos de OpenBrain en 2026»: la valoración del observatorio pasa de «todavía no evaluable» a «adelantado».",
+   "data": {
+    "hito": "ingresos2026",
+    "which": "observatorio",
+    "from": "todavía no evaluable",
+    "to": "adelantado",
+    "plazo": "2026-12-31",
+    "ficha": "#ai2027/ingresos2026"
+   },
+   "i18n": {
+    "en": {
+     "what": "“OpenBrain revenue in 2026”: the observatory’s assessment goes from “not yet assessable” to “ahead”.",
+     "titular": "AI 2027: “OpenBrain revenue in 2026” is ahead of the scenario",
+     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
+     "consecuencia": "Anthropic, the company with the highest revenue, reported to the SEC $33,242 million in revenue from January to September 2026 ($17,000 million in the third quarter alone). With a pace of $81,000 million annualised in October, it passed the scenario’s $35,000 million that same month, two months before the deadline. Before: “not yet assessable”. Scenario deadline: year 2026."
+    }
+   },
+   "titular": "AI 2027: «Ingresos de OpenBrain en 2026» va por delante del escenario",
+   "importancia": {
+    "tier": 2,
+    "w": 0,
+    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
+   },
+   "ficha": "#ai2027/ingresos2026",
+   "consecuencia": "Anthropic, la empresa con más ingresos, declaró ante la SEC 33.242 millones de dólares de ingresos de enero a septiembre de 2026 (17.000 millones sólo en el tercer trimestre). Con un ritmo de 81.000 millones anualizados en octubre, superó los 35.000 millones del escenario ese mismo mes, dos meses antes del plazo. Antes: «todavía no evaluable». Plazo del escenario: año 2026."
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|lider55|observatorio|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": null,
+   "src": {
+    "name": "Epoch AI",
+    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
+    "got": "2027-01-01T09:48:03Z"
+   },
+   "what": "«55.000 millones anualizados y 2,5 billones de valoración»: la valoración del observatorio pasa de «todavía no evaluable» a «retrasado».",
+   "data": {
+    "hito": "lider55",
+    "which": "observatorio",
+    "from": "todavía no evaluable",
+    "to": "retrasado",
+    "plazo": "2026-12-31",
+    "ficha": "#ai2027/lider55"
+   },
+   "i18n": {
+    "en": {
+     "what": "“$55 billion annualised and $2.5 trillion valuation”: the observatory’s assessment goes from “not yet assessable” to “behind”.",
+     "titular": "AI 2027: “$55 billion annualised and $2.5 trillion valuation” is behind the scenario",
+     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
+     "consecuencia": "Revenue is met: Anthropic passed $55,000 million annualised in 2026. Valuation falls short: about $2 trillion of market capitalisation at the end of December, against 2.5 trillion. Each part is assessed separately below. Before: “not yet assessable”. Scenario deadline: 2026."
+    }
+   },
+   "titular": "AI 2027: «55.000 millones anualizados y 2,5 billones de valoración» va por detrás del escenario",
+   "importancia": {
+    "tier": 2,
+    "w": 0,
+    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
+   },
+   "ficha": "#ai2027/lider55",
+   "consecuencia": "Los ingresos se cumplen: Anthropic pasó de 55.000 millones de dólares anualizados en 2026. La valoración se queda corta: unos 2 billones de capitalización bursátil a finales de diciembre, frente a 2,5 billones. Cada parte se valora por separado más abajo. Antes: «todavía no evaluable». Plazo del escenario: 2026."
   },
   {
    "kind": "indicador",
@@ -229,7 +633,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2027-01-01T03:53:48Z"
+    "got": "2027-01-01T09:48:03Z"
    },
    "what": "Chips de IA entregados, acumulado: de 39,2 a 42,3 millones de H100e.",
    "data": {
@@ -264,7 +668,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2027-01-01T03:53:48Z"
+    "got": "2027-01-01T09:48:03Z"
    },
    "what": "Consumo nominal (TDP) de los chips entregados: de 22,4 a 23,5 GW.",
    "data": {
