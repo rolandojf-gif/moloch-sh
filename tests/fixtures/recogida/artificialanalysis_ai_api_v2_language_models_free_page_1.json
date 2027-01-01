@@ -72,8 +72,8 @@
     "artificial_analysis_agentic_index": null
    },
    "pricing": {
-    "price_1m_input_tokens": null,
-    "price_1m_output_tokens": null
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 12
    },
    "median_output_tokens_per_second": null,
    "median_time_to_first_token_seconds": null

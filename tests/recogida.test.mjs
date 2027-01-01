@@ -50,6 +50,8 @@ test('recogida con respuestas grabadas, validación y parte', { timeout: 300000 
   assert.equal(carbon.price.basis, 'sin-api');
   assert.equal(carbon.price.in.v, null);
   assert.equal(carbon.orCreated.v, null);
+  // Precio de AA mientras no está en OpenRouter: combinado y desglose, sin tocar price.in/out.
+  assert.deepEqual([carbon.aa.priceIn.v, carbon.aa.priceOut.v, carbon.aa.blended.v], [2, 12, 4.5]);
   assert.equal(byId.get('anthropic/claude-opus-5.5').aa?.slug, 'claude-opus-5-5', 'los de OpenRouter se siguen emparejando');
   assert.equal(byId.get('anthropic/claude-opus-5.5').aaOnly, undefined);
   const claude = byId.get('anthropic/claude-opus-5.5').aa;
@@ -68,6 +70,8 @@ test('recogida con respuestas grabadas, validación y parte', { timeout: 300000 
   for (const e of ch.items) assert.ok(e.i18n?.en?.what, `${e.key}: el cambio lleva su inglés`);
   assert.ok(ch.items.some(e => e.key === 'sinapi|google/gemini-4-carbon'), 'su aparición figura en Hoy');
   assert.equal(read(`data/history/${cat.generated.slice(0, 10)}.json`).models['google/gemini-4-carbon'].ao, 1, 'la instantánea lo marca para no darlo por retirado');
+  assert.equal(read(`data/history/${cat.generated.slice(0, 10)}.json`).models['google/gemini-4-carbon'].ab, 4.5, 'guarda el combinado de AA aparte de in/out');
+  assert.equal(read(`data/history/${cat.generated.slice(0, 10)}.json`).models['google/gemini-4-carbon'].in, null, 'in/out siguen nulos: su llegada a OpenRouter no es un cambio de precio');
   assert.ok(Object.values(read('data/indicadores.json').checks || {}).every(k => k.i18n?.en?.texto), 'las comprobaciones de AI 2027 llevan su inglés');
 
   // La fuente sigue respondiendo con índices válidos, pero desaparecen las tres series de rendimiento.

@@ -1,6 +1,6 @@
 /* Hitos fechados de disponibilidad, con el historial y la evidencia de cada modelo. */
 import { t, tn, tr, L } from './i18n.js';
-import { esc, fact, src, weightsTag, provLine, fmtDate, dateFmt, num, usdShort, pricePair, ctxShort, ii, eci, aaConfig, aaIndexName, priceBasis } from './fmt.js';
+import { esc, fact, src, weightsTag, provLine, fmtDate, dateFmt, num, usdShort, pricePair, paidPair, priceFact, ctxShort, ii, eci, aaConfig, aaIndexName, priceBasis } from './fmt.js';
 import { logo } from './logos.js';
 
 const $ = s => document.querySelector(s);
@@ -175,7 +175,7 @@ function modelChips(model, { rank = null, showEci = false } = {}) {
   }
   const ctx = ctxShort(model.ctx?.v);
   if (ctx) chips.push(`<span class="ln-chip is-ctx" title="${t('Ventana de contexto')}">${ctx} ctx</span>`);
-  const pair = (model.price?.in?.v > 0 || model.price?.out?.v > 0) ? pricePair(model) : null;
+  const pair = paidPair(model) || null;
   if (pair) chips.push(`<span class="ln-chip" title="${t('Precio entrada / salida por millón de tokens')}">${pair}</span>`);
   if (model.weights.v === 'abiertos') chips.push(`<span class="ln-chip is-open">${model.weights.announced ? t('abiertos · anunciados') : t('abiertos')}</span>`);
   return chips;
@@ -235,7 +235,7 @@ function renderRankPanel(model, board, access) {
       const r = competitionRank(m, board);
       const isSelf = m.id === model.id;
       const pct = Math.max(8, Math.round((ii(m) / topScore) * 100));
-      const price = (m.price?.in?.v > 0 || m.price?.out?.v > 0) ? pricePair(m) : '';
+      const price = paidPair(m) || '';
       return `<li><a class="ln-rank-row${isSelf ? ' is-self' : ''}" href="#modelos/${esc(m.id)}" style="--pct:${pct}%">
         <span class="ln-rank-pos">#${num(r, 0)}</span>
         <span class="ln-rank-name">${esc(m.name)}${price ? `<small>${price}</small>` : ''}</span>
@@ -325,7 +325,7 @@ function priceText(model, prev) {
   const price = m => {
     const pair = pricePair(m);
     const basis = priceBasis(m);
-    return pair === null ? null : `${pair}${src(m.price.in)}${basis ? ` (${esc(basis)})` : ''}`;
+    return pair === null ? null : `${pair}${src(priceFact(m))}${basis ? ` (${esc(basis)})` : ''}`;
   };
   const actual = price(model);
   if (actual === null) return '';

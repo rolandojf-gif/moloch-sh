@@ -1,7 +1,7 @@
 /* La noticia principal del parte, a todo el ancho: titular grande, logo y cifras clave (ECI, puesto, índice AA, distancia, precio).
    Todas las cifras salen del catálogo, indicadores y del propio cambio (changes.json); el nivel de relevancia sigue una regla fija. */
 import { t, L } from './i18n.js';
-import { esc, num, usd, ii, eci, priceBasis, aaPrice, weightsWord, fmtDate, AA_LINK } from './fmt.js';
+import { esc, num, usd, ii, eci, priceBasis, aaPrice, priceIO, weightsWord, fmtDate, AA_LINK } from './fmt.js';
 import { logo, logoFor } from './logos.js';
 
 const scoredSorted = d => d.catalog.models.filter(m => ii(m) !== null && m.identity === 'confirmada').sort((a, b) => ii(b) - ii(a));
@@ -65,8 +65,8 @@ export function heroData(d, it, fichaModel) {
     const block = rows.filter(r => r.weights.v === inCat.weights.v);
     const lead = block[0];
     out.rank = rank; out.of = rows.length; out.ii = ii(inCat);
-    const pi = inCat.price?.in?.v, po = inCat.price?.out?.v;
-    out.price = pi !== null && pi !== undefined && po !== null && po !== undefined ? { in: pi, out: po, basis: priceBasis(inCat) } : null;
+    const io = priceIO(inCat);
+    out.price = io ? { in: io.in, out: io.out, basis: priceBasis(inCat) } : null;
     out.aaPrice = aaPrice(inCat);
     if (lead && lead.id !== inCat.id) out.ref = { kind: 'detras', m: lead, gap: r1(ii(lead) - ii(inCat)) };
     else if (block[1]) out.ref = { kind: 'delante', m: block[1], gap: r1(ii(inCat) - ii(block[1])) };

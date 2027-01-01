@@ -1,6 +1,6 @@
 /* Vista «Hoy»: el parte del día, lo detectado en la semana, cuatro indicadores y capacidad frente a precio. */
 import { t, tn, tr, L } from './i18n.js';
-import { esc, fact, src, usd, pricePair, num, fmtDate, rssUrl, ord, weightsWord, blended, aaPrice, priceFact, ii, capFact, eci, aaConfig, aaConfigShort, aaIndexName, priceBasis, nd, AA_LINK, quote, sinApiTag } from './fmt.js';
+import { esc, fact, src, usd, paidPair, priceIO, num, fmtDate, rssUrl, ord, weightsWord, blended, aaPrice, priceFact, ii, capFact, eci, aaConfig, aaConfigShort, aaIndexName, priceBasis, nd, AA_LINK, quote, sinApiTag } from './fmt.js';
 import { logo, logoFor } from './logos.js';
 import { scatter, daily, tip } from './charts.js';
 import { renderHero, pickHero, selectCarryover, selectPendingReleases, eventModel, modelLogo } from './hoy-hero.js';
@@ -10,7 +10,8 @@ const kind = k => ({ nuevo: t('Nuevo modelo'), pesos: t('Pesos abiertos'), preci
   lider: t('Cambio de líder'), version: t('Versión del índice AA'), indicador: t('La carrera'), valoracion: t('Seguimiento de AI 2027'), uso: t('Uso en OpenRouter') }[k] || k);
 const modelLink = (d, id, name) => d.byId.has(id) ? `<a class="m-open" href="#modelos/${esc(id)}" title="${t('Abrir su ficha en Modelos')}">${esc(name)}</a>` : esc(name);
 const GAPS = [5, 10, 15];
-const blendSnap = s => (s && s.in !== null && s.out !== null && s.in !== undefined && s.out !== undefined) ? (3 * s.in + s.out) / 4 : null;
+// Instantánea: precio de OpenRouter o, si aún no estaba, el combinado de AA («ab», desde el 1 ene 2027).
+const blendSnap = s => (s && s.in !== null && s.out !== null && s.in !== undefined && s.out !== undefined) ? (3 * s.in + s.out) / 4 : s?.ao && s.ab > 0 ? s.ab : null;
 
 function scored(models) {
   return models.filter(m => ii(m) !== null && m.identity === 'confirmada');
@@ -97,7 +98,7 @@ function renderPending(d, items) {
   if (!list.length) { el.innerHTML = ''; return; }
   const cards = list.map(({ model: m, date }) => {
     const dt = fmtDate(date).replace(/ \d{4}$/, '');
-    const pair = (m.price?.in?.v > 0 || m.price?.out?.v > 0) ? pricePair(m) : null;
+    const pair = paidPair(m) || null;
     const ep = m.endpoints?.length || 0;
     const chips = [
       m.weights?.v ? `<span class="pending-chip is-w ${esc(m.weights.v)}">${esc(weightsWord(m.weights.v))}</span>` : '',
@@ -196,11 +197,11 @@ function renderKPIs(d, gapPts) {
     if (!m) return `<div class="kpi ${cls}"><span class="k">${label}</span><span class="v">${nd()}</span><span class="s">${reason || t('Ningún modelo de este bloque tiene índice.')}</span></div>`;
     let delta = '';
     if (prevLead && prevLead.id !== m.id && prevLead.ii !== undefined) delta = ` ${t('Antes: {name} ({num}).', { name: esc(prev.models[prevLead.id]?.n || prevLead.id), num: num(prevLead.ii) })}`;
-    const pair = (m.price?.in?.v > 0 || m.price?.out?.v > 0) ? pricePair(m) : null;
+    const pair = paidPair(m) || null;
     const stats = `<div class="lead-stats">
       <div><span>${t('Índice AA')}</span><b>${fact(capFact(m), v => num(v))}</b></div>
       ${eci(m) !== null ? `<div><span>ECI</span><b>${fact(m.epoch.eci, v => num(v))}</b></div>` : ''}
-      ${pair ? `<div><span>${t('Entrada / salida')}</span><b>${pair}</b></div>` : aaPrice(m) !== null ? `<div><span>${t('Combinado (AA)')}</span><b>${usd(aaPrice(m))}${src(m.aa.blended)}</b></div>` : ''}
+      ${pair ? (priceIO(m).aa ? `<div><span>${t('Entrada / salida (AA)')}</span><b>${pair}${src(priceIO(m).src)}</b></div>` : `<div><span>${t('Entrada / salida')}</span><b>${pair}</b></div>`) : aaPrice(m) !== null ? `<div><span>${t('Combinado (AA)')}</span><b>${usd(aaPrice(m))}${src(m.aa.blended)}</b></div>` : ''}
     </div>`;
     const notes = [
       `${esc(m.lab.name)}${aaConfigShort(m) ? ` · ${esc(aaConfigShort(m))}` : ''}.`,
@@ -260,7 +261,7 @@ function renderKPIs(d, gapPts) {
 
   $('#hoy-kpis').innerHTML = leadCard(lc, 'closed', t('Líder cerrado'), prevAA?.closed) + leadCard(lo, 'open', t('Líder abierto'), prevAA?.open) + gapCard + costCard;
   $('#hoy-kpi-note').innerHTML = `<p class="note">${t('Líderes del catálogo en el {aaIndexName} ({AA_LINK}, con su permiso).', { aaIndexName: esc(aaIndexName(ver)), AA_LINK })}</p>
-    <details class="method-note"><summary>${t('Cómo se calculan estos indicadores')}</summary><p class="note">${t('Líderes calculados entre los modelos del catálogo con puntuación en el {aaIndexName}: los que se pueden usar por API en OpenRouter y los que AA ya puntúa aunque aún no estén en OpenRouter, marcados «aún no está en OpenRouter». Datos de {AA_LINK}, publicados con su permiso. De cada modelo se toma la configuración de razonamiento de mayor índice. Umbral de capacidad comparable: índice del mejor modelo menos los puntos elegidos. Precio combinado: (3 × entrada + salida) / 4, con el precio que cobra el propio laboratorio en OpenRouter o, si no lo sirve él, el del proveedor más barato, que se indica. Si aún no está en OpenRouter, el precio combinado que publica Artificial Analysis, sin desglose de entrada y salida.', { aaIndexName: esc(aaIndexName(ver)), AA_LINK })}</p></details>`;
+    <details class="method-note"><summary>${t('Cómo se calculan estos indicadores')}</summary><p class="note">${t('Líderes calculados entre los modelos del catálogo con puntuación en el {aaIndexName}: los que se pueden usar por API en OpenRouter y los que AA ya puntúa aunque aún no estén en OpenRouter, marcados «aún no está en OpenRouter». Datos de {AA_LINK}, publicados con su permiso. De cada modelo se toma la configuración de razonamiento de mayor índice. Umbral de capacidad comparable: índice del mejor modelo menos los puntos elegidos. Precio combinado: (3 × entrada + salida) / 4, con el precio que cobra el propio laboratorio en OpenRouter o, si no lo sirve él, el del proveedor más barato, que se indica. Si aún no está en OpenRouter, el precio que publica Artificial Analysis.', { aaIndexName: esc(aaIndexName(ver)), AA_LINK })}</p></details>`;
   $('#kpi-pct')?.addEventListener('change', e => { GAP_PTS = Number(e.target.value); renderKPIs(d, GAP_PTS); renderScatter(d, GAP_PTS); });
 }
 
@@ -286,7 +287,7 @@ function renderScatter(d, gapPts) {
       [t('Índice AA'), `${num(ii(m))}${aaConfigShort(m) ? ` (${aaConfigShort(m)})` : ''}`],
       [t('ECI (Epoch)'), eci(m) !== null ? num(eci(m)) : null],
       [t('Precio combinado'), t('{usd} por millón', { usd: usd(blended(m)) })],
-      [t('Entrada / salida'), aaPrice(m) !== null ? null : `${usd(m.price.in.v)} / ${usd(m.price.out.v)}`],
+      [t('Entrada / salida'), priceIO(m) ? `${usd(priceIO(m).in)} / ${usd(priceIO(m).out)}` : null],
       [t('Precio de'), priceBasis(m)],
       [t('Pesos'), m.weights.v ? weightsWord(m.weights.v) : t('sin datos')]
     ], t('Pulsa para abrir su ficha en Modelos.'), logoFor(m))

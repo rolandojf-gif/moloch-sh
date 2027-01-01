@@ -800,7 +800,7 @@
   "«{sub}» no está en el catálogo: puede que OpenRouter ya no lo liste, que sea de un laboratorio que no se sigue o que tenga más de {dias} días.": "“{sub}” is not in the catalogue: OpenRouter may no longer list it, it may belong to a lab that is not tracked, or it may be more than {dias} days old.",
   "+{n} puntos AA": "+{n} AA points",
   "+{n} puntos ECI": "+{n} ECI points",
-  "Líderes calculados entre los modelos del catálogo con puntuación en el {aaIndexName}: los que se pueden usar por API en OpenRouter y los que AA ya puntúa aunque aún no estén en OpenRouter, marcados «aún no está en OpenRouter». Datos de {AA_LINK}, publicados con su permiso. De cada modelo se toma la configuración de razonamiento de mayor índice. Umbral de capacidad comparable: índice del mejor modelo menos los puntos elegidos. Precio combinado: (3 × entrada + salida) / 4, con el precio que cobra el propio laboratorio en OpenRouter o, si no lo sirve él, el del proveedor más barato, que se indica. Si aún no está en OpenRouter, el precio combinado que publica Artificial Analysis, sin desglose de entrada y salida.": "Leaders calculated among the catalogue models with a score in the {aaIndexName}: those that can be used through the API on OpenRouter and those AA already scores even though they are not on OpenRouter yet, marked “not on OpenRouter yet”. Data from {AA_LINK}, published with its permission. For each model, the reasoning configuration with the highest index is used. Comparable-capability threshold: the best model’s index minus the chosen number of points. Blended price: (3 × input + output) / 4, using the price charged by the lab itself on OpenRouter or, if it does not serve the model, that of the cheapest provider, which is indicated. If it is not on OpenRouter yet, the blended price published by Artificial Analysis, with no input/output breakdown.",
+  "Líderes calculados entre los modelos del catálogo con puntuación en el {aaIndexName}: los que se pueden usar por API en OpenRouter y los que AA ya puntúa aunque aún no estén en OpenRouter, marcados «aún no está en OpenRouter». Datos de {AA_LINK}, publicados con su permiso. De cada modelo se toma la configuración de razonamiento de mayor índice. Umbral de capacidad comparable: índice del mejor modelo menos los puntos elegidos. Precio combinado: (3 × entrada + salida) / 4, con el precio que cobra el propio laboratorio en OpenRouter o, si no lo sirve él, el del proveedor más barato, que se indica. Si aún no está en OpenRouter, el precio que publica Artificial Analysis.": "Leaders calculated among the catalogue models with a score in the {aaIndexName}: those that can be used through the API on OpenRouter and those AA already scores even though they are not on OpenRouter yet, marked “not on OpenRouter yet”. Data from {AA_LINK}, published with its permission. For each model, the reasoning configuration with the highest index is used. Comparable-capability threshold: the best model’s index minus the chosen number of points. Blended price: (3 × input + output) / 4, using the price charged by the lab itself on OpenRouter or, if it does not serve the model, that of the cheapest provider, which is indicated. If it is not on OpenRouter yet, the price published by Artificial Analysis.",
   "Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter{since}. Sin precio: AA tampoco lo publica.": "Artificial Analysis already scores it, but it is not on OpenRouter yet{since}. No price: AA does not publish one either.",
   "{n} modelo que aún no está en OpenRouter, y del que AA tampoco publica precio, no aparece.": [
    "{n} model that is not on OpenRouter yet, and for which AA publishes no price either, is not shown.",
@@ -1247,7 +1247,7 @@
   "a la espera de cifras de cierre": "awaiting closing figures",
   "Plazo vencido, pendiente de veredicto": "Deadline passed, verdict pending",
   "Pendientes": "Pending",
-  "Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter{since}. Su precio es el combinado 3:1 que publica AA, sin desglose de entrada y salida; cuando llegue a OpenRouter se usará el de OpenRouter.": "Artificial Analysis already scores it, but it is not on OpenRouter yet{since}. Its price is the 3:1 blended price published by AA, with no input/output breakdown; once it reaches OpenRouter, the OpenRouter price will be used.",
+  "Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter{since}. Su precio es el que publica AA; cuando llegue a OpenRouter se usará el de OpenRouter.": "Artificial Analysis already scores it, but it is not on OpenRouter yet{since}. Its price is the one published by AA; once it reaches OpenRouter, the OpenRouter price will be used.",
   "{n} modelo que aún no está en OpenRouter aparece con el precio combinado que publica Artificial Analysis.": [
    "{n} model that is not on OpenRouter yet is shown with the blended price published by Artificial Analysis.",
    "{n} models that are not on OpenRouter yet are shown with the blended price published by Artificial Analysis."
@@ -1258,6 +1258,9 @@
   "Precio combinado por millón": "Blended price per million",
   "según Artificial Analysis · aún no está en OpenRouter": "per Artificial Analysis · not on OpenRouter yet",
   "sin precio": "no price",
-  "Próxima revisión: {fecha}": "Next review: {fecha}"
+  "Próxima revisión: {fecha}": "Next review: {fecha}",
+  "Entrada / salida (AA)": "Input / output (AA)",
+  "según AA": "per AA",
+  "entrada / salida: {pair}": "input / output: {pair}"
  }
 }
