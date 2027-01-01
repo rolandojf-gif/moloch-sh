@@ -598,6 +598,16 @@
       "verificacion": "buscador",
       "consulta": "2026-10-21",
       "delta": "Primer modelo nativamente multimodal de la serie GLM-5 (320B totales, 18B activos, 1M de contexto); según Z.ai supera a GLM-5.2 a una décima parte del precio."
+    },
+    {
+      "model": "x-ai/grok-5",
+      "type": "preview",
+      "date": "2026-12-31",
+      "url": "https://docs.grok.com/developers/grok-5-beta",
+      "fuente": "Documentación de la API de Grok, «Grok 5 Beta» (la fecha es la de su última actualización)",
+      "verificacion": "lectura directa",
+      "consulta": "2027-01-01",
+      "nota": "En beta, con la API limitada a equipos empresariales seleccionados: los demás no ven el modelo. Durante la beta cobra la mitad de la tarifa normal: 1 $ / 3 $ por millón de tokens de entrada / salida, frente a 2 $ / 6 $. El precio combinado de Artificial Analysis (3 $) corresponde a la tarifa normal."
     }
   ]
 }

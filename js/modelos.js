@@ -128,6 +128,13 @@ function race(m) {
   </div>`;
 }
 
+/* Acceso restringido o sólo en productos del laboratorio, según los eventos curados (con su fuente primaria). */
+const ACCESS = { preview: () => t('Acceso restringido'), producto: () => t('Solo en productos del laboratorio') };
+function accessRows(m) {
+  const evs = (D.catalog.curatedEvents || []).filter(e => e.model === m.id && ACCESS[e.type]).sort((a, b) => b.date.localeCompare(a.date));
+  return evs.length ? [[t('Acceso'), evs.map(e => `${ACCESS[e.type]()} · ${esc(fmtDate(e.date))} <a class="src" href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(tr(e.fuente || ''))}">CUR</a>${e.nota ? `<span class="m-sub">${esc(tr(e.nota))}</span>` : ''}`).join('<br>')]] : [];
+}
+
 function detail(m) {
   const eps = (m.endpoints || []);
   const aa = m.aa;
@@ -137,6 +144,7 @@ function detail(m) {
   const dl = [
     [t('Laboratorio'), `${esc(m.lab.name)} · ${esc(country(m.lab.country))} <a class="src" href="${esc(m.lab.url)}" target="_blank" rel="noopener" title="${t('Sede del laboratorio, dato curado')}">CUR</a>`],
     [t('Identidad'), m.identity === 'confirmada' ? t('confirmada') : t('sin confirmar: modelo anónimo')],
+    ...accessRows(m),
     [t('Pesos'), weightsBadge(m) + (m.weights.note ? `<span class="m-sub">${esc(tr(m.weights.note))}</span>` : '') + (m.hfId ? `<span class="m-sub"><a href="https://huggingface.co/${esc(m.hfId)}" target="_blank" rel="noopener">${esc(m.hfId)}</a></span>` : '')],
     [t('Licencia'), lic],
     [t('Contexto'), fact(m.ctx, v => tokens(v) + ' tokens')],
