@@ -1,21 +1,21 @@
 {
  "schema": 2,
- "generated": "2027-01-01T09:48:03Z",
+ "generated": "2027-01-01T10:03:56Z",
  "window": 7,
  "since": "2026-12-26",
  "base": "2026-12-31",
  "parte": {
   "fecha": "2027-01-01",
   "noticias": [
-   "valoracion|horizonte3s|observatorio|2027-01-01",
-   "valoracion|mult19|observatorio|2027-01-01",
-   "valoracion|h100e40m|observatorio|2027-01-01"
+   "valoracion|resumen|2027-01-01",
+   "sinapi|x-ai/grok-5",
+   "precio|google/gemini-3.8-flash|2027-01-01"
   ],
   "ultima": null,
   "reglas": [
    "Cambia el mejor modelo abierto o cerrado del índice de Artificial Analysis, con la misma versión del índice y al menos 1 punto de margen.",
    "Artificial Analysis cambia la versión de su índice.",
-   "Cambia la valoración del observatorio de un hito de AI 2027.",
+   "Cambia la valoración del observatorio de un hito de AI 2027. Si cambian varias en la misma recogida, cuentan como una sola noticia.",
    "Un modelo nuevo (también uno que AA puntúa antes de que tenga API pública), o uno que recibe su primera puntuación de AA, entra en el top 20 del índice de AA. Su llegada posterior a OpenRouter no vuelve a contar.",
    "Publica pesos abiertos un modelo del top 20 del índice de AA.",
    "El propio laboratorio cambia su precio en OpenRouter al menos un +50 % o un −33 % (precio combinado), lo deja gratis o empieza a cobrarlo. No cuenta que retire o añada una tarifa, ni un precio que va y vuelve: el nuevo ya visto en los 14 días anteriores o el anterior que vuelve en los 14 siguientes.",
@@ -27,7 +27,7 @@
     "reglas": [
      "The best open-weight or closed model on the Artificial Analysis index changes, with the same index version and a margin of at least 1 point.",
      "Artificial Analysis changes the version of its index.",
-     "The observatory’s assessment of an AI 2027 milestone changes.",
+     "The observatory’s assessment of an AI 2027 milestone changes. If several change in the same check, they count as a single news item.",
      "A new model (including one that AA scores before it has a public API), or one that receives its first AA score, enters the top 20 of the AA index. Its later arrival on OpenRouter does not count again.",
      "A top-20 model on the AA index publishes open weights.",
      "The lab itself changes its price on OpenRouter by at least +50% or −33% (blended price), makes it free or starts charging for it. Withdrawing or adding a rate does not count, nor a price that comes and goes: a new one already seen in the previous 14 days or an old one that returns within the next 14.",
@@ -49,7 +49,7 @@
    "src": {
     "name": "Artificial Analysis",
     "url": "https://artificialanalysis.ai/models/grok-5-high",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Grok 5 (xAI) aparece puntuado en Artificial Analysis con 60 puntos, aún sin API pública: no está en OpenRouter.",
    "data": {
@@ -94,7 +94,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-3.8-flash/providers",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Google AI Studio sube el precio de Gemini 3.8 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
    "data": {
@@ -155,7 +155,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-3.7-flash/providers",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Google AI Studio sube el precio de Gemini 3.7 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
    "data": {
@@ -216,7 +216,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/google/gemini-3.6-flash/providers",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Google AI Studio sube el precio de Gemini 3.6 Flash en OpenRouter: entrada de 0,75 $ a 1,5 $ y salida de 3,75 $ a 7,5 $ por millón de tokens.",
    "data": {
@@ -264,6 +264,67 @@
    "consecuencia": "Su precio combinado en OpenRouter pasa de 1,5 $ a 3 $ por millón de tokens."
   },
   {
+   "kind": "precio",
+   "key": "precio|moonshotai/kimi-k2.7-code|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "moonshotai/kimi-k2.7-code",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/moonshotai/kimi-k2.7-code/providers",
+    "got": "2027-01-01T10:03:56Z"
+   },
+   "what": "Moonshot AI sube el precio de Kimi K2.7 Code en OpenRouter: entrada de 0,95 $ a 1,9 $ y salida de 4 $ a 8 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Moonshot AI",
+    "from": {
+     "in": 0.95,
+     "out": 4
+    },
+    "to": {
+     "in": 1.9,
+     "out": 8
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      0.95,
+      4
+     ]
+    ],
+    "tiersTo": [
+     [
+      1.9,
+      8
+     ]
+    ],
+    "since": "2026-12-31"
+   },
+   "i18n": {
+    "en": {
+     "what": "Moonshot AI raises the price of Kimi K2.7 Code on OpenRouter: input from $0.95 to $1.9 and output from $4 to $8 per million tokens.",
+     "titular": "Moonshot AI doubles the price of Kimi K2.7 Code",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $1.71 to $3.43 per million tokens."
+    }
+   },
+   "titular": "Moonshot AI duplica el precio de Kimi K2.7 Code",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/moonshotai/kimi-k2.7-code",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 1,71 $ a 3,43 $ por millón de tokens."
+  },
+  {
    "kind": "retirada",
    "key": "retirada|mistralai/codestral-2508|2027-01-01",
    "published": null,
@@ -274,7 +335,7 @@
    "src": {
     "name": "OpenRouter",
     "url": "https://openrouter.ai/models",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Codestral 2508 deja de figurar en el catálogo de OpenRouter.",
    "data": {
@@ -306,7 +367,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data-centers",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Potencia de TI en servicio en los centros que sigue Epoch: de 16.657 a 17.957 MW.",
    "data": {
@@ -341,7 +402,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Potencia prevista para fin de 2026 en el calendario de Epoch: de 23.328 a 23.048 MW.",
    "data": {
@@ -376,7 +437,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data-centers",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Coste de capital de los centros que sigue Epoch: de 631 a 680 mil millones de $.",
    "data": {
@@ -404,9 +465,9 @@
    "date": "2027-01-01",
    "mag": null,
    "src": {
-    "name": "Epoch AI",
-    "url": "https://epoch.ai/benchmarks/mirrorcode",
-    "got": "2027-01-01T09:48:03Z"
+    "name": "METR",
+    "url": "https://metr.org/time-horizons",
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "«Horizonte de unas tres semanas de trabajo»: la valoración del observatorio pasa de «todavía no evaluable» a «retrasado».",
    "data": {
@@ -415,22 +476,18 @@
     "from": "todavía no evaluable",
     "to": "retrasado",
     "plazo": "2026-12-31",
-    "ficha": "#ai2027/horizonte3s"
+    "ficha": "#ai2027/horizonte3s",
+    "agrupada": true
    },
    "i18n": {
     "en": {
      "what": "“Horizon of about three weeks of work”: the observatory’s assessment goes from “not yet assessable” to “behind”.",
      "titular": "AI 2027: “Horizon of about three weeks of work” is behind the scenario",
-     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
      "consecuencia": "METR’s latest measurement of the 80% horizon is 3.1 hours, for a model published on 7 Apr 2026. Even if it had doubled every 88 days since then, faster than the 3.6 months per doubling in METR’s latest report, by the end of 2026 it would be about 26 hours, far from the 120 hours (three 40-hour weeks) the prediction calls for. That measurement lies within the range METR measures reliably. MirrorCode, from Epoch and METR, only covers bounded programming and does not change this assessment. The first model to reach 80% is Claude Opus 5 (max), with 87.8%, published on 24 Jul 2026. The benchmark is now saturated (current best: 98.9%): its ceiling limits what it can say about general multi-week tasks. Before: “not yet assessable”. Scenario deadline: late 2026."
     }
    },
    "titular": "AI 2027: «Horizonte de unas tres semanas de trabajo» va por detrás del escenario",
-   "importancia": {
-    "tier": 2,
-    "w": 0,
-    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
-   },
+   "importancia": null,
    "ficha": "#ai2027/horizonte3s",
    "consecuencia": "La última medida de METR del horizonte al 80 % es de 3,1 horas, para un modelo publicado el 7 abr 2026. Aunque desde entonces se hubiera duplicado cada 88 días, más deprisa que los 3,6 meses por duplicación del último informe de METR, a fin de 2026 sería de unas 26 horas, lejos de las 120 horas (tres semanas de 40 horas) que pide la predicción. Esa medida está dentro del rango en que METR mide con fiabilidad. MirrorCode, de Epoch y METR, sólo cubre programación acotada y no cambia esta valoración. El primer modelo que llega al 80 % es Claude Opus 5 (max), con un 87,8 %, publicado el 24 jul 2026. La prueba está ya saturada (mejor resultado actual: 98,9 %): su techo limita lo que puede decir sobre tareas generales de varias semanas. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
   },
@@ -444,7 +501,7 @@
    "src": {
     "name": "AI 2027",
     "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "«Aceleración de 1,9× en la I+D de IA»: la valoración del observatorio pasa de «todavía no evaluable» a «compatible».",
    "data": {
@@ -453,22 +510,18 @@
     "from": "todavía no evaluable",
     "to": "compatible",
     "plazo": "2026-12-31",
-    "ficha": "#ai2027/mult19"
+    "ficha": "#ai2027/mult19",
+    "agrupada": true
    },
    "i18n": {
     "en": {
      "what": "“1.9× acceleration in AI R&D”: the observatory’s assessment goes from “not yet assessable” to “consistent with the scenario”.",
-     "titular": "AI 2027: “1.9× acceleration in AI R&D” is unfolding as predicted",
-     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
+     "titular": "AI 2027: “1.9× acceleration in AI R&D” is consistent with the scenario",
      "consecuencia": "The only independent measurement is METR’s assessment with internal access to Anthropic: its internal AECI index grows at 1.9× its previous pace (95% CI: 1.5–2.8×), of which about 1.7× would be attributable to AI according to the authors. It is consistent with the scenario’s 1.9×, with two caveats: Anthropic redacted part of the evidence, and it is a single lab, not necessarily the leader. Before: “not yet assessable”. Scenario deadline: late 2026."
     }
    },
-   "titular": "AI 2027: «Aceleración de 1,9× en la I+D de IA» se cumple como preveía",
-   "importancia": {
-    "tier": 2,
-    "w": 0,
-    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
-   },
+   "titular": "AI 2027: «Aceleración de 1,9× en la I+D de IA» encaja con lo previsto",
+   "importancia": null,
    "ficha": "#ai2027/mult19",
    "consecuencia": "La única medida independiente es la evaluación de METR con acceso interno a Anthropic: su índice interno AECI crece a 1,9× su ritmo previo (IC del 95 %: 1,5–2,8×), de lo que unas 1,7× serían atribuibles a la IA según los autores. Es compatible con el 1,9× del escenario, con dos salvedades: Anthropic censuró parte de las pruebas y es un solo laboratorio, no necesariamente el líder. Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
   },
@@ -482,7 +535,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "«40 millones de H100e disponibles»: la valoración del observatorio pasa de «todavía no evaluable» a «compatible».",
    "data": {
@@ -491,22 +544,18 @@
     "from": "todavía no evaluable",
     "to": "compatible",
     "plazo": "2026-12-31",
-    "ficha": "#ai2027/h100e40m"
+    "ficha": "#ai2027/h100e40m",
+    "agrupada": true
    },
    "i18n": {
     "en": {
      "what": "“40 million H100e available”: the observatory’s assessment goes from “not yet assessable” to “consistent with the scenario”.",
-     "titular": "AI 2027: “40 million H100e available” is unfolding as predicted",
-     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
+     "titular": "AI 2027: “40 million H100e available” is consistent with the scenario (provisional)",
      "consecuencia": "Provisional. Epoch counts 39.7 million H100e delivered up to 30 Sept 2026 and 42.3 million with the fourth quarter still incomplete, above the 40 million. These are chips delivered, not installed, and retired ones are not subtracted. It will be reviewed when Epoch closes the fourth quarter: with the ±10% margin the observatory uses, more than 44 million would be “ahead”. Before: “not yet assessable”. Scenario deadline: late 2026."
     }
    },
-   "titular": "AI 2027: «40 millones de H100e disponibles» se cumple como preveía",
-   "importancia": {
-    "tier": 2,
-    "w": 0,
-    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
-   },
+   "titular": "AI 2027: «40 millones de H100e disponibles» encaja con lo previsto (provisional)",
+   "importancia": null,
    "ficha": "#ai2027/h100e40m",
    "consecuencia": "Provisional. Epoch suma 39,7 millones de H100e entregados hasta el 30 sept 2026 y 42,3 millones con el cuarto trimestre aún incompleto, por encima de los 40 millones. Son chips entregados, no instalados, y no descuenta los retirados. Se revisará cuando Epoch cierre el cuarto trimestre: con el margen de ±10 % que usa el observatorio, más de 44 millones sería «por delante». Antes: «todavía no evaluable». Plazo del escenario: finales de 2026."
   },
@@ -520,7 +569,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/data_centers/data_center_timelines.csv",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "«Potencia de la IA en 2026»: la estimación pasa de «compatible» a «sin estimación».",
    "data": {
@@ -553,7 +602,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "«Ingresos de OpenBrain en 2026»: la valoración del observatorio pasa de «todavía no evaluable» a «adelantado».",
    "data": {
@@ -562,22 +611,18 @@
     "from": "todavía no evaluable",
     "to": "adelantado",
     "plazo": "2026-12-31",
-    "ficha": "#ai2027/ingresos2026"
+    "ficha": "#ai2027/ingresos2026",
+    "agrupada": true
    },
    "i18n": {
     "en": {
      "what": "“OpenBrain revenue in 2026”: the observatory’s assessment goes from “not yet assessable” to “ahead”.",
      "titular": "AI 2027: “OpenBrain revenue in 2026” is ahead of the scenario",
-     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
      "consecuencia": "Anthropic, the company with the highest revenue, reported to the SEC $33,242 million in revenue from January to September 2026 ($17,000 million in the third quarter alone). With a pace of $81,000 million annualised in October, it passed the scenario’s $35,000 million that same month, two months before the deadline. Before: “not yet assessable”. Scenario deadline: year 2026."
     }
    },
    "titular": "AI 2027: «Ingresos de OpenBrain en 2026» va por delante del escenario",
-   "importancia": {
-    "tier": 2,
-    "w": 0,
-    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
-   },
+   "importancia": null,
    "ficha": "#ai2027/ingresos2026",
    "consecuencia": "Anthropic, la empresa con más ingresos, declaró ante la SEC 33.242 millones de dólares de ingresos de enero a septiembre de 2026 (17.000 millones sólo en el tercer trimestre). Con un ritmo de 81.000 millones anualizados en octubre, superó los 35.000 millones del escenario ese mismo mes, dos meses antes del plazo. Antes: «todavía no evaluable». Plazo del escenario: año 2026."
   },
@@ -591,7 +636,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "«55.000 millones anualizados y 2,5 billones de valoración»: la valoración del observatorio pasa de «todavía no evaluable» a «retrasado».",
    "data": {
@@ -600,24 +645,81 @@
     "from": "todavía no evaluable",
     "to": "retrasado",
     "plazo": "2026-12-31",
-    "ficha": "#ai2027/lider55"
+    "ficha": "#ai2027/lider55",
+    "agrupada": true
    },
    "i18n": {
     "en": {
      "what": "“$55 billion annualised and $2.5 trillion valuation”: the observatory’s assessment goes from “not yet assessable” to “behind”.",
      "titular": "AI 2027: “$55 billion annualised and $2.5 trillion valuation” is behind the scenario",
-     "porque": "the observatory’s assessment of an AI 2027 milestone changes",
      "consecuencia": "Revenue is met: Anthropic passed $55,000 million annualised in 2026. Valuation falls short: about $2 trillion of market capitalisation at the end of December, against 2.5 trillion. Each part is assessed separately below. Before: “not yet assessable”. Scenario deadline: 2026."
     }
    },
    "titular": "AI 2027: «55.000 millones anualizados y 2,5 billones de valoración» va por detrás del escenario",
+   "importancia": null,
+   "ficha": "#ai2027/lider55",
+   "consecuencia": "Los ingresos se cumplen: Anthropic pasó de 55.000 millones de dólares anualizados en 2026. La valoración se queda corta: unos 2 billones de capitalización bursátil a finales de diciembre, frente a 2,5 billones. Cada parte se valora por separado más abajo. Antes: «todavía no evaluable». Plazo del escenario: 2026."
+  },
+  {
+   "kind": "valoracion",
+   "key": "valoracion|resumen|2027-01-01",
+   "published": null,
+   "detected": "2027-01-01",
+   "date": "2027-01-01",
+   "mag": null,
+   "src": {
+    "name": "AI 2027",
+    "url": "#ai2027",
+    "got": "2027-01-01T10:03:56Z"
+   },
+   "what": "Cambian 5 valoraciones del observatorio en AI 2027: «Horizonte de unas tres semanas de trabajo» (de «todavía no evaluable» a «retrasado»), «Aceleración de 1,9× en la I+D de IA» (de «todavía no evaluable» a «compatible»), «40 millones de H100e disponibles» (de «todavía no evaluable» a «compatible»), «Ingresos de OpenBrain en 2026» (de «todavía no evaluable» a «adelantado»), «55.000 millones anualizados y 2,5 billones de valoración» (de «todavía no evaluable» a «retrasado»).",
+   "data": {
+    "which": "observatorio",
+    "resumen": [
+     {
+      "hito": "horizonte3s",
+      "from": "todavía no evaluable",
+      "to": "retrasado"
+     },
+     {
+      "hito": "mult19",
+      "from": "todavía no evaluable",
+      "to": "compatible"
+     },
+     {
+      "hito": "h100e40m",
+      "from": "todavía no evaluable",
+      "to": "compatible"
+     },
+     {
+      "hito": "ingresos2026",
+      "from": "todavía no evaluable",
+      "to": "adelantado"
+     },
+     {
+      "hito": "lider55",
+      "from": "todavía no evaluable",
+      "to": "retrasado"
+     }
+    ],
+    "ficha": "#ai2027"
+   },
+   "i18n": {
+    "en": {
+     "what": "5 observatory assessments change in AI 2027: “Horizon of about three weeks of work” (from “not yet assessable” to “behind”), “1.9× acceleration in AI R&D” (from “not yet assessable” to “consistent with the scenario”), “40 million H100e available” (from “not yet assessable” to “consistent with the scenario”), “OpenBrain revenue in 2026” (from “not yet assessable” to “ahead”), “$55 billion annualised and $2.5 trillion valuation” (from “not yet assessable” to “behind”).",
+     "titular": "AI 2027: the observatory reviews 5 predictions (1 ahead, 2 consistent with the scenario and 2 behind)",
+     "porque": "the observatory’s assessments of 5 AI 2027 milestones change, counting as a single news item",
+     "consecuencia": "“Horizon of about three weeks of work” is behind the scenario; “1.9× acceleration in AI R&D” is consistent with the scenario; “40 million H100e available” is consistent with the scenario (provisional); “OpenBrain revenue in 2026” is ahead of the scenario; “$55 billion annualised and $2.5 trillion valuation” is behind the scenario. Each one, with its data and caveats, on its AI 2027 card."
+    }
+   },
+   "titular": "AI 2027: el observatorio revisa 5 predicciones (1 por delante, 2 en línea con el escenario y 2 por detrás)",
    "importancia": {
     "tier": 2,
     "w": 0,
-    "porque": "cambia la valoración del observatorio de un hito de AI 2027"
+    "porque": "cambian las valoraciones del observatorio de 5 hitos de AI 2027, que cuentan como una sola noticia"
    },
-   "ficha": "#ai2027/lider55",
-   "consecuencia": "Los ingresos se cumplen: Anthropic pasó de 55.000 millones de dólares anualizados en 2026. La valoración se queda corta: unos 2 billones de capitalización bursátil a finales de diciembre, frente a 2,5 billones. Cada parte se valora por separado más abajo. Antes: «todavía no evaluable». Plazo del escenario: 2026."
+   "ficha": "#ai2027",
+   "consecuencia": "«Horizonte de unas tres semanas de trabajo» va por detrás del escenario; «Aceleración de 1,9× en la I+D de IA» encaja con lo previsto; «40 millones de H100e disponibles» encaja con lo previsto (provisional); «Ingresos de OpenBrain en 2026» va por delante del escenario; «55.000 millones anualizados y 2,5 billones de valoración» va por detrás del escenario. Cada una, con sus datos y salvedades, en su ficha de AI 2027."
   },
   {
    "kind": "indicador",
@@ -633,7 +735,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Chips de IA entregados, acumulado: de 39,2 a 42,3 millones de H100e.",
    "data": {
@@ -668,7 +770,7 @@
    "src": {
     "name": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-sales",
-    "got": "2027-01-01T09:48:03Z"
+    "got": "2027-01-01T10:03:56Z"
    },
    "what": "Consumo nominal (TDP) de los chips entregados: de 22,4 a 23,5 GW.",
    "data": {
