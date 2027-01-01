@@ -202,6 +202,10 @@ if (a7) {
       // Un plazo vencido no puede quedarse en silencio con una valoración fija escrita antes de vencer.
       const hoy = (ind?.generated || new Date().toISOString()).slice(0, 10);
       const sinRevisar = (v, plazo) => v && !v.regla && v.v === 'todavía no evaluable' && plazo < hoy && !(v.fecha >= plazo);
+      // Fecha de próxima revisión de una valoración provisional: válida y, cuando pasa, aviso para revisarla.
+      const revisar = (v, where) => { if (!v?.revisar) return; if (!DAY.test(v.revisar)) errors.push(`${where}: «revisar» no es una fecha AAAA-MM-DD`); else if (v.revisar <= hoy) warnings.push(`${where}: tocaba revisarla el ${v.revisar}; actualiza la valoración y su fecha de revisión`); };
+      revisar(obsDef, w);
+      for (const pt of h.partes || []) revisar(pt.valoracion, `${w}.partes.${pt.id}`);
       if (sinRevisar(obsDef, h.plazo)) warnings.push(`${w}: el plazo venció el ${h.plazo} y la valoración del observatorio sigue siendo la de ${obsDef.fecha}; revísala`);
       for (const pt of h.partes || []) if (sinRevisar(pt.valoracion, pt.plazo || h.plazo)) warnings.push(`${w}.partes.${pt.id}: el plazo venció y su valoración sigue siendo la de ${pt.valoracion.fecha}; revísala`);
       const vals = h.valoraciones || [];

@@ -1247,6 +1247,7 @@
   "Plazo vencido, a la espera de cifras de cierre": "Deadline passed, awaiting closing figures",
   "a la espera de cifras de cierre": "awaiting closing figures",
   "Plazo vencido, pendiente de veredicto": "Deadline passed, verdict pending",
-  "Pendientes": "Pending"
+  "Pendientes": "Pending",
+  "Próxima revisión: {fecha}": "Next review: {fecha}"
  }
 }
