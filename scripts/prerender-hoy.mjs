@@ -91,7 +91,8 @@ ${vigentes.map(it => card(d, it, true)).join('\n')}
 }
 
 const precio = m => {
-  if (m.aaOnly || m.price?.basis === 'sin-api') return m.aaOnly && m.aa?.blended?.v > 0 ? `${usd(m.aa.blended.v)} por millón de tokens (combinado, según AA), aún no está en OpenRouter` : 'aún no está en OpenRouter';
+  if (m.aaOnly || m.price?.basis === 'sin-api') return m.aaOnly && m.aa?.priceIn?.v != null && m.aa?.priceOut?.v != null ? `${usd(m.aa.priceIn.v)} / ${usd(m.aa.priceOut.v)} por millón de tokens (entrada / salida), según AA, aún no está en OpenRouter`
+    : m.aaOnly && m.aa?.blended?.v > 0 ? `${usd(m.aa.blended.v)} por millón de tokens (combinado, según AA), aún no está en OpenRouter` : 'aún no está en OpenRouter';
   const i = m.price?.in?.v, o = m.price?.out?.v;
   if (i === null || i === undefined || o === null || o === undefined) return 'sin precio';
   const de = m.price.basis === 'laboratorio' ? `precio de ${m.price.provider}` : m.price.basis === 'proveedor' ? `proveedor más barato: ${m.price.provider}` : m.price.basis === 'referencia' ? 'precio de referencia de OpenRouter' : '';

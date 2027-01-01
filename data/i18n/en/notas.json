@@ -84,7 +84,9 @@
   "inferido: sin pesos publicados": "inferred: no published weights",
   "sin pareja en OpenRouter": "no OpenRouter counterpart",
   "Artificial Analysis lo puntúa, pero aún no está en OpenRouter: se muestra el precio combinado de AA": "Artificial Analysis scores it, but it is not on OpenRouter yet: AA’s blended price is shown",
-  "Artificial Analysis lo puntúa, pero aún no está en OpenRouter ni AA publica su precio": "Artificial Analysis scores it, but it is not on OpenRouter yet and AA does not publish its price"
+  "Artificial Analysis lo puntúa, pero aún no está en OpenRouter ni AA publica su precio": "Artificial Analysis scores it, but it is not on OpenRouter yet and AA does not publish its price",
+  "precio de entrada según AA, por millón de tokens": "input price per AA, per million tokens",
+  "precio de salida según AA, por millón de tokens": "output price per AA, per million tokens"
  },
  "patterns": [
   [

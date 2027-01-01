@@ -635,7 +635,12 @@ function buildModel(m, lab, endpoints, hf, aaMatch, prev, ep, epochOv, pesosOv) 
       ...(ev.artificial_analysis_agentic_index != null ? { agentic: fact(ev.artificial_analysis_agentic_index, 'aa', aaUrl, TODAY, { note: `Artificial Analysis Agentic Index; ${nowNote}` }) } : {}),
       ...performanceAA(r, aaUrl),
       release: fact(r.release_date || null, 'aa', aaUrl, r.release_date || TODAY, { note: 'fecha del modelo según AA' }),
-      blended: fact(blendAA, 'aa', aaUrl, TODAY, { note: 'precio de AA, mezcla 3:1 entrada/salida' })
+      blended: fact(blendAA, 'aa', aaUrl, TODAY, { note: 'precio de AA, mezcla 3:1 entrada/salida' }),
+      // Entrada y salida por separado: el desglose del combinado, que la web muestra mientras el modelo no está en OpenRouter.
+      ...(blendAA !== null ? {
+        priceIn: fact(pr.price_1m_input_tokens, 'aa', aaUrl, TODAY, { note: 'precio de entrada según AA, por millón de tokens' }),
+        priceOut: fact(pr.price_1m_output_tokens, 'aa', aaUrl, TODAY, { note: 'precio de salida según AA, por millón de tokens' })
+      } : {})
     };
   }
 
@@ -939,7 +944,9 @@ function snapshot(models) {
       in: m.price.in.v, out: m.price.out.v, pb: m.price.basis, pp: m.price.provider, ...(m.price.tiers ? { lp: m.price.tiers } : {}),
       eci: m.epoch?.eci?.v ?? null, swe: m.epoch?.swe?.v ?? null,
       ii: m.aa?.intelligence?.v ?? null,
-      ...(m.aaOnly ? { ao: 1 } : {})   // puntuado por AA, aún sin API pública: no cuenta como retirada si desaparece
+      // Puntuado por AA y aún fuera de OpenRouter: no cuenta como retirada si desaparece. «ab»: precio combinado de AA, aparte de
+      // in/out (que siguen nulos) para que su llegada a OpenRouter no se lea como un cambio de precio.
+      ...(m.aaOnly ? { ao: 1, ...(m.aa?.blended?.v > 0 ? { ab: m.aa.blended.v } : {}) } : {})
     };
   }
   return out;
@@ -1170,8 +1177,10 @@ async function main() {
     const cheapestAbove = (field, thr) => {
       let cheap = null;
       for (const [id, x] of Object.entries(h.models)) {
-        if (x[field] == null || x[field] < thr || x.in == null || x.out == null || x.pb === 'sin-api') continue;
-        const b = (3 * x.in + x.out) / 4;
+        if (x[field] == null || x[field] < thr) continue;
+        // Como la tarjeta de Hoy: precio de OpenRouter o, si aún no está, el combinado de AA (instantáneas desde el 1 ene 2027).
+        const b = x.in != null && x.out != null && x.pb !== 'sin-api' ? (3 * x.in + x.out) / 4 : x.ao && x.ab > 0 ? x.ab : null;
+        if (b === null) continue;
         if (b <= 0) continue;
         if (!cheap || b < cheap.p) cheap = { id, n: x.n, p: Math.round(b * 10000) / 10000, v: x[field] };
       }

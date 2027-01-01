@@ -40,11 +40,19 @@ export function usdShort(n) {
   return s ? s.replace(/[.,]0+(?=\s*\$|$)/, '') : null;
 }
 /* Par entrada / salida por millón de tokens («8 $ / 40 $» en ES, «$8 / $40» en EN). */
-export function pricePair(m) {
+/* Entrada y salida por millón: las de OpenRouter o, mientras el modelo no está en OpenRouter, las que publica AA. */
+export function priceIO(m) {
   const i = m?.price?.in?.v, o = m?.price?.out?.v;
-  if (i === null || i === undefined || o === null || o === undefined) return null;
-  return `${usdShort(i)} / ${usdShort(o)}`;
+  if (i !== null && i !== undefined && o !== null && o !== undefined) return { in: i, out: o, src: m.price.in, aa: false };
+  const ai = m?.aaOnly ? m.aa?.priceIn?.v : null, ao = m?.aaOnly ? m.aa?.priceOut?.v : null;
+  return ai != null && ao != null ? { in: ai, out: ao, src: m.aa.priceIn, aa: true } : null;
 }
+export function pricePair(m) {
+  const p = priceIO(m);
+  return p ? `${usdShort(p.in)} / ${usdShort(p.out)}` : null;
+}
+/* Par de precios sólo si hay algo que cobrar (los gratuitos no lo muestran). */
+export const paidPair = m => { const p = priceIO(m); return p && (p.in > 0 || p.out > 0) ? pricePair(m) : null; };
 export function tokens(n) {
   if (!n) return null;
   return n >= 1e6 ? `${num(n / 1e6, 2)} M` : `${num(Math.round(n / 1000), 0)} K`;
@@ -103,8 +111,8 @@ export const priceBasis = m => m.price?.basis === 'laboratorio' ? t('precio de {
   : m.price?.basis === 'proveedor' ? t('proveedor más barato: {provider}{p2}', { provider: m.price.provider, p2: m.price.quant ? t(', cuantización {quant}', { quant: m.price.quant }) : '' })
   : m.price?.basis === 'referencia' ? t('precio de referencia de OpenRouter')
   : m.price?.basis === 'sin-api' ? (aaPrice(m) !== null ? t('según Artificial Analysis; aún no está en OpenRouter') : t('aún no está en OpenRouter')) : null;
-/* Precio combinado 3:1 que publica Artificial Analysis. Sólo se usa mientras el modelo no está en OpenRouter (aaOnly):
-   AA no da aquí entrada y salida por separado, así que no hay desglose. Al llegar a OpenRouter manda el precio de OpenRouter. */
+/* Precio combinado 3:1 que publica Artificial Analysis. Sólo se usa mientras el modelo no está en OpenRouter (aaOnly);
+   al llegar a OpenRouter manda el precio de OpenRouter. El desglose, en priceIO(). */
 export const aaPrice = m => m.aaOnly && m.aa?.blended?.v > 0 ? m.aa.blended.v : null;
 /* Precio combinado 3:1 (convención de Artificial Analysis), a partir de los precios de OpenRouter o, si aún no está, el de AA. */
 export function blended(m) {
@@ -260,7 +268,7 @@ export const anunText = m => t('Su descripción en OpenRouter lo presenta como d
 export const sinApiText = m => {
   const since = m.aaOnly?.since ? ' ' + t('(consta desde el {fecha})', { fecha: fmtDate(m.aaOnly.since) }) : '';
   return aaPrice(m) !== null
-    ? t('Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter{since}. Su precio es el combinado 3:1 que publica AA, sin desglose de entrada y salida; cuando llegue a OpenRouter se usará el de OpenRouter.', { since })
+    ? t('Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter{since}. Su precio es el que publica AA; cuando llegue a OpenRouter se usará el de OpenRouter.', { since })
     : t('Artificial Analysis ya lo puntúa, pero aún no está en OpenRouter{since}. Sin precio: AA tampoco lo publica.', { since });
 };
 export const sinApiTag = m => m.aaOnly ? ` <span class="sinapi" title="${esc(sinApiText(m))}">${t('aún no está en OpenRouter')}</span>` : '';

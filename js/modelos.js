@@ -1,7 +1,7 @@
 /* Vista «Modelos»: comparador, ficha desplegable (con su posición frente a otros modelos), comparación de hasta tres,
    evolución de la frontera y caída del coste por capacidad. */
 import { t, tn, tr, L } from './i18n.js';
-import { esc, fact, src, weightsTag, usd, usdShort, num, tokens, ctxShort, fmtDate, country, ord, weightsWord, blended, aaPrice, ii, coding, agentic, eci, swe, aaConfig, aaConfigShort, aaIndexName, aaRace, aaCoverage, coverageText, speed, priceBasis, nd, AA_LINK, sinApiTag, sinApiText } from './fmt.js';
+import { esc, fact, src, weightsTag, usd, usdShort, num, tokens, ctxShort, fmtDate, country, ord, weightsWord, blended, aaPrice, priceIO, pricePair, ii, coding, agentic, eci, swe, aaConfig, aaConfigShort, aaIndexName, aaRace, aaCoverage, coverageText, speed, priceBasis, nd, AA_LINK, sinApiTag, sinApiText } from './fmt.js';
 import { logo, logoUrl } from './logos.js';
 import { frontier, costCurve, hbars, tip } from './charts.js';
 
@@ -142,7 +142,7 @@ function detail(m) {
     [t('Contexto'), fact(m.ctx, v => tokens(v) + ' tokens')],
     [t('Razonamiento'), fact(m.reasoning, yesNo)],
     [t('Caché (lectura)'), m.price.cacheRead.v !== null ? usd(m.price.cacheRead.v) + ' / M' + src(m.price.cacheRead) : nd() + src(m.price.cacheRead)],
-    [t('Precio combinado 3:1'), m.aaOnly ? (aaPrice(m) !== null ? usd(aaPrice(m)) + ' / M' + src(m.aa.blended) + `<span class="m-sub">${esc(sinApiText(m))}</span>` : esc(sinApiText(m))) : freeOnly(m) ? t('gratis: solo variante {p1}, sin precio de pago todavía', { p1: esc(m.orVariant.slice(m.orVariant.lastIndexOf(':'))) }) : blended(m) !== null ? usd(blended(m)) + ' / M' + src(m.price.in) + (priceBasis(m) ? `<span class="m-sub">${esc(priceBasis(m))}</span>` : '') : nd()],
+    [t('Precio combinado 3:1'), m.aaOnly ? (aaPrice(m) !== null ? usd(aaPrice(m)) + ' / M' + src(m.aa.blended) + (priceIO(m) ? `<span class="m-sub">${t('entrada / salida: {pair}', { pair: pricePair(m) })}</span>` : '') + `<span class="m-sub">${esc(sinApiText(m))}</span>` : esc(sinApiText(m))) : freeOnly(m) ? t('gratis: solo variante {p1}, sin precio de pago todavía', { p1: esc(m.orVariant.slice(m.orVariant.lastIndexOf(':'))) }) : blended(m) !== null ? usd(blended(m)) + ' / M' + src(m.price.in) + (priceBasis(m) ? `<span class="m-sub">${esc(priceBasis(m))}</span>` : '') : nd()],
     [t('Alta en OpenRouter'), m.aaOnly ? t('aún no está en OpenRouter') + src(m.aaOnly) : fact(m.orCreated, v => fmtDate(v)) + (m.preApi ? `<span class="m-sub">${t('antes, puntuado por AA fuera de OpenRouter desde el {fecha}', { fecha: esc(fmtDate(m.preApi.since)) })}</span>` : '')],
     [t('Repositorio de pesos'), m.hfCreated ? fact(m.hfCreated, v => fmtDate(v)) : nd()],
     [t('Inteligencia (Artificial Analysis)'), aa ? `${fact(aa.intelligence, v => num(v))}<span class="m-sub">${t('{aaIndexName} · como', { aaIndexName: esc(aaIndexName(aa.version)) })} <a href="${esc(aa.url)}" target="_blank" rel="noopener">«${esc(aa.name)}»</a> ${t('en AA{how}', { how: aa.how && aa.how !== 'nombre exacto' ? ` (${esc(tr(aa.how))})` : '' })}</span>` : t('sin puntuación en Artificial Analysis todavía')],
@@ -225,7 +225,9 @@ function renderTable() {
       ? `${esc(m.price.provider)}${m.price.quant ? ` (${esc(m.price.quant)})` : ''}`
       : m.price.tier ? esc(m.price.tier) : '';
     const priceHtml = m.aaOnly
-      ? (aaPrice(m) !== null
+      ? (priceIO(m)
+        ? `<span class="big price-pair" title="${esc(sinApiText(m))}">${usdShort(priceIO(m).in)}<span class="sep">/</span>${usdShort(priceIO(m).out)}</span>${src(priceIO(m).src)}<span class="m-sub" title="${esc(sinApiText(m))}">${t('según AA')}</span>`
+        : aaPrice(m) !== null
         ? `<span class="big" title="${esc(sinApiText(m))}">${usdShort(aaPrice(m))}</span>${src(m.aa.blended)}<span class="m-sub" title="${esc(sinApiText(m))}">${t('combinado, según AA')}</span>`
         : `<span class="big">${nd()}</span><span class="m-sub">${t('aún no está en OpenRouter')}</span>`)
       : freeOnly(m)
@@ -268,8 +270,8 @@ function renderCompare() {
     [t('Velocidad (tok/s)'), (m, i) => sp[i]?.tps != null ? `${num(sp[i].tps, 0)}${src(sp[i].f)} <span class="m-sub">${esc(sp[i].provider)}</span>` : nd(), comparable('f', s => s?.tps), 'max'],
     // Sólo compiten las latencias de AA (hasta la respuesta); la del proveedor mide otra cosa.
     [t('Latencia (hasta la respuesta)'), (m, i) => sp[i]?.lat != null ? `${num(sp[i].lat, 2)} s${src(sp[i].fl)}${sp[i].aa ? '' : ` <span class="m-sub">${t('primer token, proveedor')}</span>`}` : nd(), comparable('fl', s => s?.aa ? s.lat : null), 'min'],
-    [t('Entrada / M'), m => fact(m.price.in, usd), m => m.price.in.v, 'min', true],
-    [t('Salida / M'), m => fact(m.price.out, usd), m => m.price.out.v, 'min', true],
+    [t('Entrada / M'), m => priceIO(m)?.aa ? fact(m.aa.priceIn, usd) : fact(m.price.in, usd), m => priceIO(m)?.in ?? null, 'min', true],
+    [t('Salida / M'), m => priceIO(m)?.aa ? fact(m.aa.priceOut, usd) : fact(m.price.out, usd), m => priceIO(m)?.out ?? null, 'min', true],
     [t('Combinado 3:1'), m => blended(m) !== null ? usd(blended(m)) : nd(), m => blended(m), 'min'],
     [t('Contexto'), m => fact(m.ctx, v => tokens(v)), m => m.ctx.v, 'max'],
     [t('Razonamiento'), m => fact(m.reasoning, yesNo)]

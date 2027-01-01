@@ -56,7 +56,7 @@ for (const m of c.models || []) {
   if (m.epochPub) checkFact(m.epochPub, `${w}.epochPub`);
   if (m.aa) {
     if (m.aa.stale && c.status?.aa?.ok) staleFail(`${w}.aa: marcado stale aunque status.aa figura ok`);
-    for (const k of ['intelligence', 'coding', 'agentic', 'tps', 'ttft', 'ttfa', 'release', 'blended']) if (m.aa[k] !== undefined) checkFact(m.aa[k], `${w}.aa.${k}`);
+    for (const k of ['intelligence', 'coding', 'agentic', 'tps', 'ttft', 'ttfa', 'release', 'blended', 'priceIn', 'priceOut']) if (m.aa[k] !== undefined) checkFact(m.aa[k], `${w}.aa.${k}`);
   }
   if (m.aa && !c.sources?.aa?.permiso) errors.push(`${w}: datos de Artificial Analysis sin permiso registrado en data/curated/permisos.json`);
   if (m.price?.in?.v > 1000 || m.price?.out?.v > 1000) errors.push(`${w}: precio fuera de rango`);
