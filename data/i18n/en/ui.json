@@ -1257,6 +1257,7 @@
   "combinado, según AA": "blended, per AA",
   "Precio combinado por millón": "Blended price per million",
   "según Artificial Analysis · aún no está en OpenRouter": "per Artificial Analysis · not on OpenRouter yet",
-  "sin precio": "no price"
+  "sin precio": "no price",
+  "Próxima revisión: {fecha}": "Next review: {fecha}"
  }
 }

@@ -81,7 +81,7 @@ function partes(h, checks, today) {
     <details class="partes-det"><summary>${t('Ver desglose por partes ({n})', { n: h.partes.length })}</summary>
       <p class="m-sub">${t('Lectura del observatorio: el escenario lo dice todo junto y aquí se separa para valorar cada afirmación. La predicción completa y la cita, sin cambios, en «Texto original».')}</p>
       <ol>${items.map(({ pt, v, due, pl }) => `<li><span class="chip ${cls(v?.v)}" aria-hidden="true"></span><div><p class="pt-t">${esc(tr(pt.texto))}${pt.plazo ? ` <span class="pt-when">${t('Para {plazo_texto}.', { plazo_texto: esc(tr(pt.plazo_texto)) })}</span>` : ''}</p>
-        <p><b>${esc(plain(v, due, pl))}.</b> ${esc(isOverdue(v, due) && !awaiting(v, pl) ? t('El plazo ya ha pasado. Falta revisar los datos vigentes.') : (v?.texto ? L(v, 'texto') : ''))}${v?.fuentes?.length ? ` ${v.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(tr(f.texto))}</a>`).join(' · ')}` : ''}</p></div></li>`).join('')}</ol>
+        <p><b>${esc(plain(v, due, pl))}.</b> ${esc(isOverdue(v, due) && !awaiting(v, pl) ? t('El plazo ya ha pasado. Falta revisar los datos vigentes.') : (v?.texto ? L(v, 'texto') : ''))}${v?.revisar ? ` ${t('Próxima revisión: {fecha}', { fecha: esc(fmtDate(v.revisar)) })}.` : ''}${v?.fuentes?.length ? ` ${v.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(tr(f.texto))}</a>`).join(' · ')}` : ''}</p></div></li>`).join('')}</ol>
     </details></div>`;
 }
 
@@ -115,7 +115,7 @@ function hito(h, ind, checks, today, a7) {
         </span>
       </summary>
       <div class="hito-grid">
-        <div class="verdict ${cls(o?.v)}"><span class="lbl">${t('Valoración del observatorio')}</span><b>${esc(plain(o, due, h.plazo))}</b>${o?.sentido ? `<span class="sentido">${esc(L(o, 'sentido'))}</span>` : ''}${o?.regla ? `<small>${t('Calculada con una regla explícita en cada recogida.')}</small>` : ''}${est ? `<span class="est-line"><i class="chip ${cls(est.v)}"></i><span><span class="lbl">${t('Estimación')}</span>${esc(estLabel(est))}</span></span>` : ''}</div>
+        <div class="verdict ${cls(o?.v)}"><span class="lbl">${t('Valoración del observatorio')}</span><b>${esc(plain(o, due, h.plazo))}</b>${o?.sentido ? `<span class="sentido">${esc(L(o, 'sentido'))}</span>` : ''}${o?.regla ? `<small>${t('Calculada con una regla explícita en cada recogida.')}</small>` : ''}${o?.revisar ? `<small class="revisar">${t('Próxima revisión: {fecha}', { fecha: esc(fmtDate(o.revisar)) })}</small>` : ''}${est ? `<span class="est-line"><i class="chip ${cls(est.v)}"></i><span><span class="lbl">${t('Estimación')}</span>${esc(estLabel(est))}</span></span>` : ''}</div>
         <div class="hito-main">
           <header class="hito-top">
             <div class="hito-time">
