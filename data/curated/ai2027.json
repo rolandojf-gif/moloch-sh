@@ -256,11 +256,11 @@
           "evidencia": [
             {
               "tipo": "medida",
-              "indicador": "bench.mirror"
+              "indicador": "metr.sota"
             },
             {
               "tipo": "medida",
-              "indicador": "metr.sota"
+              "indicador": "bench.mirror"
             },
             {
               "tipo": "medida",
@@ -667,7 +667,8 @@
               "quien": "observatorio",
               "v": "compatible",
               "fecha": "2027-01-01",
-              "texto": "Provisional. Epoch suma 39,7 millones de H100e entregados hasta el 30 sept 2026 y 42,3 millones con el cuarto trimestre aún incompleto, por encima de los 40 millones. Son chips entregados, no instalados, y no descuenta los retirados. Se revisará cuando Epoch cierre el cuarto trimestre: con el margen de ±10 % que usa el observatorio, más de 44 millones sería «por delante»."
+              "texto": "Provisional. Epoch suma 39,7 millones de H100e entregados hasta el 30 sept 2026 y 42,3 millones con el cuarto trimestre aún incompleto, por encima de los 40 millones. Son chips entregados, no instalados, y no descuenta los retirados. Se revisará cuando Epoch cierre el cuarto trimestre: con el margen de ±10 % que usa el observatorio, más de 44 millones sería «por delante».",
+              "provisional": true
             }
           ]
         },

@@ -476,3 +476,16 @@ test('check_ai2027_editorial: descarta revision, vigencia y evidencia fuera de c
 
 
 
+
+test('parte: varias valoraciones de AI 2027 en una recogida ocupan un solo hueco, con un resumen', async () => {
+  const { salida } = await import('./fixtures/textos/salida.mjs');
+  const { items, brief } = salida();
+  const val = items.filter(e => e.kind === 'valoracion' && e.data.which === 'observatorio');
+  const resumen = val.find(e => e.data.resumen);
+  assert.ok(resumen, 'hay una noticia resumen');
+  assert.equal(resumen.data.resumen.length, 2);
+  for (const e of val.filter(x => !x.data.resumen)) { assert.equal(e.data.agrupada, true); assert.equal(e.importancia, null); }
+  assert.equal(brief.noticias.filter(k => k.startsWith('valoracion|')).length, 1, 'un solo hueco del parte para AI 2027');
+  assert.match(resumen.titular, /el observatorio revisa 2 predicciones/);
+  assert.equal(resumen.ficha, '#ai2027');
+});

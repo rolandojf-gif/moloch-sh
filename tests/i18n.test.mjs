@@ -255,7 +255,7 @@ test('P0/P1: umbral ECI, titular, fuente RSS y notas dinámicas conservan el sen
   const gap = en.items.find(e => e.porque?.includes('ECI point'));
   assert.match(gap.porque, /threshold at which Epoch no longer treats them as having the same capability/);
   assert.doesNotMatch(gap.porque, /margin within which/);
-  assert.ok(en.items.some(e => e.titular?.includes('is unfolding as predicted')));
+  assert.ok(en.items.some(e => e.titular?.includes('AI 2027: the observatory reviews 2 predictions')));
   const item = { key: 'uso-prueba', detected: '2026-10-25', what: 'Uso', titular: 'Uso', importancia: { porque: 'Uso' }, src: { name: 'OpenRouter · uso', url: 'https://openrouter.ai/rankings' }, i18n: { en: { what: 'Usage', titular: 'Usage', porque: 'Usage' } } };
   const feed = rss([item], { NOW_ISO: '2026-10-25T12:00:00Z', TODAY: '2026-10-25' }, 'en');
   assert.match(feed, /Source: OpenRouter · usage/);
