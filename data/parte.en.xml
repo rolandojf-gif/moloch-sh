@@ -6,7 +6,21 @@
   <atom:link href="https://moloch-sh.netlify.app/data/parte.en.xml" rel="self" type="application/rss+xml"/>
   <description>The AI-race news that the observatory detects every day, chosen with a fixed rule. Figures from OpenRouter, Artificial Analysis, Epoch AI, Hugging Face and METR, with their source.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 11:37:07 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 03:53:46 GMT</lastBuildDate>
+  <item>
+    <title>Mistral doubles the price of Mistral 5 Flash</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/mistralai/mistral-5-flash</link>
+    <guid isPermaLink="false">precio|mistralai/mistral-5-flash|2027-01-02</guid>
+    <pubDate>Sat, 02 Jan 2027 03:53:46 GMT</pubDate>
+    <description>Mistral raises the price of Mistral 5 Flash on OpenRouter: input from $0.084 to $0.168 and output from $0.24 to $0.48 per million tokens. Its blended price on OpenRouter goes from $0.123 to $0.246 per million tokens. Of the 5 models with a similar AA index (±2 points of its 37), 1 costs less; the cheapest is Muse Ember 1.1, at $0.14. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2027-01-02. Source: OpenRouter (https://openrouter.ai/mistralai/mistral-5-flash/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
+  <item>
+    <title>Mistral doubles the price of Mistral 5 Nano</title>
+    <link>https://moloch-sh.netlify.app/?lang=en#modelos/mistralai/mistral-5-nano</link>
+    <guid isPermaLink="false">precio|mistralai/mistral-5-nano|2027-01-02</guid>
+    <pubDate>Sat, 02 Jan 2027 03:53:46 GMT</pubDate>
+    <description>Mistral raises the price of Mistral 5 Nano on OpenRouter: input from $0.042 to $0.084 and output from $0.12 to $0.24 per million tokens. Its blended price on OpenRouter goes from $0.062 to $0.123 per million tokens. Of the 4 models with a similar AA index (±2 points of its 34), none costs less. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2027-01-02. Source: OpenRouter (https://openrouter.ai/mistralai/mistral-5-nano/providers). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
+  </item>
   <item>
     <title>AI 2027: the observatory reviews 5 predictions (1 ahead, 2 consistent with the scenario and 2 behind)</title>
     <link>https://moloch-sh.netlify.app/?lang=en#ai2027</link>
@@ -18,7 +32,7 @@
     <title>Grok 5 (xAI) enters the AA index at rank 4, although it is not on OpenRouter yet</title>
     <link>https://moloch-sh.netlify.app/?lang=en#modelos/x-ai/grok-5</link>
     <guid isPermaLink="false">sinapi|x-ai/grok-5</guid>
-    <pubDate>Fri, 01 Jan 2027 11:37:07 GMT</pubDate>
+    <pubDate>Fri, 01 Jan 2027 05:00:00 GMT</pubDate>
     <description>Grok 5 (xAI) appears scored on Artificial Analysis with 60 points, although it is not on OpenRouter yet. Blended price per AA: $3 per million tokens. AA index 60: 5 points behind the best closed model (Claude Opus 5.6). Rank 4 of 41. It is not on OpenRouter yet. Blended price per AA: $3 per million tokens. Of the 4 models with a similar AA index (±2 points of its 60), none costs less. It is in the briefing because it is a new model and enters the top 20 of the AA index (rank 4 of 41). Published on 2026-12-31; detected on 2027-01-01. Source: Artificial Analysis (https://artificialanalysis.ai/models/grok-5-high). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
   </item>
   <item>
@@ -160,13 +174,6 @@
     <guid isPermaLink="false">evaluacion|z-ai/glm-5.4|ii</guid>
     <pubDate>Fri, 04 Dec 2026 18:02:54 GMT</pubDate>
     <description>GLM 5.4: first score on the Artificial Analysis Intelligence Index (42, v5). AA index 42. Rank 19 of 58. Blended price $2.15 per million tokens. Of the 5 models with a similar AA index (±2 points of its 42), 2 cost less; the cheapest is Step 5, at $1.43. It is in the briefing because it receives its first AA score and enters the top 20 of the AA index (rank 19 of 58). Detected on 2026-12-04. Source: Artificial Analysis (https://artificialanalysis.ai/models/glm-5-4). Artificial Analysis data (https://artificialanalysis.ai), published with its permission.</description>
-  </item>
-  <item>
-    <title>Google doubles the price of Gemini 4 Argon</title>
-    <link>https://moloch-sh.netlify.app/?lang=en#modelos/google/gemini-4-argon</link>
-    <guid isPermaLink="false">precio|google/gemini-4-argon|2026-12-02</guid>
-    <pubDate>Wed, 02 Dec 2026 00:24:50 GMT</pubDate>
-    <description>Google raises the price of Gemini 4 Argon on OpenRouter: input from $2 to $4 and output from $10 to $20 per million tokens. Its blended price on OpenRouter goes from $4 to $8 per million tokens. It is in the briefing because the lab itself raises its blended price by 100% (threshold: +50% or −33%). Detected on 2026-12-02. Source: OpenRouter (https://openrouter.ai/google/gemini-4-argon/providers).</description>
   </item>
 </channel>
 </rss>

@@ -218,6 +218,148 @@
  "events": [
   {
    "kind": "precio",
+   "key": "precio|mistralai/mistral-5-flash|2027-01-02",
+   "published": null,
+   "detected": "2027-01-02",
+   "date": "2027-01-02",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "mistralai/mistral-5-flash",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/mistralai/mistral-5-flash/providers",
+    "got": "2027-01-02T03:53:46Z"
+   },
+   "what": "Mistral sube el precio de Mistral 5 Flash en OpenRouter: entrada de 0,084 $ a 0,168 $ y salida de 0,24 $ a 0,48 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Mistral",
+    "from": {
+     "in": 0.084,
+     "out": 0.24
+    },
+    "to": {
+     "in": 0.168,
+     "out": 0.48
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      0.084,
+      0.24
+     ],
+     [
+      0.21,
+      0.6
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.168,
+      0.48
+     ],
+     [
+      0.21,
+      0.6
+     ]
+    ],
+    "since": "2027-01-01",
+    "rankAA": 21,
+    "of": 41
+   },
+   "i18n": {
+    "en": {
+     "what": "Mistral raises the price of Mistral 5 Flash on OpenRouter: input from $0.084 to $0.168 and output from $0.24 to $0.48 per million tokens.",
+     "titular": "Mistral doubles the price of Mistral 5 Flash",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.123 to $0.246 per million tokens. Of the 5 models with a similar AA index (±2 points of its 37), 1 costs less; the cheapest is Muse Ember 1.1, at $0.14."
+    }
+   },
+   "titular": "Mistral duplica el precio de Mistral 5 Flash",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/mistralai/mistral-5-flash",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,123 $ a 0,246 $ por millón de tokens. De los 5 modelos con un índice de AA parecido (±2 puntos de su 37), 1 cuesta menos; el más barato es Muse Ember 1.1, a 0,14 $."
+  },
+  {
+   "kind": "precio",
+   "key": "precio|mistralai/mistral-5-nano|2027-01-02",
+   "published": null,
+   "detected": "2027-01-02",
+   "date": "2027-01-02",
+   "mag": {
+    "v": 100,
+    "unit": "%"
+   },
+   "model": "mistralai/mistral-5-nano",
+   "src": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/mistralai/mistral-5-nano/providers",
+    "got": "2027-01-02T03:53:46Z"
+   },
+   "what": "Mistral sube el precio de Mistral 5 Nano en OpenRouter: entrada de 0,042 $ a 0,084 $ y salida de 0,12 $ a 0,24 $ por millón de tokens.",
+   "data": {
+    "basis": "laboratorio",
+    "sub": "precio",
+    "provider": "Mistral",
+    "from": {
+     "in": 0.042,
+     "out": 0.12
+    },
+    "to": {
+     "in": 0.084,
+     "out": 0.24
+    },
+    "pct": 100,
+    "tiersFrom": [
+     [
+      0.042,
+      0.12
+     ],
+     [
+      0.105,
+      0.3
+     ]
+    ],
+    "tiersTo": [
+     [
+      0.084,
+      0.24
+     ],
+     [
+      0.105,
+      0.3
+     ]
+    ],
+    "since": "2027-01-01",
+    "rankAA": 26,
+    "of": 41
+   },
+   "i18n": {
+    "en": {
+     "what": "Mistral raises the price of Mistral 5 Nano on OpenRouter: input from $0.042 to $0.084 and output from $0.12 to $0.24 per million tokens.",
+     "titular": "Mistral doubles the price of Mistral 5 Nano",
+     "porque": "the lab itself raises its blended price by 100% (threshold: +50% or −33%)",
+     "consecuencia": "Its blended price on OpenRouter goes from $0.062 to $0.123 per million tokens. Of the 4 models with a similar AA index (±2 points of its 34), none costs less."
+    }
+   },
+   "titular": "Mistral duplica el precio de Mistral 5 Nano",
+   "importancia": {
+    "tier": 5,
+    "w": 100,
+    "porque": "el propio laboratorio sube su precio combinado un 100 % (umbral: +50 % o −33 %)"
+   },
+   "ficha": "#modelos/mistralai/mistral-5-nano",
+   "consecuencia": "Su precio combinado en OpenRouter pasa de 0,062 $ a 0,123 $ por millón de tokens. De los 4 modelos con un índice de AA parecido (±2 puntos de su 34), ninguno cuesta menos."
+  },
+  {
+   "kind": "precio",
    "key": "precio|google/gemini-3.8-flash|2027-01-01",
    "published": null,
    "detected": "2027-01-01",
